@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第一百轮 · 莫迪《巴黎高师微分学讲义》第四册
+
+- 依据 [ENS/EMAN 公有领域手稿 Ms 208](https://eman-archives.org/coursENS/items/show/30)，续译手写第 249–340 页（扫描第 261–352 面）。92 面均有正文；前四册累计译注 335 面，核至手写第 340 页。
+- 覆盖分离变量、积分因子、里卡蒂方程、奇解与包络、高阶线性方程、共振、常数变易和线性方程组。补前置知识与 4 道详解。下一段从手写第 341 页（扫描第 353 面）开始。
+- [第四册 PDF（31 页）](mauduit-differential-calculus-ms208-part4.pdf) · [LaTeX](mauduit-differential-calculus-ms208-part4.tex) · [累计逐面索引](mauduit-ms208-pages.tsv) · [核校记录](ens-r100-mauduit-audit.md)。
+
 ### 第九十九轮 · 莫迪《巴黎高师微分学讲义》第三册
 
 - 依据 [ENS/EMAN 公有领域手稿 Ms 208](https://eman-archives.org/coursENS/items/show/30)，译校手写第 157–248 页（扫描第 169–260 面）。92 面中有 87 面正文、1 面题页、4 面空白或只有背透。前三批累计译注 243 面正文，页码核到 248。
