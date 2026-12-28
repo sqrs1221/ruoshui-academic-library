@@ -12,7 +12,9 @@ Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 三千弱水杂谈
 \end{center}
 \noindent\textbf{底本。}巴黎高师图书馆\href{https://lucienne.ens.psl.eu/s/lucienne/item/42184}{馆藏 Ms 218}，馆方标为公有领域。力学正文由第 64 叶正面开始。现代术语、推导与习题均与手稿正文区分；勘误请通过公众号「三千弱水杂谈」反馈。
-\par\smallskip\noindent\hyperlink{motion}{基本概念}\quad\hyperlink{mechex}{位移与路程例题}
+\par\smallskip\noindent\hyperlink{motion}{基本概念}\quad\hyperlink{kinematic}{速度合成}\quad\hyperlink{curvature}{曲率与功}\quad\hyperlink{virtualwork}{变力做功与虚位移}
+\par\noindent\hyperlink{reduction}{刚体力系}\quad\hyperlink{energy}{飞轮与碰撞}\quad\hyperlink{coulomb}{摩擦与滑轮}\quad\hyperlink{incline}{斜面与动能}
+\par\noindent\hyperlink{mechex}{位移与路程例题}\quad\hyperlink{r88ex}{斜面摩擦例题}
 \section*{\hypertarget{motion}{从相对运动到瞬时速度}}
 \Needspace{7\baselineskip}
 \subsection*{相对运动、惯性与力的平衡}
@@ -114,7 +116,552 @@ Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 令 $F$ 为使质点产生加速度 $u$ 的力，$p$ 为该质点的当地重量，$g$ 为当地重力加速度。按上一面的比例，$F:p=u:g$，所以 $F=up/g$。换到另一纬度，若比较同一质点、同一加速度，仍有 $F=up'/g'$。于是 $p/g=p'/g'=F/u$；这个比值记为质量 $m$，因而 $p=mg$、$F=mu$。这里的除法以相应加速度非零为前提，关系式本身也允许零力和零加速度。
 有一定尺寸的物体的总质量是构成它的各质点质量之和，所以在可以视重力大小与方向近似均匀的范围，$M=\sum_i p_i/g=P/g$。原稿用天平说明重量的可加性：把已经平衡的一盘中的物体分碎仍放在原盘，平衡不变。现代校注：对于跨越重力梯度显著范围的物体，应求矢量重力之和或积分，不应无条件提取一个共同的 $g$；天平比较还假定两盘处的重力、浮力修正等相当。
 
-\Needspace{8\baselineskip}
+\Needspace{9\baselineskip}
+\section*{\hypertarget{kinematic}{相对运动与速度合成}}
+\Needspace{7\baselineskip}
+\subsection*{质量、重量和一致单位}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/65ae45497cf1bedc87a45aab0cbcbb65de715cb4.jpg}{手稿第 69 叶背面}。\par\nobreak
+已得 $F=mu$。若另一力 $F'$ 作用于质量 $m'$ 的质点并产生加速度 $u'$，则 $F'=m'u'$，故两力大小之比为相应质量与加速度乘积之比。又有 $M=P/g$。重力同时作用于物体各部分，因此同一地点可以借重量比较质量；但不能直接以重量代表不随地点变化的质量，因为同一物体的重量随当地 $g$ 而变。要比较不同地点的结果，应求重量与重力加速度之比。
+\par 如果规定力的单位为千克重，长度用米、时间用秒，质量单位便不再能另行指定；由 $P=Mg$，令 $M=1$，则所对应的重量在所选力单位中数值为 $g$。手稿写了 $9.8088$。
+\par\textbf{校注。}这是历史重力制中的单位选择，$9.8088$ 是手稿采用的当地加速度值，不是普适常数，也不等于现代标准重力值。在国际单位制中，以千克为质量单位，重量用牛顿；当地 $g=9.8088\,\mathrm{m\,s^{-2}}$ 时，$1\,\mathrm{kg}$ 的物体重量才是 $9.8088\,\mathrm N$。开头的比例式取非零分母并比较大小；一般关系应写为矢量式。
+
+\Needspace{7\baselineskip}
+\subsection*{速度合成的平行四边形}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b5267a57813cb5d62a476da5b03019aabf81531b.jpg}{手稿第 70 叶正面}。\par\nobreak
+一粒小球在行进的船上滚动。讨论小球的位置，可以把小球相对船的运动和船相对岸的运动分别表述，再求其合运动。手稿另提到若细分自转与平移，还可以引入更多运动；以下只考虑质点的平动。虽然可分解为几个速度分量，在同一参考系中所观测的仍是一个合运动。
+\par 从点 $A$ 出发。若仅有第一个匀速运动，经过 $t$ 到达 $B$；若仅有第二个匀速运动，同一时间到达 $C$。从 $B$ 作与 $AC$ 等长、同向的 $BD$，两分运动共同作用时的位置为 $D$。
+\par\textbf{校注。}把船上所见的运动说成「与船静止时完全一样」，要求船相对惯性系作匀速直线平移，并排除会改变运动的其他条件。若船加速或转动，仍可用参考系变换做运动学分解，却不能把相对动力学无条件当作静止情形。这里的滚动只用于说明相对平移，并不把球上各点的自转速度混作球心速度。
+
+\Needspace{7\baselineskip}
+\subsection*{合运动为何沿对角线匀速前进}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/f6152c54942bcdc3bf9aff3681d17c858c80ee73.jpg}{手稿第 70 叶背面}。\par\nobreak
+设沿 $AB$ 与 $AC$ 的速率分别为 $v,u$。在时刻 $t$ 有 $CD=vt$、$AC=ut$；在时刻 $t'$，写相应点为 $B',C',D'$，有 $C'D'=vt'$、$AC'=ut'$。两组三角形夹角相等而对应两边成比例，故相似，$D'$ 落在 $AD$ 所在的直线上，并且
+\[
+ \frac{AD}{AD'}=\frac{AB}{AB'}=\frac{t}{t'}.
+\]
+所以位移沿对角线且正比于时间，是匀速直线运动。若其速率为 $w$，则 $AD=wt$、$AB=vt$、$AC=ut$。把两邻边改以同一比例表示两个速度，便以对角线表示合速度。
+\par\textbf{核验。}直接写 $\mathbf r(t)-\mathbf r(0)=t(\mathbf v+\mathbf u)$ 即可同时涵盖共线、零分量等使三角形退化的情况；若两速度等大反向，则物体静止，对角线缩成一点，没有非零运动方向。
+
+\Needspace{7\baselineskip}
+\subsection*{从速度折线到曲线切向}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/eedf717a001321eb458e007f0575d711170929d1.jpg}{手稿第 71 叶正面}。\par\nobreak
+两项匀速直线运动的合运动仍为匀速直线运动。手稿把同一构造用于极短的时间间隔：在每一小段内以该处速度近似，然后把力造成的速度增量与原有速度合成。在图中质点从 $A$ 先沿 $AB$ 方向走到 $C$；把在该小段内获得的速度增量画为 $CD$，与此前的速度 $CB$ 相加，得下一段的方向 $CH$；到 $H$ 再作同样的构造。若把力的作用理想化成相隔极短的瞬时改变，轨道是一条折线；令间隔趋零，手稿以折线极限说明曲线运动，折线各段方向趋向曲线切向。
+\par\textbf{补注。}严格表述并不需要假定速度在小段上恰好恒定：对可微轨迹，$\mathbf r(t+\Delta t)-\mathbf r(t)=\mathbf v(t)\Delta t+o(\Delta t)$，所以在 $\mathbf v(t)\ne0$ 时，前向割线方向趋向速度方向。速度为零时不能由零向量确定切向；若把折线作数值解使用，收敛须另有正则性及步长论证。
+
+\Needspace{7\baselineskip}
+\subsection*{匀强重力下质点的抛物线}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/11ca40c691fd5e20cf61379e14b3a453af576ed0.jpg}{手稿第 71 叶背面}。\par\nobreak
+承接上页，质点沿曲线运动时，其非零瞬时速度指向轨迹的切线。以离手后的小球为例，忽略空气阻力，设重力加速度恒为竖直向下的 $g$。在连续等长的小时间段里，竖直速度的增量相同；把这些增量逐次与初速度相加，就得到对应时刻的速度。
+\par 取出发点为原点、$y$ 轴向上，初速大小为 $a$，与水平线的有向夹角为 $\alpha$。若没有重力，小球经 $t$ 将在图中的 $B$；重力造成的额外位移竖直向下，大小为 $gt^2/2$，故它实际位于 $M$。以 $P$ 为 $M$ 在横轴上的投影，则
+\[
+ x=at\cos\alpha,\qquad y=at\sin\alpha-\tfrac12 gt^2.
+\]
+在 $a\cos\alpha\ne0$ 时消去 $t$，得
+\[
+ y=x\tan\alpha-\frac{gx^2}{2a^2\cos^2\alpha}.
+\]
+若以 $a^2=2gh$ 引入等效高度 $h$，二次项即 $-x^2/(4h\cos^2\alpha)$。
+\par\textbf{核验。}对时间分别求两次导数，横向加速度为零，竖向为 $-g$；初始条件也与设定一致。若初速度无水平分量，不能消去 $t$ 得到这个函数式，轨迹在竖直线上。$h$ 只是与初速大小对应的能量高度，不一定等于斜向运动的实际最高点相对出发点的高度。
+
+\Needspace{7\baselineskip}
+\subsection*{直线运动中的瞬时加速度}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/f1a29f9dc6f2c5ec3c6e4a1e799827d69831ea9e.jpg}{手稿第 72 叶正面}。\par\nobreak
+先考察两个直线的匀变速分运动。手稿类比速度平行四边形，指出合加速度的方向与大小由以两个分加速度作邻边的平行四边形对角线表示；并把合轨迹也描述为对角线。
+\par 对一般直线变速运动，手稿把一时刻的加速度解释为：如果此刻的作用在一个单位时间里保持不变，它所产生的速度改变量。设从 $m$ 到 $m'$ 的短间隔为 $\Delta t>0$，有向速度增量为 $\Delta v$。若这个区间内加速度递增，起末值 $a,a'$ 会夹住平均增长率，即 $a\Delta t\le\Delta v\le a'\Delta t$。让间隔趋于零，加速度就是 $\lim\Delta v/\Delta t=dv/dt$。
+\par\textbf{校注。}恒加速度的合运动从静止出发或初速度平行于总加速度时才沿一条直线；反例是初速度水平而加速度竖直的上一页小球。初末值夹逼依赖区间内的单调性，且一般用非严格不等号；非单调而连续时可改用区间最小值和最大值作夹逼，导数定义本身不要求单调。
+
+\Needspace{7\baselineskip}
+\subsection*{曲线运动的加速度是速度向量的变化率}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b06a291cd6c2f7793b46a8ede33ea8d7b16beef5.jpg}{手稿第 72 叶背面}。\par\nobreak
+设质点在 $m$ 时速度为 $\mathbf v$，指沿切线 $mT$；经过短时间 $\Delta t$ 到达 $m'$，速度变为 $\mathbf v'$，方向和大小都可能变化。把 $mK$ 所表的旧速度平移到 $m'$，得 $m'K'$；以 $m'H$ 表新速度，平行四边形的另一邻边 $m'Q$ 表示差 $\Delta\mathbf v=\mathbf v'-\mathbf v$。加速度是 $\Delta\mathbf v/\Delta t$ 在 $\Delta t$ 趋于零时的极限。
+\par 合速度也可按相同方式处理。若一个时刻两分速度用首尾相接的 $AB,BC$ 表示，合速度是 $AC$；另一时刻分速度变为 $AB',B'C'$，合速度是 $AC'$。合速度的增量就是 $CC'$，除以时间间隔得平均合加速度；下页说明它等于两个平均分加速度之和。
+\par\textbf{补注。}不要将加速度等同于速率的导数。匀速圆周运动给出反例：速率不变，速度却因方向改变而有非零向心加速度；改变速率的切向增量也不一定使轨迹弯曲。
+
+\Needspace{7\baselineskip}
+\subsection*{加速度合成与两个恒力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/6e0988648d1555a9484bf369613b41559dc39666.jpg}{手稿第 73 叶正面}。\par\nobreak
+依上图，以 $A$ 为共同起点绘出速度图。在时距 $\Delta t$ 内，第一分速度增量为 $\overrightarrow{BB'}$。从 $B'$ 作 $\overrightarrow{B'K}=\overrightarrow{BC}$，第二分速度增量就是 $\overrightarrow{KC'}$。由于 $BCKB'$ 为平行四边形，$\overrightarrow{CK}=\overrightarrow{BB'}$；所以合增量 $\overrightarrow{CC'}$ 是两分增量之和。先除以同一个时间间隔，再取极限，即得加速度的平行四边形法。
+\par 再让两个恒力 $F,F'$ 作用于由静止出发的同一质点 $A$。在同一时间内，若两力分别单独作用，对应位移为 $AC,AB$；当两力同时作用，手稿由分运动合成得对角线位移 $AD$。能单独产生同一运动的恒力 $R$ 称为合力。质点从静止出发且加速度恒定，因此合力沿对角线的方向；大小的比例见下页。
+
+\Needspace{7\baselineskip}
+\subsection*{合力的大小和非零初速度}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/703e1b0abdb071771078d54e638db5c451821d6a.jpg}{手稿第 73 叶背面}。\par\nobreak
+若用 $AC$ 表 $F$，用 $AB$ 表 $F'$，则以对角线 $AD$ 表合力 $R$。理由是对同一质点，恒力大小比等于各自产生的加速度大小比。令 $r,f$ 分别为 $R,F$ 产生的加速度大小，便有
+\[
+ \frac{R}{F}=\frac rf,\qquad
+ AC=\tfrac12ft^2,\qquad AD=\tfrac12rt^2,
+ \qquad\frac RF=\frac{AD}{AC}.
+\]
+上面的叙述从静止出发；如质点已有速度，则把初速度与力作用所造成的速度增量相加。
+\par\textbf{核验。}在惯性系、质量恒定、各力为给定恒矢量时，向量式为 $\mathbf v(t)=\mathbf v_0+t(\mathbf F+\mathbf F')/m$，不需要设 $F\ne0$，也允许合力为零。比值推导仅用于 $F\ne0$ 且 $t\ne0$ 的情形。若阻力依赖速度，或力场取决于位置，不能主张整条轨迹仍可由分别受力的轨迹直接相加。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{curvature}{曲率、力的合成与功}}
+\par\noindent\textbf{速度增量的两个投影}\quad\href{https://lucienne.ens.psl.eu/files/original/2d11a26eac437341f678130207a36295d5581095.jpg}{74r 原稿}。
+
+质点依次经过曲线上的 $m,m',m''$。把相邻两段的速度平移到共同起点 $m'$，记为 $\overrightarrow{m'A}$ 与 $\overrightarrow{m'B}$，模分别为 $v,v_1$。后一速度可看成先前速度加上一个增量 $\mathbf u=\overrightarrow{AB}$；增量除以时间间隔 $\theta$ 的极限就是瞬时加速度。
+
+从 $A$ 向后一速度所在直线作垂线 $AH$。把速度增量沿 $\overrightarrow{m'B}$ 及垂直于该方向分解：若两速度的夹角为 $\alpha$，垂直分量的大小为 $v\sin\alpha$，沿后一速度方向的有向分量为 $v_1-v\cos\alpha$。相邻两段确定的平面在非零曲率处趋于密切平面，两投影在极限中分别沿曲率主法向和切线。于是法向加速度的大小可由 $v\sin\alpha/\theta$ 求出。因 $\sin\alpha/\alpha\to1$，下一步是计算 $v\alpha/\theta$ 的极限。
+
+\par\noindent\textbf{密切圆与切向、法向加速度}\quad\href{https://lucienne.ens.psl.eu/files/original/0dfd5e157c78c9c6368ad814c1e0786cf14e4a2f.jpg}{74v 原稿}。
+
+在三点 $m,m',m''$ 所在的平面内，经两条弦中点作垂直平分线，交点为外接圆圆心 $O$。三点相互接近时，原稿用其极限圆作为密切圆。若以相等的时间小步取点，弦 $mm'$ 的长度与转角 $\alpha$ 的比值趋于曲率半径 $\rho$：在三点圆内，弦长是 $2r\sin\beta$，其中 $r$ 是该圆半径，$\beta$ 是弦所对的较小圆心角的一半；在等步极限中，$\beta/\alpha\to1/2$。利用 $|mm'|/\theta\to v$，得法向加速度为 $v^2/\rho$。
+
+切向分量可写成
+\[
+ \frac{v_1-v\cos\alpha}{\theta}
+ =\frac{v_1-v}{\theta}+
+  \frac{2v\sin(\alpha/2)}{\theta}\sin(\alpha/2).
+\]
+乘积的第一因子有有限极限，第二因子趋于零，故切向分量的极限为 $\mathrm dv/\mathrm dt$。
+
+\textbf{补证。}对 $C^2$ 正则轨迹，写 $\mathbf r'(t)=v\mathbf T$，则
+$\mathbf r''=v'\mathbf T+v^2\,\mathrm d\mathbf T/\mathrm ds$，其中 $s$ 是弧长。因此即使曲率为零、不能定义唯一主法向，法向加速度仍有意义且为零。手稿的有限三点圆推导把两个半弦角视为相等；这一等式要求相邻弦等长，一般只能在等小步条件下取相应极限。
+
+\par\noindent\textbf{合力的切向、法向分量}\quad\href{https://lucienne.ens.psl.eu/files/original/acc1f56d9dbd052111e8eefe6d3b42ea872e0924.jpg}{75r 原稿}。
+
+同一分解也适用于作用在自由质点上的合力，因为在惯性系中，合力为质量 $m$ 与加速度的乘积。若法向分量称为向心分量，便有
+\[
+ F_{\mathrm t}=m\,\frac{\mathrm dv}{\mathrm dt},\qquad
+ F_{\mathrm n}=m\frac{v^2}{\rho}.
+\]
+法向分量指向轨迹的凹侧；切向分量不一定沿运动方向。速率增大时切向分量与运动同向，减小时则反向，速率不变时切向分量为零。
+
+手稿把离心效应联系到地表重力随纬度的变化，并称它为反作用；有关天文背景另见前文。\textbf{校注。}这里应区分惯性系中的真实合力、物体对约束施加的力、以及旋转参考系中的离心惯性力。自由质点在惯性系中没有额外的“离心力”，但在旋转坐标中仍可出现离心惯性项；约束反作用也不与作用在该质点上的向心合力自动成第三定律的一对。
+
+\par\noindent\textbf{匀速直线运动的坐标表达}\quad\href{https://lucienne.ens.psl.eu/files/original/718aa1c9a83c6b0f027142689ca49ab345a8b960.jpg}{75v 原稿}。
+
+先看空间中的匀速直线运动。初点 $A=(a,b,c)$，时刻 $t$ 质点在 $M=(x,y,z)$，速率是 $v$；运动方向与三个坐标轴正向的夹角分别为 $\alpha,\beta,\gamma$。将位移投影到三轴，得到
+\[
+ x=a+vt\cos\alpha,\quad
+ y=b+vt\cos\beta,\quad
+ z=c+vt\cos\gamma .
+\]
+这三条式子既同时描述空间运动，也分别描述三个轴上的匀速投影。各轴上的有向速度分量为
+\[ (v_x,v_y,v_z)=(v\cos\alpha,\;v\cos\beta,\;v\cos\gamma). \]
+
+反过来，若三个投影的有向速度各为常数 $p,q,r$，便有 $(x-a,y-b,z-c)=t(p,q,r)$。因此对 $t\ge0$，距离 $AM=t\sqrt{p^2+q^2+r^2}$；只要 $(p,q,r)\ne(0,0,0)$，位移方向的方向余弦便是 $p,q,r$ 各自除以 $\sqrt{p^2+q^2+r^2}$，与时间无关。若三个速度都为零，质点静止，无须指定运动方向。对任意带符号的 $t$，上述距离用 $|t|$。
+
+\par\noindent\textbf{任意运动及其投影}\quad\href{https://lucienne.ens.psl.eu/files/original/2c53e3db884ce6fef7fdd21472657d8ae5074b6c.jpg}{76r 原稿}。
+
+现令运动由 $x=f(t)$、$y=\varphi(t)$、$z=\psi(t)$ 给出。设在质点到达 $M$ 的时刻突然撤去合力，则在惯性系里质点以当时的速度匀速沿切线继续运动，其三个投影也各自以当时的投影速度延续。原稿询问，这些投影速度是否正是位置投影本身的瞬时速度，并以邻近时刻的连续性作说明：若速率从 $v$ 变为 $v_1$，方向角从 $\alpha$ 变为 $\alpha_1$，相应的 $x$ 向分量从 $v\cos\alpha$ 连续变到 $v_1\cos\alpha_1$。再引用开篇“速度等于路程关于时间的导数”的论证。
+
+\textbf{校注。}投影应使用有向坐标而非累计路程。在微分形式下无需设想撤力：对固定单位向量 $\mathbf e_x$，有
+$\mathrm d(\mathbf r\cdot\mathbf e_x)/\mathrm dt=\mathbf r'\cdot\mathbf e_x$。
+
+\par\noindent\textbf{速度的模与坐标动力学}\quad\href{https://lucienne.ens.psl.eu/files/original/c5e5854a75c9b4c0488f0f516dee7399159bda8a.jpg}{76v 原稿}。
+
+上述论证关注速度随时间连续，不凭力的具体形式。三个坐标方向的速度分别是 $f'(t),\varphi'(t),\psi'(t)$，故空间速率为
+\[
+ V=\sqrt{(f')^2+(\varphi')^2+(\psi')^2}=\frac{\mathrm ds}{\mathrm dt}.
+\]
+有非零速度时，速度沿轨迹切线；即使某一时刻速度为零，弧长导数的等式对 $C^1$ 轨迹仍成立。
+
+为推导动力学坐标式，在轨迹上的点 $M$ 记速度分量为 $u,v,w$，合力分量为 $X,Y,Z$。原稿先设想拿掉 $x$ 向的速度和力，质点只在与 $yz$ 面平行的平面中运动；再恢复其 $x$ 向分量，使这个平面在瞬时发生平行平移。这一构想说明可以分轴列写方程。\textbf{校注。}分轴并不表示解总能逐轴独立求出：若力的分量依赖于多个位置或速度坐标，改变一个方向的运动也会改变另一方向随后受到的力。
+
+\par\noindent\textbf{三个运动方程与质点平衡}\quad\href{https://lucienne.ens.psl.eu/files/original/5ad9c17ff66e29b6bf4040fae161df71c7a1a44d.jpg}{77r 原稿}。
+
+在固定直角坐标中，惯性系里的运动方程为
+\[
+ X=mx'',\qquad Y=my'',\qquad Z=mz''.
+\]
+自由质点若要保持静止，合力必须为零。若诸力的大小记为 $P_i$，它们与三轴的方向角分别为 $\alpha_i,\beta_i,\gamma_i$，则三个必要条件是
+\[
+ \sum_i P_i\cos\alpha_i=0,\qquad
+ \sum_i P_i\cos\beta_i=0,\qquad
+ \sum_i P_i\cos\gamma_i=0.
+\]
+它们也是充分的合力判据：一个向量如果在能张成三维空间的三个方向上的投影都为零，就只能是零向量。原稿还说轴可以不正交；这里必须补上三个方向线性无关的条件。若只在一瞬间合力为零，质点还可能具有非零速度，不能据此断言静止；静力平衡还取初速度为零，并要求诸力在该静止状态持续平衡。若质点受曲线或曲面约束，应把约束反力也计入合力。
+
+\par\noindent\textbf{元功及旧制单位}\quad\href{https://lucienne.ens.psl.eu/files/original/3432a57c334818e19183fa75b36b9b173e82e0cc.jpg}{77v 原稿}。
+
+原稿以从井中提水、工具克服材料阻力为例说明机械功：除了用力大小，还必须计入力的作用点在作用过程中移动了多少。提水所需功取决于水量和提升高度。旧制以提升一千克重物一米所需的功为一千克力米，记作 $\mathrm{kgf\cdot m}$；按标准重力折合约 $9.80665\,\mathrm J$。
+
+若力与作用点的位移不同向，就取位移在力方向的有向投影。设力的大小为 $P$，弧长小段为 $\varepsilon$，位移切向与力的夹角为 $\alpha$，则手稿的元功为 $P\varepsilon\cos\alpha$。现代微分记法是 $\mathrm dW=\mathbf F\cdot\mathrm d\mathbf r=P\cos\alpha\,\mathrm ds$。
+
+\par\noindent\textbf{总功、正功和负功}\quad\href{https://lucienne.ens.psl.eu/files/original/2ea8c525f5e934054c0a82628400e46818d7f808.jpg}{78r 原稿}。
+
+从一处移动到另一处，沿途元功之和的极限就是总功。也可把元功看成力的切向分量 $P\cos\alpha$ 与路径元的乘积；写成线积分就是
+\[
+ W=\int_{\mathcal C}\mathbf F\cdot\mathrm d\mathbf r.
+\]
+某一元位移的功在力为零、位移为零或两者正交时为零。手稿举例：理想无摩擦情况下，水平匀速运输重物时，竖直支承力对水平位移不做功；人肩负重物虽然实际感到费力，支承力对负载的这部分理想化机械功仍可为零，不应拿它等同于人体的代谢消耗。
+
+若 $\alpha<90^\circ$，元功为正；若 $\alpha>90^\circ$，元功为负。总功一般要积分，但简单情形可直接计算。\textbf{校注。}总功为零也可能是有正有负相互抵消，不能把元功为零的上述判据反推至整条轨迹。另可由 $\mathbf F=m\mathbf r''$ 直接验证合力的总功为速率动能之差：被积项关于时间为 $m\mathbf r''\cdot\mathbf r'=\mathrm d(m|\mathbf r'|^2/2)/\mathrm dt$。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{virtualwork}{变力做功与虚位移}}
+\Needspace{7\baselineskip}
+\subsection*{手稿第 78v 面：恒力的功与变力的面积表示}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/90f928f2f237b28b2b9f01a3db3923de2cb5b5e8.jpg}{原稿图像 139064}。\par\nobreak
+若切向力的大小恒定为 $P$，始终指向运动前方，走过长度 $\ell$ 所做的功为 $P\ell$。若力的方向固定，则功只取决于端点位移在力方向上的投影；例如重量为 $P$ 的物体沿任意路径下降高度 $h$，重力所做的功为 $Ph$。竖直自由下落满足 $v^2-v_0^2=2gh$，乘质量并用 $P=mg$，得到 $m(v^2-v_0^2)=2Ph$。原稿在这里把 $mv^2$ 称作「活力」，与现代动能相差因子二。
+力的大小和方向都变化时，按每段路长 $\Delta s$ 乘切向分量 $F_t$ 求和并取极限，得 $W=\int F_t\,ds$；故可转化为曲线面积问题。原稿引出 Poncelet 法：先把横轴区间分成偶数个等长小段，下一面给出相应面积计算。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 79r 面：等距纵线、面积夹逼与误差}
+\noindent 馆藏图像编号 139065。\par\nobreak
+设相邻纵线间距为 $h$，读数依次为 $y_1,\dots,y_{2n+1}$，令 $2S=2(y_2+y_4+\cdots+y_{2n})$。原稿采用同一套读数给出两种面积：
+\[
+ T=h\left(2S-\frac{y_2+y_{2n}}2+\frac{y_1+y_{2n+1}}2\right),
+ \qquad M=2hS.
+\]
+\textbf{校读。}第一式不是通常的全网格梯形公式；它来自把相邻的偶数号纵线顶点连成折线，并加两头长度为 $h$ 的梯形。第二式由宽 $2h$ 的中点矩形相加。若曲线整体凹，折线居下而中点矩形的总面积居上；若整体凸，两者角色互换。用 $(T+M)/2$ 估计时，误差至多为 $|T-M|/2$。无整体曲率假设，单凭纵线读数不能保证存在这个误差界。
+原稿后段转入历史武器算例；此处不转录其参数和操作内容。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 79v 面：曲线下面积与做功}
+\noindent 馆藏图像编号 139066。\par\nobreak
+本叶延续上一面的历史武器算例，具体参数、单位数表、几何配置和计算步骤均不转录。与应用无关的一般结论是：对缓慢推动的实验台活塞，若已测得力随位移的曲线，净功是该曲线下的有向面积。若纵轴用压强而不是力，须按实验装置的体积变化处理，压力对气体边界做功的微分为 $dW=p\,dV$（以膨胀对外做功为正）；这是量纲关系，并不提供具体装置的参数。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 80r 面：平均作用、功率及合力做功}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e8dbb13eedb7fd0be6454677271f81259d500abb.jpg}{原稿图像 139067}。\par\nobreak
+第九讲。原稿把沿路径切向施加、且能做同样总功的恒力称为平均作用。轨迹长度为 $\ell>0$ 时，$F_{\rm av}=W/\ell$，这是按路径长度而非按时间的平均；力可作负功。用一条水平线替代起伏的切向力曲线，条件正是两曲线给出的有向面积相同。引入时间则得到功率；历史公制马力定义为每秒75千克力米。
+施加于同一点的一组力，合力对任意小位移的功等于各力功的代数和。将所有力投影到小位移上，可得 $\mathbf R\cdot d\mathbf r=\sum_i\mathbf F_i\cdot d\mathbf r$；沿轨迹积分，结论同样适用于总功。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 80v 面：虚功与动能定理}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/0da3f137514c306c5e7d5df88b835ee34ea108c0.jpg}{原稿图像 139068}。\par\nobreak
+原稿以虚功表述同一点受力的平衡：自由点可取任意方向，故对一切虚位移的总功为零等价于合力为零；若点受限于光滑曲线或曲面，只需检验允许的切向位移，零虚功意味着合力没有切向分量。原稿提及用平面内两个方向来检验；这只在合力本来就在该平面内且两方向不共线时足够。单凭静力平衡条件不能推出平衡稳定。
+在正则轨道上，合力的法向分量与瞬时位移垂直，不做功；切向分量为 $m\dot v$，而 $ds=v\,dt$，所以 $dW=m v\dot v\,dt=d(mv^2/2)$。现代写法直接用 $m\dot{\mathbf v}\cdot\mathbf v$，连瞬时停点也不依赖单位切向量的选取。按时间画功率，其定积分才是功；原稿的「活力」术语在此按 $mv^2/2$ 的具体表达式释为动能。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 81r 面：约束反力及惯性力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/67883e9d919c412ebfef210614eb1324bd59fa2d.jpg}{原稿图像 139069}。\par\nobreak
+若质点被限制在固定光滑轨道上，可将轨道反力作为一个外力；无摩擦时反力沿法向，不改变量点的功。原稿随后借拉绳与测力计讨论惯性，并转向成对的物体相互作用：两质点间若为沿连线的相互作用，冲量等大反向。把这一经验原理同形式上的惯性力区分开尤为重要。测力计读数不是任意加速过程中的常数；质量可忽略的绳在同一时刻承受相等的两端张力，并不保证该张力随时间不变。
+原稿所说质点的惯性力是 $-m\mathbf a$，它是将动力方程写成平衡形式的辅助项，不是另一物体对该质点施加的真实反作用力。加速度分成切向和法向两项时，惯性项也按同样方向分解但反号。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 81v 面：惯性力做功与力的可传性}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ab026faa7fc967d1debc684cd52c31116600bb3c.jpg}{原稿图像 139070}。\par\nobreak
+惯性项的法向分量不做功，沿轨迹对惯性项积分便是 $-\Delta(mv^2/2)$；原稿用初末速率的逆序差写作惯性力的功。
+接着讨论刚体受力。天然物质不是完全刚性的；当变形相对于所论尺度可略去，才采用刚体理想化。将一力的作用点从 $A$ 移到同一作用线上的 $B$，总力与总力矩不变，因为 $(\mathbf r_B-\mathbf r_A)\times\mathbf F=0$。原稿用同线、反向、等大的力相平衡来论证，并说可用测力计检验。
+虚功也可独立验算。刚体无穷小转动向量为 $\delta\boldsymbol\theta$ 时，两点虚位移之差是 $\delta\boldsymbol\theta\times(\mathbf r_B-\mathbf r_A)$；这与沿 $AB$ 的力垂直，故 $\mathbf F\cdot\delta\mathbf r_A=\mathbf F\cdot\delta\mathbf r_B$。作用线外平移一般会改变力矩，不能直接等效。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 82r 面：刚体共点力、平行力与重心}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/463c9f9b81ff213fee162097f8d68c2935562e52.jpg}{原稿图像 139071}。\par\nobreak
+第十讲。刚体上作用线交于一点的力，可沿各自作用线移到交点而不改变总力、总力矩和虚功。若求平衡，可令所有允许虚位移的总功为零。原稿再以辅助力平行四边形构造平行力的合成，并指出合力矩等于各分力矩的和。必须检查特殊情形：等大反向而不共线的两力是力偶，不能用单个合力代替。
+在均匀重力场内，系统的总重量 $P=\sum_i P_i$ 可以集中到重心。若各质点向下位移的投影为 $h_i$，重心的同向投影为 $H$，则 $\sum_iP_i h_i=PH$。这个等式可从重心的加权平均定义直接推出。
+\Needspace{7\baselineskip}
+\subsection*{手稿第 82v 面：由重心等式算功与刚体力的分解}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/f0b43091e9ade094c3e6402e092c05e7017f2ca0.jpg}{原稿图像 139072}。\par\nobreak
+原稿取一个水平参考面，写出重心坐标的加权关系 $PZ=\sum_i P_i z_i$；位移前后各写一次，相减即可把全部重量的功化为总重量乘重心下降量。若坐标向上，重力功相应为 $-P\Delta Z$。这解释了为什么起重时重力功只由升高量决定；若设备有摩擦，实际输入功仍可能因路径而变。
+原稿又把作用点 $O$ 的一力沿 $OA,OB,OC$ 三个方向分解，再把分力沿各自作用线移到 $A,B,C$。仅当三个方向线性独立时，任意力的这种分解均存在且唯一；若诸方向共面，平面外的分量便构成反例。可逐一处理各外力，再在每个指定点合并同点分量；这一步适用于讨论刚体整体的静力等效，不等同于弹性体内部应力处处不变。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{reduction}{刚体力系与虚功原理}}
+\Needspace{7\baselineskip}
+\subsection*{把任意空间力系化为两力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b3092c845b2f3901c63fab103b807f99354bb06f.jpg}{手稿第 83 叶正面}。\par\nobreak
+对每个原力重复前页的分解，把各分力分别移到 $A,B,C$，再在各点合成，得到三个力。设 $X,Y,Z$ 依次施加在 $B,C,A$。通过 $AB$ 与 $X$ 的平面以及通过 $AC$ 与 $Y$ 的平面，都经过 $A$，交线记为 $AD$；如果两平面重合，可在平面内任选一条适当的过 $A$ 直线。取交线上的 $D$，连接 $BD,CD$。在第一平面内把 $X$ 分解成沿 $BA,BD$ 的 $x,x'$，在另一平面内把 $Y$ 分解成沿 $CA,CD$ 的 $y,y'$。沿作用线滑移后，$x',y'$ 交于 $D$，合成 $U$；$x,y$ 与原来的 $Z$ 交于 $A$，合成 $V$。这样，任意刚体力系可化为两力，其中一力经过预先指定的 $A$。
+
+\textbf{补证。} 上面的图解须避开两条分解方向共线的退化。普遍证明可用合力 $\mathbf R$ 与对 $A$ 的合矩 $\mathbf M$：若 $\mathbf M=0$，只需在 $A$ 施加 $\mathbf R$；否则任选非零 $\mathbf b\perp\mathbf M$，在 $A+\mathbf b$ 施加 $\mathbf U=(\mathbf M\times\mathbf b)/|\mathbf b|^2$，在 $A$ 施加 $\mathbf V=\mathbf R-\mathbf U$。由向量三重积 $\mathbf b\times\mathbf U=\mathbf M$，合力与合矩都保持。
+
+\Needspace{7\baselineskip}
+\subsection*{化简前后的总虚功}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/aa475d8f0d88f63826019863663f1f15005149f0.jpg}{手稿第 83 叶背面}。\par\nobreak
+设原力以 $P$ 统称，而归并所得两力为 $U,V$；对任一刚体虚位移，原力的虚功之和应为 $\delta W_U+\delta W_V$。理由是，同点合力的虚功等于各分力虚功之和；而沿作用线移动分力，不改变其虚功。上页每一步分解、滑移和合成都保持这一总量。
+刚体若自由而平衡，化简后的两力应等大、反向并共线。若暂时固定 $A$，施于该点的力不再对这个虚转动做功；另一力若不通过 $A$，便会使物体转动。固定另一个作用点亦有同理。若两个力已经反向共线，面向任何虚位移的总虚功为零。原稿特别提到，力的平衡不等于物体必定静止；本节所检验的是给定构形下的力系，而非断言任何运动的物体都处于静力平衡。
+
+\textbf{条件。} 对受约束系统，零虚功判据所用的是所有允许虚位移，并假设约束理想、反力虚功为零；只在允许位移包含全部自由刚体无穷小运动时，才可直接推出外加力的三个合力及三个合矩分量个个为零。一项力沿作用线移 $\mathbf b$，其虚功改变量为 $\mathbf F\cdot(\boldsymbol\omega\times\mathbf b)=0$，因为 $\mathbf b$ 与 $\mathbf F$ 平行。
+
+\Needspace{7\baselineskip}
+\subsection*{从零虚功推出两力平衡和合力方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/5485a2c91343f9e7adb75e7f4453998df05fd5cc.jpg}{手稿第 84 叶正面}。\par\nobreak
+若 $U,V$ 等大、方向相反且在同一直线上，便有 $\delta W_U+\delta W_V=0$，从而原来所有力的虚功之和为零。反过来，若任意允许虚位移的虚功之和为零，考察自由刚体绕 $A$ 的转动：$V$ 位于 $A$，故不做功；另一个作用点 $B$ 的位移可取球面切空间中的任意方向。要使 $U$ 对这些位移都不做功，$U$ 必沿球面法向，也就是 $AB$。反过来绕 $B$ 转动，亦知 $V$ 沿同一直线。再让物体平移，两力之和必须为零。这就证明了原命题的逆命题。若两力同点，平移测试已经足够。
+这个方法给出一般的平衡方程：沿 $x$ 轴任意虚移 $\varepsilon$，虚功是 $\varepsilon\sum X$；令其为零即得 $\sum X=0$。沿另外两轴同理，得 $\sum Y=\sum Z=0$。
+
+\Needspace{7\baselineskip}
+\subsection*{虚转动给出的三个力矩方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/8b99da00e0a2695214de3582fa366b4fd2546539.jpg}{手稿第 84 叶背面}。\par\nobreak
+让刚体绕 $Oz$ 轴虚转动角 $\omega$。任一力 $P$ 可分为平行轴的分力 $Z$ 与垂直轴的分力 $Q$，前者无虚功。将 $Q$ 沿其作用线移到垂足 $I$，其中 $a$ 为受力点所在横截面与轴的交点，$aI$ 垂直 $Q$ 的作用线。点 $I$ 沿圆切线虚动，故该力的虚功为带符号的 $Q\cdot aI\cdot\omega$。这就是绕轴力矩乘虚转角；另两轴照此办理。
+三条合力方程和三条合矩方程既必要又充分。将原力系归为两力，其中 $U$ 作用在原点 $O$。合力方程给出两力分量两两互为相反数；而 $U$ 对 $O$ 的矩为零，故另一力 $V$ 对 $O$ 的各矩也为零。手稿分别以三坐标轴为基准说明其作用线须过 $O$；现代向量写法是 $\overrightarrow{OB}\times\mathbf V=0$，也一并涵盖零力或 $B=O$ 的情形。若 $Q=0$，其力矩为零，不必作垂足。
+
+\Needspace{7\baselineskip}
+\subsection*{三力平衡的共面性}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/cd1ddb396ff1308877ef26a583429814b8094d78.jpg}{手稿第 85 叶正面}。\par\nobreak
+由上页，$U,V$ 共点且反向等大，故平衡。进一步，手稿研究三个平衡力 $X,Y,Z$ 的作用线：沿 $AD$ 作前述两力归并，其中 $D$ 点的合力 $U$ 是沿 $DB,DC$ 的两分力之和。若平衡，非零 $U$ 沿 $DA$，因此在非退化构造中 $DA,DB,DC$ 共面，推出原先两力 $X,Y$ 共面；最后的 $Z$ 为抵消前两力的合力，也在此平面内。手稿再把第三力取成某两力的单一合力的反向力，推出两异面力不能有单一合力。
+\textbf{补证及反例。} 三个非零力若不全平行，由 $\mathbf F_3=-(\mathbf F_1+\mathbf F_2)$ 可知其方向共面。取第三力的作用点为原点，另两力作用点为 $\mathbf r_1,\mathbf r_2$；零合矩给出 $\mathbf r_1\times\mathbf F_1+\mathbf r_2\times\mathbf F_2=0$。取该式在 $\mathbf F_2$ 与 $\mathbf F_1$ 方向的点积，分别说明 $\mathbf r_1,\mathbf r_2$ 均在两独立力张成的平面内。若三力平行，选公共单位方向 $\mathbf e$ 并写成 $f_i\mathbf e$；零合力、零合矩使三个横截面投影点以非零系数满足仿射依赖，因而共线，三条力线亦共面。反之，两力共面不保证可以合成非零单力：两条不同作用线上的等大反向平行力组成的是纯力偶。
+
+\Needspace{7\baselineskip}
+\subsection*{无独立正文}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/099063fac885f6961b556f2ec7a16b4c1772c6e6.jpg}{手稿第 85 叶背面}。\par\nobreak
+本面仅见页码与前面正文的透印，未发现另录的文字或图形。
+
+\Needspace{7\baselineskip}
+\subsection*{简单机械、动力与有用阻力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1894d289d8cba00f28fb3dbf2a8f1faa78e7107e.jpg}{手稿第 86 叶正面}。\par\nobreak
+机械是由刚体组成、用来传递力的装置。构件并非完全自由，而受到支承或导向；这些约束使本来不会平衡的力有可能平衡。例如直接托起重物，要施加与重力等大反向的力；若允许绕固定支点使用杠杆，在较长的动力力臂上可施较小的力达到同样的提升目的。原稿把只有一个主要约束的装置称为简单机械，举固定支点的杠杆、绕轴转动的绞盘为例。这是讲义的分类方式。
+原稿接着按机械运转中的作用将力分成三类。动力促使装置运动；当力与作用点位移夹锐角时，它做正功，称动力功。有用阻力是装置要克服的对象，例如研磨谷粒或使物体变形时遇到的阻力；其方向与作用点位移夹钝角，故对装置做负功。力与位移垂直时，瞬时功率为零；所需输入功和力的大小也不是同一概念，例如理想杠杆用较小的力换较大的位移。
+
+\Needspace{7\baselineskip}
+\subsection*{被动阻力与动能定理}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3ed9a9b05963f6948270e493818442430a46e45a.jpg}{手稿第 86 叶背面}。\par\nobreak
+第三类是被动阻力，例如摩擦、介质阻力、绳索的刚性、滑轮轴在轴承中的摩擦，以及不需要的部件振动所分走的能量。令 $T_m$ 为动力功，$T_u,T_p$ 为有用阻力和被动阻力所对应的耗功量，二者均取非负数值。在动能不变的运行区段有 $T_m-T_u-T_p=0$，故输入功等于有用输出与损耗之和。真实机械通常有损耗，损耗较少的机械能留下更多有用输出。原稿还写有损失至少占输入若干比例的经验判断，并非力学定律；理想无耗模型允许 $T_p=0$，也不能把暂存为弹性势能或振动动能的一切功直接等同于不可逆耗散。
+机械各点的运动若由一个独立坐标决定，知道这一坐标的运动和方向便能确定各点运动。在理想约束不做净功、其余功均入账的模型中，手稿所谓“活力方程”就是
+\[
+ \sum_i m_i v_i^2-\sum_i m_i v_{i,0}^2=2(T_m-T_u-T_p).
+\]
+这正是现代动能定理的两倍形式。动能不变只保证净功为零，不保证所有力矢量两两抵消，例如匀速转动仍可有向心加速度；一个能量等式也不能不经额外条件就决定运动方向或多自由度轨迹。
+
+\Needspace{7\baselineskip}
+\subsection*{启动、停机和重物储能}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7e6fdee8e64e480e8a8be9eabb8ff58ade0ea763.jpg}{手稿第 87 叶正面}。\par\nobreak
+若装置从静止启动，则初始动能为零；只要后来动能为正，该段动力功必超过有用阻力与被动阻力的耗功总和。手稿说启动后速度上升，直到驱动的作用抵住随速度增长的阻力；举水流带动水轮、马牵车为例，并指出通常希望装置尽量近于匀速。达到某一稳定速度须有相应驱动与阻力规律，不能仅从动能定理断言所有机械都有有限终端速度。
+停止供能而装置空转时，$T_m=T_u=0$，故 $K=K_0-T_p$。只有当累积损耗达到原动能时，才能断言已停下；若阻力随速度衰减，也可能只渐近停下。只要装置在循环中持续克服损耗，就不可能在无输入下永久输出功。这并不排除理想无耗系统持续运动。
+若把重为 $P$ 的物体抬高 $h$，可储存重力势能 $Ph$。重物下降时，势能可以释放，但经传动机构对外所做的有用功，要扣除摩擦等损耗；手稿以烤肉转叉和旧式钟表为例。若提升和下降都要经过有损耗的传动，输入超过 $Ph$，回收则小于 $Ph$。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{energy}{飞轮、碰撞与干摩擦}}
+\Needspace{7\baselineskip}
+\subsection*{第 87 叶背面：机械传递功与周期内的速度波动}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/c7a3b58d930447edb231c6733c36f61b458c06b0.jpg}{查看手稿原图}。\par\nobreak
+使用机器是为了改变功的传递方式，不是凭较小的功产生较大的功。在实际机器中，驱动力和阻力都不完全恒定。原稿考察周期运转：每到周期末，各部速度回到原值，因而驱动功减有用功、再减损耗功为零；周期内速度仍然波动。若各部的质量及速率为 $m_i,v_i$，原稿的「活力」为 $\sum_i m_iv_i^2=M k^2$，其中 $M=\sum_i m_i$，$k$ 是按质量加权的均方根速率。对于相同量级的活力变化，较大的参与质量可使 $k^2$ 的波动较小，但不能由此保证每个零件都等量稳定；增加质量也有代价。
+
+\Needspace{7\baselineskip}
+\subsection*{第 88 叶正面：用飞轮平抑波动}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/037715cf1f968c5015def10913830a0fcb3238e3.jpg}{查看手稿原图}。\par\nobreak
+机械分为受驱动力的部分、受阻力的部分，以及在两者间传动的部分。原稿所考察的正常运行中，各部的活力随时间周期变化。单独看一个非恒定周期函数，其导数若连续，便必有正负变化；不必恰好每周期换号两次。
+飞轮装在传动轴上。角速度为 $\omega$ 时，其活力是 $\omega^2\sum m_i r_i^2$，这里 $r_i$ 为质量元到轴的距离。相同质量与外半径下，把质量向外缘配置可增大转动惯量 $I=\sum m_i r_i^2$。令 $K$ 为其他部件的动能，$W_{\rm in},W_{\rm use},W_{\rm loss}$ 分别为输入、有用输出及损耗功，能量式应写成
+\[
+ \Delta K+\tfrac12 I\Delta(\omega^2)
+    =W_{\rm in}-W_{\rm use}-W_{\rm loss}.
+\]
+增大 $I$ 可用较小的 $\omega^2$ 变化容纳同一能量波动；不能把初始飞轮动能遗漏，也不能把飞轮当成净功来源。
+
+\Needspace{7\baselineskip}
+\subsection*{第 88 叶背面：碰撞损耗与打桩的平均阻力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1869deb0c11cdbc9819ad4ab90771c59cf0f33cb.jpg}{查看手稿原图}。\par\nobreak
+较大的飞轮惯量使实现小角速度波动更容易。原稿继而讨论机器中的碰撞：近似不弹性的碰撞会损失可见机械动能，恢复原有运动须补充输入功。用「失去的速度」计算损失须注明条件：对两体完全非弹性碰撞且碰撞过程外冲量可忽略时，若共同末速度为 $V$，损失等于 $\tfrac12\sum_i m_i(v_i-V)^2$（一维）。这是用动量守恒展开平方得到的，不是任意碰撞的通式。
+有些场合却有意利用冲击，如落锤打桩。手稿设锤重 300 千克力，下落 1.30 米后又随桩下沉 0.02 米；重力共做 $300\times1.32=396$ 千克力米的功。在忽略其他能量去向的简化模型中，若用恒力作同样的功，须有 $0.02F=396$。所得是等效平均阻力，不是峰值，也不能作为实际地基安全载荷。
+
+\Needspace{7\baselineskip}
+\subsection*{第 89 叶正面：短时间减速的恒阻力近似}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/9cf471e55634ac8220ac01bac7acbeadb9869a80.jpg}{查看手稿原图}。\par\nobreak
+承上，等效阻力为 19800 千克力。取向下为正，重力为 300 千克力，净力即 $-19500$ 千克力；换成现代单位，加速度 $a=-19500g/300$。取 $g=9.81\,\mathrm{m/s^2}$，入土初速 $v_0=\sqrt{2g\cdot1.30}\approx5.05\,\mathrm{m/s}$；以 $v=v_0+at$ 求停下的时间，得约 $0.00792$ 秒，近似为 $1/125$ 秒。手稿中停时的中间分式易读得缺质量因子；按前行运动方程应为 $300v_0/(19500g)$。
+末段记述当时施工中以 30 次锤击的总贯入量仅 5 毫米作为指标，并提到 25000 千克力的荷载观察。此为历史经验记录，不代表现代验收标准，亦不能从本例公式推出。
+
+\Needspace{7\baselineskip}
+\subsection*{第 89 叶背面：功率、马力与日工作量}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/241a44a93de6c375eed52f91f4a037f854bb51a5.jpg}{查看手稿原图}。\par\nobreak
+只知道总功还不够，必须知道完成它用了多少时间。公制马力是每秒作 75 千克力米的功，约合 $735.5\,\mathrm W$。它只是一种功率单位，不等于任一匹马的实际输出。若马以平均牵引力 $P$ 沿运动方向以恒速 $v$ 工作 $t$ 秒，总外功为 $Pvt$；若力和速率都变，须积算瞬时功率，不能直接相乘各自的平均值。
+手稿列牵车慢步为 $70\times0.90=63$ 千克力米每秒，工作 10 小时得 2268000 千克力米；牵车小跑为 $44\times2.20=96.8$，工作 4.5 小时得 1568160；绕行慢步为 $45\times0.90=40.5$，工作 8 小时得 1166400。绕行小跑只列 30 千克力和每秒 2.20 米，后栏空白。若把一马力的机器按输出不变运转 24 小时，其日外功是第三项的 $50/9$ 倍；这是比较两班制长度与功率共同作用的结果。
+
+\Needspace{7\baselineskip}
+\subsection*{第 90 叶正面：人力做功的历史实例}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/643ac87cd6c0adb5f41af826cb6c5ee71a25e7dd.jpg}{查看手稿原图}。\par\nobreak
+人力可以通过多种机构利用。例如果要提升载荷，可让工人站在与载荷等重的吊盘中，借滑轮以自身体重驱动。手稿记万塞讷工地一人每日将 70 千克重物提升 310 次，计算式采用每次 13 米，得 $13\times70\times310=282100$ 千克力米；手稿写作 282200，与乘积略差。若是手摇曲柄，平均用力约 8 千克力，手每秒走约 0.75 米，曲柄半径约 0.35 米；计算采用每秒 6 千克力米，一日 8 小时得 172800。
+铲土一项，原稿列举提升约 1.60 米、每铲约 2.5 千克、10 小时工作等数据，并记日外功 26800 千克力米；缺少可可靠辨认的完整计数，不据此重建一个精确功率。末句比较了踏轮中人体重参与驱动的做法。这些历史统计只比较对外机械功，不可直接当作人体代谢功率或安全指标。
+
+\Needspace{7\baselineskip}
+\subsection*{第 90 叶背面：斜面静摩擦与临界角}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b1c508133ea0e4e13feb1ac0c2a2502dcd97783a.jpg}{查看手稿原图}。\par\nobreak
+原稿把摩擦与表面微观凸起相互咬合及接触处黏着联系起来，并以拖橇的直线滑动、轴与轴瓦的周向滑动为例。依阿蒙顿的斜面实验，把重为 $P$ 的物体置于倾角可调的平面。重力的沿面分力是 $P\sin i$，垂面分力大小是 $P\cos i$。当 $\mu_sP\cos i>P\sin i$ 时，物体可保持静止；但此时实际静摩擦仅为 $P\sin i$，不是 $\mu_sP\cos i$。后者是干摩擦模型中的静摩擦上限。
+
+\Needspace{7\baselineskip}
+\subsection*{第 91 叶正面：临界摩擦与库仑的拖橇装置}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3b185660faec7fafa1fc3163a7cc2662ca1a82d6.jpg}{查看手稿原图}。\par\nobreak
+将斜面升到临界倾角 $\lambda$，沿面重力恰达静摩擦上限，于是 $P\sin\lambda=\mu_sP\cos\lambda$，即 $\mu_s=\tan\lambda$。手稿记述同一材料条件下临界角几乎不随载荷改变，也不明显依赖表观接触面积。把长方体翻面时，所谓「每小柱承担较少重量但接触底面较大」只是帮助理解；在理想模型中画成积分即 $\int\mu_s p\,dA=\mu_s N$，要求摩擦系数均匀并已达整体滑移临界。
+手稿接着介绍库仑 1781 年在罗什福尔的试验：水平长台上放可加重的拖橇，绳过滑轮，另一端挂向深井下降的重盘。它使拉力可调，并能让拖橇在不同支承材料及不同表观面积上运动。
+
+\Needspace{7\baselineskip}
+\subsection*{第 91 叶背面：橡木试验数据与经验定律的范围}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/843c16ce6d7dd07743138f2de5dab279765510d2.jpg}{查看手稿原图}。\par\nobreak
+两根纵向材料条装在台上，拖橇底也钉同材质的条；可另换成不同支承面以改变面积。橡木对橡木的一组原始记录为拖橇 74、874、2474 磅，对应启动重盘 30、406、1116 磅，复算比值约 0.405、0.465、0.451。改换接触面积的另一组为 106/250、186/450、356/856，约为 0.424、0.413、0.416。数据只能表明在这些条件下比值近似不变，不能证明独立性无例外。
+库仑还比较静置时间的影响：木材接触达到较高的启动阻力可能需数日，某些很硬的金属在原试验下则几乎即时达到。手稿称顺木纹的摩擦较横纹大，并把润滑的减摩解释为介质填入孔隙、减少咬合。现代校注：这些比较依赖材料、表面和载荷；润滑不只填平凹凸，还能在表面之间形成承载且可剪切的膜。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{coulomb}{测定摩擦与滑轮的惯量}}
+\Needspace{7\baselineskip}
+\subsection*{92r：库仑的拖橇计时}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/4f990d1318c87dedcb82a18e12f2df940fbbac25.jpg}{原稿 92r}。\par\nobreak
+库仑先给拖橇加上载荷，再给滑轮另一端的吊盘加重，使拖橇起动。手稿把总行程记为四尺（原文单位为法语 pied，不按现代英尺换算），先后观察两段各二尺所用的时间，用每半秒一拍的钟摆计时。设第一段位移为 $\ell$、用时为 $t$，第二段另用 $t'$。若自静止起作匀加速运动，便有 $\ell=qt^2/2$ 和 $2\ell=q(t+t')^2/2$，故
+\[
+ t/t'=1/(\sqrt2-1)=1+\sqrt2\simeq2.41 .
+\]
+这是一项必要检验，而不是任意运动仅凭这两个读数便能证明匀加速。手稿说库仑只找到了大致相符的结果：半秒一拍对仅数秒的总时长较粗，拖橇行程也短，而且从起动前的较大摩擦到滑动时的摩擦，需要经历不规则的过渡。作者认为库仑更接近猜到这条规律，而非凭这一实验充分证实。
+
+\Needspace{7\baselineskip}
+\subsection*{92v：库仑的读数与惯性力的记账}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/243952c01ce463fdbde630ad32a024b34d4ed375.jpg}{原稿 92v}。\par\nobreak
+手稿依次列拖橇及吊盘载荷、前后半程时间。可读三行为 $(74,14;7/2,5/2)$、$(874,105;6/2,3/2)$、$(2474,270;8/2,5/2)$；表中此处未注明载荷单位。更换观测条件后又列出 $(3/2,1)$ 与 $(8/2,3/2)$ 两对时间，仍有很大散差。上述比值分别约为 $1.40,2.00,1.60,1.50,2.67$，不宜报告为一致满足 $2.41$。
+设 $P$ 为吊盘重力，$T$ 为细绳张力，$Q$ 为拖橇总重，$F$ 为相反于拖橇运动方向的摩擦大小，$N$ 为支承面的法向力。拖橇各质点同时作等量、平行的位移。若运动加速度为 $q$，可在每个质量为 $m_i$ 的质点上形式地加一对相消的量 $m_iq$ 与 $-m_iq$，把后一项移到平衡一边。这一做法把实际运动的方程改写成达朗贝尔式平衡，不是说物体又多受到一个真实的力。
+
+\Needspace{7\baselineskip}
+\subsection*{93r：消去张力，求出动摩擦}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/2c0ca7bf0ff90c4f1cc37a39c240ceef6ba41d99.jpg}{原稿 93r}。\par\nobreak
+设从静止开始的匀加速段在时间 $t$ 内走过 $\ell$，则 $q=2\ell/t^2$。拖橇的惯性项可合成到质心，大小为 $(Q/g)q$；重力和法向力在水平运动方向上的投影为零。沿拖橇前进与吊盘下落的正方向，分别有
+\[
+ T-F=\frac{Q}{g}q,\qquad P-T=\frac P g q .
+\]
+消去张力得 $F=P-(P+Q)q/g$。两侧张力视为同一 $T$，要求绳质量、滑轮转动惯量及轴摩擦均可忽略，绳不伸长。在这些假设及恒定载荷下，若整段上 $q$ 恒定，则 $F$ 在这一段上恒定；并不能外推出对任意速度和一切材料均恒定。手稿末尾继续讨论合力的作用点：重力作用线过质心，惯性项也可归到质心，接触面的分布反力则要另行合成。
+
+\Needspace{7\baselineskip}
+\subsection*{93v：莫兰的记录式测力计}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/16a5d877ca0a9d6d642c20c34de34875d8825676.jpg}{原稿 93v}。\par\nobreak
+莫兰重做这些实验。实验绳连在测力计的弹性片上，弹性片带有蘸墨的竖直记录尖笔。笔尖在随拖橇移动而联动旋转的圆形纸盘上划线；盘轴的槽轮和沿长台布置的绳使盘的转角与位移对应。若测力计挠度不变，笔尖划出半径不变的圆；若张力改变，记录线便偏离圆形，偏差反映弹片挠度的变化。手稿据所得曲线判断，稳态滑动的一段内张力近于恒定。此处须有可靠的力—挠度标定和足够的仪器响应，圆迹不等于对所有瞬态精确保持常力。吊盘所受净力 $P-T$ 在该段近于恒定；理想绳约束下，吊盘与拖橇加速度大小相同。
+
+\Needspace{7\baselineskip}
+\subsection*{94r：以时钟与滑轮同时登记位移}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/4186c6b545dde940f15f8013317ddd8a5faaf97b.jpg}{原稿 94r}。\par\nobreak
+若测力计直接记录张力，则 $F=T-(Q/g)(2\ell/t^2)$。莫兰用独立办法读出 $2\ell/t^2$，以检验运动是否接近匀加速。转向滑轮联动纸盘，旁边有按时钟节律匀速转动的独立笔尖。若纸盘不转，笔尖描圆；原稿以一周 $1.8\,\mathrm s$ 为例，分为十段 $AB,BC,\ldots$，每段 $0.18\,\mathrm s$。
+纸盘同时转动时，实际所得笔迹是一条扭曲曲线 $AmE$。连纸盘中心 $O$ 和校准圆上的时刻点 $B$；以 $O$ 为心、$OB$ 为半径画弧，交实际笔迹于同一分支的 $m$。定时参考点 $B$ 相对纸盘偏移至 $m$，其角差 $\angle BOm$ 即为该时刻纸盘的转角（方向取决于相对参考系）。这种读法须能辨认笔迹对应的弧段，不可在多圈记录中只用模 $2\pi$ 的一个角。
+
+\Needspace{7\baselineskip}
+\subsection*{94v：由纸盘角度换算拖橇位移}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7f94927a87051c201c95e79bd47250931eb801dd.jpg}{原稿 94v}。\par\nobreak
+例如 $0.18\,\mathrm s$ 时读得纸盘转过 $6.5^\circ=6^\circ30'$，即归算为转向滑轮的角位移。若滑轮半径为 $r$、绳不打滑，行程等于弧长 $r\pi\theta/180$（$\theta$ 以度计）。手稿说可把时间读至百分之一秒；这描述仪器读数分辨率，不是独立认证的测量误差。
+手稿表列 $t=0,0.18,0.36,0.54,0.72,0.90,1.08\,\mathrm s$ 时对应的转角 $0,6.5,20.5,45,73.5,120.5,158$ 度，位移约为 $0,0.012,0.040,0.088,0.142,0.233$ 米，最后一格留空。时刻与位移可画成数据点；手稿用时间为纵坐标、行程为横坐标，并判断曲线近似是一条横轴向的抛物线，下一面说明所用的作图校验。原读数不可假装严格满足一个二次关系：例如第一个非零点给 $2\ell/t^2\approx0.74\,\mathrm{m/s^2}$，第 $0.90$ 秒点给约 $0.58\,\mathrm{m/s^2}$。
+
+\Needspace{7\baselineskip}
+\subsection*{95r：焦点作图与橡木摩擦算例}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/17eeb7b22e4e13c82a1ee38702c93bac721dc06e.jpg}{原稿 95r}。\par\nobreak
+在实验曲线上作若干切线，延长到时间轴，再由这些交点作各切线的垂线；原稿说它们大致交在同一点。对 $t^2=2p\ell$，在点 $(\ell_0,t_0)$ 的切线为 $t t_0=p(\ell+\ell_0)$，当 $t_0\ne0$ 时，该切线交时间轴于 $(0,t_0/2)$。过该点与切线垂直的直线交位移轴于 $(p/2,0)$，即焦点。若实测焦点略偏离位移轴，可试拟共同的时间零点偏移；实验散差或起动非匀加速也可能造成偏差，不宜仅凭交点不齐就锁定原因。
+若修正后的运动满足该曲线式，则 $2\ell/t^2=1/p$、$F=T-Q/(gp)$。注意参数 $p$ 是焦点到顶点距离的两倍（若直接以图上距离定参，需同时校准两轴刻度）。原稿以无涂层的橡木相擦为例，取历史重量读数 $Q=1039.03$、$T=528.19$，再取 $1/p=0.361$、$g=9.8088$，列 $F\simeq489.95$、$F/Q\simeq0.471$。按原列数字复算，$F\simeq489.95$，比例约 $0.4715$。
+
+\Needspace{7\baselineskip}
+\subsection*{95v：起动与滑动的摩擦系数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/567eb303946e971f974af020d15b60387924957c.jpg}{原稿 95v}。\par\nobreak
+实验使用多种机械常见材料，改变接触面大小及拖橇载荷。手稿将「起动时和停放一段时间后」与「滑动中」分表，记录 $f=F/Q$ 的平均试验值，横向条件依次涉及干燥、水润、油、猪脂、牛脂，起动表另列肥皂。有些格留空，不代表摩擦为零。
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+起动 & 干燥 & 水润 & 油 & 猪脂 & 牛脂 & 肥皂\\
+木对木 & .50 & .68 & & .21 & .19 & .36\\
+木对金属 & .60 & .65 & .10 & .12 & &\\
+软木对木 & .63 & .87 & & & &\\
+金属对金属 & .18 & & .12 & .10 & .11 &\\
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrrrrr}
+滑动 & 干燥 & 水润 & 油 & 猪脂 & 牛脂\\
+木对木 & .36 & .25 & & .07 &\\
+木对金属 & .42 & .24 & .06 & .07 & .08\\
+金属对金属 & .18 & & .07 & .09 &\\
+\end{tabular}
+\end{center}
+手稿总结，所测摩擦在实验范围内大致与正压力成比例，和名义接触面积及滑动速度关系不大，起动摩擦通常较大。\textbf{校注。} 水润、油润等实测条件不应不加限定地套为理想干摩擦；材料、润滑、压力和速度区间变化时系数可能变化。金属对金属干态两格同为 $0.18$（表列精度），也说明「起动严格较大」不是这张表中每项都成立。
+
+\Needspace{7\baselineskip}
+\subsection*{96r：轴颈与轴承的转动摩擦}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/68f49fb7cd0fc8aae7b63b4c04860bb780bc8599.jpg}{原稿 96r}。\par\nobreak
+库仑还考察承托圆柱轴颈及滑轮轴的轴瓦。取一只滑轮，以绕在轮上的绳悬吊两个砝码；先令两重相等。原图的轴 $CD$ 可以固定，使轮的轴套在轴上滑转，也可以与滑轮一起转动，使滑动发生在轴颈与承托轴瓦之间。给一边添少量砝码后，比较前后三尺所用时间，手稿报告比值约为 $1+\sqrt2$，视为近似匀角加速。这里从路程比推角运动，须假定绳不打滑且轮有效半径固定；一次前后分段比符合预测，也不是严格的充分检验。
+附加重量所产生的力矩，一部分用于抵消摩擦力矩，余下才引起加速。用现代写法，使用同一系统等效转动惯量时，驱动力矩 $\tau_d$、摩擦力矩大小 $\tau_f$ 与角加速度 $\eta$ 满足 $\tau_d-\tau_f=I_{\mathrm{eq}}\eta$。这里 $I_{\mathrm{eq}}$ 包括悬重平动折算，故如果实际换掉悬重，不能把这部分惯量视作固定不变。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{incline}{轴颈摩擦、斜面与动能定理}}
+\Needspace{7\baselineskip}
+\subsection*{用理想滑轮反求附加重物}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/61129e5420fe104964d65f63bd5ad947ab2d461e.jpg}{手稿 96v}。\par\nobreak
+先设没有摩擦。滑轮重 $Q$，质量为 $Q/g$，转动惯量为 $(Q/g)k^2$，其中 $k$ 是回转半径。两端各悬一重为 $P$ 的物体，再在下降一侧加上重为 $p_1$ 的小物体。以 $c$ 记滑轮槽半径，绳不伸长且不打滑，则角速度 $\omega$ 满足
+\[
+ \bigl[Qk^2+(2P+p_1)c^2\bigr]\dot\omega=p_1gc.
+\]
+滑轮从静止开始转动，积分得 $\omega=p_1gct/[Qk^2+(2P+p_1)c^2]$。以开始下降时的位置为零点，下降一侧的位移 $x$ 满足 $\dot x=c\omega$。若经时 $T$ 下降 $h$，则
+\[
+ h=\frac{p_1gc^2T^2}{2[Qk^2+(2P+p_1)c^2]},\qquad
+ p_1=\frac{2h(Qk^2+2Pc^2)}{c^2(gT^2-2h)}.
+\]
+这是无摩擦时复现给定运动所需的附加重量。
+
+\textbf{校注。}手稿在 $h$ 的中间式少写一个 $c$，上下式与量纲都要求 $c^2$。当 $P>0$、$h>0$ 时，有限的正附加重量要求 $2h/T^2<g$；等号不会由有限重量取得。
+\Needspace{7\baselineskip}
+\subsection*{轴颈摩擦、绳索刚度与等效力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/94be8bed54c60a6b17bfeccb68132378cf8ada52.jpg}{手稿 97r}。\par\nobreak
+库仑知道有阻力时，能产生同一运动的实际附加重量 $p$，也知道下降高度 $h$ 和用时 $T$。先用理想模型算出 $p_1$，然后把 $p-p_1$ 看作滑轮边缘上的等效阻力。要估算轴颈与轴瓦间的摩擦，必须按力矩守恒把这股力换算到轴颈半径上。手稿记滑轮直径为 $144$ 线，轴瓦相应直径为 $20\frac34$ 线，于是换得 $(p-p_1)144/(20\frac34)$。这还不是纯摩擦，因为绳的弯曲也影响结果。
+
+绳绕过滑轮时，沿两根竖直绳段张紧。若绳有刚度，阻力侧不完全沿原来假定的切线离开滑轮，因而阻力一侧的有效力臂增大，对动力一侧不利。库仑另做实验，估出使绳弯曲的等效重量。此页记载一组旧制读数：$P=400$ 磅，$p=28$ 磅，$T=8$ 秒，$h=6$ 法尺，$Q=14$ 磅，算得 $p_1=5.2$ 磅。相减得到 $22.8$ 磅，是轴颈摩擦和绳索刚度的合计等效量。
+
+\textbf{校注。}在相同加速度 $a$ 下，额外加上的重量同时增大系统惯性。若以牛顿方程精确反演，并将损耗写为轮缘等效阻力 $F$，则 $F=(p-p_1)(1-a/g)$；手稿的直接相减相当于在 $a/g$ 很小时近似。法尺、线和磅在这里都是历史实验单位。
+\Needspace{7\baselineskip}
+\subsection*{从历史读数估算摩擦比}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/2d1469596844d68b6e4ab4dabfd4b0b963852e17.jpg}{手稿 97v}。\par\nobreak
+要取出轴颈本身的摩擦，先从合计损耗中扣除归于绳索刚度的部分。手稿把绳索损耗写成约数，随后以 $19$ 磅作为轮缘上归于轴颈摩擦的等效量。轴承所承重写作 $800+28+14=842$ 磅。笔记据此把摩擦与压力的比值记为约 $1/6$，并称改用牛脂润滑后，该实验的比值降至约 $1/26$。手稿由此说明，莫兰用来改变绳方向的小滑轮，其摩擦相对于试验滑块的摩擦甚小，所以在该试验的精度下可以忽略。
+
+接着考察绞盘或卷扬机的轴颈。轴与轴瓦之间留有间隙，轴线在瓦座内可能略有移动。起初接触点是最低点 $A$；开始转动后，接触点可能沿瓦面升至 $m$，可把局部看成一系列相切小斜面。手稿以接触点的法线和反力 $mR$ 所成的角等于摩擦角来描述不再爬升的情形。若失去摩擦，轴颈就会回落；在这一理想配置下，稳定运动时接触位置所对应的角不再改变。
+
+\textbf{校注。}照同一页可辨读的数字，$19\cdot144/(20.75\cdot842)\approx0.15660$，并不严格等于 $1/6\approx0.16667$。不据此改写原观测数据，也不把润滑后的历史比值当成任何材料组合的通用参数。
+\Needspace{7\baselineskip}
+\subsection*{支承多边形与倾覆力矩}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/537e52029b257b42cad2de30cecfe76547696599.jpg}{手稿 98r}。\par\nobreak
+将有重力的刚体放在水平台面上。除重力外无其他主动力时，只要重心铅垂线穿过支承多边形内部，刚体便可以静止而不倾覆。台面对各接触处的反力可分成法向、切向两部分。平衡时各法向分量合成一个与重量平衡的力，切向分量之和为零。
+
+如果铅垂线落在支承多边形外，则会倾覆。手稿设它绕一条支承棱 $ab$ 转动；令 $I$ 为重力作用线与台面的交点，$K$ 为 $I$ 到支承棱所在直线的垂足，重量为 $P$，重力对该棱的力矩大小即 $P\,IK$。在外侧时，为了阻止倾覆，需要补上反向的力矩；在内侧时，若要使刚体绕同一棱倾覆，则须克服这份恢复力矩。笔记逐棱比较，把最小的这一个作为抗倾覆力矩。
+
+\textbf{补证。}把各接触反力的法向分量记为 $N_j\ge0$，其接触点为 $\mathbf r_j$。力平衡给出 $\sum_jN_j=P$，力矩平衡要求重心投影 $\mathbf r_G=\sum_j(N_j/P)\mathbf r_j$。所以投影必须属于支承点的凸包；反之，在这套理想模型中，凸组合权重可分配为法向反力，从而得到平衡。投影在线棱上时是临界而非严格稳定；有其他载荷或先发生滑动时，还须另作检验。
+\Needspace{7\baselineskip}
+\subsection*{斜面上的受力与摩擦方向}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e01721d095b028e34be27289108fa9a8f0307538.jpg}{手稿 98v}。\par\nobreak
+斜面受力分析先把各接触处的反力合成。在各反力平行、刚体作匀速平移而不转动的情形，拉力 $Q$、重力 $P$ 与合接触反力互相平衡：任一力等于另外两个合力的反向。若三力不平行，它们的作用线还须共点；因此拉力线与重力的竖直线相交。取包含最大坡度线的竖直截面，并设 $Q$ 也在这个平面内。
+
+令斜面坡角为 $i$，沿斜面向上取正。以 $\theta$ 表示从坡面上行方向转到拉力方向的有向角，拉力翘离斜面为正。拉力在切、法向的分量分别为 $Q\cos\theta$、$Q\sin\theta$；重力对应为 $-P\sin i$、$-P\cos i$。法向支持力为 $N=P\cos i-Q\sin\theta$。若物体正要向上滑，临界摩擦力沿坡向下，大小为 $fN$：
+\[
+ Q\cos\theta-P\sin i=f(P\cos i-Q\sin\theta).
+\]
+若正要向下滑，右边改为 $-fN$。
+
+\textbf{校注。}式中的 $fN$ 只适用于静摩擦将达上限，或把 $f$ 换成给定动摩擦系数后描述滑动；一般静止应写成 $|Q\cos\theta-P\sin i|\le fN$。接触要求 $N\ge0$；若算出负值，不能再套用贴着斜面的模型。
+\Needspace{7\baselineskip}
+\subsection*{最省力的拉力方向及其可行性}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3a49e054c87bc5a1980e9d9225031442975aed5f.jpg}{手稿 99r}。\par\nobreak
+在向上滑动的平衡式中解出 $Q$。记摩擦角 $\alpha$ 满足 $f=\tan\alpha$，得到
+\[
+ Q=\frac{P(\sin i+f\cos i)}{\cos\theta+f\sin\theta}
+   =\frac{P\sin(i+\alpha)}{\cos(\theta-\alpha)}.
+\]
+临界起动用静摩擦系数；若物体已沿斜面匀速上滑，就用滑动时测得的系数。无摩擦时 $\alpha=0$，退为 $Q=P\sin i/\cos\theta$。固定分子时，使分母最大就能使拉力最小；手稿取 $\theta=\alpha$。对临界下滑，改变摩擦符号后，相应的方向变成 $\theta=-\alpha$。
+
+反之，已知拉力大小，可以从余弦式求方向。写成 $\theta-\alpha=\pm m$，得到两个候选方向 $\theta=\alpha\pm m$。下一面换用摩擦角反号，对应向下滑动。
+
+\textbf{校注。}上滑公式须检验 $Q\ge0$、$\cos(\theta-\alpha)>0$ 以及 $N\ge0$，并排除分母为零的退化情形。两个代数方向未必都满足接触或机构约束。特别地，$\theta=\alpha$ 时 $N=P\cos\alpha\cos(i+\alpha)$，只有 $i+\alpha<90^\circ$ 才能保持正压力；等号处恰为失去压紧的边界。
+\Needspace{7\baselineskip}
+\subsection*{临界下滑与摩擦耗功}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ffec936bcddda6bf0a78954657a29b4af18b2cfa.jpg}{手稿 99v}。\par\nobreak
+临界下滑时，摩擦沿坡向上。把向上的平衡拉力记为 $Q'$（允许有符号），同样解得
+\[
+ Q'=\frac{P\sin(i-\alpha)}{\cos(\theta+\alpha)},\qquad
+ \frac{Q'}{Q}=
+ \frac{\sin(i-\alpha)\cos(\theta-\alpha)}
+      {\cos(\theta+\alpha)\sin(i+\alpha)}.
+\]
+当拉力沿斜面，即 $\theta=0$，且两分式有定义时，比值化为 $\sin(i-\alpha)/\sin(i+\alpha)$。若 $i=\alpha$，无需额外切向力便可处在下滑临界；若 $i<\alpha$ 且分母为正，则 $Q'<0$，表示为了达到下滑临界须反向施力，而不是需要负的力的大小。
+
+再算上行的耗功。设沿斜面移动距离 $s$，提升重物所作有用功为 $Ps\sin i$；克服摩擦所作的功为 $fNs$。将上滑式代入 $N$，得到
+\[
+ W_{\rm f}=\frac{Ps\sin\alpha\cos(i+\theta)}
+                  {\cos(\theta-\alpha)},\qquad
+ \frac{W_{\rm f}}{W_{\rm u}}
+   =\frac{\sin\alpha\cos(i+\theta)}
+                 {\cos(\theta-\alpha)\sin i}.
+\]
+这里 $W_{\rm f}$ 是非负的耗散量；摩擦力对物体所作的功为 $-W_{\rm f}$。
+
+\textbf{校注。}手稿末尾单凭 $i$ 与 $\alpha$ 的大小判断耗功比，须限定拉力方向。例如 $\theta=0$ 且 $i>0$ 时，比值确为 $\tan\alpha/\tan i$，在 $i=\alpha$ 时等于 $1$。但斜拉会减小压力；令 $i=30^\circ$、$\alpha=\theta=45^\circ$，仍有 $N>0$，此时比值为 $(\sqrt3-1)/2<1$，虽然 $\alpha>i$。
+\Needspace{7\baselineskip}
+\subsection*{用冰面雪橇的停距测摩擦}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7cca108cad737a783b5ddecaec2d4f62f6d126ea.jpg}{手稿 100r}。\par\nobreak
+令雪橇在水平冰面上滑行，记从出发到停止的距离为 $E$，时间为 $T$，初速 $v_0$ 未知。雪橇重量为 $P$，加速度记作 $a$。若只有恒定滑动摩擦 $-fP$ 作用在水平方向，则 $(P/g)a=-fP$，所以滑动阶段有
+\[
+ v=v_0-fgt,\qquad E(t)=v_0t-\tfrac12fgt^2 .
+\]
+令 $v(T)=0$，得 $v_0=fgT$。于是停止以前的总距离 $E=\tfrac12fgT^2$，从而
+\[
+ f=\frac{2E}{gT^2}.
+\]
+
+\textbf{校注。}原稿把消去初速后的中间式写成与 $T$ 成正比，漏写一个 $T$；下一行反演式仍有 $T^2$。模型假设水平、法向载荷固定、摩擦近似恒定且其他阻力可忽略；它只描述停止前，不会预测雪橇停下后反向加速。
+\Needspace{7\baselineskip}
+\subsection*{从「活力」到动能定理}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b3aaea1331b335698605340c40b922d2de933228.jpg}{手稿 100v}。\par\nobreak
+若物体已有沿坡向下的初速，而坡角 $i$ 小于滑动摩擦角 $\alpha$，则沿该方向的加速度 $a=g\sin(i-\alpha)/\cos\alpha<0$，运动在停下以前匀减速。记初速和末速为 $v_0,v$，时间为 $t$，于是
+\[
+ v=v_0+at,\qquad E=v_0t+\tfrac12at^2=\tfrac12(v+v_0)t .
+\]
+当 $a\ne0$ 时，可用 $t=(v-v_0)/a$ 消去时间，得到 $E=(v^2-v_0^2)/(2a)$；乘以 $2Ma$，得
+\[
+ M(v^2-v_0^2)=2MaE .
+\]
+手稿据此说，从一个位置到另一位置，物体「活力」的增量等于合力所作功的两倍。
+
+\textbf{现代写法。}手稿的「活力」是 $Mv^2$。现代动能定义为 $\tfrac12M|\mathbf v|^2$；对恒质量质点，由
+$\frac{\mathrm d}{\mathrm dt}(\tfrac12M|\mathbf v|^2)=M\dot{\mathbf v}\cdot\mathbf v=\mathbf F_{\rm net}\cdot\mathbf v$，沿时间积分即得合力的功等于动能变化。此证不除以加速度，零加速度、一般变力和曲线路径同样适用。
+
+\clearpage
 \section*{\hypertarget{mechex}{补讲：位移为什么会小于路程？}}
 \textbf{例题。}以秒为时间单位、米为长度单位。质点的有向位置为 $x(t)=6t-2t^2$，其中 $0\le t\le3$。求这段时间内的位移、路程和平均速率。
 
@@ -126,7 +673,7 @@ Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 若把被积函数误写成 $v$ 而不是 $|v|$，前后方向相反的两段便会互相抵消。
 
 \begin{center}
-\begin{tikzpicture}[x=1.5cm,y=.36cm]
+\begin{tikzpicture}[x=1.5cm,y=.25cm]
   \fill[blue!14] (0,0) -- (0,6) -- (1.5,0) -- cycle;
   \fill[orange!20] (1.5,0) -- (3,-6) -- (3,0) -- cycle;
   \draw[->] (-.18,0) -- (3.38,0) node[right] {$t$};
@@ -142,5 +689,34 @@ Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 
 {\small 速度图中的两个三角形：求位移时相加，求路程时先取绝对值。}
 \end{center}
+
+\Needspace{12\baselineskip}
+\section*{\hypertarget{r88ex}{例题：斜着拉一定更省力吗？}}
+\textbf{问题。}一个方块重 $P=100\,\mathrm N$，放在坡角 $i=30^\circ$ 的斜面上，静摩擦系数为 $f=1/\sqrt3$。沿坡向上拉动时，求沿坡拉与最省力斜拉这两种情况下的临界力；判断后一种情形是否仍与坡面接触。
+
+\textbf{解。}摩擦角为 $\alpha=30^\circ$。先求沿坡拉的大小：这里把沿斜面方向的拉法简称为「沿坡拉」，即 $\theta=0$。这时法向支持力为 $100\cos30^\circ$，临界摩擦为 $50\,\mathrm N$，沿坡向下的重力分量恰为 $50\,\mathrm N$，所以 $Q=100\,\mathrm N$。斜拉时
+\[
+ Q=\frac{100\sin60^\circ}{\cos(\theta-30^\circ)} .
+\]
+在 $\theta=30^\circ$ 取到最小值 $50\sqrt3\,\mathrm N\approx86.6\,\mathrm N$。代回支持力为 $N=25\sqrt3\,\mathrm N>0$，所以这不是靠抬离斜面才得到的结果。
+
+\begin{center}
+\begin{tikzpicture}[scale=.84,>=stealth]
+  \draw[thick,blue!55!black] (-2.4,-1.386) -- (2.7,1.559);
+  \begin{scope}[rotate=30]
+  \filldraw[fill=blue!9,draw=blue!55!black,thick] (-.55,0) rectangle (.55,.66);
+  \draw[->,thick,orange!72!black] (0,.33) -- ++(30:1.65) node[above right] {$Q$};
+  \draw[densely dashed] (0,.33) -- (1.42,.33);
+  \draw (.72,.33) arc (0:30:.72) node[midway,right] {$\theta$};
+  \draw[->,thick,green!37!black] (0,.33) -- (0,1.55) node[above] {$N$};
+  \draw[->,thick,violet] (0,.12) -- (-1.13,.12) node[above] {$fN$};
+  \end{scope}
+  \draw[->,thick] (-.165,.286) -- ++(0,-1.53) node[below] {$P$};
+\end{tikzpicture}
+
+{\small 受力示意。临界上滑时，静摩擦沿坡向下。}
+\end{center}
+
+\textbf{检验适用范围。}若换成陡坡，使 $i+\alpha>90^\circ$，就不能只按最大化余弦得出原结论：在 $\theta=\alpha$ 代回将得到 $N<0$，而斜面不能「拉住」方块。在这种情况下必须先限制 $N\ge0$ 再比较拉力。
 
 \end{document}
