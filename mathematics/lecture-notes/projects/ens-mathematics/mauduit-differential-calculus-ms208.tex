@@ -1,0 +1,835 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{needspace,tikz}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.20\baselineskip}
+\raggedbottom
+\hypersetup{pdftitle={巴黎高师微分学讲义},pdfauthor={维克托·埃内斯特·莫迪（笔记）}}
+\newcommand{\RawBase}{https://lucienne.ens.psl.eu/files/original/}
+\newcommand{\Original}[2]{\href{\RawBase#1}{#2}}
+\newcommand{\scan}[2]{\par\Needspace{4\baselineskip}\noindent
+\ifnum#1>12 {\color{structurecolor}\bfseries 原稿第\ \number\numexpr#1-12\relax\ 页}\else
+{\color{structurecolor}\bfseries 卷首档案}\fi
+\hfill{\small\Original{#2}{扫描第 #1 面}}\par\nobreak}
+\newcommand{\MapSect}[2]{\Needspace{8\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bookmark-#1}}
+\begin{document}
+\begin{center}
+ \vspace*{1.55cm}
+ {\small 巴黎高师数学讲义精编\quad\textcolor{structurecolor}{\textbar}\quad 历史原稿译注\par}
+ \vspace{15mm}
+ {\color{structurecolor}\rule{33mm}{.65pt}\par}
+ \vspace{11mm}
+ {\Huge\bfseries 巴黎高师微分学讲义\par}
+ \vspace{5mm}
+ {\large 从极限与无穷小到初等函数的导数\par}
+ \vspace{13mm}
+ {\large 维克托·埃内斯特·莫迪\,笔记\par}
+ Victor Ernest Mauduit\par
+ \vspace{8mm}
+ {\small 1848—1849 学年\quad\textperiodcentered\quad 巴黎高师图书馆 Ms 208\par}
+ \vspace{18mm}
+ {\small 三千弱水杂谈\par}
+\end{center}
+\par\vspace{1.1cm}
+\noindent\textbf{底本与范围。}巴黎高师图书馆馆藏 Ms 208（1848—1849）。由馆方与 EMAN 合作发布的\href{https://eman-archives.org/coursENS/items/show/30}{档案专页}标注原稿为公有领域。译文独立据\href{https://lucienne.ens.psl.eu/api/items/42151}{馆方影像}作成，不使用现代转录或复制扫描图。题页署莫迪，未明示任课教师。本册收录手写第 1--67 页；卷首影像另外记录，不计译页。
+\par\noindent\textbf{体例。}每一手写页均直接链接馆方原图；原稿论证与译者补证、校注分开标识。档案的数字影像数、纸本著录页数和实读正文页数不是同一个口径。勘误请通过公众号「三千弱水杂谈」反馈。
+
+\clearpage
+\MapSect{read}{阅读地图}
+\noindent\hyperlink{first}{极限、连续性与无穷小}\hfill 原稿第 1 页\par
+\noindent\hyperlink{second}{导数及微分的基本方法}\hfill 原稿第 9 页\par
+\noindent\hyperlink{series}{级数与幂级数}\hfill 原稿第 28 页\par
+\noindent\hyperlink{powers}{对数、指数与反函数}\hfill 原稿第 60 页\par
+\noindent\hyperlink{trig}{三角函数、反三角函数}\hfill 原稿第 64 页\par
+\noindent\hyperlink{practice}{现代补证与解析题}\hfill 本册末\par
+
+\MapSect{prep}{读前准备}
+\textbf{极限不是取到的值。}先说清变量在什么集合上趋近哪里。写 $a=o(b)$ 时，要在商有定义的去心邻域中验证 $a/b\to0$；写 $a\sim b$ 则验证 $a/b\to1$。等价量能替换商中的因子，不能不加判断便在作差时替换：$x+x^2\sim x$，两者相减所得 $x^2$ 恰是原来忽略的部分。
+
+\textbf{增量与微分不同。}若实函数 $f$ 在 $x$ 处可微，则 $f(x+h)-f(x)=f'(x)h+o(h)$。增量是左边实际发生的变化，微分是随 $h$ 线性变化的首项 $f'(x)h$。在 $f'(x)=0$ 处，不能将增量与微分的关系写成比值趋于一。
+
+\textbf{反函数必须选分支。}反函数先要求一一对应，求导还要在原导数非零的点取倒数。若表达式包括实对数、可变指数或平方根，先检查正性、分支和端点，再套求导公式。三角函数的求导公式以弧度计。
+
+\clearpage
+\MapSect{front}{卷首识记}
+书脊题“微分与积分演算”，下署“E.~M.”。扫描第 6、12 面的页脚写有馆藏号 Ms~208。手书题页写“微分演算。师范学校，1848--1849 年”，署“V.~E.~Mauduit”，并盖巴黎高等师范学院印记。以下按笔记的手编页码分段；封面、衬纸和题页另记，不计入数学正文。
+\par\noindent \Original{dab8c03f6a9c1a11dae7332f4191e6705e84f706.jpg}{书脊}\quad \Original{77e0ba3707a79470af8c93e3528e4ba56b625af9.jpg}{馆藏编号}\quad \Original{1f16721d7e6ebc9e558da905b0da89c7b7b7557c.jpg}{手书题页}\quad \Original{1f1a3570aa4927841a36ff3a639d127a42e5dca8.jpg}{题页背面}
+
+\MapSect{first}{极限、连续性与无穷小}
+\scan{13}{48dd4cfb4916b0f05af18027cb00538c8625ea87.jpg}
+\textbf{预备知识：常量、变量和函数。}
+分析中遇到两种量：常量和变量。
+
+若两个变量由某种关系联系在一起，其中一个量取得一个增量时，另一个量也发生相应的变化，就说这两个量互为函数。在两个量中，把设想为可以任意取增量的那个称为自变量；另一个量的变化依赖于前者，简称为函数。
+
+一个函数可以依赖于一个或多个自变量。例如，用 \(y=f(x)\) 表示一条曲线，用 \(z=f(x,y)\) 表示一个曲面。
+
+这些定义并不要求我们能用代数符号写出联系两个变量的固定关系。比如，水蒸气的压力是温度的函数，圆周长是半径的函数。手稿接着说，对这些函数的数值只能近似确定，并提出可以区别用解析关系给出的函数和经验函数。
+
+\scan{14}{a6f7b1774c8e310c217619626a4f0290dac5ba30.jpg}
+\textbf{复合函数与连续性。}
+前一类是这里研究的对象，还可以分成显函数和隐函数。此外，还有代数函数与超越函数之分。也有以函数为自变量的函数，即复合函数，如 \(y=\log\sin\bigl((f(x))^x\bigr)\)（按原式的连写顺序加括号）。
+
+\textbf{连续性。}若 \(x\) 在 \(a,b\) 之间取任一值，例如 \(\alpha\)，函数值 \(f(\alpha)\) 都是有限实数；并且此处给 \(x\) 一个增量 \(h\) 时，函数的增量 \(f(x+h)-f(x)\) 随 \(h\) 趋零而趋零，就说函数在两界 \(a,b\) 之间连续。不然，就称它不连续。
+
+手稿举正切和对数为例：\(y=\tan x\)、\(y=\log x\) 在某些 \(x\) 的取值处发散，或不再取实值，因而不能在包含所有这些取值的区间上作连续实函数。
+
+另一类中断较少见：函数仍保持为有限实值，却骤然从一种状态转到另一种状态。例如
+\[
+y=\frac{1}{1+e^{\tan x}}\,;
+\]
+当 \(x\) 递增到 \(\pi/2\) 并越过它时，函数从接近 \(0\) 的值跃到接近 \(1\) 的值。
+
+一般说来，函数的中断只在自变量的某些特殊值出现；但手稿也举出在整个变化范围里都不连续的一例：
+\[
+y=(-2)^x\,.
+\]
+
+\scan{15}{b6cc5b547b5ae2dafb5733c64f99f40f9c23f301.jpg}
+\textbf{负底幂、复值连续性与极限。}
+取 \(x=(2n+1)/(2p)\) 时，手稿称 \(y\) 为非实数；而取 \(x=2p/(2n+1)\) 时，\(y\) 是实数。因此，即使两个能得到实值的 \(x\) 值极为接近，仍可以在它们之间找到无穷多个使 \(y\) 不为实值的 \(x\)。
+
+尽管不能照实数那样理解复值函数的增量，仍会遇到形如
+\[
+y=f(x)+\sqrt{-1}\,\varphi(x)
+\]
+的函数，也仍可以讨论其连续性。当两个实值函数 \(f(x)\) 与 \(\varphi(x)\) 都连续时，就说这个复值函数连续。
+
+\textbf{极限与无穷小量。}一个变量无止境地趋近某个固定的量，使两者之差可以小到低于任何指定的正量，而差又始终不为零；手稿把这个固定的量叫作变量的极限。
+
+已经知道：若两个变量在逼近各自的极限时始终相等，两个极限就相同；若两个变量对应的量值始终相等，且其中之一有极限，另一个就有相同的极限。下面再看更一般的情形。
+
+\paragraph{译编补注：函数、连续和极限的现代说法}
+一般关系未必能在两个方向上都定义单值函数。例如 \(y=x^2\) 由 \(x\) 决定 \(y\)，但在整个实轴上，给 \(y=1\) 时会得到 \(x=\pm1\)。若限制 \(x\geq0\)，才得到单值反函数。反过来，隐式关系也须能在指定范围选取单值；例如圆 \(x^2+y^2=1\) 不能整体写成一张 \(y=f(x)\) 的图像。原页将圆周长与经验关系并提，现代应区分精确关系 \(C(r)=2\pi r\) 和常数 \(\pi\) 的近似数值。蒸气压力仅以温度决定，要约定为相平衡下的饱和蒸气压；一般蒸气压不由温度单独决定。这里所称的“解析关系”是历史语境中的表达分类，不等同于现代局部幂级数意义上的“解析函数”。
+
+有定义域的函数，在定义域之外的点不称为不连续点。例如实对数在 \((0,\infty)\) 上连续，正切在其定义域的每个连通区间上连续；在 \(\pi/2\) 上述有界例式未定义，但其左、右极限分别为 \(0,1\)，故无论补什么点值都不能连续延拓。负底幂的原反例需说明取值约定：在分母为奇数的既约有理数 \(a/b\) 上，取实根可得 \( (-2)^{a/b}=(-1)^a 2^{a/b}\)。对任意目标实数，以逐渐增大的奇数作分母，总可分别找到与目标足够接近的奇分子、偶分子的有理数；约去公因子不改变分子奇偶，因为分母是奇数。两列分别给出一正一负的不同极限，所以在这个实值定义域上处处不连续。若反而固定复对数值 \(\log 2+i\pi\)，则 \(x\mapsto e^{x(\log 2+i\pi)}\) 是连续的复值函数；两种约定不可混用。复值增量可直接定义，并且
+\[
+\max(|\Delta f|,|\Delta\varphi|)
+\leq |\Delta(f+i\varphi)|
+\leq |\Delta f|+|\Delta\varphi|\,,
+\]
+因此复值连续等价于实部与虚部分别连续。
+
+现代定义用“对每个 \(\varepsilon>0\)，充分接近考察点时差的绝对值小于 \(\varepsilon\)”刻画极限，不要求函数或数列永远达不到极限；例如常数数列就收敛到其常值。仅在某几次达到任意精度也不够：数列 \(0,1,0,1,\ldots\) 无穷多次等于零，却不收敛于零。
+
+
+\scan{16}{22cef3a26f6b2895a98217929dcd72e6ae9db262.jpg}
+设连续函数 \(F\) 和 \(f\) 在变量趋近时始终相等。若各变量同时趋向各自的极限 \(a,b,\ldots,c\)，则两函数在极限点也相等：\[F(a,b,\ldots,c)=f(a,b,\ldots,c).\]两函数连续，所以变量的增量足够小时，函数的增量可以任意小。因此，随着变量接近极限，两函数分别以 \(F(a,b,\ldots,c)\) 和 \(f(a,b,\ldots,c)\) 为极限；而在趋近过程中它们始终相等，故其极限也相等。这是极限法的基本命题：先用更简单、不断趋近目标量的可变量替代目标量，求出这些辅助量之间的关系，然后在关系中以各变量的极限替代该变量。
+
+以零为极限、并在零附近考察的变量叫无穷小量。它不是一个具有固定大小的数，本质上是变量。以下先建立无穷小量的一般原理。
+
+\scan{17}{bdc05122800ccd6ded957b727a6929893d10bc12.jpg}
+两个无穷小量的比可以取各种形式，既可固定也可变化，甚至可以趋零或无界增大。设 \(a,b\) 都是无穷小量。若比值趋向有限值，原稿称二者同阶；若比值趋零，则分子相对于分母是高阶无穷小量。以无穷小圆弧 \(AB\) 为例，其弦长 \(AB\) 与正矢 \(AP\) 同趋于零；\(AK\) 为直径，\(P\) 为 \(B\) 在直径上的垂足。由直角三角形的射影关系，
+\[
+ \frac{AP}{AB}=\frac{AB}{AK}.
+\]
+故正矢与弦的比趋零，正矢相对弦是高阶无穷小量。
+
+一般地，若若干无穷小量 \(a,b,c,d,\ldots\) 中一个的取值确定后其余也随之确定，而 \(b/a\to0\)、\(c/b\to0\)，原稿就依次称 \(b\) 为二阶、\(c\) 为三阶；第 \(n\) 阶量与第 \(n-1\) 阶量的比趋零。若以 \(\alpha\) 表示一阶基准量，以 \(A\) 表示一个有限量，则考察表达式 \(A\alpha(1\pm\varepsilon)\)（见下页）。
+
+\emph{校注。} 同阶的比值极限须有限且非零。原稿在首次叙述高阶时把 \(a/b\to0\) 对应的分子、分母关系写反；后文 \(b/a\to0\) 的叙述正确。这里的相对阶序不能据此认定为整数幂阶。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,thick]
+\coordinate (O) at (0,0);
+\coordinate (K) at (-1.45,0);
+\coordinate (A) at (1.45,0);
+\coordinate (B) at (37:1.45);
+\coordinate (P) at ({1.45*cos(37)},0);
+\draw[color=structurecolor] (O) circle (1.45);
+\draw (K)--(A) (K)--(B)--(A);
+\draw[densely dashed] (B)--(P);
+\node[below left] at (K) {$K$};
+\node[below right] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below] at (O) {$O$};
+\node[below] at (P) {$P$};
+\end{tikzpicture}\par
+{\small 原稿第 5 页图重绘：$P$ 为 $B$ 在直径 $KA$ 上的垂足。}
+\end{center}
+
+\scan{18}{203f188231014b632b50a9959b35bad6aaaeb621.jpg}
+上页表达式表示与 \(\alpha\) 同阶的无穷小量，其中 \(\varepsilon\to0\)。若 \(x\) 与 \(\alpha^2\) 同阶，则
+\[
+ \frac{x}{\alpha}=A\alpha(1\pm\varepsilon),\qquad
+ x=A\alpha^2(1\pm\varepsilon);
+\]
+同样，与 \(\alpha^n\) 同阶的一般形式为 \(A\alpha^n(1\pm\varepsilon)\)。若有一列不同阶的项，\(n<p<q<\cdots\)，则
+\begin{align*}
+ &A\alpha^n(1\pm\varepsilon)+B\alpha^p(1\pm\eta)
+   +C\alpha^q(1\pm\gamma)+\cdots\\
+ &\quad=A\alpha^n\left(1\pm\varepsilon
+   +\frac BA\alpha^{p-n}(1\pm\eta)+\frac CA\alpha^{q-n}(1\pm\gamma)+\cdots\right).
+\end{align*}
+括号内可写成 \(1\pm\delta\)，其中 \(\delta\to0\)，故和的阶是各项中的最低阶 \(n\)。
+
+若两个无穷小量 \(a,b\) 满足 \(b/a\to1\)，则二者之差相对于其中任一个都是高阶无穷小量。置 \(a=b+\delta\)，则 \(1=b/a+\delta/a\)；取极限即得 \(\delta/a\to0\)。
+
+\emph{校注。} 幂阶的陈述中取 \(A\ne0\) 为常数，求和先限有限项；无限项须另控尾项。同阶于 \(\alpha^2\) 比仅有 \(x/\alpha\to0\) 更强，如 \(x=\alpha^{3/2}\)（\(\alpha>0\)）。
+
+\scan{19}{5e550665b28b508e623ae254b87814ad0c5d006c.jpg}
+同理 \(\delta/b\to0\)。反过来，若两量之差相对于其中任一个都是高阶无穷小量，则其比值极限为 \(1\)，证明同上。
+
+两个无穷小量的比值极限，不因各自换成只差高阶无穷小量的量而改变。设 \(a',b'\) 是这样的替代量，由假设 \(a'/a\to1\)、\(b'/b\to1\)，而
+\[
+ \frac ba=\frac{b'}{a'}\frac{a'}a\frac b{b'}.
+\]
+因此，如果只需求比值极限，可各自用与原量比值趋于 \(1\) 的量替代。
+
+再考虑正无穷小量之和 \(a_1+\cdots+a_m\)，其项数 \(m\) 不断增加。原稿设想它趋于有限极限，并提出可分别换成与其仅差高阶无穷小量的新项而不改变极限（续下页）。
+
+\scan{20}{789bf132699de340b183f4b1def98d23774991ef.jpg}
+新和为 \(b_1+\cdots+b_m\)，各项替换使 \(a_i/b_i\to1\)。原稿将各比值从小到大排列，用最小比值和最大比值夹住总和之比。因此，若总和之比趋于 \(1\) 且其中一和有极限，则另一和的极限与之相同。无穷小方法就建立在这些原则之上，可大大缩短、简化微分运算。
+
+\emph{校注。} 设 \(a_{m,i},b_{m,i}>0\)，则总和之比是各比值 \(a_{m,i}/b_{m,i}\) 的加权平均，最小、最大两端用非严格不等号。须假设最大相对误差 \(\max_{i\le m}|a_{m,i}/b_{m,i}-1|\to0\)（或有其他足以控制加权误差的条件）。仅逐项收敛不够：取 \(b_{m,i}=1/m\)，前 \(\lfloor m/2\rfloor\) 项令 \(a_{m,i}=b_{m,i}\)，后半项令 \(a_{m,i}=2b_{m,i}\)，则总和之比趋于 \(3/2\)。各项一律趋零也不能保证和有有限极限，例如 \(m\) 项各等于 \(m^{-1/2}\)。
+
+\MapSect{second}{导数及微分的基本方法}
+\scan{21}{97ebbd7d0549826e178fdab23b7d7dbc4befbc9b.jpg}
+\paragraph{微分学的起源与目的}
+微分学起源于求平面曲线的切线。在曲线上取点 \(m\) 和邻点 \(m'\)，作割线 \(mm'\)。让 \(m'\) 无限接近 \(m\)，割线趋近切线 \(mt\)，切线斜率便是割线斜率的极限。图中 \(r\) 是通过 \(m\) 的水平线与通过 \(m'\) 的竖线的交点；割线斜率 \(m'r/mr\) 是纵坐标增量与横坐标增量之比。若曲线为 \(y=f(x)\)，横坐标增量为 \(h\)，则
+\[
+ \frac{m'r}{mr}=\frac{f(x+h)-f(x)}{h}.
+\]
+若能普遍求出此比在 \(h\to0\) 时的极限，就能解决求切线问题；这也解释了为何要寻找一般方法求函数增量与自变量增量之比的极限。它是微分学的首要课题。对于诸多情形，如代数函数的某些情形，已知如何求这个极限，它就是 \(f(x)\) 的导数。
+
+\scan{22}{cbf9aa6228894a089a25789f8ea6ecaa62aae8ee.jpg}
+除代数函数外，尚知下列例子（各极限均取 \(h\to0\)）：
+\begin{align*}
+ \lim\frac{\sin(x+h)-\sin x}{h}&=\cos x,&
+ \lim\frac{\cos(x+h)-\cos x}{h}&=-\sin x,\\
+ \lim\frac{\tan(x+h)-\tan x}{h}&=\frac1{\cos^2x},&
+ \lim\frac{\sqrt{x+h}-\sqrt x}{h}&=\frac1{2\sqrt x}.
+\end{align*}
+这些极限都有限，是否总是如此？原稿根据前图，把上述极限写成切线的斜率 \(mp/pt\)，即纵距与次切线长之比；随后试图说明除特殊情形外斜率一般有限。设 \(y=f(x)\)，横增量为 \(h\)，纵增量为 \(k=f(x+h)-f(x)\)。原稿准备证明差商极限在一整段上不能恒为零，也不能恒为无穷；先在 \(OA=a\) 和 \(OC=b\) 之间选取两个任意横坐标（续下页）。
+
+\emph{校注。} 三角函数用弧度；正切要求 \(\cos x\ne0\)，根式结论要求 \(x>0\)。切线的几何阐释假设相应方向极限存在，不能用来预设任意连续图像有有限斜率。
+
+\scan{23}{0e05cb227d85cf47d1c9968f1375c879ccba301f.jpg}
+令 \(OE=x_1\)、\(OG=x_2\)，纵坐标分别为 \(y_1,y_2\)。将 \(x_2-x_1\) 等分成许多段，如 \(IR\)，每段长 \(h\)。沿曲线从 \(I'\) 到 \(R'\) 的纵增量记为 \(k\)。这些纵增量可以变化，也可变号，但其代数和始终是有向端点增量 \(y_2-y_1\)（图中的 \(G'V\)）。若差商在沿途都趋零，原稿推说可让共同的 \(h\) 足够小，使每段都有 \(|k|<h\varepsilon\)，其中 \(\varepsilon>0\) 可任意小；如此
+\[
+ |y_2-y_1|\le\sum|k|<\varepsilon(x_2-x_1),
+\]
+于是 \(y_1=y_2\)。因为端点任意，整段上纵坐标都相同。这与假定函数不恒定矛盾；故差商极限不能处处为零。原稿继而主张它也不能处处无穷（续下页）。
+
+\emph{校注。} 原稿虽然说明采用绝对值，式中却未显式标出；这里予以补全。逐点趋零不能直接给出同一个分步上界。若各点导数为零，用中值定理才可直接推出函数恒定。
+
+\scan{24}{793b8db9ef8ffd495290097f69d6c50803f03490.jpg}
+原稿的论证是：若 \(k/h\) 的极限处处无穷，则反过来 \(h/k\) 的极限处处为零；写成 \(x=\varphi(y)\) 即可重复上一页论证。原稿据此认为差商一般具有值得求取的有限极限。
+
+\emph{校注。} 反函数须另证存在。排除处处为零和处处为无穷，不足以证明导数存在。比如 \(f(x)=|x|\) 在零的左右差商极限相反；\(f(x)=\sqrt[3]{x}\) 在零的差商趋向 \(+\infty\)。
+
+\paragraph{定义与记号}
+仍记 \(y=f(x)\)。其差商在 \(h\to0\) 的有限极限（若存在）叫导数，记作
+\[
+ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h.
+\]
+对于足够接近零而不为零的 \(h\)，令 \(\varepsilon(h)\to0\) 为差商与导数之差，则
+\[
+ \frac{f(x+h)-f(x)}h=f'(x)+\varepsilon(h),\qquad
+ f(x+h)-f(x)=hf'(x)+h\varepsilon(h).
+\]
+函数增量分成两部分：第一部分 \(hf'(x)\) 除以 \(h\) 就得到与 \(h\) 无关的导数，称为 \(y\) 的微分；第二部分 \(h\varepsilon(h)\) 的性质见下页。
+
+\scan{25}{026cfdc5b9af8d20d063e9591cb5ac76a4f390a0.jpg}
+第二部分与 \(h\) 的比依赖于 \(h\)，且趋于零；原稿不另命名它。把 \(y\) 的微分记为 \(\mathrm dy\)，则按定义 \(\mathrm dy=hf'(x)\)。即函数的微分是导数与自变量增量之积。对恒等函数 \(x\) 有
+\[
+ \mathrm dx=h\lim_{t\to0}\frac{(x+t)-x}{t}=h.
+\]
+因此
+\[
+ \mathrm dy=f'(x)\,\mathrm dx,\qquad
+ \frac{\mathrm dy}{\mathrm dx}=f'(x).
+\]
+这是导数的微分记法。若把完整的函数增量记作 \(\Delta y\)，则
+\(\Delta y=hf'(x)+h\varepsilon(h)\)，而 \(\mathrm dy=hf'(x)\)。原稿说明，二者之差为高阶小量，故 \(\Delta y/\mathrm dy\to1\)，这也是常把微分称作函数的无穷小增量的缘故。
+
+\emph{校注。} 上一页写成“\(x\) 的增量”，依公式应为 \(y\) 的增量。此处余项只有 \(o(h)\)，未必为 \(O(h^2)\)；例如 \(f(x)=|x|^{3/2}\) 在零的线性化余项就是 \(|h|^{3/2}\)。比值结论要求 \(f'(x)\ne0\)，否则分母恒为零。
+
+\scan{26}{e7aea4583c7accae7144e5d920ef448df5c6a86e.jpg}
+原稿说，在考察比值的极限，或项数不断增加而项的大小不断减小的求和极限时，可以用微分代替完整增量。对于自变量，\(\mathrm dx=\Delta x\)。图中 \(OA=x\)、\(AB=y\)、\(AC=h\)；过 \(C\) 的竖线与曲线交于 \(m\)，与 \(B\) 点切线交于 \(m'\)，与 \(B\) 点水平线交于 \(R\)。于是有向竖距 \(mR\) 为 \(\Delta y\)，有向竖距 \(m'R\) 为 \(\mathrm dy\)：后一竖距由直角三角形 \(BRm'\) 得到，等于 \(h f'(x)\)。
+
+在给出各种求导规则之前，先指出从导数符号可以看出函数随 \(x\) 增大而上升还是下降。设在 \(a,b\) 之间总有 \(f'(x)>0\)。对每个固定 \(x\)，在 \(f(x+h)-f(x)=h(f'(x)+\varepsilon(h))\) 中，可令 \(h\) 足够小（续下页）。
+
+\emph{校注。} 比值替代须保证用于比较的微分非零；求和替代须另外控制全部余项，见第8页校注。
+
+\scan{27}{c825231064567938a4e97378408a2a418ef3c283.jpg}
+当 \(h>0\) 充分小时，\(|\varepsilon(h)|<f'(x)\)，故 \(f(x+h)>f(x)\)。原稿据此判定函数递增，同理，导数为负则函数递减。若 \(f'\) 在某些点为零，在其余点为正怎么办？考察 \(f(x)+gx\)，其中 \(g>0\) 可任意小。它的导数 \(f'(x)+g\) 恒为正，故对于 \(h>0\) 且两端均在区间内，
+\[
+ f(x+h)+g(x+h)-f(x)-gx=f(x+h)-f(x)+gh>0.
+\]
+若 \(f(x+h)-f(x)=-\delta<0\)，取 \(0<g<\delta/h\) 即矛盾。因此 \(f\) 不会下降。原稿归纳：导数始终非负则函数递增，导数始终为负则函数递减；逆向的符号关系接下页。
+
+\emph{校注。} 单点处的比较不等于全区间结论；用中值定理连接任意两点即可。此处“递增”在 \(f'\ge0\) 时应读作“不减”；若 \(f'\) 在某个区间恒零，可有平台。\(f'>0\) 则严格递增。
+
+\scan{28}{ea19e8912239be858a3ca6ea0e97f80c3c7de84f.jpg}
+原稿续完逆命题：若函数在 \(a,b\) 之间处处递增（或递减），那么其导数在同样的区间内从不为负（或从不为正）。
+
+\emph{校注。} 结论限于导数存在的点；把单调性赋予差商，取极限即可。严格递增也允许某点导数为零，如 \(x^3\) 在原点。本页其余灰字是背面透字。
+
+\scan{29}{1f1e8f79408c1889449cda2acc564bccc1256b0c.jpg}
+\paragraph{代数函数的导数}
+用 \(u,v,w,\ldots\) 简记 \(f(x),\varphi(x),\psi(x),\ldots\) 等函数。先求和与差 \(y=u+v-w\) 的导数。把 \(x\) 改成 \(x+\Delta x\)，分别以 \(\Delta y,\Delta u,\Delta v,\Delta w\) 表示相应增量，则
+\[
+ \Delta y=\Delta u+\Delta v-\Delta w,\qquad
+ \frac{\Delta y}{\Delta x}=\frac{\Delta u}{\Delta x}
+ +\frac{\Delta v}{\Delta x}-\frac{\Delta w}{\Delta x}
+ \quad(\Delta x\ne0).
+\]
+该恒等式在任意小的非零增量下都成立。取极限得到
+\[
+ \frac{\mathrm dy}{\mathrm dx}=\frac{\mathrm du}{\mathrm dx}
+ +\frac{\mathrm dv}{\mathrm dx}-\frac{\mathrm dw}{\mathrm dx},
+ \qquad \mathrm dy=\mathrm du+\mathrm dv-\mathrm dw.
+\]
+因此若干函数的代数和的微分等于各函数微分的代数和，导数满足同样法则。接着考察乘积，先从两个因子开始。
+
+
+
+\scan{30}{7c91e605a3d657c91f755e168b6cdd87e17827e7.jpg}
+设 \(y=uv\)。把 \(x\) 改为 \(x+\Delta x\)，则
+\[
+y+\Delta y=(u+\Delta u)(v+\Delta v),\qquad
+\Delta y=u\Delta v+v\Delta u+\Delta u\Delta v.
+\]
+除以 \(\Delta x\)，再取极限；因为 \(\Delta u/\Delta x\) 有限且 \(\Delta v\to0\)，末项消失，因而
+\[
+\frac{\mathrm dy}{\mathrm dx}=u\frac{\mathrm dv}{\mathrm dx}
++v\frac{\mathrm du}{\mathrm dx},\qquad
+\mathrm dy=u\,\mathrm dv+v\,\mathrm du.
+\]
+两个因子相乘，乘积的微分等于每个因子乘以另一个因子的微分，再将两项相加。若 \(u\) 为常数 \(a\)，因 \(\mathrm da=0\)，便有 \(\mathrm d(av)=a\,\mathrm dv\)。由此可见，求乘积的微分，可以轮流只让一个因子变化，其余保持不变，再把结果相加。这种办法稍后还可推广，用于加法所得的函数也显然成立。特别取 \(a=-1\)，则 \(\mathrm d(-v)=-\mathrm dv\)：一个函数改取相反数，它的微分也变号。
+
+\scan{31}{53ad56129a63c4076dfcd9840173bf70ce5946cb.jpg}
+若两因子均非零，乘积法则也可写成
+\[
+\frac{\mathrm d(uv)}{uv}=\frac{\mathrm du}{u}+\frac{\mathrm dv}{v}.
+\]
+也就是说，乘积的微分与乘积之比，等于各因子的微分与该因子之比的总和。这一规则不限于两个因子：先把 \(uvw\) 看作 \((uv)w\)，于是
+\[
+\frac{\mathrm d(uvw)}{uvw}
+=\frac{\mathrm d(uv)}{uv}+\frac{\mathrm dw}{w}
+=\frac{\mathrm du}{u}+\frac{\mathrm dv}{v}+\frac{\mathrm dw}{w}.
+\]
+三个因子推广到四个，其余依此类推。一般地，
+\[
+\frac{\mathrm d(uv\cdots w)}{uv\cdots w}
+=\frac{\mathrm du}{u}+\frac{\mathrm dv}{v}+\cdots+\frac{\mathrm dw}{w}.
+\]
+也可写作 \(\mathrm d(uv\cdots w)=(v\cdots w)\,\mathrm du+(u\cdots w)\,\mathrm dv+\cdots+(uv\cdots)\,\mathrm dw\)。
+
+\textbf{三、商函数。} 设 \(y=u/v\)，则
+\[
+\Delta y=\frac{u+\Delta u}{v+\Delta v}-\frac uv
+=\frac{v\Delta u-u\Delta v}{v(v+\Delta v)}.
+\]
+再除以 \(\Delta x\)，如下页。
+
+\textbf{校注。} 用不带分母的二因子公式归纳，便知不带分母的多因子公式在有因子为零时仍成立。
+
+\scan{32}{eec5ed45d00327f548db91c73561bf8602df4c98.jpg}
+\[
+\frac{\Delta y}{\Delta x}
+=\frac{v\frac{\Delta u}{\Delta x}-u\frac{\Delta v}{\Delta x}}{v(v+\Delta v)},
+\qquad
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{v\frac{\mathrm du}{\mathrm dx}-u\frac{\mathrm dv}{\mathrm dx}}{v^2}.
+\]
+故 \(\mathrm dy=(v\,\mathrm du-u\,\mathrm dv)/v^2\)。若分子 \(u=a\) 为常数，则 \(\mathrm d(a/v)=-a\,\mathrm dv/v^2\)；若分母 \(v=a\) 为常数，则 \(\mathrm d(u/a)=\mathrm du/a\)。一般的 \(\mathrm dy\) 又是分别固定分子与分母所得结果之和。也可由 \(u=vy\) 应用乘积法则，写成 \(\mathrm du=v\,\mathrm dy+y\,\mathrm dv\)，解出同一公式。
+
+\textbf{四、幂。} 设 \(y=u^m\)，其中 \(m\) 为正整数。将 \(u^m\) 看作 \(m\) 个 \(u\) 的乘积，则在 \(u\ne0\) 时，
+\[
+\frac{\mathrm d(u^m)}{u^m}
+=\frac{\mathrm du}{u}+\cdots+\frac{\mathrm du}{u},
+\qquad
+\mathrm d(u^m)=m u^{m-1}\,\mathrm du.
+\]
+\textbf{校注。} 商法则要求 \(v(x)\ne0\)；可微蕴含连续，故充分小的增量下 \(v+\Delta v\ne0\)。正整数幂可用无分母的乘积法则，故 \(u=0\) 也包括在内；\(m=1\) 时右端直接理解为 \(\mathrm du\)。
+
+\scan{33}{e03afbbb77a7e6f203c113b76ea5b8106aba4343.jpg}
+再设 \(m=p/q\)，则 \(y=u^{p/q}\)，亦即 \(y^q=u^p\)，于是
+\[
+q y^{q-1}\,\mathrm dy=p u^{p-1}\,\mathrm du,\qquad
+\mathrm dy=\frac pq\frac{u^{p-1}}{y^{q-1}}\,\mathrm du.
+\]
+因 \(y^{q-1}=u^{(p/q)(q-1)}=u^{p-p/q}\)，仍得 \(\mathrm dy=(p/q)u^{p/q-1}\,\mathrm du\)。用根式可写成
+\[
+\mathrm d\bigl((\sqrt[q]{u})^p\bigr)
+=\frac pq(\sqrt[q]{u})^{p-q}\,\mathrm du.
+\]
+这种写法使两边的代数根分支相互对应。特别地，取 \(m=1/2\)，
+\[
+\mathrm d\sqrt u=\frac{\mathrm du}{2\sqrt u},
+\qquad
+\frac{\mathrm d\sqrt u}{\mathrm dx}
+=\frac{1}{2\sqrt u}\frac{\mathrm du}{\mathrm dx}.
+\]
+若 \(u=x\)，即得已知的 \((\sqrt x)'=1/(2\sqrt x)\)。
+
+\textbf{校注。} 这里承接正指数，取正整数 \(p,q\)。实数范围默认 \(u>0\)；约分后 \(q\) 为奇数时可选实根并推广至 \(u<0\)，而 \(u=0\) 须另判。对非零输入的复代数根，须使两边沿用同一局部分支；这不是断言在零点也有同样多的可微分支。实平方根公式要求 \(u>0\)。
+
+\scan{34}{7f6cf9028b9c7e8dbb2310b589621cc7a3d6633b.jpg}
+求 \(x\) 的某函数的平方根的导数，可以先把根号下的函数看作独立变量来求导，再乘以这个函数本身对 \(x\) 的导数。这个值得注意的结果稍后还可推广。
+
+最后看负幂。若 \(y=u^{-m}=1/u^m\)，则
+\[
+\mathrm dy=-\frac{m u^{m-1}\,\mathrm du}{u^{2m}},
+\qquad
+\mathrm d(u^{-m})=-m u^{-m-1}\,\mathrm du.
+\]
+可见先前所得规则也适用于负指数。到此只讨论了有理指数；手稿又指出，无理指数的情形可由极限方法推出。这些是手稿给出的代数函数微分规则。在转入超越函数以前，先把已经出现过的两个结果推广。
+
+\textbf{现代补证。} 仅凭有理指数逼近，不能直接交换极限与求导。对 \(u>0\) 和实常数 \(\alpha\)，令 \(u^\alpha=\exp(\alpha\ln u)\)，用已知的指数、对数导数和链式法则，才直接得到 \(\mathrm d(u^\alpha)=\alpha u^{\alpha-1}\,\mathrm du\)。负指数不允许底数为零；一般代数函数的隐式分支也要另查可微性。
+
+\scan{35}{49fe2bb9aa98ed17c74a55f414c8bcdf56794ff5.jpg}
+\textbf{复合函数。} 假定 \(y=f(u)\)，\(u=\varphi(x)\)，于是 \(y=f(\varphi(x))\)。如果把 \(u\) 的表达式直接代进去，就得到 \(y=F(x)\)，可以再用已知规则求导。不过通常不必先做这一步。令 \(x\) 变成 \(x+\Delta x\)，相应的 \(u,y\) 变成 \(u+\Delta u,y+\Delta y\)。在所写的分母都不为零时，恒有
+\[
+\frac{\Delta y}{\Delta x}
+=\frac{\Delta y}{\Delta u}\frac{\Delta u}{\Delta x}.
+\]
+取极限即得 \(\mathrm dy/\mathrm dx=(\mathrm dy/\mathrm du)(\mathrm du/\mathrm dx)\)：先把 \(u\) 看作独立变量，对外层函数求导，再乘以内层函数的导数。用微分记号写，即 \(\mathrm dy=(\mathrm dy/\mathrm du)\,\mathrm du\)。乍看似乎只是一个无需证明的恒等式，其实导数分母所指的是把 \(u\) 看作独立变量时任取的增量；它与作为乘数出现的 \(\mathrm du\) 含义有别。
+
+\textbf{现代补证。} 写 \(f(u+k)-f(u)=f'(u)k+r(k)\)，其中 \(r(0)=0\)、\(r(k)=o(|k|)\)。令 \(k=\varphi(x+h)-\varphi(x)\)。因 \(k=O(|h|)\)，有 \(r(k)=o(|h|)\)，故直接除以 \(h\) 可得链式法则，亦覆盖 \(\Delta u=0\) 以及 \(\varphi'(x)=0\)。
+
+\scan{36}{59126c154ddc5508aad14e0f9ed9f91496a11da1.jpg}
+上页作为乘数的 \(\mathrm du\)，是把 \(u\) 看作 \(x\) 的函数时，其增量的一阶部分。上一定理容易再推广。若 \(y=f(u),\,u=\varphi(v),\,v=\psi(x)\)，由先前的结果可分别写
+\[
+\mathrm dy=\frac{\mathrm dy}{\mathrm du}\,\mathrm du,\quad
+\mathrm du=\frac{\mathrm du}{\mathrm dv}\,\mathrm dv,\quad
+\mathrm dv=\frac{\mathrm dv}{\mathrm dx}\,\mathrm dx.
+\]
+逐次代入，得
+\[
+\mathrm dy=\frac{\mathrm dy}{\mathrm du}\frac{\mathrm du}{\mathrm dv}
+\frac{\mathrm dv}{\mathrm dx}\,\mathrm dx,\qquad
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{\mathrm dy}{\mathrm du}\frac{\mathrm du}{\mathrm dv}
+\frac{\mathrm dv}{\mathrm dx}.
+\]
+因此结论对于逐层复合的一般情形仍适用。
+
+关于复合函数，还有一个重要定理。若 \(y\) 是 \(x\) 的若干函数 \(u,v,\ldots,w\) 的函数，就依次只让其中一个函数变化，固定其余，最后把所得微分相加。先证明二元情形 \(y=f(u,v)\)。
+
+\scan{37}{c9cdcf16099a20bb40595c9662452ab16a159341.jpg}
+所要证明的是
+\[
+\frac{\mathrm dy}{\mathrm dx}
+=f_u(u,v)\frac{\mathrm du}{\mathrm dx}
++f_v(u,v)\frac{\mathrm dv}{\mathrm dx}.
+\]
+让 \(x\) 变成 \(x+\Delta x\)，分解总增量：
+\[
+\begin{aligned}
+\Delta y&=f(u+\Delta u,v+\Delta v)-f(u,v)\\
+&=\bigl[f(u+\Delta u,v+\Delta v)-f(u,v+\Delta v)\bigr]\\
+&\quad+\bigl[f(u,v+\Delta v)-f(u,v)\bigr].
+\end{aligned}
+\]
+按一元导数定义，\(f(x+h)-f(x)=h(f'(x)+\varepsilon)\)。后一项因此等于 \(\Delta v(f_v(u,v)+\varepsilon)\)。对固定 \(v\)，有 \(f(u+\Delta u,v)-f(u,v)=\Delta u(f_u(u,v)+\alpha)\)。将 \(v\) 改为 \(v+\Delta v\)，前一项就等于 \(\Delta u(f_u(u,v+\Delta v)+\alpha')\)。所以
+\[
+\frac{\Delta y}{\Delta x}
+=\frac{\Delta u}{\Delta x}(f_u(u,v+\Delta v)+\alpha')
++\frac{\Delta v}{\Delta x}(f_v(u,v)+\varepsilon).
+\]
+手稿由取极限得所述公式，并指出三个或更多函数也可同样证明。
+
+\textbf{校注与补证。} 固定 \(v\) 得到的余项估计并不能直接用于随步长改变的 \(v+\Delta v\)。若两偏导在邻域连续，中值定理给出前一项为 \(\Delta u\,f_u(u+\theta\Delta u,v+\Delta v)\)，于是取极限有据。更一般地，若 \(f\) 在基点全微分存在，把 \((\Delta u,\Delta v)=O(|\Delta x|)\) 代入全微分定义也得结论。仅有偏导不够：设 \(f(u,v)=uv/\sqrt{u^2+v^2}\)（原点补零），两偏导在原点为零，但沿 \(u=v=x\) 有 \(f(x,x)=|x|/\sqrt2\)，不能求得所声称的导数。
+
+\scan{38}{55d49b4cf95c5cc54d2515d0168da604e4c9ca2f.jpg}
+\textbf{若干应用。} 在曲线 \(AB\) 上取一点 \(M=(x,y)\)；令过 \(M\) 的切线、法线各与 \(x\) 轴交于 \(S,N\)，令 \(P\) 为纵线 \(MP\) 与横轴的交点。手稿两图都在横轴上方：纵坐标下降时横轴上次序为 \(N,P,S\)，纵坐标上升时为 \(S,P,N\)。图中的正长度由 \(y\) 与相应角的正切相乘得出；统一按从 \(P\) 到 \(N\) 的方向计正负，便得到
+\[
+\text{有向次法线}=y\frac{\mathrm dy}{\mathrm dx}.
+\]
+负值表示 \(N\) 在 \(P\) 的左侧。已知抛物线的次法线恒定，问还有没有别的曲线？设 \(y\,\mathrm dy/\mathrm dx=p\)，即 \(y\,\mathrm dy=p\,\mathrm dx\)。两边分别为 \(y^2/2\) 与 \(px\) 的微分，故两函数相差常数 \(C\)，即 \(y^2=2px+2C\)。所得抛物线族有同一参数，即有向次法线的两倍。
+
+若次法线与横坐标成正比，设 \(yy'=ax\)，则 \(\mathrm d(y^2)=\mathrm d(ax^2)\)，故 \(y^2=ax^2+C\)。按 \(a\) 的符号可出现双曲线或椭圆；\(a=1\) 时非退化曲线为等轴双曲线。在这种双曲线上，以中心为原点、主轴为坐标轴，有向次法线等于横坐标。
+
+若次法线与纵坐标成正比，即 \(yy'=ay\)，撇开代表横轴的 \(y=0\)，即有 \(\mathrm dy=a\,\mathrm dx\) 并得 \(y=ax+C\)，是一族平行直线。若次法线是横坐标的 \(m\) 次幂，则 \(yy'=x^m\)，从而 \(y\,\mathrm dy=x^m\,\mathrm dx\)，即 \(\mathrm d(y^2/2)=\mathrm d(x^{m+1}/(m+1))\)。
+
+\textbf{校注。} 法线方向取 \((-y',1)\)，从 \(M\) 沿该方向走参数 \(-y\)，横坐标即为 \(x+yy'\)，可直接定号。常数 \(p=0\) 时也有水平线，而非抛物线。\(y^2=ax^2+C\) 在 \(a>0,C\ne0\) 时为双曲线，在 \(a<0,C>0\) 时为椭圆；其余参数可给出直线、点或空集，不能一概称作椭圆或双曲线。消去 \(y\) 只在 \(y\ne0\) 处有效。
+
+\scan{39}{5bbfcfe1cfeb20a9fb941e7f4ba93a1df001c104.jpg}
+所以方程为 \(y^2=2x^{m+1}/(m+1)+C\)，一些特殊情形还可简化。同样容易求出次切线：
+\[
+\text{有向次切线}=y\frac{\mathrm dx}{\mathrm dy}.
+\]
+对于次切线，也可以提出和次法线相同的问题，处理方法一致。
+
+\textbf{校注。} 在实正半轴上，\(m=-1\) 须单列为 \(y^2=2\ln x+C\)；负半轴若取 \(x^{-1}\)，则用 \(\ln|x|\)。其他实指数也须核查实数定义域；隐式方程中的分支须在所讨论处可微。次切线按从 \(S\) 指向 \(P\) 计，因 \(x_S=x-y/y'\)，长度的有向值是 \(x-x_S=y/y'\)；公式只在 \(y'\ne0\) 时表示有限交点。
+
+\MapSect{series}{级数与幂级数}
+\scan{40}{015f94e5d085bd365703636b9121c83293c2e8f9.jpg}
+\textbf{级数。} 手稿把级数描述为按一定规律排成的无限列。记各项为 \(a_0,a_1,a_2,\ldots,a_n,a_{n+1},\ldots\)，以 \(S_n=a_0+a_1+\cdots+a_{n-1}\) 表示前 \(n\) 项的和。当 \(n\) 不断增大而 \(S_n\) 趋向某个有限极限 \(S\)，这个极限叫作级数的和，级数称为收敛的；否则称为发散的。问题是怎样识别级数收敛与否。
+
+比较相邻两部分和 \(S_n,S_{n+1}\)。若它们趋向同一有限极限，则 \(S_{n+1}-S_n=a_n\) 必须趋于零。这只是收敛的必要条件，非充分条件。考察
+\[
+1+\frac12+\frac13+\frac14+\cdots+\frac1n+\frac1{n+1}+\cdots.
+\]
+第 \(n\) 项之后紧接的 \(n\) 项 \(1/(n+1),\ldots,1/(2n)\)，每一项都至少为末项 \(1/(2n)\)，所以这一组和至少为 \(1/2\)。
+
+\textbf{校注。} 原文「逐渐减至零」只应理解为极限为零，收敛不要求一般项单调。原文把第一组和写作严格大于 \(1/2\)，但 \(n=1\) 恰好等于；写成不等号含等号即可涵盖全部情形。
+
+\scan{41}{ff5b7da3ae01061d60ebfe4297a294c7f8a3a698.jpg}
+继续看其后 \(2n\) 项 \(1/(2n+1),\ldots,1/(4n)\)，其和大于 \(2n/(4n)=1/2\)。如此分组，能从任一个位置起取出无穷多组，每组和至少为 \(1/2\)；所以部分和没有有限极限。这一级数称为调和级数。手稿用图说明名称：在一条直线上按 \(A,D,C,B\) 排列，使
+\(AB=1/n,\ AC=1/(n+1),\ AD=1/(n+2)\)。有 \(AB\cdot DC=AD\cdot CB\)，因为
+\[
+\frac1n\left(\frac1{n+1}-\frac1{n+2}\right)
+=\frac1{n+2}\left(\frac1n-\frac1{n+1}\right).
+\]
+因此这四点构成调和点列（其中 \(A,C\) 为一对，\(B,D\) 为另一对）。
+
+\textbf{定理。} 手稿考察 \(S_n,S_{n+1},\ldots,S_{n+p}\) 是否趋于同一有限极限，把收敛判据写作
+\[
+\lim(S_{n+p}-S_n)
+=\lim(a_n+\cdots+a_{n+p-1})=0.
+\]
+也就是说，越向级数后部前进，紧接的 \(p\) 项之和就越接近零。这个一般办法虽然自然，实际应用未必方便，往往换成更易检验的办法。
+
+\textbf{校注。} 原文在此限制 \(p\) 不随 \(n\) 无限增长；只检查固定 \(p\) 是错误的充分条件，因为调和级数对每个固定 \(p\) 也满足它。正确条件是：对每个 \(\varepsilon>0\)，存在同一个 \(N\)，使所有 \(n\ge N\) 和所有整数 \(p\ge1\) 均满足 \(\lvert S_{n+p}-S_n\rvert<\varepsilon\)。这是部分和数列的柯西判据，充分性来自实数完备性。上面的调和点列也可直接核对：置 \(A=0\)，则 \((A,C;B,D)=(AB/CB)/(AD/CD)=-1\)，这里用有向长度。
+
+\scan{42}{5b3d3790192ba5a6da6ce9a0d3f1754b6832328b.jpg}
+\textbf{一、正项级数。} 考察级数 \((a_n)\) 和已知收敛的比较级数 \((v_n)\)。若存在常数 \(C>0\)，使超过一定下标以后总有 \(a_n<Cv_n\)，则前一条级数也收敛。事实上，对足够大的 \(n\)，
+\[
+0\le a_{n+1}+\cdots+a_{n+p}
+\le C(v_{n+1}+\cdots+v_{n+p}).
+\]
+右端随 \(n\to\infty\) 对所有 \(p\ge1\) 一致趋于零；左端也是如此，故可应用收敛判据。
+
+作为应用，考察 \(1+1/1!+1/2!+1/3!+\cdots+1/n!+\cdots\)。用递减的等比级数作比较，对应项为
+\[
+\frac1{(n-1)!\,n},\quad
+\frac1{(n-1)!\,n^2},\quad
+\ldots,\quad\frac1{(n-1)!\,n^k},\quad\ldots.
+\]
+
+\scan{43}{306cb02c1adb01198667a384513c8677dab7a038.jpg}
+所用等比级数已知收敛（取 \(n\ge2\)）。第一项与原级数的 \(1/n!\) 相等；对 \(k\ge1\)，
+\[
+\frac1{(n+k)!}<\frac1{(n-1)!\,n^{k+1}},
+\]
+因为 \((n+1)\cdots(n+k)>n^k\)。所以原级数收敛。取前 \(n\) 项，\(S_n=1+1/1!+1/2!+\cdots+1/(n-1)!\)。记所余为 \(R_n\)，则
+\[
+0<R_n<\frac{1/n!}{1-1/n}
+=\frac1{(n-1)!\,(n-1)}
+=\frac1{(n-2)!\,(n-1)^2}.
+\]
+例如取十一项，有 \(R_{11}<1/(9!\cdot10^2)<10^{-7}\)。这一级数的和通常记作 \(e=2.718281828\ldots\)。前两项之和为 \(2\)，故 \(e>2\)；另一方面从第三项起以 \(1/2+1/4+1/8+\cdots\) 比较，得 \(e<2+(1/2)/(1-1/2)=3\)。
+
+现在证明 \(e\) 是无理数。若 \(e=a/b\) 为不可约分数，等式两边乘以 \(b!\)，可得
+\[
+a(b-1)!=K+\frac1{b+1}+\frac1{(b+1)(b+2)}+\cdots,
+\]
+其中 \(K=b!\sum_{k=0}^b1/k!\) 为整数。此处证明续见下页。
+
+\textbf{校注。} 手稿误把相等的两项等比上界写成严格不等式，也把 \(2+(1/2)/(1-1/2)=3\) 的末步写成严格不等式。另核得十一项 \(S_{11}=9864101/3628800\)，本页估计只保证误差小于 \(10^{-7}\)，不能单凭这十一项核实手稿所列的九位小数。
+
+
+\scan{44}{3c196476063d5a2bd558de4df296e1c18fc79a36.jpg}
+\textbf{无理性证明与根值判别。}
+上页反设所得的 \(k\) 是整数，然而
+\[
+ 0<\frac1{b+1}+\frac1{(b+1)(b+2)}+\cdots
+ <\sum_{j\ge1}(b+1)^{-j}=\frac1b\le1 .
+\]
+故 \(e\) 不是有理数。等比级数求和处应为等号。接着寻找简单的收敛判据：正项级数若最终 \(\sqrt[n]{a_n}<K<1\)，则 \(a_n+\cdots+a_{n+p}<K^n/(1-K)\)，不论 \(p\) 取多大。该上界趋零，由柯西准则可知收敛，并可用于估计截断尾和。若最终 \(\sqrt[n]{a_n}>K\ge1\)，通项不趋零，级数发散。上界 \(K\ge1\) 或下界 \(K<1\) 本身不能裁决。
+
+\scan{45}{6beedd27237001a6efbe73ed2908c57c7cd9e8d2.jpg}
+\textbf{比值判别与尾界。}
+若正项的相邻比从某处起小于 \(K<1\)，从充分大的 \(n\) 起反复使用相邻比值不等式，可得 \(a_{n+j}<K^ja_n\)（\(1\le j\le p\)）。所以 \[a_{n+1}+\cdots+a_{n+p}<\frac{a_nK}{1-K}.\]由等比控制可知 \(a_n\to0\)，所以级数收敛，且这个上界也可估计用 \(S_n\) 代替总和的误差。若相邻项的因子大多相同，取比时能大量约去，尤其方便。例如 \(\sum_{n\ge0}x^n/n!\) 的比是 \(x/(n+1)\)。
+
+\scan{46}{6c309f84a9528d18ffa6520b84b8f1b0761b6402.jpg}
+\textbf{比值趋一时不能判定。}
+前例对任意固定 \(x\) 都收敛；\(x<0\) 时取绝对比值，\(x=0\) 时有且只有常数项。相反，若正项相邻比最终大于 \(K\ge1\)，通项不趋零，级数发散。比值若小于一却趋于一，不能取一个统一的小于一的上界。原稿以等比上界中的 \(K\) 趋向一来说明；只能说上界失效，不能以等式或「零乘无穷」计算尾和。
+再考察 \(1+2^{-\alpha}+3^{-\alpha}+\cdots\)。\(\alpha=1\) 即发散的调和级数，\(\alpha<1\) 时逐项更大，也发散。若 \(\alpha>1\)，按本页编号比值为 \(((n+1)/(n+2))^\alpha\)，各比值仍小于一且趋于一。取 \(2^m\le n<2^{m+1}\)，把部分和补至下标 \(2^{m+1}-1\)，再分组。
+
+\scan{47}{989217818d7f48554f9c27765e6d4c799a42524d.jpg}
+\textbf{二进分组。}
+把 \(1\) 单列，以后依次把下标 \(2,3\)，\(4,5,6,7\)，直到 \(2^m,\ldots,2^{m+1}-1\) 编在各组。第 \(j\) 组有 \(2^j\) 项，首项为 \(2^{-j\alpha}\)，故
+\[
+ S_n\le\sum_{j=0}^m2^{-j(\alpha-1)}\le(1-2^{1-\alpha})^{-1}.
+\]
+正项部分和有界，故收敛。因此比值小于一且趋于一时，既可能收敛，也可能如调和级数（相邻比 \(n/(n+1)\)）那样发散。下面细查趋向一的速度。
+
+\scan{48}{454681fe6e0ad8a76e34f5e4748045d08f87157d.jpg}
+\textbf{比值的一阶修正。}
+写 \(a_{n+1}/a_n=1/(1+\delta_n)\)，其中 \(\delta_n\to0\)。若最终 \(n\delta_n>K>1\)，则级数收敛。原稿设 \(k=p/q\) 为有理数，欲证 \(1+\delta_n>(1+1/n)^k\)，将两边取 \(q\) 次幂，再用牛顿二项式比较。
+\textbf{补证。}取 \(1<k=p/q<K\)，保留固定间隔。左边 \((1+\delta_n)^q\ge1+q\delta_n>1+qK/n\)，右边 \((1+1/n)^p=1+p/n+O(n^{-2})\)，故所需不等式终究成立。若直接取 \(k=K\)，仅凭 \(n\delta_n-K>0\) 不足以控制余项，也不能假定所有 \(n\delta_n^j\) 趋零。取倒数得到 \(a_{n+1}/a_n<(n/(n+1))^k\)。
+
+\scan{49}{460e3acbfd56ddd2e6929bd628e4b628ed752954.jpg}
+\textbf{相邻比与逐项比较。}
+记 \(u_n=n^{-k}\)（\(k>1\)），则 \((n/(n+1))^k=u_{n+1}/u_n\)，于是 \(a_{n+1}/u_{n+1}<a_n/u_n\)，页边也补记了这个关系。从一个固定的充分大下标 \(n\) 起，迭代得 \(a_{n+p}\le u_{n+p}(a_n/u_n)\)。右边是收敛级数的项乘固定常数，所以原级数收敛。例如 \(a_n=1/(n(n+1))\) 的比是 \(n/(n+2)\)，普通比值判别不能决定，但可计算一阶修正。
+
+\scan{50}{8a69592670a3ac9baf0a42994dbebc7e8da3e3b3.jpg}
+\textbf{乘积项的两个例子。}
+前例 \(n\delta_n=2\)，故收敛；由拆项 \(1/n-1/(n+1)\) 可见其和为一。反之若最终 \(n\delta_n<K<1\)，取 \(K<k<1\)、\(k>0\)，反向比较于 \(n^{-k}\)，便得发散。
+设 \(b_0=1,\ b_n=\prod_{j=1}^n(2j-1)/(2j)\)。级数 \(\sum b_n\) 的相邻比为 \((2n+1)/(2n+2)\)，故 \(n\delta_n=n/(2n+1)\to1/2\)，发散；它是 \((1-x)^{-1/2}\) 在 \(x=1\) 处的系数级数，不能把它当成有限函数值。若改用 \(a_n=b_n/(2n+1)\)，则
+\[
+ \frac{a_{n+1}}{a_n}=\frac{(2n+1)^2}{(2n+2)(2n+3)},\quad
+ n\delta_n=\frac{6n^2+5n}{4n^2+4n+1}\longrightarrow\frac32 .
+\]
+所以新级数收敛。原稿后一项的偶数积末尾应含 \(2n+2\)，与其随后给出的比值一致。若 \(n\delta_n<1\) 而趋于一，仍然可以判发散。
+
+\scan{51}{0932fcd8142cf16405353f8accedca5fa2d68b1a.jpg}
+\textbf{调和比较和根值极限。}
+从 \(\delta_n<1/n\) 得 \(a_{n+1}/a_n>n/(n+1)\)，与调和级数作比值的反向比较，故发散；最终取弱号也成立。若 \(n\delta_n>1\) 但趋于一，本判据无结论。现代例子 \(1/(n(\log n)^\beta)\) 在 \(\beta>0\) 时 \(n\delta_n=1+\beta/\log n+O(1/n)\)，但 \(\beta=1\) 发散、\(\beta=2\) 收敛。
+若正数列的相邻比趋于 \(K>0\)，从固定且充分大的 \(p\) 起，连续 \(q\) 个相邻比都夹于 \(K-\varepsilon,K+\varepsilon\)；其几何平均 \((a_{p+q}/a_p)^{1/q}\) 也在其中，记作 \(K+\delta\)，\(|\delta|\le\varepsilon\)。置 \(n=p+q\)。
+
+\scan{52}{1dc5f8047f6287e0ccf0991b80f3549c91c8d8af.jpg}
+\textbf{两种极限与绝对收敛。}
+于是 \(a_n^{1/n}=a_p^{1/n}(K+\delta)^{1-p/n}\)。固定 \(p\)，先令 \(n\to\infty\)，再令 \(\varepsilon\downarrow0\)，便得根值极限为 \(K\)；\(K=0\) 只须上界。这不能倒推相邻比也收敛，例如 \(a_{2j}=2^{-2j},\,a_{2j+1}=2\cdot2^{-(2j+1)}\) 的根值趋于 \(1/2\)，比值交替为 \(1,1/4\)。
+现在讨论正负项级数。如果取绝对值后的级数收敛，那么原级数收敛，这是有限尾和的三角不等式直接推出的。反过来不成立：调和级数发散，但 \(1-\frac12+\frac13-\frac14+\cdots\) 收敛。一般来说，从某处起各项正负交替，而绝对值单调下降趋于零，则级数收敛。
+
+\scan{53}{6a776f974622f947393362057f035e33bb2010e0.jpg}
+\textbf{交错级数的分组证明。}
+设截断后第一项为正 \(a_{n+1}\)。将任意有限尾和两两编成 \((a_{n+1}-a_{n+2})+(a_{n+3}-a_{n+4})+\cdots\)，若为奇数项再加一个正项，所以不小于零。也可将第一项单列，然后写成减去一组组非负差，偶数项时末尾再减一项，故不超过 \(a_{n+1}\)。对尾和的两个界都不依赖尾和项数，因而由柯西准则得到收敛；若第一项为负，则符号反转。随后才能让尾和项数趋于无穷：余项 \(S-S_n\) 与第一未取项同号或为零，绝对值不超过该项的绝对值；不是以最后保留项为误差界。
+
+\scan{54}{7ad2d35a3cf605d29d81e313353baa4cb23d68bb.jpg}
+\textbf{绝对收敛允许重排。}
+交错调和级数只取前六项会偏小，余项小于 \(1/7\)。收敛的正负项级数分成两类，一类取绝对值仍收敛，另一类仅凭相消才收敛。前者无论怎样重排，仍收敛且和不变。设原序列前 \(n\) 项的和为 \(S_n\)，其绝对值尾和为 \(R_n=\sum_{j>n}|a_j|\)。设新序列的前 \(m\) 项和为 \(S'_m\)。固定 \(n\)，对所有充分大的 \(m\)，这些新项包含原来的前 \(n\) 项；多出来的项都在其尾部，故 \(|S'_m-S_n|\le R_n\)。
+
+\scan{55}{b6b44e5b4402a437846f6f9ea42770e6329c6f7b.jpg}
+\textbf{条件收敛不能任意重排。}
+先取 \(n\) 大到 \(R_n\) 很小，再取满足包含条件的所有 \(m\)，即可由 \(|S'_m-S|\le2R_n\) 看出二者同和，而不只是某条子列同和。反之，条件收敛的级数重排可能改变根本性质。交错调和级数的和为 \(\log 2\)，取全部项的绝对值却发散。抽出负项得 \(-\tfrac12(1+\tfrac12+\tfrac13+\cdots)\)，因此可把负项分成无穷多个有限组，使每组绝对值和都大于固定数 \(K>0\)。每放一个正项就接一组负项；最终每组的净减量有统一的正下界，故重排可以发散。
+
+\scan{56}{e0cfd9160f19d5583e4bb83b8a5ffc2ecda43eaa.jpg}
+\textbf{两种实际重排。}
+一种排法先取 \(1\)，接着是 \(\frac13-(\frac12+\frac14)\)、\(\frac15-(\frac16+\frac18)\)、\(\frac17-(\frac1{10}+\frac1{12}+\frac1{14}+\frac1{16})\)，依此下去。从第二组开始，配 \(1/(2n+1)\)（\(n\ge2\)）的偶数分母为 \(2^n+2,2^n+4,\ldots,2^{n+1}\)。每组 \(2^{n-1}\) 项，绝对值和大于 \(1/4\)。从 \(n\ge4\) 开始，每组净贡献小于 \(1/9-1/4<-1/9\)。故组末部分和趋于负无穷；组内至多先增加一个趋零的正项，然后下降，完整部分和亦趋于负无穷。无须假定各组减量逐组增大。
+另一种排法每取两个正项后取一个负项，即 \(1+\frac13-\frac12+\frac15+\frac17-\frac14+\frac19+\frac1{11}-\frac16+\cdots\)。新级数还收敛，但和不再相同。原序列取前 \(2n\) 项记作 \(S_{2n}\)，新序列取整 \(n\) 组记作 \(S'_{3n}\)。
+
+\scan{57}{2c330fea562206c3c57a4f09ba48285fa03052d2.jpg}
+\textbf{比较两和，再谈幂级数。}
+两部分和相减，正好余下 \(\sum_{j=n+1}^{2n}(2j-1)^{-1}\)，介于 \(n/(4n-1)\) 和 \(n/(2n+1)\) 之间，从而大于 \(1/4\) 而小于 \(1/2\)。原稿直接说极限非零；严格地看，第 \(j\) 组 \(1/(4j-3)+1/(4j-1)-1/(2j)=O(j^{-2})\)，整组级数确实收敛，且组内一两项趋零。差值又是 \(\tfrac12\) 倍的 \([1,2]\) 上 \(1/t\) 的中点黎曼和，故极限为 \(\tfrac12\log2\)，新和为 \(\tfrac32\log2\)。
+接下来说「按 \(x\) 的幂排列的级数」。若 \(a_0+a_1x+\cdots+a_nx^n+\cdots\) 的系数最终非零，且 \(|a_{n+1}/a_n|\to A\in(0,\infty)\)，则 \(x\ne0\) 时各项绝对比值趋于 \(A|x|\)，因此在 \(|x|<1/A\) 绝对收敛，在 \(|x|>1/A\) 发散。\(x=0\) 直接成立，两个端点尚未判定。若 \(A=0\) 则对一切有限 \(x\) 收敛；若 \(A=\infty\) 则仅在 \(x=0\) 收敛。
+
+
+\scan{58}{c9e64aa5c594702a52cbb587c64e24ffb8509101.jpg}
+\textbf{二项级数与判别边界。}
+以上的判别不能用“各项递减”代替。设前述比值常数为 $A$，$x=\pm1/A$ 须另作辨析。以二项级数为例，其系数为 $\binom mn=m(m-1)\cdots(m-n+1)/n!$。相邻两项之比趋于 $-x$；所以 $|x|<1$ 时收敛，$|x|>1$ 时发散。接下来，若 $a_0+a_1+a_2+\cdots$ 收敛，各项可正可负，则逐项乘上 $1,x,x^2,\ldots$，在单位区间内部所得级数收敛。
+
+\emph{校注。}手稿比值行的下标和分式常数不一致；按上述项编号，比值应为 $(m-n)x/(n+1)$。$m$ 为非负整数时级数截断，不受半径限制。后一命题应写 $|x|<1$：系数有界，故 $|a_nx^n|\le C|x|^n$，绝对收敛。不必假定 $|a_n|^{1/n}$ 的极限存在。
+
+\scan{59}{2babf97818f36a7a0237ca62f49e79f8d28cd455.jpg}
+\textbf{缩放与导数级数。}
+第一推论：如果 $\sum a_nx^n$ 在 $x=\alpha$ 收敛，将第 $n$ 项写成 $a_n\alpha^n(x/\alpha)^n$，就能借前面的定理得到更靠近原点处的收敛。第二推论：逐项形式求导所得 $\sum_{n\ge1}na_nx^{n-1}$，也在同一内部区间收敛。原稿用导数级数相邻项的比值 $(1+1/n)(a_{n+1}/a_n)\alpha(x/\alpha)$ 说明这一点。最后提醒，即使原级数在 $\alpha$ 收敛，导数级数在该端点仍未必收敛。
+
+\emph{校注。}需 $\alpha\ne0$ 并取 $|x|<|\alpha|$。原级数收敛不保证系数比值有极限，甚至可能出现零系数。由于 $|a_n\alpha^n|\le C$，当 $0<r<|\alpha|$ 时，导数各项在 $|x|\le r$ 上由 $Cn(r/|\alpha|)^{n-1}/|\alpha|$ 一致控制，故一致绝对收敛；逐项求导亦可在该区间由一致收敛定理证明。
+
+\scan{60}{18fb38713d96fb3fcf4cf602d16850d683bf4c5d.jpg}
+\textbf{端点反例；复数项级数。}
+例如 $x-x^2/2+x^3/3-x^4/4+\cdots$ 在 $x=1$ 收敛，但逐项求导所得 $1-x+x^2-x^3+\cdots$ 在 $x=1$ 不收敛。随后引入复项级数 $\sum(a_n+i b_n)$。其部分和等于两组实部分和 $S'_n+iS''_n$。若实部、虚部各自有极限，复级数的和就是这两个极限组成的复数；否则发散。因而，收敛必有 $a_n,b_n\to0$，这等价于 $\sqrt{a_n^2+b_n^2}\to0$。
+
+\scan{61}{e55f07c58ea4ac99928f43169891420580ce255c.jpg}
+\textbf{模的级数。}
+复级数的项趋于零只是必要条件。把第 $n$ 项写成 $\rho_n(\cos\theta_n+i\sin\theta_n)$；若 $\sum\rho_n$ 收敛，那么由 $|\cos\theta_n|,|\sin\theta_n|\le1$，两部的级数都绝对收敛，复级数也收敛。可以在模的级数上考察相邻项比值或 $n$ 次根；判别所得极限若小于一，则模的级数收敛。
+
+\emph{校注。}“趋于零”不要求单调递减。两种极限不能无条件并列写成相等；若模最终严格为正且比值极限存在，则由连乘并取几何平均可得根值极限与之相同；根值上极限判据允许系数为零。
+
+\scan{62}{5d3d284b38482f90232bf55ad3d991110a6c4fb3.jpg}
+\textbf{绝对收敛不是必要条件。}
+反过来，若模的相邻项比值极限大于一，各项的模就不能趋于零，于是原复级数也发散。极限等于一时则不能这样判断。手稿以正项调和级数为模，选择 $\rho_n=1/(n+1)$、$\theta_n=(n+1/2)\pi$（$n$ 从零起），所得复级数为 $i(1-1/2+1/3-1/4+\cdots)$。模的级数发散，但交错级数收敛。一般发散的模级数因此不能直接用来判原级数发散。
+
+\scan{63}{fd8f95dada08bc683a1373d5a9f747661f931098.jpg}
+\textbf{复幂级数的收敛半径。}
+写 $c_n=a_n+i b_n$，$A_n=|c_n|$，$x=\rho(\cos\varphi+i\sin\varphi)$。第 $n$ 项的模为 $A_n\rho^n$；相邻模之比为 $\rho A_{n+1}/A_n$，而 $n$ 次根为 $\rho A_n^{1/n}$。若手稿所设的根值及比值极限等于 $K$，则 $K\rho<1$ 时绝对收敛，$K\rho>1$ 时发散；等于一须另作判断。实数代入时，应用其绝对值作模。
+
+\emph{现代补注。}一般可取 $K=\limsup A_n^{1/n}$，半径 $R=1/K$，约定 $1/0=\infty,1/\infty=0$。若 $K\rho>1$，沿子列项的模不趋于零，足以断定发散，无须断言每项都增长。
+
+\scan{64}{4dbb510bf8c63ac7a50dae1245a426fff1403d4e.jpg}
+\textbf{实参数推广到复参数时的边界。}
+本页结论把实值处的收敛推广到模不更大的复值。实际只能保证：若在实数 $\alpha\ne0$ 处收敛，则对 $|z|<|\alpha|$ 绝对收敛；相同模的边界要另验。例如 $\sum_{n\ge1}(-1)^n z^{2n}/n$ 在 $z=1$ 收敛，而 $z=i$ 时变为发散的调和级数。本面余下是背透，不另记正文。
+
+\scan{65}{0111070580864026b7a1b55b3c3e078c310cbb4c.jpg}
+\textbf{超越函数求导，从对数开始。}
+令 $y=\log_a x$，其中 $a>0,a\ne1,x>0$。差商为
+\[
+ \frac{\Delta y}{h}=\frac1h\log_a(1+h/x)
+ =\frac1x\log_a\bigl((1+1/n)^n\bigr),\qquad n=x/h .
+\]
+若证得 $\lim (1+1/n)^n=e$，便有 $y'=\log_a(e)/x$。手稿先从正整数 $n$ 考察二项展开；为证明原差商的双侧极限，后文再推广到大绝对值的实数 $n$。中间似把差商分母记成 $y$，按前后式应为 $h$。
+
+\scan{66}{310a5b20c87e0c56e8a889f209752d7c353bbcf9.jpg}
+\textbf{截断与控制余项。}
+对正整数 $n$，将 $(1+1/n)^n$ 用二项式展开。第 $j$ 项是
+\[
+ \frac1{j!}\prod_{k=0}^{j-1}(1-k/n),\qquad 0\le j\le n .
+\]
+当 $j$ 固定而 $n$ 增大时，乘积趋于一；但项数也随 $n$ 增加，不能直接把逐项极限认作整和的极限。令 $e=\sum_{j\ge0}1/j!$。先固定足够大的截断下标 $p$，使 $e$ 的尾和 $\epsilon<\delta$；同下标截断后的二项式尾和 $\epsilon'$ 在零与 $\epsilon$ 之间。把二项式前 $p+1$ 项的分子换成一，只会增加其和，合计增加量记为 $d_n$；因为只有有限项，$n$ 足够大时 $d_n<\delta$。
+
+\scan{67}{ce57fe32beb5d95ac7aabc7297d3cd3399c592f7.jpg}
+\textbf{从整数极限推广到双侧。}
+上页有 $e-(1+1/n)^n=\epsilon+d_n-\epsilon'$，所以整数情形的差落在 $[0,2\delta)$。正实数 $n$ 若夹在整数 $p,p+1$ 之间（取 $p\ge1$），则
+\[
+ (1+1/(p+1))^p\le(1+1/n)^n\le(1+1/p)^{p+1}.
+\]
+两端均趋于 $e$。若 $n=-p$、$p>1$，则 $(1+1/n)^n=(1+1/(p-1))^{p-1}(1+1/(p-1))$，当 $p\to\infty$ 也趋于 $e$。手稿接着提出另一证明，归于 Lefébure de Fourcy；以 $E$ 记阶乘倒数的截断和，以 $N$ 记有限二项展开。
+
+\scan{68}{2e565822d0b04b5d0337b268faba693b250feaca.jpg}
+\textbf{误差的直接上界。}
+这里实际取 $E=\sum_{j=0}^{n}1/j!$、$N=(1+1/n)^n$。第 $j$ 项乘积至少为 $(1-(j-1)/n)^{j-1}$。将相同次数的项相减后，应用 $1-v^k=(1-v)(1+v+\cdots+v^{k-1})$，并用每个括号内幂次项不超过一，有
+\[
+ 0\le E-N\le \frac1n\sum_{j=2}^n\frac{(j-1)^2}{j!}
+ \le\frac1n\sum_{j=2}^n\frac1{(j-2)!}\le E/n.
+\]
+作者随后令 $n$ 趋于无穷。原书多处用严格不等号；为同时容纳 $n=1,2$ 等小边界，正文按不弱于所需的非严格估计写出。
+
+\scan{69}{ba839d4915ef8c0714b404cdd06130e4e38d8de5.jpg}
+\textbf{换底与对数微分。}
+承上，$E\to e$ 且 $0\le E-N\le E/n\to0$，故 $N\to e$。于是 $\mathrm d(\log_a x)/\mathrm dx=\log_a(e)/x$。以 $e$ 为底，记为 $\ln$，导数便是 $1/x$。由 $a^{\log_a e}=e$，两边取自然对数，得 $(\ln a)(\log_a e)=1$。所以
+\[
+ \mathrm d(\log_a x)=\frac{\mathrm dx}{x\ln a}.
+\]
+$a=10$ 时换算因子为 $1/\ln 10\approx0.434294$；把自然对数乘以它，就得到常用对数。还可用复合函数微分法求 $\mathrm d(\log_a u)$。
+
+\scan{70}{3595b57c4b94a3636dcf0b49dcb67c64edc6ac09.jpg}
+\textbf{复合对数与积分。}
+自然对数的复合法则为 $\mathrm d(\ln u)=\mathrm du/u$（$u>0$）。例如 $u=x+\sqrt{1+x^2}$，先微分再约去相同因子，得到 $\mathrm d(\ln u)=\mathrm dx/\sqrt{1+x^2}$。因此，按微分反求原函数的过程，即积分，得到
+\[
+ \int \frac{\mathrm dx}{\sqrt{1+x^2}}
+ =\ln(x+\sqrt{1+x^2})+C .
+\]
+此例 $u>0$ 对全体实数成立；同一连通区间上两个原函数至多相差一个任意常数。手稿将 $\int$ 读作“积分”或“和”，指出微分法的命题常有相应积分形式。第二条备注提议反过来用对数微分推出已知的代数微分规则。
+
+\scan{71}{f3fda73aa3ae149048c995daee95d17d60079ad0.jpg}
+\textbf{幂与乘积的对数微分，转入指数函数。}
+令 $y=u^m$，其中 $u$ 随 $x$ 变化，$m$ 固定。正底数情形取自然对数，有 $\ln y=m\ln u$，故 $\mathrm dy/y=m\,\mathrm du/u$，也就是 $\mathrm dy=m u^{m-1}\,\mathrm du$。若 $y=uvw$，各因子可能为负；手稿为避开负数的实对数，先平方，再对 $y^2=u^2v^2w^2$ 取对数，得到
+\[
+ \frac{\mathrm dy}{y}=\frac{\mathrm du}{u}+\frac{\mathrm dv}{v}
+ +\frac{\mathrm dw}{w}.
+\]
+这里各因子须非零；在零点不能用这一除法，但展开后的乘积法则仍成立。末行转入指数函数，设 $y=a^x$，两边取自然对数，推导接下页。
+
+
+\MapSect{powers}{对数、指数与反函数}
+\scan{72}{70d53524e17396b616ce9756f057b649a53e3bd1.jpg}
+对 $y=a^x$（$a>0$）取自然对数，得 $\ln y=x\ln a$。把 $y$ 看作 $x$ 的函数，对两端微分：
+\[
+ \frac{\mathrm dy}{y}=\ln a\,\mathrm dx,
+ \qquad \frac{\mathrm dy}{\mathrm dx}=a^x\ln a.
+\]
+若 $y=a^{u(x)}$，则 $y'=a^u\ln a\,u'$；取 $a=e$ 得 $(e^u)'=e^u u'$，再取 $u=x$，可见自然指数函数等于自己的导数。反过来，设 $y=f(x)$ 也有这一性质，则 $f'=f$，故 $\mathrm df=f\,\mathrm dx$。
+
+\scan{73}{12e136e0a2796c1f53ac21d026ddc351dfa5a666.jpg}
+原稿接着除以 $f$：在 $f>0$ 的区间上，$\mathrm df/f=\mathrm dx$，故 $\ln f=x+C'$。把常数 $C'$ 写成 $\ln C$，就得到 $\ln(f/C)=x$，也就是 $f=Ce^x$。原稿把这一族称为唯一的自然指数函数。
+\par\textbf{校注。}不能在未排除零点时除以 $f$，且实值函数也能为负。直接算
+\[
+ (e^{-x}f(x))'=e^{-x}(f'(x)-f(x))=0.
+\]
+因此在任一连通区间上，全部解是 $f(x)=Ce^x$，其中 $C$ 可为零、可正可负；只有再规定 $f(0)=1$ 才唯一得到 $e^x$。
+\par 把 $a^u$ 改写为自然指数，有时更便于求导：若 $a^u=e^z$，则 $z=u\ln a$。以 $y=u^v$ 为例，$u,v$ 都随 $x$ 变化，而且 $u>0$。于是
+\[
+ \mathrm d(u^v)=e^{v\ln u}\,\mathrm d(v\ln u),
+ \qquad\mathrm d(v\ln u)=v\frac{\mathrm du}{u}+\ln u\,\mathrm dv.
+\]
+
+\scan{74}{fc25c45af97e55dc750479b42fd4b4b386baeb06.jpg}
+接上页，整理可得 $\mathrm d(u^v)=u^{v-1}(v\,\mathrm du+u\ln u\,\mathrm dv)$。对数求导法也可用于讨论重根。设
+\[
+ f(x)=(x-a)^n(x-b)^p(x-c)^q.
+\]
+在三个因子为正的区间，把 $\ln f$ 展开为 $n\ln(x-a)+p\ln(x-b)+q\ln(x-c)$ 并逐项求导，得
+\[
+ f'(x)=\frac{nf(x)}{x-a}+\frac{pf(x)}{x-b}+\frac{qf(x)}{x-c}.
+\]
+即对每一个线性因子，用原多项式除以该因子，按其重数计入相应的项。
+\par\textbf{校注。}其余避开根的实区间可用 $\ln|f|$ 和各因子的绝对值；把三项先约成多项式，所得恒等式在根上也成立。重数恰降一阶还要核对不消去：若 $f=(x-a)^n g$ 且 $g(a)\ne0$，则 $f'=(x-a)^{n-1}(ng+(x-a)g')$，括号在 $a$ 处为 $ng(a)\ne0$。
+\par\textbf{反函数的微分。}给定 $y=f(x)$，如果也能以 $y$ 为自变量写作 $x=\varphi(y)$，就可由其中一个函数的导数推出另一个函数的导数。考察 $x$ 与 $y$ 的一对相应增量 $\Delta x,\Delta y$。
+
+\scan{75}{6778f259703fcd3292bb3b4510f037e0a60a29c7.jpg}
+不管从 $y=f(x)$ 还是从 $x=\varphi(y)$ 取出相应的两项增量，在非零增量下都有
+\[
+ \frac{\Delta y}{\Delta x}=\frac{1}{\Delta x/\Delta y}.
+\]
+在极限存在、分母极限不为零时，可写为 $f'(x)=1/\varphi'(y)$。例如由 $x=\log_a y$（$a>0$ 且 $a\ne1$）得
+$\mathrm dx/\mathrm dy=1/(y\ln a)=1/(a^x\ln a)$，从而 $\mathrm dy/\mathrm dx=a^x\ln a$。
+\par\textbf{校注。}反函数在相应点连续，是让两套增量同时趋于零的前提；连续严格单调函数在区间上的反函数具有这一性质。若 $f'(x_0)=0$，不能套用求倒数的公式。例如 $x^3$ 在零点导数为零，而 $\sqrt[3]{y}$ 在零点没有有限导数。
+
+\MapSect{trig}{三角函数与反三角函数}
+\scan{76}{103fef971592959689c7fc4f4f7049e82a30b998.jpg}
+\textbf{三角函数。}角度用弧度。对 $y=\sin x$，和差化积把差商化成
+\[
+ \frac{\sin(x+h)-\sin x}{h}
+ =\frac{\sin(h/2)}{h/2}\cos(x+h/2).
+\]
+令 $h\to0$ 得 $y'=\cos x$。对 $y=\cos x$ 同理：
+\[
+ \frac{\cos(x+h)-\cos x}{h}
+ =-\frac{\sin(h/2)}{h/2}\sin(x+h/2)\longrightarrow-\sin x.
+\]
+原稿还从 $\cos x=\sqrt{1-\sin^2x}$ 出发，微分右边并消去 $\cos x$，得到同样的结论。更简便的链式法是先记下 $(\sin u)'=\cos u\,u'$，再利用下一页的余角恒等式。
+\par\textbf{校注。}正平方根的写法在 $\cos x>0$ 的区间可直接微分；在 $\cos x<0$ 时须换负号，等于零时不能除以它。上面的差商法无此限制。
+
+\scan{77}{36c9b28cfdf07effb381d0fd27f0677c9ae306a7.jpg}
+因为 $\cos x=\sin(\pi/2-x)$，链式法给出 $(\cos x)'=-\cos(\pi/2-x)=-\sin x$。在第一象限，正弦随角度增大而增大，余弦则减小，这也解释了两者在该象限导数的相反符号。
+\par 在 $\cos x\ne0$ 的地方，商法则给出
+\[
+ (\tan x)'=\frac{\cos^2x+\sin^2x}{\cos^2x}=\frac1{\cos^2x}.
+\]
+在各自有定义的区间，还可得
+\[
+ (\sec x)'=\sec x\tan x,\qquad
+ (\csc x)'=-\csc x\cot x,\qquad
+ (\cot x)'=-\frac1{\sin^2x}.
+\]
+\textbf{反三角函数。}例如，给定正弦值，角并不唯一。如果 $\sin\alpha=x$，全部角写成 $2k\pi+\alpha$ 或 $(2k+1)\pi-\alpha$（$k\in\mathbb Z$）。两族随 $x$ 变化的导数在可微处会符号相反。
+
+\scan{78}{d6b4288fc4cddc2750e6750740fb7f43cdc152e9.jpg}
+对两族角 $2k\pi+\alpha$、$(2k+1)\pi-\alpha$ 微分，分别得 $\mathrm d\alpha$ 和 $-\mathrm d\alpha$。设 $y$ 为一个反正弦分支，则 $x=\sin y$，故
+\[
+ \frac{\mathrm dy}{\mathrm dx}=\frac1{\cos y}.
+\]
+而 $|\cos y|=\sqrt{1-x^2}$，须由该分支决定平方根前的符号。若取主值 $y\in[-\pi/2,\pi/2]$，上式在 $|x|<1$ 为 $1/\sqrt{1-x^2}$。同理，若 $x=\cos y$，导数为 $-1/\sin y$；取主值 $y\in[0,\pi]$ 时，这个导数为 $-1/\sqrt{1-x^2}$（$|x|<1$）。主值反正弦、反余弦导数绝对值相同而符号相反，还能从对应角的关系推出。
+
+\scan{79}{4600e4a8fcef3063946e52de8974a66f903ed01d.jpg}
+给定正弦值的两族角如上，给定余弦值的全体角则形如 $2k\pi\pm\alpha'$。可令 $\alpha=\arcsin x$、$\alpha'=\arccos x$，从而 $\alpha+\alpha'=\pi/2$。对任取的一对分支，按其符号选相加或相减，所得恒为某个奇数乘以 $\pi/2$；微分后可知两导数绝对值相等。原稿同时要求两个基本角都小于 $\pi/2$；对主值而言只适用于 $0<x<1$，但余角关系对所有 $x\in[-1,1]$ 成立。
+\par 若 $y=\arctan x$，则 $x=\tan y$，故 $\mathrm dx/\mathrm dy=1+\tan^2y=1+x^2$，从而 $y'=1/(1+x^2)$。反余切取值 $(0,\pi)$，同样得到导数 $-1/(1+x^2)$。原稿还列出反正割与反余割的导数；按现代常用主值约定
+\[
+ \begin{aligned}
+ (\operatorname{arcsec}x)'&=\frac1{|x|\sqrt{x^2-1}},\
+ (\operatorname{arccsc}x)'&=-\frac1{|x|\sqrt{x^2-1}}\qquad (|x|>1).
+ \end{aligned}
+\]
+\textbf{校注。}这里分别定义为 $\arccos(1/x)$ 与 $\arcsin(1/x)$。由链式法先得到 $\pm 1/(x^2\sqrt{1-x^{-2}})$，化简时 $\sqrt{x^2}=|x|$；原稿未写主值范围，其分母 $x\sqrt{x^2-1}$ 不适用于上述约定下的 $x<-1$。四个弧函数在相应的 $x=\pm1$ 端点不套用内部导数公式。
+
+\vspace{1.1em}
+\MapSect{practice}{现代补证与解析题}
+\subsection*{一\quad 项数增加时，等价替换如何控制误差？}
+设每行有 $m$ 个正数 $b_{m,j}$，且 $a_{m,j}$ 满足
+$\max_{1\le j\le m}|a_{m,j}/b_{m,j}-1|=\varepsilon_m\to0$。证明两行和等价，并指出逐个固定指标收敛为何不够。
+
+\textbf{解。}用 $B_m=\sum_{j=1}^m b_{m,j}>0$ 归一化，令 $w_{m,j}=b_{m,j}/B_m$。这些权重非负且和为一，故
+\[
+ \left|\frac{\sum_{j=1}^m a_{m,j}}{B_m}-1\right|
+ =\left|\sum_{j=1}^m w_{m,j}
+           \left(\frac{a_{m,j}}{b_{m,j}}-1\right)\right|\le\varepsilon_m.
+\]
+逐项收敛不能控制随 $m$ 移动的项。例如令 $b_{m,j}=1/m$，前 $\lfloor m/2\rfloor$ 项取 $a_{m,j}=1/m$，余项取 $a_{m,j}=2/m$。对每个固定 $j$，比值最终是 1，但行和比值趋于 $3/2$。这说明不可仅以固定指标的极限代替整行误差上界。
+
+\subsection*{二\quad 重根上的对数导数}
+令 $P(x)=(x-2)^4(x+1)^3$。求 $P'$ 在两个根处的重数，并找出 $P'$ 的其他实零点。
+
+\textbf{解。}对 $x\ne2,-1$，有 $P'/P=4/(x-2)+3/(x+1)$。先通分、约去因子，再以多项式恒等式延拓到两根：
+\[
+ P'=(x-2)^3(x+1)^2\bigl(4(x+1)+3(x-2)\bigr)
+    =(x-2)^3(x+1)^2(7x-2).
+\]
+末因子在 $x=2,-1$ 处均非零，故两根的重数分别是 3 和 2。其余实零点仅 $2/7$，为单根。
+
+\subsection*{三\quad 可变指数的延拓不保留导数}
+设 $f(x)=x^x$（$x>0$）。说明能否连续延拓到 $x=0$，并判断其右导数是否有限。
+
+\textbf{解。}写作 $f(x)=e^{x\ln x}$；当 $x\downarrow0$ 时 $x\ln x\to0$，因此唯一连续延拓值是 $f(0)=1$。但在 $0<x<1$，
+\[
+ \frac{f(x)-1}{x}
+ =\frac{e^{x\ln x}-1}{x\ln x}\,\ln x.
+\]
+第一因子趋于 1，第二因子趋于 $-\infty$，所以右差商趋于 $-\infty$，不存在有限的右导数。直接在 $x=0$ 套用正底数的求导公式是不合法的。
+
+\subsection*{四\quad 负自变量下的反正割}
+令 $y=\arccos(1/x)$，$x<-1$。求 $y'(-2)$ 并由单调性核对符号。
+
+\textbf{解。}此处 $1/x\in(-1,0)$，反余弦在该区间严格递减，而 $1/x$ 在负半轴也严格递减。因此复合函数在 $(-\infty,-1)$ 上严格递增。链式法进一步给出
+\[
+ y'(-2)=\left.\frac{1}{x^2\sqrt{1-1/x^2}}\right|_{x=-2}
+       =\frac{1}{2\sqrt3}.
+\]
+若误把 $\sqrt{x^2}$ 写成 $x$，便会得到负值；不仅和链式计算矛盾，也与复合函数的单调性矛盾。
+\end{document}
