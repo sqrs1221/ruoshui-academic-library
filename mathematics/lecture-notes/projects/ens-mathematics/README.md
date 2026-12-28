@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第九十九轮 · 莫迪《巴黎高师微分学讲义》第三册
+
+- 依据 [ENS/EMAN 公有领域手稿 Ms 208](https://eman-archives.org/coursENS/items/show/30)，译校手写第 157–248 页（扫描第 169–260 面）。92 面中有 87 面正文、1 面题页、4 面空白或只有背透。前三批累计译注 243 面正文，页码核到 248。
+- 涵盖直纹面、曲率线、曲面接触、部分分式及根式换元、欧拉积分、恰当微分和一阶微分方程。补前置知识、4 道现代解析题。下一段从手写第 249 页（扫描第 261 面）继续。
+- [第三册 PDF（29 页）](mauduit-differential-calculus-ms208-part3.pdf) · [LaTeX](mauduit-differential-calculus-ms208-part3.tex) · [累计逐面索引](mauduit-ms208-pages.tsv) · [核校记录](ens-r99-mauduit-audit.md)。
+
 ### 第九十八轮 · 莫迪《巴黎高师微分学讲义》续编
 
 - 以 [ENS/EMAN 标注公有领域的 Ms 208](https://eman-archives.org/coursENS/items/show/30) 为底本，续译手写第 68–156 页（扫描第 80–168 面），新增 89 页正文。前册不重译，合计第 1–156 页。

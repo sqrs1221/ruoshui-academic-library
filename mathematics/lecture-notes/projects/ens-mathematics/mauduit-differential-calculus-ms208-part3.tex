@@ -1,0 +1,1260 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{needspace,tikz}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.20\baselineskip}
+\raggedbottom
+\hypersetup{pdftitle={巴黎高师微分学讲义},pdfauthor={维克托·埃内斯特·莫迪（笔记）}}
+\newcommand{\RawBase}{https://lucienne.ens.psl.eu/files/original/}
+\newcommand{\Original}[2]{\href{\RawBase#1}{#2}}
+\newcommand{\scan}[2]{\par\Needspace{4\baselineskip}\noindent
+\ifnum#1>12 {\color{structurecolor}\bfseries 原稿第\ \number\numexpr#1-12\relax\ 页}\else
+{\color{structurecolor}\bfseries 卷首档案}\fi
+\hfill{\small\Original{#2}{扫描第 #1 面}}\par\nobreak}
+\newcommand{\MapSect}[2]{\Needspace{8\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bookmark-#1}}
+\begin{document}
+\begin{center}
+ \vspace*{1.55cm}
+ {\small 巴黎高师数学讲义精编\quad\textcolor{structurecolor}{\textbar}\quad 历史原稿译注\par}
+ \vspace{15mm}
+ {\color{structurecolor}\rule{33mm}{.65pt}\par}
+ \vspace{11mm}
+ {\Huge\bfseries 巴黎高师微分学讲义\par}
+ \vspace{5mm}
+ {\large 第三册　曲面、积分与微分方程\par}
+ \vspace{13mm}
+ {\large 维克托·埃内斯特·莫迪\,笔记\par}
+ Victor Ernest Mauduit\par
+ \vspace{8mm}
+ {\small 1848—1849 学年\quad\textperiodcentered\quad 巴黎高师图书馆 Ms 208\par}
+ \vspace{18mm}
+ {\small 三千弱水杂谈\par}
+\end{center}
+\par\vspace{1.1cm}
+\noindent\textbf{底本与范围。}巴黎高师图书馆馆藏 Ms 208（1848—1849）。由馆方与 EMAN 合作发布的\href{https://eman-archives.org/coursENS/items/show/30}{档案专页}标注原稿为公有领域。译文独立据\href{https://lucienne.ens.psl.eu/api/items/42151}{馆方影像}作成，不使用现代转录或复制扫描图。题页署莫迪，未明示任课教师。前两册译至手写第 156 页；本册承接第 157--248 页，有正文者逐面译注，空白及题页另标。页码均以手稿墨书及馆方逐面扫描相互校正。
+\par\noindent\textbf{体例。}每一手写页均直接链接馆方原图；原稿论证与译者补证、校注分开标识。档案的数字影像数、纸本著录页数和实读正文页数不是同一个口径。勘误请通过公众号「三千弱水杂谈」反馈。
+
+\clearpage
+\MapSect{read}{阅读地图}
+\noindent\hyperlink{ruled}{直纹面、旋转曲面与可展曲面}\hfill 原稿第 157 页\par
+\noindent\hyperlink{normal}{法线、曲率线与主曲率}\hfill 原稿第 168 页\par
+\noindent\hyperlink{contact}{曲面接触与法截线}\hfill 原稿第 175 页\par
+\noindent\hyperlink{integral}{积分学：直接积分与部分分式}\hfill 原稿第 189 页\par
+\noindent\hyperlink{root}{根式与三角函数的换元}\hfill 原稿第 213 页\par
+\noindent\hyperlink{euler}{欧拉积分与恰当微分}\hfill 原稿第 229 页\par
+\noindent\hyperlink{ode}{微分方程的积分理论}\hfill 原稿第 243 页\par
+\noindent\hyperlink{practice}{现代补证与解析题}\hfill 本册末\par
+
+\MapSect{prep}{读前准备}
+\textbf{先确定切向方向，再讨论曲率。}曲面上的一条曲线、含法线的截面以及任意斜截面，并不是同一种对象。法曲率还依赖所选的单位法向；在双曲点，有些切向的法曲率为零，不能在这些方向上把曲率的倒数当作有限半径。
+
+\textbf{不定积分是连通区间上的原函数。}使用部分分式、根式换元或反三角函数之前，先划分没有极点、且换元可逆的区间。实数范围内 $\int (x-a)^{-1}\,\mathrm dx=\ln|x-a|+C$；若定义域跨越极点，其两侧的常数不必相同。
+
+\textbf{微分方程的变形要保留定义域。}乘除不为零的因子才不改变方程的解。全微分法求的是势函数的等值线；若要把等值线写作 $y(x)$，还要检查能否局部解出 $y$。分离变量时，分母的零点要代回原方程，不能让积分步骤把解丢掉。
+
+\clearpage
+
+\MapSect{ruled}{直纹面、旋转曲面与可展曲面}
+\scan{169}{0730ac991a41a04c468e1c8b416f2f368ee7dcdb.jpg}
+承上页，\(z=\varphi(y/x)\) 是这类锥状直纹面的方程，\(\varphi\) 是任意函数。无论怎样选 \(\varphi\)，逐次对 \(x,y\) 微分都有
+\[
+p=-\frac{y}{x^2}\varphi'(y/x),\qquad
+q=\frac{1}{x}\varphi'(y/x),\qquad px+qy=0.
+\]
+最后一式是消去导函数以后所得的方程。它表示曲面在点 \(M=(x,y,z)\) 的切平面包含经过 \(M\) 的母线。这也可直接验证：在切平面
+\(Z-z=p(X-x)+q(Y-y)\) 内令 \(X=Y=0\)，得 \(Z=z-px-qy\)；母线经过轴上与 \(M\) 等高的点，故要求 \(Z=z\)。
+
+\scan{170}{437f4a50fddca0c89f601f80f26eef0ae7761de9.jpg}
+反过来，给定一条准线，怎样在 \(z=\varphi(y/x)\) 中确定任意函数？令 \(\alpha=y/x\)，则 \(z=\varphi(\alpha)\)。将此二式与准线方程联立，消去 \(x,y,z\)，得到已知关系 \(\Psi(\alpha,\varphi(\alpha))=0\)。若由此解得 \(\varphi(\alpha)=\pi(\alpha)\)，所求方程便是 \(z=\pi(y/x)\)。
+
+\textbf{锥面。}设顶点为 \((\alpha,\beta,\gamma)\)。母线写作 \(y-\beta=a(x-\alpha),\ z-\gamma=b(x-\alpha)\)，准线写作 \(f(x,y,z)=f_1(x,y,z)=0\)。消去交点坐标，原稿把方向参数的关系写成 \(b=\varphi(a)\)。
+
+\scan{171}{badcd1037693ead3accc9baba78838f30f97efb4.jpg}
+于是锥面方程为
+\[
+\frac{z-\gamma}{x-\alpha}=\varphi\left(\frac{y-\beta}{x-\alpha}\right).
+\]
+因为切平面经过顶点，把顶点坐标代入切平面方程，便得到微分关系 \(z-\gamma=p(x-\alpha)+q(y-\beta)\)。
+
+\textbf{柱面。}母线写作 \(x=az+\alpha,\ y=bz+\beta\)，其中 \(\alpha,\beta\) 是参数。消去参数关系后得 \(y-bz=\varphi(x-az)\)。微分方程为 \(ap+bq=1\)。也可以从切平面推出它：切平面必须包含接触点处的母线，因此方向向量为 \((a,b,1)\) 的直线与平面平行。原稿建议把过原点的平行直线坐标代入切平面，以求出这一条件。
+
+\scan{172}{d4f73c5d0484efc23038aed796d366bdf5771dd5.jpg}
+承上页，原稿称此时代入式应给出“无穷远”的交点；等价的有限写法是将切平面平移过原点，它必须包含这条过原点的平行线。
+
+现求一个形如 \(y-bz=\varphi(x-az)\) 的柱面，使它沿一条曲线与给定曲面 \(f(x,y,z)=0\) 相切。求出这条接触曲线，就可把它作为柱面的准线。接触点处，两曲面的切平面相同；而给定曲面的切平面由
+\[
+(X-x)f_x+(Y-y)f_y+(Z-z)f_z=0
+\]
+给出。它须平行于 \((a,b,1)\)，所以接触曲线上的点满足 \(af_x+bf_y+f_z=0\) 和 \(f=0\)。
+
+\scan{173}{a81769318ef0ea646cae0e74e889e54ebd4ea5a8.jpg}
+还须确定柱面方程里的函数。令 \(x-az=\alpha\)，因而 \(y-bz=\varphi(\alpha)\)。将这两式与刚才求出的接触条件联立，消去 \(x,y,z\)，若得 \(\varphi(\alpha)=\pi(\alpha)\)，则所求方程为 \(y-bz=\pi(x-az)\)。
+
+\textbf{页边附记。}判断 \(L(x,y,z)=0\) 是否为柱面：先在图像坐标下记 \(L_x+pL_z=L_y+qL_z=0\)，再与 \(ap+bq=1\) 配合，得到 \(aL_x+bL_y+L_z=0\)。原稿提出选取常数 \(a,b\)，使此式为恒等式。
+
+\textbf{旋转曲面。}垂直于固定轴的平面内有一运动圆，圆与准线相遇，半径可变而圆心始终在轴上；所有圆的位置合成旋转曲面。原稿对过原点的轴写 \(ax+by+z=\varphi(x^2+y^2+z^2)\)，对 \(z\) 轴写 \(z=\varphi(x^2+y^2)\)。在后一情形，从切平面与相应子午面垂直，可以得到 \(py-qx=0\)。
+
+\textbf{译校补注。}两类锥面和柱面的单值写法需选坐标图和分支。圆柱接触条件一般只给候选集：还须所取接触点是正则点、候选交集可取成曲线，而将其沿母线扫成的曲面也要正则。“恒等”为充分检验；必要条件是方向导数在待检验的正则零水平面上消失，不要求离开曲面仍恒为零，例如用 \(L=x e^z\) 定义直平面 \(x=0\)。旋转不变量可取轴向高度 \(\ell=\hat u\cdot r\) 和到轴距离平方 \(\rho^2=|r|^2-\ell^2\)，一般须用关系 \(\Phi(\ell,\rho^2)=0\)，未必能写成原稿给的单值关系；球面即为反例。
+
+\scan{174}{aaabf3f115b684e66957550dcb583bb6720048af.jpg}
+\textbf{广义锥状直纹面。}一条运动直线始终平行于导平面 \(xy\)，且分别遇到两条准线；每条准线各由两个方程给出。母线为 \(z=\gamma,\ y=\alpha x+\beta\)。将母线分别与两组准线方程联立并消去交点坐标，原稿把所得参数约束写为 \(\beta=\varphi(\gamma)\)、\(\alpha=\varphi_1(\gamma)\)。最终有 \(y=x\varphi(z)+\psi(z)\)，其中有两个任意函数；本例只须求至二阶即可消去。把曲面写成 \(z=z(x,y)\)，一次微分给出
+\[
+0=\varphi(z)+(x\varphi'(z)+\psi'(z))p,\qquad
+1=(x\varphi'(z)+\psi'(z))q.
+\]
+
+\scan{175}{ecf14b583815393323bbd7b8fb3b6c9c3f9ba8bc.jpg}
+因此 \(p/q=-\varphi(z)\)，只剩一个任意函数。令 \(r=z_{xx},\ s=z_{xy}=z_{yx},\ t=z_{yy}\)。再求导，
+\[
+(qr-ps)/q^2=-p\varphi'(z),\qquad
+(qs-pt)/q^2=-q\varphi'(z).
+\]
+消去后得到 \(q^2r-2pqs+p^2t=0\)。
+
+\textbf{可展曲面。}笔记先从一条曲线的动切线来定义这种曲面；该曲线称为回归边或特征曲线。设 \(MT\) 是曲线 \(x=\varphi(z),\ y=\psi(z)\) 的一条动切线。
+
+\scan{176}{e48ecd1b7a392cc559c4ec37fd31914125c4ca5f.jpg}
+若切点 \(M\) 的高为 \(\alpha\)，切线方程是
+\[
+x-\varphi(\alpha)=(z-\alpha)\varphi'(\alpha),\qquad
+y-\psi(\alpha)=(z-\alpha)\psi'(\alpha).
+\]
+一般不易直接消去 \(\alpha\)。为求偏微分方程，把 \(\alpha\) 视作 \(x,y\) 的函数，对切线两式微分。笔记意在从所得关系看出 \(p=\lambda(\alpha)\)、\(q=\chi(\alpha)\)，再在能够反解的分支写作 \(p=\pi(q)\)。接着求导得 \(r=s\pi'(q),\ s=t\pi'(q)\)。
+
+\textbf{译校补注。}这页原稿的中间代入漏掉 \(z\)，且若两式同对 \(x\) 求导，第二式左端是 \(-p\psi'(\alpha)\)，不是 \(1-p\psi'(\alpha)\)。正确统一写法是
+\[
+dx-\varphi'(\alpha)dz=(z-\alpha)\varphi''(\alpha)d\alpha,\quad
+dy-\psi'(\alpha)dz=(z-\alpha)\psi''(\alpha)d\alpha.
+\]
+等价地，令 \(c=(\varphi(\alpha),\psi(\alpha),\alpha)\)，参数面 \(c+u c'\) 的两切向量为 \(c'+uc''\)、\(c'\)，故正则点的切平面由 \(c',c''\) 张成，沿同一母线不变。这样无需除以手稿的各个系数。回归边本身往往不是正则点；平面、柱面、锥面也不能一概视作有正则回归边的切线曲面。
+
+\scan{177}{57948a6686ab7a4c87484015e70ad96806af200d.jpg}
+因而 \(rt-s^2=0\)；这是可展曲面共有的解析性质。
+
+\textbf{另一办法。}原稿说，可展曲面的相邻母线在同一切平面内，因此也可将它看成运动平面的包络。由 \(z=\alpha+\beta x+\gamma y\) 出发，对平面的运动加限制，使它的方程只含一个任意参数。原稿举随一条固定曲线取法平面为例，写成
+\(z=\alpha+x\varphi(\alpha)+y\psi(\alpha)\)。对 \(\alpha\) 求导，包络另满足 \(0=1+x\varphi'(\alpha)+y\psi'(\alpha)\)。联立并消参数得到曲面。也可以先得 \(p=\varphi(\alpha),q=\psi(\alpha)\)，再按上页的办法消去任意函数。
+
+\textbf{任意直纹面。}原稿用一条直线同时与三条准线相交来表述一般情形。母线写作 \(y=\alpha x+\beta,\ z=\gamma x+\delta\)，再加三条相交约束。
+\textbf{今注。}所谓“相邻母线共面”是无穷邻近的条件，不是所有小间隔的两条不同母线都共面。正则图像片上 \(rt-s^2=0\) 等价于高斯曲率为零；在一参数平面包络处，梯度 \((p,q)\) 只随一个参数变，故其雅可比行列式为零。准线构造只在独立约束及方向图适用时作为局部描述。
+
+\scan{178}{2b9dbee4805026895d13f787a38a62e5d53f2099.jpg}
+三个约束若能解出其余三个参数，便留下
+\[
+y=\alpha x+\varphi(\alpha),\qquad z=x\psi(\alpha)+\pi(\alpha).
+\]
+这就是母线的最终形式。虽然还保留三个任意函数，本例微分至三阶已可消去。把第一式对 \(x,y\) 微分，得到 \(\alpha_x+\alpha\alpha_y=0\)。再对第二式做同样的微分，得
+\[
+p+\alpha q=\psi(\alpha),\qquad r+2s\alpha+t\alpha^2=0.
+\]
+第一式右端原手稿误记为 \(\varphi(\alpha)\)，应依母线方程读作 \(\psi(\alpha)\)。接着对后一式再次微分并用 \(\alpha_x+\alpha\alpha_y=0\)，便得
+\[
+z_{xxx}+3\alpha z_{xxy}+3\alpha^2 z_{xyy}+\alpha^3 z_{yyy}=0.
+\]
+这就是笔记将负斜率写成商的那一步整理后的无分母形式；原稿公式（5）的三阶导数记号与下方定义有错位。最后在二、三阶条件之间消去 \(\alpha\)。
+
+\scan{179}{bd1a1c48534a2c60c50e0bed1107d7114da51c3e.jpg}
+原稿说所得方程不易简明写出，这就是所求条件。这里的消元给出必要的点态条件；若要从条件反推直纹面，还须选取能积分且沿母线恒定的方向，不能只凭某点存在一个根。
+
+\textbf{最陡线。}在点 \(M\) 取曲面切平面，记其与 \(xy\) 平面的交线为 \(PQ\)。从 \(M\) 向水平面投影到 \(R\)，再从 \(R\) 向 \(PQ\) 作垂线，垂足为 \(S\)。在切平面内过 \(M\) 的各条直线中，\(MS\) 与水平面所成的角最大；它是最陡线在此点的切线。其水平投影 \(SR\) 垂直于 \(PQ\)。
+
+令 \(M=(x,y,z)\)，切平面为 \(Z-z=p(X-x)+q(Y-y)\)。令 \(Z=0\)，得到 \(PQ\)，在 \(q\ne0\) 时其斜率为 \(-p/q\)。投影切线与它垂直，故满足 \(p\,dy-q\,dx=0\)。再将这个微分关系与曲面方程 \(f(x,y,z)=0\) 合用。
+
+\MapSect{normal}{法线、曲率线与主曲率}
+\scan{180}{4f0d8487831c108a75fedd71b5776efbc6b8f4f5.jpg}
+这样即可确定最陡线（给定初点且有唯一方向的局部情形）。对于绕 \(z\) 轴旋转的曲面，已有 \(py-qx=0\)，最陡线投影关系便化为 \(x\,dy-y\,dx=0\)。分别积分可得 \(y=ax\)，其中 \(a\) 为常量；所以水平投影落于过原点的直线。
+
+\textbf{译校补注。}水平单位方向 \(v\) 的高度变化率是 \(\nabla z\cdot v\)，由柯西不等式知最陡方向沿 \(\pm\nabla z\)（取正号为上升）。梯度为零时，没有唯一最陡方向。直接用径向方程可保留 \(x=0\) 的径向线；用对数积分时应取绝对值且另行检查零值。主曲线与梯度曲线是不同概念。
+
+\textbf{曲率线。}曲面上两邻点的法线通常不相交；历史表述将沿着“邻近法线相交”的方向所得的曲线称为曲率线。设曲面为 \(z=f(x,y)\)，仍用通常的偏导符号。
+
+\scan{181}{dcf5efef952e1ae72f2fe3244470d366757ef01d.jpg}
+记 \(dz=p\,dx+q\,dy,\ dp=r\,dx+s\,dy,\ dq=s\,dx+t\,dy\)。在 \(M=(x,y,z)\) 的法线上的一点 \((X,Y,Z)\) 满足 \(X-x+p(Z-z)=Y-y+q(Z-z)=0\)。把邻点写成 \((x+dx,y+dy,z+dz)\)，若它的法线在一阶近似下与原法线相交，则固定交点坐标对两式微分，得到
+\[
+-dx-p\,dz+(Z-z)dp=0,\quad
+-dy-q\,dz+(Z-z)dq=0.
+\]
+代入上述三个微分后，分别得
+\[
+\begin{aligned}
+(1+p^2)dx+pq\,dy&=(Z-z)(r\,dx+s\,dy),\\
+pq\,dx+(1+q^2)dy&=(Z-z)(s\,dx+t\,dy).
+\end{aligned}
+\]
+消去 \(Z-z\)，即得曲率线的水平投影方程。
+
+\scan{182}{d74ff5e0dd91807ccb903175ee617a65e01b9c5f.jpg}
+将交叉乘积展开，得到
+\[
+\begin{aligned}
+0={}&[(1+p^2)s-pqr]\,dx^2\\
+ &+[(1+p^2)t-(1+q^2)r]\,dx\,dy\\
+ &+[pqt-(1+q^2)s]\,dy^2 .
+\end{aligned}
+\]
+原稿继而将二次方向方程分解为 \(M\,dx+N\,dy=0,\ M_1\,dx+N_1\,dy=0\) 两个分支，各自积分并与曲面方程合用，得到两族曲率线；积分常量区分每族中的曲线。
+
+两族的曲线在交点正交。证明时，临时把水平面选成平行于该点切平面的平面，便有 \(p=q=0\)，方向方程化为 \(s\,dx^2+(t-r)\,dx\,dy-s\,dy^2=0\)。若 \(s\ne0\)，两个斜率是二次方程的实根，乘积为 \(-1\)，所以两方向垂直。此处的切向量本身平行于投影面，投影不改变夹角。
+
+\textbf{译校补注。}上述展开以第169页交叉乘积复核，中项用 \(r\)，并非 \(s\)。设 \(G=\left(\begin{smallmatrix}1+p^2&pq\\pq&1+q^2\end{smallmatrix}\right)\)，\(H=\left(\begin{smallmatrix}r&s\\s&t\end{smallmatrix}\right)\)。消元实质是 \(Gv,Hv\) 共线，即 \(G^{-1}H\) 的特征方向；这是形算子（差一个共同正比例）的主方向，且对第一基本形式自伴。它的不同特征值对应的切向量正交。若 \(s=0,r\ne t\)，两方向就是两坐标轴，其中一条不能用有限斜率表示。若 \(s=0,r=t\)，为脐点，不存在两条唯一指定方向。主曲率为零的方向同样满足消元式，但不能强说两条法线有有限的交点；可用圆柱的母线作反例，法线彼此平行。
+
+
+\scan{183}{6e4eaa12310609eb017154a998b16f5d2902b044.jpg}
+沿两族曲率线，可以把曲面的一个正则小片划成无穷小的矩形网格。现在求曲面的两个主曲率半径：在 \(M\) 作法线，再沿任一曲率线移到无穷近处作法线；两线交点的极限记为 \(G\) 或 \(G'\)，从 \(M\) 到该点的距离就是相应半径（参看原稿页边图）。
+若中心坐标为 \((x',y',z')\)，而 \(M=(x,y,z)\)，则距离 \(\delta\) 满足
+\[
+\delta^2=(x'-x)^2+(y'-y)^2+(z'-z)^2
+        =(z'-z)^2(1+p^2+q^2).
+\]
+理由是法线方向为 \((-p,-q,1)\)，故例如 \((y'-y)/(z'-z)=-q\)。
+设 \(d=z'-z\)，用上一页曲率线投影的两个方程：
+\[
+\begin{aligned}
+(1+p^2-dr)\,dx+(pq-ds)\,dy&=0,\\
+(pq-ds)\,dx+(1+q^2-dt)\,dy&=0 .
+\end{aligned}
+\]
+为求 \(d\)，消去 \(dx,dy\)，得到
+\[
+(1+p^2-dr)(1+q^2-dt)-(pq-ds)^2=0 .
+\]
+展开即为
+\[
+d^2(rt-s^2)-d[(1+p^2)t+(1+q^2)r-2pqs]+1+p^2+q^2=0 .
+\]
+\par\textbf{校注。} 矩形指非脐点附近曲率线网的一阶正交性质，不是有限小片等距于平面矩形。曲率中心宜由相邻法线的一阶交会或法线直纹面的奇点定义，不能假定所有有限间隔的邻法线都相交。
+
+\scan{184}{091c4231a551b2bc6da0a279a7f7ac4c7e35d6a3.jpg}
+不必先解出 \(d\)。令有向半径 \(\delta=d\sqrt{1+p^2+q^2}\)，在上式两端乘 \(1+p^2+q^2\)，即得
+\[
+\begin{aligned}
+(rt-s^2)\delta^2
+ &-\delta\sqrt{1+p^2+q^2}[(1+p^2)t+(1+q^2)r-2pqs]\\
+ &+(1+p^2+q^2)^2=0 .
+\end{aligned}
+\]
+两根是相应的主曲率半径。可展曲面满足 \(rt-s^2=0\)，其中一个半径无穷：沿直母线切平面不变，从而各法线平行，所以这条母线也是曲率线，只留下另一个有限半径。
+\par
+再求沿一条曲率线所作全部法线形成的可展曲面。单根法线满足
+\[
+x'-x+p(z'-z)=0,\qquad y'-y+q(z'-z)=0 .
+\]
+另有 \(z=f(x,y)\)，以及曲率线在 \(xy\) 平面上的投影方程 \(F(x,y,a)=0\)，其中 \(a\) 是积分常数。在这四式中消去 \(x,y,z\)，就得到 \(\varphi(x',y',z',a)=0\)。
+\par\textbf{校注。} 半径是曲率倒数，曲率为零时应说「无有限半径」；若第二基本形式也为零，则两条主曲率都为零。沿曲率线 \(\gamma\) 有 \(N'=-\kappa\gamma'\)，故法线直纹面 \(\gamma(u)+vN(u)\) 的导矢是 \((1-v\kappa)\gamma'\) 与 \(N\)，在正则处其切平面沿直母线固定。
+
+\scan{185}{0de8075ba28cb04d93e94038558578fc5edd6e50.jpg}
+上页最后一式就是对应所选曲率线的可展曲面方程。现在以旋转曲面为例，取 \(z=f(x^2+y^2)\)。各阶偏导为
+\[
+p=2xf',\quad q=2yf',\quad
+r=4x^2f''+2f',\quad s=4xyf'',\quad t=4y^2f''+2f' .
+\]
+代入曲率线方程，约去公因子 \(f''-2(f')^3\)，剩
+\[
+xy\,dx^2+(y^2-x^2)\,dx\,dy-xy\,dy^2=0 .
+\]
+若 \(xy\,dx\ne0\)，改写为
+\[
+\left(\frac{dy}{dx}\right)^2+\frac{x^2-y^2}{xy}\frac{dy}{dx}-1=0 .
+\]
+两解是 \(-x/y\) 和 \(y/x\)。其中 \(dy/y=dx/x\) 积分得 \(y=ax\)。
+
+\scan{186}{95d4ef215d610e2abc78be74876a1cce213fc7a3.jpg}
+另一解写成 \(y\,dy+x\,dx=0\)，两端乘 \(2\)，积分便得 \(x^2+y^2=R^2\)。旋转曲面由此有两族曲率线：子午线投影为过原点的直线，而纬线投影是同心圆。也容易从它们的几何性质反过来验证。
+\par\textbf{校注。} 此处讨论能局部写成该旋转图形的曲面。未除法的方程可因式分解为
+\((x\,dx+y\,dy)(y\,dx-x\,dy)=0\)，包括 \(x=0\) 的子午线等被斜率公式漏掉的方向。在轴上正则图形的点、或被约因子为零的点，两个主曲率相等，那里不能凭方程选出仅有的两条主方向。
+
+\MapSect{contact}{曲面接触与法截线}
+\scan{187}{7740302d093c1028e67e431ce1c6027c8c388395.jpg}
+\textbf{曲面的曲率；曲面的接触。}
+曲线可以借助密切圆研究，但一般曲面绕法线并不对称，不能用一个密切球描述其全部曲率。
+设两曲面交于 \(M\)。令 \(x,y\) 分别增加 \(h,k\)。从平面 \(xy\) 上的新点 \(P'\) 沿垂线，分别交两曲面于 \(M',M''\)（见原稿页边图）。若这一纵坐标之差是 \(n+1\) 阶无穷小，便说两曲面有 \(n\) 阶接触。特别地，一阶接触时纵坐标之差至少为二阶。
+写两曲面为 \(z=f(x,y)\) 及 \(z=\varphi(x,y)\)。在 \(M\) 两式同值，故纵坐标之有向差为
+\[
+\begin{aligned}
+\Delta z={}&h(f_x-\varphi_x)+k(f_y-\varphi_y)\\
+ &+\tfrac12\{h^2(f_{xx}-\varphi_{xx})+2hk(f_{xy}-\varphi_{xy})
+                   +k^2(f_{yy}-\varphi_{yy})\}+\cdots .
+\end{aligned}
+\]
+要使任意方向的增量都给出二阶差，须将一次项消去。
+
+\scan{188}{5cb5c5aa5d2b76394e3ac2e55e0bf16e71847cb1.jpg}
+也就是 \(f_x=\varphi_x\)、\(f_y=\varphi_y\)。一般说来，达到 \(n\) 阶接触须使前 \(n\) 阶的所有偏导数分别相等。给定一个曲面与另一个含参数的曲面族，可以选取参数，使接触阶数尽量高。
+\par\textbf{例：密切平面。} 若原曲面为 \(z=f(x,y)\)，过点 \(M\) 的待求平面可写为
+\[
+z'-z=\alpha(x'-x)+\beta(y'-y).
+\]
+平面的两个一阶偏导分别为 \(\alpha,\beta\)。要有一阶接触，必须 \(\alpha=p,\ \beta=q\)，于是所得密切平面就是切平面：
+\[
+z'-z=p(x'-x)+q(y'-y).
+\]
+\par\textbf{校注。} 局部图形为 \(C^{n+1}\) 时，\(n\) 阶接触可用所有不超过 \(n\) 阶的泰勒系数相同来表述，等价于差为 \(O(\|(h,k)\|^{n+1})\)。若还要求「恰好 \(n\) 阶」，须下一阶不全相同。
+
+\scan{189}{c6d1ac71608f92a5552b7f845245a27e6d63579b.jpg}
+\textbf{问题：一只球能在所有切方向与曲面有二阶接触吗？}
+球有四个参数。约束它经过给定点，又使它与曲面有一阶接触，已经用去三个条件；要达到二阶接触，又要匹配三个二阶偏导，所以通常办不到。剩下一个参数，则可以使指定切方向的二阶项相同。因此，研究曲面曲率还须换一种做法。
+\par
+设 \(MN\) 是曲面在 \(M\) 的法线，\(MT\) 为一条切线。过二者的平面截得法截线 \(MB\)，另过 \(MT\) 作一个斜平面，得斜截线 \(MB'\)。各自曲率半径记为 \(\rho,\rho'\)。若两平面的夹角（即其截线主法线的相应夹角）为 \(\theta\)，则
+\(\rho'=\rho\cos\theta\)。先求 \(\cos\theta\)。取斜截线弧长 \(\ell\) 为独立变量，以撇号记沿弧长的导数。斜截线主法线 \(MN'\) 与 \(x\) 轴夹角的余弦即 \(\rho'\,d^2x/d\ell^2\)。
+\par\textbf{校注。} 要在所有方向二阶密切，两个主曲率必须相等且非零；零曲率时无有限半径的这样的球。对仅指定方向的密切球，也需该方向法曲率非零。斜截面须不同于切平面，使截线在所讨论点正则；零曲率的情形应优先写成曲率分量公式，而非半径等式。
+
+\scan{190}{9c44bd469d28e6a54f16be493d58e8c48d9f7f9f.jpg}
+因而 \(MN'\) 的三个方向余弦为 \(\rho'(x'',y'',z'')\)。曲面切平面为
+\(z'-z=p(x'-x)+q(y'-y)\)（此处坐标的撇号用以区别平面内的动点），所以曲面单位法线为
+\((-p,-q,1)/(\pm\sqrt{1+p^2+q^2})\)；分母的符号决定法线的朝向。取朝上法线，两单位向量的内积给出
+\[
+\cos\theta=\rho'\frac{-p x''-q y''+z''}{\sqrt{1+p^2+q^2}} .
+\]
+曲线上有 \(z'=px'+qy'\)。再按弧长微分，用
+\(p'=rx'+sy'\) 与 \(q'=sx'+ty'\)，得到
+\[
+z''-p x''-q y''=r(x')^2+2s x'y'+t(y')^2 .
+\]
+后两式中的撇号均表示弧长导数。
+
+\scan{191}{bdc36c8c6b8ebf5cea71ce177162953cfa6fff53.jpg}
+故
+\[
+\cos\theta=\rho'\frac{r(x')^2+2s x'y'+t(y')^2}{\sqrt{1+p^2+q^2}} .
+\]
+若斜截面绕 \(MT\) 转动，直至与法截面重合，乘在 \(\rho'\) 前的因子并不改变，因为两截线的单位切向相同（或者反向，所得二次式仍相同）。在同一取向下，此时 \(\cos\theta=1\)，得到法截线的有向半径
+\[
+\rho=\frac{\sqrt{1+p^2+q^2}}{r(x')^2+2s x'y'+t(y')^2}.
+\]
+所以 \(\cos\theta=\rho'/\rho\)。换言之，斜截线的曲率半径，是沿同一切向的法截线半径在斜截面内的投影。借助密切平面，此结论也可推广到曲面上沿同一切线的任意曲线。
+\par
+现把原点移到 \(M\)，令 \(z\) 轴与曲面法线同向，使 \(xy\) 平面成为切平面。此时 \(p=q=0\)，相应法截线的有向半径简化成
+\[
+\rho=\frac1{r(x')^2+2s x'y'+t(y')^2}.
+\]
+\par\textbf{校注。} 这条关系通常称为默尼耶定理。以已选曲面法线 \(N\) 和曲线曲率向量 \(K\) 表述为 \(\kappa_n=\langle K,N\rangle\)，包括零曲率且无需给零向量指定主法线。
+
+\scan{192}{601fe5a95fa35d1fc0215fa63385136df8bcdcac.jpg}
+\textbf{半径的符号。} 通常半径是非负长度；若约定法截线向 \(z\) 正半轴弯时半径取正，向反方向弯时取负，便可取消双重符号，直接按上页式取值。
+因为在切平面坐标中 \(p=q=0\)，故
+\[
+z''=r(x')^2+2s x'y'+t(y')^2,\qquad \rho=1/z''.
+\]
+沿截线从 \(M\) 出发时，切向与 \(z\) 轴夹角的余弦是 \(dz/d\ell\)，在 \(M\) 为零；它在 \(M\) 的弧长导数 \(z''\) 表明曲线向哪一面弯。若非零，正负亦决定短小截弧处在切平面的哪一侧。现在记切向 \(MT\) 与 \(x\) 轴的夹角为 \(\alpha\)。
+\par\textbf{校注。} 「曲线位于一侧」本身不能推出二阶导数严格有号，例如 \(z=x^4\) 在原点附近不低于切平面但二阶项为零；本段取符号以非零二阶项为准。
+
+\scan{193}{5e7bd6bf61c64e5eedb5c7caf19359637cafe712.jpg}
+于是
+\[
+\frac1{\rho}=r\cos^2\alpha+2s\sin\alpha\cos\alpha+t\sin^2\alpha .
+\]
+当 \(\cos\alpha\ne0\)，分母的符号由
+\(r+2s\tan\alpha+t\tan^2\alpha\) 判定；需讨论 \(rt-s^2\) 为正、负、零三种情况。
+若 \(rt-s^2>0\)，二次式无实零方向，法曲率保持同一符号；各法截线在切平面的同一侧弯，曲面在这一点呈局部凸形。若 \(rt-s^2<0\)，两条过 \(M\) 的方向 \(MS,MS'\) 分隔出切平面内四个扇区，各截线按所在的方向交替向上、向下弯。这两方向上的法曲率为零，半径无穷，沿法截线与切平面至少有二阶接触。若 \(rt-s^2=0\)，二次式到达零而不换号（下页续）。
+\par\textbf{校注。} 不带斜率分母的二次型判别涵盖垂直方向；原稿所谓「空间分成四个区域」应指切平面内的方向扇区。
+
+\scan{194}{e73b3b7e5ac797e87b9222140d2da426dcdff023.jpg}
+这时二次项仍同号，但有一个零方向；可展曲面上的各点正满足这一条件。再找半径的极值方向。设 \(D=1/\rho\)，其驻值方程为
+\[
+-r\cos\alpha\sin\alpha+s(\cos^2\alpha-\sin^2\alpha)
+   +t\sin\alpha\cos\alpha=0,
+\]
+即 \(2s\cos 2\alpha=(r-t)\sin 2\alpha\)。一般可写成 \(\tan 2\alpha=2s/(r-t)\)。无向直线只须考虑 \(0\le\alpha<\pi\)，故两候选方向相差 \(\pi/2\)，即彼此垂直。要判断它们是否真为极值，再看分母的二阶导数：
+\[
+D''=-4s\sin 2\alpha-2(r-t)\cos 2\alpha .
+\]
+代入驻值式，当 \(r\ne t\) 得
+\[
+D''=-2\cos 2\alpha\,\frac{(r-t)^2+4s^2}{r-t}.
+\]
+\par\textbf{校注。} 行列式为零时若二次型秩为一，只有一个零方向，但高阶项仍可能改变切面两侧的实际分布，例如 \(z=x^2-y^4\)；秩为零时每个方向的法曲率都为零。只要存在零法曲率方向，便不能把有向半径在所有方向上的最大、最小值作为不加条件的结论。
+
+\scan{195}{ce395fd80711bd56fd88078d3d16df7b1501785b.jpg}
+将两个相差 \(\pi/2\) 的方向分别代入上式，二阶导数异号：分母在一处极大，另一处极小。若 \(r=t\)，上一页一般化简不适用；此时 \(D'=2s\cos2\alpha\)，也直接看出两个垂直方向（若 \(s\ne0\)）。
+取这两个方向为 \(x,y\) 轴，则 \(s=0\)，从而
+\[
+\rho=\frac1{r\cos^2\alpha+t\sin^2\alpha},\qquad
+R_1=1/r,\quad R_2=1/t.
+\]
+\(R_1,R_2\) 称为主曲率半径，法曲率满足欧拉公式
+\[
+\frac1\rho=\frac{\cos^2\alpha}{R_1}+\frac{\sin^2\alpha}{R_2}.
+\]
+\textbf{说明。} 刚才从 \(\tan 2\alpha\) 入手，也可以在驻值方程中直接改用 \(\tan\alpha\)。（见原稿第182页。）
+\par\textbf{校注。} 若 \(r=t,\ s=0\)，没有唯一的两条主方向；任一方向都给同一曲率。没有零法曲率时，倒数在相同符号区间内严格反序，极值方向和曲率一致，但极大、极小互换。欧拉公式可直接用主曲率书写，因而零主曲率也不成问题。
+
+\scan{196}{2571a9bdbc1f8ea45de145fef9632d8766659cd3.jpg}
+把驻值式除以 \(\cos^2\alpha\)，得到
+\(-r\tan\alpha+s-s\tan^2\alpha+t\tan\alpha=0\)，即
+\[
+\tan^2\alpha-\frac{t-r}{s}\tan\alpha-1=0 .
+\]
+这正是原稿第170页给出曲率线切向的方程。所以曲率线切向就是法曲率达到极值的方向。原稿旁记另参看补篇第492页。
+\par
+\textbf{贝特朗的平行切片定理（起首）。}
+作为对曲面在一点附近形状的补充，讲义给出贝特朗的一条结果。设 \(A\) 为曲面上的一点，\(B\) 在其法线上。过 \(B\) 作切平面的平行面；当 \(AB\) 趋于零时，截线局部逐渐逼近圆锥曲线的形状（见原稿页边图）。取 \(A\) 为原点、切平面为 \(xy\) 平面、法线为 \(z\) 轴，则曲面方程 \(z=f(x,y)\) 满足 \(f(0,0)=0\) 且 \(f_x(0,0)=f_y(0,0)=0\)。（下页续。）
+\par\textbf{校注。} 斜率二次式只用于 \(s\ne0\) 且 \(\cos\alpha\ne0\)；无除法的驻值方程包括其余方向。切片结论须理解为适当缩放后的局部二阶近似，不能说任意曲面的任意高度都有整条渐缩的非退化二次曲线。若 \(z=h\ne0\)，令 \((x,y)=\sqrt{|h|}(u,v)\)，则 \(C^2\) 条件下缩放的隐式方程在有界区域以二次型 \(Q(u,v)/2=\operatorname{sgn}(h)\) 为首项；非退化且所选符号有实际截线时，局部正则分支给出椭圆或双曲线。退化点须另论。
+
+
+\scan{197}{24b09a2b83efff6d1d4ccf690889c7a350bd2cea.jpg}
+过 \(B\) 点的截面方程是什么？显然，若 \(AB=\ell\)，就是 \(\ell=\varphi(x,y)\)；且这个方程给出截面的真实大小。把右端展开为
+\[
+ \ell=\varphi(0,0)+x\varphi_x(0,0)+y\varphi_y(0,0)
+   +\tfrac12x^2\varphi_{xx}(0,0)+\tfrac12y^2\varphi_{yy}(0,0)
+   +xy\varphi_{xy}(0,0)+R,
+\]
+其中 \(R\) 含三次及以上各项。右端前三项严格为零，后面的系数是常数，故 \(\ell=ax^2+bxy+cy^2+R\)。当 \(\ell\to0\) 时，原稿说截线缩至一点；要看清形状，可把它放大为相似曲线，即令 \(x=x'/m\)、\(y=y'/m\)。于是
+\[
+ m^2\ell=ax'^2+bx'y'+cy'^2
+             +m^2R(x'/m,y'/m).
+\]
+取 \(m\) 随之增大，使 \(m^2\ell=C\) 恒定，则最后一项趋零：原稿解释说，代入后余项各项的分母至少有三次幂 \(m^3\)。于是方程趋于下页所式。
+
+\emph{校注。} 局部的 \(C^2\) 泰勒公式就够用，因为 \(R=o(x^2+y^2)\)，所以放大后的余项在 \((x',y')\) 的有界集上一致趋零。原稿所说截线缩至一点并非一般现象；正定二次型、从适当侧靠近的局部截线才有这一性质。
+
+\scan{198}{9d47bbbef14be4a95cfc8fcaecda089753c87783.jpg}
+极限方程是 \(C=ax'^2+bx'y'+cy'^2\)，即二次曲线方程。原稿据此推出：若一个曲面的平行截线均相似，那么它们都是二次曲线，所以该曲面只能是二次曲面。
+
+\emph{校注。} 要得到非退化二次曲线，须检查二次型及所取高度；仅有方程收敛也不自动保证任意点集收敛。若“平行截线”只指固定方向，则最后的推论不成立：曲面 \(z=r^2+r^4\)（\(r^2=x^2+y^2\)）的正高度水平截线都是圆，原点处还具有正定二阶项，但曲面本身不是二次曲面。这个反例并不处置要求所有截面方向的更强命题。
+
+\scan{199}{06c53dc9288be8af078d23973dac0456f1eb0064.jpg}
+本面仅有手写页码，无正文。
+
+\scan{200}{0fda908fc845e4b21386afffd7ba98f30ee2dbe2.jpg}
+本面仅有手写页码，无正文。
+
+\MapSect{integral}{积分学：直接积分与部分分式}
+\scan{201}{d3fbd2d3eaa4562925253fa83d7fcd5d1b5e8851.jpg}
+\paragraph{积分学笔记}
+本面为分部题页，原题为“积分学”，下题“笔记”；右下有简写签押，字母不确译。
+
+\scan{202}{c2f2005427d37a412686d37c307980c0a387c4c3.jpg}
+本面仅有手写页码；所见浅字为上一题页的透印，并无本面正文。
+
+\scan{203}{629d16e58ce0430621009e91b6c76fd969c883bc.jpg}
+\paragraph{直接积分}
+\[
+ \int x^m\,\mathrm dx=\frac{x^{m+1}}{m+1}+C.
+\]
+若 \(m=-1\)，直接代入便碰上没有意义的 \(1/0\)。但 \(\mathrm d\ln x=\mathrm dx/x\)，故 \(\int\mathrm dx/x=\ln x+C\)。也可以把上式写成
+\[
+ \int x^m\,\mathrm dx=\frac{x^{m+1}-1}{m+1}+C.
+\]
+此时令 \(m\to-1\)，分式呈 \(0/0\) 型，极限为 \(\ln x\)，于是原函数可写为 \(\ln x+C\)，亦可把常数吸收到 \(\ln(cx)\) 内。再给一种求法：令 \(m=-1+h\)，使 \(h\to0\)。则 \(\int x^{h-1}\,\mathrm dx=x^h/h+C\)。为考察其中含 \(x\) 的部分，展开
+\[
+ x^h=\mathrm e^{h\ln x}
+ =1+h\ln x+\frac{(h\ln x)^2}{2!}+\cdots
+ =1+h\ln x+Mh^2.
+\]
+
+\scan{204}{79d24df24c97a5ea4421dfaf6ce8d73a2fef72e8.jpg}
+由此
+\[
+ \int x^{h-1}\,\mathrm dx=\frac1h+C+\ln x+Mh
+                         =C'+\ln x+Mh.
+\]
+原稿把 \(1/h\) 并入常数，再令 \(h\to0\)，得到 \(\int\mathrm dx/x=\ln x+C\)。另外，
+\[
+ \int a^x\,\mathrm dx=\frac{a^x}{\ln a}+C,\qquad
+ \int\cos x\,\mathrm dx=\sin x+C,\qquad
+ \int\frac{\mathrm dx}{1+x^2}=\arctan x+C.
+\]
+有时一经换元就可直接积分。比如 \(y=\int(ax^m+b)x^{m-1}\,\mathrm dx\)。置 \(z=ax^m+b\)，就有 \(\mathrm dz=ma x^{m-1}\,\mathrm dx\)，所以 \(x^{m-1}\,\mathrm dx=\mathrm dz/(ma)\)。
+
+\emph{校注。} 实对数的上述论证取 \(x>0\)；在负半轴原函数为 \(\ln|x|+C\)。为使 \(h\to0\) 的论证不混淆积分常数，应在原函数中取 \(C=-1/h\)，即固定归一化值 \(F_h(1)=0\)。另外，指数原函数的显示公式须 \(a>0,\ a\ne1\)，当 \(a=1\) 时原函数为 \(x+C\)。
+
+\scan{205}{10f04f1745dbb5e50d8d3950d546a8b09f6356a7.jpg}
+接上例，\(y=(ma)^{-1}\int z\,\mathrm dz=(ax^m+b)^2/(2ma)+C\)。同理，
+\[
+ \int(ax^m+b)^n x^{m-1}\,\mathrm dx
+   =\frac{(ax^m+b)^{n+1}}{(n+1)ma}+C.
+\]
+又如 \(y=\int x^3\,\mathrm dx/\sqrt{x^4-1}\)，设 \(z=x^4-1\)，则 \(x^3\,\mathrm dx=\mathrm dz/4\)，故
+\[
+ y=\tfrac14\int\frac{\mathrm dz}{\sqrt z}=\tfrac12\sqrt{x^4-1}+C.
+\]
+再设 \(y=\int\mathrm dx/((x-\alpha)^2+\beta^2)\)，令 \(x-\alpha=\beta z\)，则 \(\mathrm dx=\beta\,\mathrm dz\)，因而
+\[
+ y=\int\frac{\beta\,\mathrm dz}{\beta^2(1+z^2)}
+  =\frac1\beta\arctan z+C
+  =\frac1\beta\arctan\frac{x-\alpha}{\beta}+C.
+\]
+一般地，对 \(y=\int f(a\varphi(x))\varphi'(x)\,\mathrm dx\)，可以令 \(z=a\varphi(x)\)。
+
+\emph{校注。} 幂式例须 \(ma\ne0,\ n\ne-1\) 且所涉实幂有定义；\(n=-1\) 时改用 \((ma)^{-1}\ln|ax^m+b|+C\)。根式例取 \(x^4>1\)，两侧开区间可有不同常数；反正切式取实 \(\beta\ne0\)。
+
+\scan{206}{78365706d6b4a21c6ee6f81b147c38b89efd7091.jpg}
+于是 \(\varphi'(x)\,\mathrm dx=\mathrm dz/a\)，且 \(y=a^{-1}\int f(z)\,\mathrm dz\)。所以只要会求 \(f(z)\) 的原函数，就能求出 \(y\)（原稿此处隐含 \(a\ne0\)）。
+
+\paragraph{分解法积分：有理分式化为简单分式}
+把
+\[
+ \frac A{x-a}+\frac B{x-b}+\cdots+\frac L{x-l}
+\]
+通分，就得到分子 \(\varphi(x)\) 的次数低于分母 \(f(x)\) 的分式。反过来，给定 \(\varphi(x)/f(x)\)，可问能否这样分解。可先假定分式既约、分母首项系数为 \(1\)，且若分母次数为 \(m\)，则分子次数至多 \(m-1\)；这是因为可以先约分、除首项系数、并对假分式先作多项式除法。怎样完成分解？原稿分两种情形。
+
+\emph{校注。} 此面末句写作分母“只有相等的根”，与下页的恒等式及其 \(m\) 个互异根的证明相冲突。第一种情形应读为根全为单根；第二种才处理重根。若在实数域，还要把共轭非实根对应的简单项合并。
+
+\scan{207}{a7016374a70fb15235ae8ae84e70b154fbf4b887.jpg}
+第一种情形，令
+\[
+ \frac{\varphi(x)}{f(x)}=\frac A{x-a}+\frac B{x-b}+\cdots+\frac L{x-l}.
+\]
+乘以 \(f(x)\) 后右边是多项式。令 \(x=a\)，仅第一项可能非零，故
+\(\varphi(a)=A\lim_{x\to a}f(x)/(x-a)=Af'(a)\)。
+于是 \(A=\varphi(a)/f'(a)\)；同理 \(B=\varphi(b)/f'(b)\)，直至 \(L=\varphi(l)/f'(l)\)。还须证明这些值确实给出恒等式。代回通分式后，两边之差次数至多 \(m-1\)，在 \(m\) 个点 \(a,b,c,\ldots,l\) 上都消失，因而只能恒为零。这就严格证明了方法。
+
+第二种情形，设 \(f(x)=(x-a)^n\psi(x)\)（\(a\) 是恰好 \(n\) 重的根）。
+
+\scan{208}{2a3bdf9975605d07e62280f1e73433f7fb9211db.jpg}
+现在设
+\[
+ \frac{\varphi(x)}{f(x)}
+ =\frac A{(x-a)^n}+\frac{A_1}{(x-a)^{n-1}}+\cdots
+  +\frac{A_{n-1}}{x-a}+\frac{f_1(x)}{\psi(x)}.
+\]
+同乘 \(f(x)\) 并移项，得到
+\[
+ \varphi(x)-
+ \left\{\frac A{(x-a)^n}+\frac{A_1}{(x-a)^{n-1}}+\cdots
+ +\frac{A_{n-1}}{x-a}\right\}f(x)=(x-a)^n f_1(x).
+\]
+左边必须被 \((x-a)^n\) 整除。分别在 \(a\) 展开 \(\varphi\) 与 \(f\)；后者的展开从 \((x-a)^n f^{(n)}(a)/n!\) 开始。要求左边从零次至 \(n-1\) 次各系数均为零，即
+\begin{align*}
+ 0&=\varphi(a)-A\frac{f^{(n)}(a)}{n!},\\
+ 0&=\varphi'(a)-A\frac{f^{(n+1)}(a)}{(n+1)!}
+                  -A_1\frac{f^{(n)}(a)}{n!},\\
+ 0&=\frac{\varphi''(a)}{2!}-A\frac{f^{(n+2)}(a)}{(n+2)!}
+            -A_1\frac{f^{(n+1)}(a)}{(n+1)!}-A_2\frac{f^{(n)}(a)}{n!},
+\end{align*}
+依此类推，最后一行左边的首项为 \(\varphi^{(n-1)}(a)/(n-1)!\)，末项为 \(-A_{n-1}f^{(n)}(a)/n!\)。原稿旁注：\(A\) 有限且非零，\(A_1\) 可以为零但不会无穷大。前者利用了分式既约以及 \(f^{(n)}(a)\ne0\)；只列出次数小于 \(n\) 的那些方程。
+
+\scan{209}{04dbb498cd894296d1cce2b216d7137217b6aafa.jpg}
+余下的分式 \(f_1(x)/\psi(x)\) 可照此办理。原稿说它仍既约，否则通分时不会重新得到最低项意义下的原分母 \(f(x)\)。针对下一个根 \(b\) 所作的计算与 \(a\) 完全同样，只须改换字母。还需说明刚才求得的 \(A,A_1,\ldots\) 确能使方程成为恒等式：按这些系数消掉低次项，左边必有 \(P(x-a)^n+Q(x-a)^{n+1}+R(x-a)^{n+2}+\cdots\) 的形式。它被 \((x-a)^n\) 整除，商就是所需的多项式 \(f_1\)。
+
+还可把计算写成另一种形式：不用 \(f\) 的导数，而用 \(\psi\) 的导数。通分式可写作
+\[
+ \varphi(x)-\psi(x)\bigl[A+A_1(x-a)+\cdots
+              +A_{n-1}(x-a)^{n-1}\bigr]=(x-a)^n f_1(x).
+\]
+左边仍须被 \((x-a)^n\) 整除。将
+\(\psi(x)=\psi(a)+(x-a)\psi'(a)+(x-a)^2\psi''(a)/2!+\cdots\)
+代入，得到下页的方程。
+
+\scan{210}{4fb102fd5a259f86c0f85fbca1b048b0256ddb46.jpg}
+新的方程为
+\begin{align*}
+ 0&=\varphi(a)-A\psi(a),\\
+ 0&=\varphi'(a)-A\psi'(a)-A_1\psi(a),\\
+ 0&=\frac{\varphi''(a)}{2!}-A\frac{\psi''(a)}{2!}
+      -A_1\psi'(a)-A_2\psi(a),
+\end{align*}
+以下类推。若先前的步骤已经求得 \(\psi(x)\)，这种形式更简便。若只求 \(\varphi(x)/(x-a)^n\) 的分解，直接把 \(\varphi(x)=\varphi(a+(x-a))\) 展开，再除以 \((x-a)^n\)，即得
+\[
+ \frac{\varphi(x)}{(x-a)^n}
+ =\sum_{k=0}^{n'}\frac{\varphi^{(k)}(a)}{k!}(x-a)^{k-n},
+ \qquad n'=\deg\varphi.
+\]
+指数非负的项合成整式部分。
+
+原稿指出，分解只有一种：若有两个分解，记其整式部分为 \(E,E_1\)，则同一根 \(a\) 的最高非零极点阶必须相同。若不同，把恒等式乘以较高次的 \((x-a)^n\) 并令 \(x\to a\)，就会使一个非零最高系数等于零。阶数相同之后，两边最高次系数也必相等。逐项扣除，便知每个简单分式完全相同，最后两个整式部分也相同。原稿末注见贝特朗《代数》。
+
+
+
+\scan{211}{ea4c8afc2571fc504875a3d60818cd8f31dd8aa3.jpg}
+最后讨论非实根 \(\alpha\pm\mathrm i\beta\)。用同样的办法，实系数真分式 \(\varphi/f\) 对应的两项为
+\[
+\frac{N}{x-\alpha-\mathrm i\beta},
+\qquad \frac{N'}{x-\alpha+\mathrm i\beta}.
+\]
+若这两个根为单根，\(N=\varphi(\alpha+\mathrm i\beta)/f'(\alpha+\mathrm i\beta)=G+\mathrm iH\)，而 \(N'=G-\mathrm iH\)。两项相加为
+\[
+\frac{2G(x-\alpha)-2H\beta}{(x-\alpha)^2+\beta^2},
+\]
+即形如 \((Px+Q)/((x-\alpha)^2+\beta^2)\) 的实分式。
+
+若分母有共轭重根，同次幂的项也成对出现，例如
+\[
+\frac{M+\mathrm iN}{(x-\alpha+\mathrm i\beta)^n},
+\qquad
+\frac{M-\mathrm iN}{(x-\alpha-\mathrm i\beta)^n}.
+\]
+其和仍为实数。写 \(x-\alpha\pm\mathrm i\beta=\rho(\cos\phi\pm\mathrm i\sin\phi)\)，其中 \(\rho^2=(x-\alpha)^2+\beta^2\)，\(\cos\phi=(x-\alpha)/\rho,\ \sin\phi=\beta/\rho\)。
+
+\scan{212}{6e09a8547bb0cd27e2c20213592a5606b3c96afd.jpg}
+因此这两个分式分别为
+\[
+\frac{M+\mathrm iN}{\rho^n(\cos n\phi+\mathrm i\sin n\phi)},
+\qquad
+\frac{M-\mathrm iN}{\rho^n(\cos n\phi-\mathrm i\sin n\phi)}.
+\]
+同前一情形，它们的和是实数。原稿认为没有现成的统一公式，转而求实系数分解。记 \(D=(x-\alpha)^2+\beta^2\)、\(f=D^n\Psi\)，其中 \(D\) 与 \(\Psi\) 互素，设
+\[
+\frac{\varphi}{f}=\frac{Ax+B}{D^n}+\cdots+\frac{A_{n-1}x+B_{n-1}}{D}+\frac{\varphi_1}{\Psi}.
+\]
+通分后，\(\varphi-(Ax+B)\Psi-\cdots-(A_{n-1}x+B_{n-1})D^{n-1}\Psi\) 须被 \(D^n\) 整除，因而它及其前 \(n-1\) 阶导数在 \(\alpha\pm\mathrm i\beta\) 处都为零。设
+\(\varphi(\alpha+\mathrm i\beta)/\Psi(\alpha+\mathrm i\beta)=M+\mathrm iN\)，第一条等式即为
+\[
+A\alpha+B+\mathrm i A\beta=M+\mathrm iN.
+\]
+比较实部与虚部，便有 \(A\alpha+B=M,\ A\beta=N\)。其余各式同样各拆成两个实式，以求后续系数。
+
+\textbf{补证。} 共轭两项的和也可直接写作 \(2\rho^{-n}(M\cos n\phi+N\sin n\phi)\)。最高阶项的 \(M,N\) 不同时为零，须以原分式已约分且 \(n\) 为实际极点阶数为条件。余项系数可逐次求得：减去已求出的最高阶项，把新分子中的因子 \(D\) 消掉，再对剩余最高阶项重复同一取值法。
+
+\scan{213}{1fa8bcf5c1f9eacb4f9bd25c0471529cae8b3c27.jpg}
+上两式给出 \(A=N/\beta,\ B=M-\alpha N/\beta\)。由于 \(\beta\ne0\)，系数有限；在最高阶项确实存在时，二者不同时为零。后续各对 \(A_j,B_j\) 则可同时为零，仍然有限。
+
+下面逐类积分。以 \(C\) 表示积分常数，实一次因子给出
+\[
+\int\frac{A\,\mathrm dx}{x-a}=A\ln|x-a|+C,\qquad
+\int\frac{A\,\mathrm dx}{(x-a)^n}
+=-\frac{A}{(n-1)(x-a)^{n-1}}+C\quad(n>1).
+\]
+原稿把第一式的常数写为对数，继而并入对数；此写法在 \(x>a\) 时可直接用实对数表达。对实二次因子，以 \(Ax+B=A(x-\alpha)+(A\alpha+B)\) 拆开，可得
+\[
+\int\frac{(Ax+B)\,\mathrm dx}{D}
+=\frac A2\ln D+\frac{A\alpha+B}{\beta}\arctan\frac{x-\alpha}{\beta}+C.
+\]
+其中用到了将 \(z=(x-\alpha)/\beta\) 代入 \(\int D^{-1}\,\mathrm dx\)，得到 \(\beta^{-1}\int(1+z^2)^{-1}\,\mathrm dz\)。
+
+\scan{214}{12856de526037d06a46ed97f13e3f95b01a0517f.jpg}
+同理，对于 \(n>1\)，
+\[
+\int\frac{(Ax+B)\,\mathrm dx}{D^n}
+=-\frac{A}{2(n-1)D^{n-1}}+(A\alpha+B)\int\frac{\mathrm dx}{D^n}.
+\]
+令 \(x-\alpha=\beta z\)，后一积分是 \(\beta^{1-2n} I_n\)，其中 \(I_n=\int (1+z^2)^{-n}\,\mathrm dz\)。这里使用分部积分法。由
+\(\mathrm d(uv)=u\,\mathrm dv+v\,\mathrm du\)，积分后移项，得
+\(\int u\,\mathrm dv=uv-\int v\,\mathrm du\)（相差一个常数）。这是一种用途很广的方法。先将 \(1\) 写成 \((1+z^2)-z^2\)，得
+\[
+I_n=I_{n-1}-\int\frac{z^2\,\mathrm dz}{(1+z^2)^n}.
+\]
+对右端积分令 \(u=z,\ \mathrm dv=z(1+z^2)^{-n}\,\mathrm dz\)，得
+\[
+\int\frac{z^2\,\mathrm dz}{(1+z^2)^n}
+=-\frac{z}{2(n-1)(1+z^2)^{n-1}}
++\frac{I_{n-1}}{2(n-1)} .
+\]
+\textbf{校注。} 原稿本页末行的第二个系数看似 \(1/(2n-1)\)；按分部积分和下一页递推应为 \(1/(2n-2)\)。
+
+\scan{215}{27363ab505e5098cd8ce5d2015636179692f1f8d.jpg}
+所以
+\[
+I_n=\frac{z}{(2n-2)(1+z^2)^{n-1}}+\frac{2n-3}{2n-2}I_{n-1}.
+\]
+对末项继续应用同一公式，就将第二个系数改为 \((2n-5)/(2n-4)\)，将有理项的分母改为 \((2n-4)(1+z^2)^{n-2}\)，依次降到
+\[
+I_2=\frac{z}{2(1+z^2)}+\frac12\arctan z+C.
+\]
+原稿将各式依次乘以前一层的系数后相加。写 \(c_j=(2j-3)/(2j-2)\)，其展开等价于
+\[
+I_n=\sum_{j=2}^n
+ \left(\prod_{k=j+1}^{n} c_k\right)\frac{z}{(2j-2)(1+z^2)^{j-1}}
++\left(\prod_{k=2}^{n} c_k\right)\arctan z+C .
+\]
+于是 \(I_n\) 已知，原积分也由换元得出。
+
+\scan{216}{4cbb513e569b14f72a3b1acb500a8a917e56bc04.jpg}
+\textbf{应用。} 设
+\[
+\frac{f(x)}{\varphi(x)}=\frac{3x^2-4x+2}{x^3-3x^2+3x-1}.
+\]
+分母为 \((x-1)^3\)，而 \(x=1\) 不使分子为零。一般可将 \(f(x)\) 按 \(x-a\) 展开，再逐项除以 \((x-a)^n\)，依次得到系数 \(f(a),f'(a),f''(a)/2!,\ldots\)。本例取 \(a=1\)，这些系数为 \(1,2,3\)，因此
+\[
+\frac{f(x)}{\varphi(x)}=\frac1{(x-1)^3}+\frac2{(x-1)^2}+\frac3{x-1}.
+\]
+三项的原函数依次是 \(-1/[2(x-1)^2],-2/(x-1),3\ln|x-1|\)。相加并添常数即得所求。再考察 \(\int\mathrm dx/(x^3-1)\)，分母分解为 \((x-1)(x^2+x+1)\)。
+
+\scan{217}{fdb4b98894e63d5b59c02c87dfb8be8aad4672d5.jpg}
+设
+\[
+\frac1{x^3-1}=\frac{A}{x-1}+\frac{Bx+C}{x^2+x+1}.
+\]
+单根 \(1\) 处的系数为 \(A=1/3\)。通分得
+\(3-(x^2+x+1)-3(x-1)(Bx+C)=0\)，于是 \(B=-1/3,\ C=-2/3\)。故只须分别积分 \(1/(x-1)\) 和 \((x+2)/(x^2+x+1)\)，再取差并除以三。第一项积分为 \(\ln|x-1|\)。第二项把分母写作 \((x+1/2)^2+3/4\)，分子写作 \((x+1/2)+3/2\)，得到
+\[
+\int\frac{x+2}{x^2+x+1}\,\mathrm dx
+=\frac12\ln(x^2+x+1)+\sqrt3\arctan\frac{2x+1}{\sqrt3}+C_0.
+\]
+因此
+\[
+\int\frac{\mathrm dx}{x^3-1}
+=\frac13\ln|x-1|-\frac16\ln(x^2+x+1)
+-\frac1{\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C_1.
+\]
+实对数使用绝对值；积分常数在不连通的两个实区间可独立选取。
+
+\scan{218}{e1e8831b2efb075031fb24f169bf445e9a0bc28c.jpg}
+已知 \(\int\mathrm dx/(1+x^2)=\arctan x+C\)。若在复数中照一次因子来分解，则有
+\[
+\frac1{1+x^2}=\frac1{2\mathrm i}\left(\frac1{x-\mathrm i}-\frac1{x+\mathrm i}\right).
+\]
+积分给出形式不同的表达式
+\[
+\frac1{2\mathrm i}\bigl(\log(x-\mathrm i)-\log(x+\mathrm i)\bigr)+C'.
+\]
+手稿把对数之差合为商的对数，然后令 \(x=0\) 以使 \(\arctan0=0\)，由此减去 \(\log(-1)/(2\mathrm i)\)，最后化为
+\[
+\arctan x=\frac1{2\mathrm i}\log\frac{\mathrm i-x}{x+\mathrm i}.
+\]
+\textbf{校注。} 合并复对数时必须选相容的分支，不能把主值一律视为可相减。最后的商 \((\mathrm i-x)/(x+\mathrm i)\) 在实 \(x\) 上为 \(e^{2\mathrm i\arctan x}\)，其幅角在 \((-\pi,\pi)\)，故最后一式用主值成立。
+
+\scan{219}{362bf19030cc47dea19065e78d766d7e2c33fee8.jpg}
+最后一个式子也就是
+\[
+\arctan x=\frac1{2\mathrm i}\log\frac{1+\mathrm ix}{1-\mathrm ix}.
+\]
+还可另证：由 \(e^{\pm\mathrm iz}=\cos z\pm\mathrm i\sin z\)，两式相除得
+\[
+e^{2\mathrm iz}=\frac{1+\mathrm i\tan z}{1-\mathrm i\tan z}.
+\]
+令 \(z=\arctan x\)，取对数即得同一式。又如
+\[
+\int\frac{\mathrm dx}{x^2-1}
+=\frac12\int\left(\frac1{x-1}-\frac1{x+1}\right)\mathrm dx
+=\frac12\ln\left|\frac{x-1}{x+1}\right|+C
+=\frac14\ln\left(\frac{x-1}{x+1}\right)^2+C.
+\]
+页边另举 \(\int\mathrm dx/(x^4-1)\)。分母分解为 \((x-1)(x+1)(x^2+1)\)。两个实根的系数为 \(1/4,-1/4\)；欲求二次分式的分子 \(Cx+D\)，使 \(1-(Cx+D)(x^2-1)\) 被 \(x^2+1\) 整除，代入 \(x=\pm\mathrm i\)，得 \(C=0,D=-1/2\)。因此
+\[
+\int\frac{\mathrm dx}{x^4-1}
+=\frac14\ln\left|\frac{x-1}{x+1}\right|-\frac12\arctan x+C_0.
+\]
+\textbf{校注。} 页边代入 \(\mathrm i\) 后中间一行若读成 \(1-2(C\mathrm i+D)=0\) 则少了变号；应为 \(1+2(C\mathrm i+D)=0\)，与其随后所列 \(D=-1/2\) 一致。两个实积分均应分区间处理 \(x=\pm1\)。
+
+\scan{220}{4a7cd72f69cb54dee458ad23f9d1621c2be4c600.jpg}
+\textbf{无理函数的积分。} 例如
+\[
+y=\int\frac{\sqrt[3]{x^2}+x-\sqrt{x^3}}{\sqrt[4]{x}-\sqrt[3]{x^2}}\,\mathrm dx
+=\int\frac{x^{8/12}+x^{12/12}-x^{18/12}}{x^{3/12}-x^{8/12}}\,\mathrm dx .
+\]
+令 \(x=t^{12}\)，则 \(\mathrm dx=12t^{11}\,\mathrm dt\)，从而
+\[
+y=12\int\frac{t^5+t^9-t^{15}}{1-t^5}\,t^{11}\,\mathrm dt .
+\]
+这又是有理函数积分。根式都作用在同一变量的单项幂上时，这样通分指数便可处理；难处在于根号下含有多项式。手稿建议选择新变量，使待积分表达式有理化，再回到前面的方法。第一类为 \(\int f(x,\sqrt{a+bx})\,\mathrm dx\)。
+
+\textbf{校注。} 原稿写 \(\mathrm dx=t^{11}\mathrm dt\) 漏乘 \(12\)，下式已把它写在积分号外。采用实正根且原分母不为零，取 \(x>0,\ x\ne1,\ t=x^{1/12}>0\)。有理化是方法，不是断言任意代数积分都能经有理换元成为有理函数积分。
+
+\scan{221}{5def0391c6f5f582efe6825d4d78b81ac4d46d23.jpg}
+令 \(a+bx=z^2\)，则 \(x=(z^2-a)/b,\ \mathrm dx=2z\,\mathrm dz/b\)，于是
+\[
+y=\int\frac{2z}{b}f\left(\frac{z^2-a}{b},z\right)\mathrm dz.
+\]
+若 \(f\) 对其两参数是有理函数，右式为有理函数积分。第二类可推广到若干个同一线性式 \(a+bx\) 的有理次幂：先把指数写作 \(m/D,n/D,\ldots\)，令 \(a+bx=z^D\)，则
+\[
+x=(z^D-a)/b,\qquad \mathrm dx=D z^{D-1}\,\mathrm dz/b.
+\]
+代入后全成 \(z\) 的有理函数。另有 \(\int f(x,\sqrt{a+bx},\sqrt{a'+b'x})\,\mathrm dx\)；仍先取 \(a+bx=z^2\)，并作上面的代入。
+
+\textbf{校注。} 换元假定 \(b\ne0\)，\(b=0\) 时这一根式为常量（若为实数）。平方根采用主实根时取 \(z\ge0\)，在内部的 \(z>0\) 区间换元；有理指数须选择相容实分支，负次幂时排除底数零。
+
+\scan{222}{eb272050431362dd85bc3316ddc719d67bbc809f.jpg}
+代入后，上一页两根式只剩一个：
+\[
+y=\int\varphi(z,\sqrt{A+Bz^2})\,\mathrm dz,\qquad A=a'-ab'/b,\quad B=b'/b.
+\]
+现在考虑一般的 \(\int f(x,\sqrt{a+bx+cx^2})\,\mathrm dx\)。写 \(Q=a+bx+cx^2\)。利用 \((\sqrt Q)^2=Q\)，\(f\) 可写成
+\((A+B\sqrt Q)/(A_1+B_1\sqrt Q)\)，这里各系数为有理函数。乘以分母的共轭式，便化为 \((P+R\sqrt Q)/D=P/D+(R/D)\sqrt Q\)。第一项已经有理；第二项是 \(\int X\sqrt Q\,\mathrm dx\)，也可写成 \(\int \widetilde X\,\mathrm dx/\sqrt Q\)，将根式移到分母往往更方便。再取原式；若 \(c>0\)，便可把 \(\sqrt c\) 提到根外。
+
+\textbf{校注。} 若 \(Q\) 已是平方，需按区间用相应符号直接化成有理函数，而不必乘共轭；一般有理化只在原分母不为零、所用共轭非零处直接成立，其他可去点须另行核查。
+
+\scan{223}{629ee18a1698d4a8b4bfa7a25e353993b0e416eb.jpg}
+把二次项系数归一后，只须处理 \(\int f(x,\sqrt{a+bx+x^2})\,\mathrm dx\)。令 \(\sqrt{a+bx+x^2}=z-x\)，平方得
+\[
+a+bx=z^2-2zx,\qquad x=\frac{z^2-a}{b+2z},\qquad
+\mathrm dx=\frac{2(z-x)}{b+2z}\,\mathrm dz.
+\]
+将有理式 \(x=(z^2-a)/(b+2z)\) 同时代入 \(f(x,z-x)\) 和微分中，便得到有理积分，问题解决。
+
+例如取 \(Q=a+2bx+x^2\)，计算 \(\int\mathrm dx/\sqrt Q\)。同样令 \(\sqrt Q=z-x\)，于是 \(a+2bx=z^2-2zx\)，并有 \((b+z)\mathrm dx=(z-x)\mathrm dz\)，所以
+\[
+\int\frac{\mathrm dx}{\sqrt Q}
+=\int\frac{\mathrm dz}{b+z}
+=\ln\left|b+x+\sqrt{a+2bx+x^2}\right|+C.
+\]
+最后取 \(b=0,a=1\)，得到下一页的特例。
+
+\textbf{校注。} 使用原实根须保持 \(z-x\ge0\) 及换元分母非零；本例取 \(Q>0\)。若 \(a=b^2\)，则 \(\sqrt Q=|x+b|\)，对数式在 \(x+b<0\) 一侧无定义，应在两侧分别积分：原函数为 \(\ln|x+b|\)（正侧）或 \(-\ln|x+b|\)（负侧），各加常数。
+
+\scan{224}{c5f6ddc560c1295c8540278c0aa6d5366d407770.jpg}
+特例是 \(\int \mathrm dx/\sqrt{1+x^2}=\ln(x+\sqrt{1+x^2})+C\)。原稿指出，在归一的二次型中，除 \(\sqrt{a+bx+x^2}=z-x\) 外，也可用 \(z+x\)；二次项系数为正数 \(c\) 时，可直接用 \(\sqrt{a+bx+cx^2}=z\pm x\sqrt c\)。
+
+若分子为一次式 \(px+q\)，先引入根号内表达式的微分：\(px+q=p(x+b)+(q-pb)\)。从而，仍写 \(Q=a+2bx+x^2\)，
+\[
+\begin{aligned}
+\int\frac{px+q}{\sqrt Q}\,\mathrm dx
+&=p\int\frac{x+b}{\sqrt Q}\,\mathrm dx+(q-pb)\int\frac{\mathrm dx}{\sqrt Q}\\
+&=p\sqrt Q+(q-pb)\ln|b+x+\sqrt Q|+C .
+\end{aligned}
+\]
+上式沿用上一页的适用条件；完全平方时按区间改算。最后回看 \(\int\mathrm dx/\sqrt{1+x^2}\)：此前从一般公式推出，也可直接积分，所得不同形式其实等价。取 \(\sqrt{1+x^2}=z-x\) 会得到同一个值；另一个取法接下页。
+
+
+\MapSect{root}{根式与三角函数的换元}
+\scan{225}{c8ce7d704016c76f2226d2aee5905e11c6ec5fd6.jpg}
+\paragraph{二次根式的有理化（续）。}
+另取 \(\sqrt{1+x^2}=z+x\)，平方得 \(1=z^2+2zx\)。微分后 \(0=(z+x)\,dz+z\,dx\)，故
+\[
+ \int\frac{dx}{\sqrt{1+x^2}}
+ =-\int\frac{dz}{z}=-\ln(\sqrt{1+x^2}-x)+C.
+\]
+这与前一形式相同：\((\sqrt{1+x^2}-x)(\sqrt{1+x^2}+x)=1\)，两因子皆正，因此上式也等于 \(\ln(\sqrt{1+x^2}+x)+C\)。
+
+现在设根号内二次项系数为负，归一化后讨论
+\(\int f(x,\sqrt{a+2bx-x^2})\,dx\)。前一换元若照搬，会引入虚量，故另取办法。先假定 \(a>0\)，令 \(\sqrt{a+2bx-x^2}=\sqrt a+xz\)。平方后为 \(a+2bx-x^2=a+2xz\sqrt a+x^2z^2\)，下一步约去 \(x\)。
+
+\scan{226}{31694c0439a46780b2d81bd3d580d2bc3972c3ff.jpg}
+\paragraph{从正的常数项出发。}
+在 \(x\ne0\) 处，由上一式得
+\[
+ 2b-x=2z\sqrt a+xz^2,\qquad
+ x=\frac{2(b-z\sqrt a)}{1+z^2}.
+\]
+微分有 \(-(1+z^2)\,dx=2(\sqrt a+xz)\,dz\)，所以可直接代换；特别地，
+\[
+ \int\frac{dx}{\sqrt{a+2bx-x^2}}
+ =-2\arctan z+C
+ =-2\arctan\frac{\sqrt{a+2bx-x^2}-\sqrt a}{x}+C.
+\]
+取 \(b=0,a=1\) 得 \(-2\arctan((\sqrt{1-x^2}-1)/x)+C\)。只要常数项为正，同一思路也可以用于前一类根式；若常数项为负，则需另作处理。于是写根式为 \(\sqrt{-a+2bx-x^2}\)，并考虑方程 \(x^2-2bx+a=0\)。
+
+\textbf{校注。} 取主值平方根，且仅在根号内为正的区间讨论上式。在 \(a>0,x=0\) 处，换元商化为 \((2b-x)/(\sqrt{a+2bx-x^2}+\sqrt a)\)，可连续延拓。
+
+\scan{227}{b61d320d39724b068bb147cd98734a036f40e4ef.jpg}
+\paragraph{从实根出发。}
+设二次式的两个根为 \(\alpha,\beta\)。若根式在非空开区间内为正，则两根实且互异。写
+\[
+ \sqrt{-a+2bx-x^2}=\sqrt{(x-\alpha)(\beta-x)}=z(x-\alpha).
+\]
+于是 \(\beta-x=z^2(x-\alpha)\)，即 \(x=(\beta+\alpha z^2)/(1+z^2)\)。微分得
+\(-(1+z^2)\,dx=2z(x-\alpha)\,dz\)，故
+\[
+ \frac{dx}{\sqrt{-a+2bx-x^2}}=-\frac{2\,dz}{1+z^2}.
+\]
+这与刚才所得微分式相同；若常数项为正、二次项系数为负，两实根也必存在，所以此法照样适用。为比较两法，令 \(\sqrt{1-x^2}=z(x+1)\)，得 \(1-x=z^2(x+1)\)。
+
+\scan{228}{2d26a30a7a9812a5f45c642a45feecbeb14dbf03.jpg}
+\paragraph{同一积分的两种反正切写法。}
+由 \(1-x=z^2(x+1)\) 微分，得 \(-dx=2z(x+1)\,dz+z^2\,dx\)，继而
+\[
+ \int\frac{dx}{\sqrt{1-x^2}}
+ =-2\arctan z+C
+ =-2\arctan\sqrt{\frac{1-x}{1+x}}+C.
+\]
+令 \(u=(\sqrt{1-x^2}-1)/x\)、\(v=\sqrt{1-x^2}/(1+x)\)。正切差角公式给出 \(\tan(\arctan u-\arctan v)=(u-v)/(1+uv)=-1\)，因此两次计算仅相差常数。直接积分也给出 \(\arcsin x+C\)。为比对最后一种写法，原稿又改以 \(u=\arctan\sqrt{(1-x)/(1+x)}\) 记角。
+
+\textbf{校注。} 本页第二行根号中的 \(z^2\) 与上下文不符，正项为 \(x^2\)。把第一处 \(u\) 在 \(x=0\) 以极限定义后，连续性可确定主值下两反正切之差为 \(-\pi/4\)。
+
+\scan{229}{10f3f391e92c642a2e458da5d0db69c8989fa158.jpg}
+\paragraph{倍角与反正弦。}
+由上页定义，倍角公式给出
+\[
+ \tan(2u)=\frac{2\sqrt{(1-x)/(1+x)}}{1-(1-x)/(1+x)}
+ =\frac{\sqrt{1-x^2}}{x}\quad(x\ne0).
+\]
+原稿据此把原函数写成 \(-\arctan(\sqrt{1-x^2}/x)+C\)。再令 \(\varphi=\arcsin x\)，则 \(x=\sin\varphi\)，\(\sqrt{1-x^2}=\cos\varphi\)。在 \(0<x<1\) 时，\(\arctan(\cot\varphi)=\pi/2-\varphi\)，因此此写法与直接用反正弦只差常数。手稿接下来回到一般的 \(\int dx/\sqrt{a+2bx-x^2}\)：除反正切外，也可以把它化为 \(\int dz/\sqrt{1-z^2}\) 来求。
+
+\textbf{校注。} 上面的倍角反解不能跨过 \(x=0\) 直接取主值。在 \(-1<x<0\) 时，\(2u=\pi+\arctan(\sqrt{1-x^2}/x)\)；全区间的统一式为 \(2u=\arccos x\)。
+
+\scan{230}{206f12384e85063a0259bcee4ac21184b92b38a6.jpg}
+\paragraph{配方和四次根式。}
+将根号内写成 \(a+b^2-(x-b)^2\)，再用 \(z=(x-b)/\sqrt{a+b^2}\)，得到
+\[
+ \int\frac{dx}{\sqrt{a+2bx-x^2}}
+ =\arcsin\frac{x-b}{\sqrt{a+b^2}}+C.
+\]
+这是前述结果中更简洁的一式，适用于 \(a+b^2>0\)、\(|x-b|<\sqrt{a+b^2}\)。
+
+根式次数超过二次时，原稿说一般不能再按这种方式积分，并举下面的四次根式积分为例：
+\[
+ \int\frac{X(x)\,\mathrm dx}{\sqrt{a+bx+cx^2+dx^3+ex^4}}.
+\]
+原稿在「奇次幂总能消去」之后又附有表示犹疑的字样，没有给出推导。一个明确的特例是
+\[
+ \int\frac{x\,dx}{\sqrt{a+bx^2+cx^4}}
+ =\frac12\int\frac{dz}{\sqrt{a+bz+cz^2}}\quad(z=x^2),
+\]
+回到二次根式。
+
+\textbf{校注。} 「不能积分」指通常不能用初等函数表示，不是没有原函数；不能把待证的奇次幂消去写成任意四次式经平移即可同时消去一次项与三次项。
+
+\scan{231}{eee5e6acaf90564487c6942c4dc4198cd8dc71ab.jpg}
+\paragraph{二项微分。}
+这里讨论 \(x^{m-1}(a+bx^n)^{p/q}\,dx\)，其中 \(p/q\) 是有理数。可从更一般的二项中提出单项式：
+\[
+ x^{m-1}(ax^r+bx^n)^{p/q}
+ =x^{m+rp/q-1}(a+bx^{n-r})^{p/q}.
+\]
+若 \(m=\alpha/\beta,n=\gamma/\delta\)，换元 \(x=z^{\beta\delta}\) 后，\(m,n\) 可化为整数。若原来根内的幂次为负，则利用
+\[
+ x^{m-1}(a+bx^{-n})^{p/q}
+ =x^{m-np/q-1}(b+ax^n)^{p/q}
+\]
+改回正次幂，必要时再清除指数分母。于是只须讨论 \(m,n\) 为整数且 \(n>0\) 的情形。令 \(a+bx^n=z^q\)，则 \(x^n=(z^q-a)/b\)。
+
+\textbf{校注。} 抽出幂因子与更换分数幂在 \(x>0\) 且根式取适合分支时可直接采用；其他实支应单独检查符号。所写换元要求 \(b\ne0\)，常量或单项式的退化情形可以直接积分。
+
+\scan{232}{e8c10c69acc2b73bc4400e0c5578d0b7cc5f249e.jpg}
+\paragraph{两个有理化判据。}
+沿用上一页换元，\(x^m=((z^q-a)/b)^{m/n}\)。求微分可得
+\[
+ x^{m-1}\,dx=\frac{q}{nb}
+ \left(\frac{z^q-a}{b}\right)^{m/n-1}z^{q-1}\,dz.
+\]
+这也可以直接由 \(x^{m-1}dx=x^{m-n}d(x^n)/n\) 得到，不必除以 \(m\)。原积分因此成为
+\[
+ \frac{q}{nb}\int
+ \left(\frac{z^q-a}{b}\right)^{m/n-1}z^{p+q-1}\,dz.
+\]
+若 \(m/n\) 是整数，被积式便是有理函数。又由于 \(a+bx^n=x^n(b+ax^{-n})\)，可以把原积分写成 \(\int x^{m+np/q-1}(b+ax^{-n})^{p/q}\,dx\)。令 \(b+ax^{-n}=z^q\)，即 \(a+bx^n=x^nz^q\)，可见 \(m/n+p/q\) 是整数时也能有理化。这些判据的推理不限于 \(m,n\) 整数；手稿在这里不再断言其余情形。
+
+\textbf{校注。} 此处原本讨论非整数 \(p/q\)。若 \(p/q\) 是整数，直接取 \(t=x^n\)，再用幂换元清除 \(m/n\) 的分母，同样可化为有理积分。
+
+\scan{233}{d8dc465d24273c48677f3976e2d6ca30f57c335b.jpg}
+\paragraph{两个二项积分例题。}
+先求 \(\int x^3(a+bx^2)^{7/3}\,dx\)，它满足第一种判据。令 \(a+bx^2=z^3\)，有 \(x^2=(z^3-a)/b\)，平方得 \(x^4=(z^3-a)^2/b^2\)，故
+\(x^3\,dx=3(z^3-a)z^2\,dz/(2b^2)\)。按题面指数代入，结果为
+\[
+ \frac{3}{2b^2}\int(z^3-a)z^9\,dz
+ =\frac{3}{2b^2}\left(\frac{z^{13}}{13}-\frac{az^{10}}{10}\right)+C.
+\]
+\textbf{校注。} 题面写 \(7/3\)，手稿后续却用了因子 \(z^3\)，因而算成 \(\frac{3}{2b^2}(z^9/9-az^6/6)+C\)；后式求导对应的是 \(\int x^3(a+bx^2)\,dx\)，并非题面。
+
+再求 \(\int x^2(a+bx^2)^{5/2}\,dx\)，仅满足第二种判据。令 \(a+bx^2=x^2z^2\)，在 \(x>0\) 并取 \(z>0\) 时，有
+\[
+ x^2=\frac{a}{z^2-b},\qquad
+ x^2\,dx=-\frac{az}{(z^2-b)^2}\sqrt{\frac{a}{z^2-b}}\,dz,
+ \qquad (a+bx^2)^{5/2}=x^5z^5.
+\]
+这里把手稿中的分数次幂写成以正的 \(a/(z^2-b)\) 为底，避免在 \(a,z^2-b\) 同为负数时拆成无意义的两个实根式。
+
+\scan{234}{462fdddac058961108ed168082ce5e84eea9f2a0.jpg}
+\paragraph{有理式与分部积分。}
+相乘后，第二题成为
+\[
+ -\int\frac{a^4z^6}{(z^2-b)^5}\,dz,
+\]
+可按有理函数积分。原稿继而指出，分部积分能逐步约化指数，但不增添已有的可积类型。对 \(\int x^{m-1}(a+bx^n)^p\,dx\)，以 \(z=x^n\) 换元得 \(\frac1n\int z^{m/n-1}(a+bz)^p\,dz\)，故可以把问题归到 \(\int x^{m-1}(a+bx)^p\,dx\)，其中 \(m\) 现在一般是分数，\(p\) 也可以是分数。原稿意在把两指数逐次移入零和一之间。
+
+先降低 \(m\)。分部积分给出
+\[
+ \int x^{m-1}(a+bx)^p\,dx
+ =\frac{x^{m-1}(a+bx)^{p+1}}{b(p+1)}
+ -\frac{m-1}{b(p+1)}\int x^{m-2}(a+bx)^{p+1}\,dx.
+\]
+若希望 \(p\) 不变，就把末项中的 \((a+bx)^{p+1}\) 写作 \(a(a+bx)^p+bx(a+bx)^p\)。这使末项分成一个低阶积分和原积分的倍数。
+
+\scan{235}{b238ebe40a5c0ac90dd1593723bf4f0956564095.jpg}
+\paragraph{按 \(m\) 或 \(p\) 递推。}
+把原积分的倍数移到左边，就得到（各式均容许相差积分常数）
+\[
+ \int x^{m-1}(a+bx)^p\,dx
+ =\frac{x^{m-1}(a+bx)^{p+1}}{b(m+p)}
+ -\frac{(m-1)a}{b(m+p)}\int x^{m-2}(a+bx)^p\,dx .
+\]
+反复采用这一式，每次将 \(m\) 降一。第二个递推在书写时改以 \(x^m\) 作为积分中的幂。用 \(x^m\,dx\) 积分，另一个因子求导，得
+\[
+ \int x^m(a+bx)^p\,dx
+ =\frac{x^{m+1}(a+bx)^p}{m+1}
+ -\frac{bp}{m+1}\int x^{m+1}(a+bx)^{p-1}\,dx.
+\]
+由 \(bx^{m+1}=x^m(a+bx)-ax^m\)，消去再次出现的原积分，得降低 \(p\) 的公式
+\[
+ \int x^m(a+bx)^p\,dx
+ =\frac{x^{m+1}(a+bx)^p}{m+p+1}
+ +\frac{ap}{m+p+1}\int x^m(a+bx)^{p-1}\,dx.
+\]
+若 \(m+p+1=0\)，此递推式不能使用，不过这时二项微分判据中的第二个和恰为整数（按本行幂次记号，该和为 \((m+1)+p=0\)）。若 \(a=0\)，只须按幂函数积分。
+
+\textbf{校注。} 手稿在两种 \(m\) 记号间混用，并把后一分母为零时的和写成 \(-1\)。如直接求导可证两条化简后的递推，分部积分各自额外使用的 \(p+1\ne0\)、\(m+1\ne0\) 并不是最终恒等式的必要条件。降阶到 \([0,1]\) 仅适合待降低的指数；负值要反用相应递推，并检查系数不为零。
+
+\scan{236}{c4a3b19dbf4bcbd70b45ae3d318c6ce795b19d57.jpg}
+\paragraph{反向递推与半圆根式。}
+幂函数情形并不产生新的可积类型。对于负指数，若继续降低指数反而使情形复杂，可将上一页递推对另一项求解：
+\[
+ \int x^m(a+bx)^{r-1}\,dx
+ =-\frac{x^{m+1}(a+bx)^r}{ar}
+  +\frac{m+r+1}{ar}\int x^m(a+bx)^r\,dx .
+\]
+令 \(r=1-p\)，其等价形式为
+\[
+ \int\frac{x^m\,dx}{(a+bx)^p}
+ =\frac{x^{m+1}}{a(p-1)(a+bx)^{p-1}}
+ -\frac{m-p+2}{a(p-1)}\int\frac{x^m\,dx}{(a+bx)^{p-1}},
+ \qquad a(p-1)\ne0 .
+\]
+手稿接着考察 \(I_m=\int x^m/\sqrt{1-x^2}\,dx\)。若 \(m\) 为奇数，\((m+1)/2\) 为整数；若 \(m\) 为偶数，\((m+1)/2-1/2\) 为整数，故整数 \(m\) 总有一条有理化路径。直接分部积分也可：将 \(x/\sqrt{1-x^2}\) 积分为 \(-\sqrt{1-x^2}\)，余项为 \((m-1)\int x^{m-2}\sqrt{1-x^2}\,dx\)。而 \(\sqrt{1-x^2}=(1-x^2)^{-1/2}-x^2(1-x^2)^{-1/2}\)，可把它还原为 \(I_{m-2}-I_m\)。
+
+\scan{237}{a3aa56f35dbe209731884cdd1712b1846187099c.jpg}
+\paragraph{分奇偶的递推结果。}
+移项得
+\[
+ I_m=-\frac{x^{m-1}}m\sqrt{1-x^2}+\frac{m-1}{m}I_{m-2}\qquad(m\ne0).
+\]
+对于非负整数 \(m\)，降阶至 \(I_0=\arcsin x+C\) 或 \(I_1=-\sqrt{1-x^2}+C\)。手稿分奇偶写出展开式：偶数幂的根式系数括号依次含
+\[
+ \frac{x^{2k-1}}{2k},\qquad
+ \frac{2k-1}{2k}\frac{x^{2k-3}}{2k-2},\qquad
+ \frac{(2k-1)(2k-3)}{2k(2k-2)}\frac{x^{2k-5}}{2k-4},\quad \ldots
+\]
+每项随外面的 \(-\sqrt{1-x^2}\) 出现，止于正的一次幂；反正弦前的系数为 \(\prod_{j=1}^k(2j-1)/(2j)\)。奇数幂 \(2k+1\) 的括号则依次为
+\[
+ \frac{x^{2k}}{2k+1},\qquad
+ \frac{2k}{2k+1}\frac{x^{2k-2}}{2k-1},\qquad
+ \frac{2k(2k-2)}{(2k+1)(2k-1)}\frac{x^{2k-4}}{2k-3},\quad \ldots
+\]
+止于常数项，不含反正弦。手稿末尾问 \(m<0\) 时应怎样处理，并指向第501页。
+
+\textbf{校注。} 原稿奇数幂一行左端漏写 \(+1\)。显示的前三项只在相应次数确实存在时写出。负指数可将递推反解为
+\(I_m=(x^{m+1}\sqrt{1-x^2}+(m+2)I_{m+2})/(m+1)\)，
+再分别以 \(I_{-2}=-\sqrt{1-x^2}/x\) 和
+\(I_{-1}=\ln|x/(1+\sqrt{1-x^2})|\) 为基式；须在不跨过 \(x=0\) 的区间讨论。
+
+\scan{238}{9cfe91e76013ceb4aba92d65a3b63e6463a6ec58.jpg}
+\paragraph{超越微分的积分。}
+有些含超越函数的积分可以经换元转成代数函数的积分。原稿列举 \(f(e^x)\,dx\)、\(f(\sin x)\,dx\)、\(f(\cos x)\,dx\) 及 \(f(\cos x,\sin x)\,dx\)，其中 \(f\) 是代数函数。第一类取 \(y=e^x\)，因为 \(\mathrm dx=\mathrm dy/y\)，所以
+\[
+ \int f(e^x)\,\mathrm dx=\int\frac{f(y)}y\,\mathrm dy.
+\]
+第二类取 \(y=\sin x\)，可把 \(dx\) 写成 \(dy/\sqrt{1-y^2}\)（在 \(\cos x>0\) 的区间内）；第三类同理。最后一类若取 \(y=\cos x\)，则
+\[
+ \int f(\cos x,\sin x)\,dx
+ =-\sigma\int f(y,\sigma\sqrt{1-y^2})\frac{dy}{\sqrt{1-y^2}},
+ \qquad \sigma=\operatorname{sgn}(\sin x)
+\]
+在 \(\sin x\) 不变号的正则区间成立。
+
+\textbf{校注。} 原稿最后一式列 \(f(y,\sqrt{1-y^2})\) 而漏了相应的负号；若改选 \(y=\sin x\)，则应交换 \(f\) 的两个自变量位置，且仍须给余弦选择正确的符号。所得代数微分不保证有初等原函数。
+
+
+\scan{239}{6c31b3d7d9213d68f65d607570d93f603463edd4.jpg}
+\textbf{半角代换和直接积分。}
+在上一种情形中，置 $y=\tan(x/2)$，则
+\[
+ \mathrm dx=\frac{2\,\mathrm dy}{1+y^2},\qquad
+ \sin x=\frac{2y}{1+y^2},\qquad \cos x=\frac{1-y^2}{1+y^2}.
+\]
+因此 $\int f(\sin x,\cos x)\,\mathrm dx$ 化为将上述两分式代入 $f$ 后再乘 $2/(1+y^2)$ 的积分。当 $f$ 为有理函数时，结果确为有理函数积分。回到一般情形，有些超越表达式可以直接积分。例如分别令 $u=\ln x,\sin x,\arctan x$，就把 $(\ln x)^m\mathrm dx/x$、$(\sin x)^m\cos x\,\mathrm dx$、$(\arctan x)^m\mathrm dx/(1+x^2)$ 化为 $u^m\mathrm du$，得到 $u^{m+1}/(m+1)+C$。\emph{校注。} $m=-1$ 时改用 $\ln|u|+C$；还须限制在实幂有定义的区间，半角代换须在不穿过其极点的区间使用。
+
+\scan{240}{6da4429de045e552f02bd8efb4038cd21844f67d.jpg}
+\textbf{指数乘整式；原笔记注明缺段。}
+同理 $\int a^{mx}\mathrm dx=a^{mx}/(m\ln a)+C$。较广的一类用分部积分：设 $y=\int a^x p(x)\,\mathrm dx$，$p$ 为整式，则
+\[
+ y=\frac{a^x p(x)}{\ln a}-\frac1{\ln a}\int a^x p'(x)\,\mathrm dx .
+\]
+反复操作把 $p$ 降为常数。\emph{校注。}实指数下取 $a>0$；第一式分母为零时被积函数为一，第二式若 $a=1$ 则直接积分整式。原书随后注明此处缺若干内容，包括“更高超越函数”的积分、级数积分和定积分，并指向 p.~503 及后续页；该编号照录，不当作本册扫描页，也不补写为手稿原文。
+
+\MapSect{euler}{欧拉积分与恰当微分}
+\scan{241}{ed35391040856a76d15fa9c4b99dbf5c3021bf1e.jpg}
+\textbf{第二类欧拉积分。}
+设 $\Gamma(n)=\int_0^\infty e^{-x}x^{n-1}\,\mathrm dx$。分部积分给出边界项 $-e^{-x}x^{n-1}$，余项为 $(n-1)\int e^{-x}x^{n-2}\,\mathrm dx$。令积分上限无穷大，原笔记用 $e^x$ 的幂级数比较：分子仅为 $x^{n-1}$，分母有更高次的正项，故比值趋零。若 $n>1$，零端的边界项也消失，所以
+\[
+ \Gamma(n)=(n-1)\Gamma(n-1).
+\]
+从 $\Gamma(1)=1$ 可得正整数 $n$ 的 $\Gamma(n)=(n-1)!$。\emph{校注。}积分本身对实 $n>0$ 收敛；按本页形式使用递推须 $n>1$，不可把 $n=1$ 的零端边界项丢掉。无穷端的比较任取一个整数幂次严格大于所需实指数即可。
+
+\scan{242}{a9df13edd8589711ea0dfe038c6f491d84550433.jpg}
+\textbf{非整数参数与第一类欧拉积分。}
+由递推，$\Gamma(1)=\Gamma(2)=1$，$\Gamma(3)=1\cdot2$。对于正非整数参数，可反复递推至 $0<\nu<1$ 的 $\Gamma(\nu)$；查预先制成的表即可近似求值。反之，若参数非正，令其为 $-b$（$b\ge0$），则在 $0<x<1$ 有 $e^{-x}x^{-b-1}\ge1/(ex)$，而 $\int_a^1\mathrm dx/(ex)=e^{-1}\ln(1/a)$ 随 $a\downarrow0$ 发散。这是原积分的界限，不涉及延拓后的函数值。
+
+笔记再考察
+\[
+ I(p,q)=\int_0^{\pi/2}\sin^{2p-1}\theta\,\cos^{2q-1}\theta\,\mathrm d\theta .
+\]
+令 $x=\sin^2\theta$，则 $\mathrm dx=2\sin\theta\cos\theta\,\mathrm d\theta$，故 $I(p,q)=\tfrac12\int_0^1x^{p-1}(1-x)^{q-1}\,\mathrm dx$。\emph{校注。}手稿在本页末把这个半积分标成 $B(p,q)$，但下一页及后面的乘积公式使用整积分的归一化。以下用现代的 $B(p,q)=2I(p,q)$。中间的微分应为 $\mathrm d\theta=\mathrm dx/[2\sqrt{x(1-x)}]$。
+
+\scan{243}{56996bd2bb1e2264e5860f36ae0995d49c0daa9e.jpg}
+\textbf{贝塔积分的降幂与伽马乘积。}
+原笔记援引 p.~223 的二项微分降幂式。令 $w=x^{p-1}(1-x)^{q-1}$，按分别降低两个指数的做法整理为
+\begin{align*}
+ \int w\,\mathrm dx
+ &=-\frac{x^{p-1}(1-x)^q}{p+q-1}
+   +\frac{p-1}{p+q-1}\int\frac{w}{x}\,\mathrm dx,\\
+ \int w\,\mathrm dx
+ &=\frac{x^p(1-x)^{q-1}}{p+q-1}
+   +\frac{q-1}{p+q-1}\int\frac{w}{1-x}\,\mathrm dx .
+\end{align*}
+在各自边界项消失时，可得 $B(p,q)=\frac{p-1}{p+q-1}B(p-1,q)$ 和 $B(p,q)=\frac{q-1}{p+q-1}B(p,q-1)$。再来证明 $B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$：对两个伽马积分分别作平方代换，所得乘积是
+\[
+ 4\int_0^\infty\!\int_0^\infty
+ e^{-(x^2+y^2)}x^{2q-1}y^{2p-1}\,\mathrm dx\,\mathrm dy .
+\]
+\emph{校注。}第二条不定积分的首项，手稿也写成负号，微分核验须为正号。降 $p$ 时须 $p>1,q>0$，降 $q$ 时须 $p>0,q>1$；乘积公式只需 $p,q>0$。
+
+\scan{244}{10411b2918a7cae5f457bc0b353a232544ad679d.jpg}
+\textbf{极坐标把两个欧拉积分联系起来。}
+原稿把上页二重积分视为第一象限上曲面下的体积，旁图画出小环扇的底。用 $x=r\cos\theta$、$y=r\sin\theta$，环扇的面积微元为 $r\,\mathrm dr\,\mathrm d\theta$。从两个扇形面积相减得到的一阶项就是这一表达式，高阶项不计入微元。半径取 $0<r<\infty$，极角取 $0<\theta<\pi/2$，积分分离为
+\[
+ \left(2\int_0^\infty e^{-r^2}r^{2(p+q)-1}\,\mathrm dr\right)
+ \left(2\int_0^{\pi/2}\sin^{2p-1}\theta\,\cos^{2q-1}\theta\,\mathrm d\theta\right)
+ =\Gamma(p+q)B(p,q).
+\]
+\emph{校注。}严格论证可对非负被积函数用极坐标公式和托内利定理；不需要在含奇异坐标轴的边缘断言曲面处处一致趋近平面。
+
+\scan{245}{a97483baef71d1229591fb7b1888b83e3a5f6534.jpg}
+\textbf{由伽马递推重获贝塔递推。}
+把 $p$ 换作 $p-1$，再对分子与分母应用伽马递推，便得
+\[
+ B(p-1,q)=\frac{p+q-1}{p-1}B(p,q)
+ \qquad(p>1,\ q>0).
+\]
+与此前的结论相同。原笔记说，两类欧拉积分在“指数为负”时无穷大。\emph{校注。}若指实参数，精确收敛条件是伽马 $n>0$、贝塔 $p,q>0$；幂指数可以是负数，只要仍大于 $-1$。例如 $B(1/2,1/2)=\pi$，可由第230页的角积分直接核对。横线以下大半页为背面透影，不另作正文。
+
+\scan{246}{e02e6d1294fabbdaee5ee3ba143e49bcd2f626ca.jpg}
+\textbf{多元函数的积分与恰当性。}
+若 $u=f(x,y)$，自然可求 $\mathrm du=M\,\mathrm dx+N\,\mathrm dy$，其中 $M=u_x,N=u_y$。反过来，给定 $M,N$，怎样恢复 $u$？首先要问 $u$ 是否存在。若存在且有关导数连续，混合偏导可以交换，因而必须有 $N_x=M_y$。作者接下来要验证这个条件在其构造中是否充分。先视 $y$ 为参数对 $M$ 作 $x$ 积分，所得函数与 $u$ 只差一个不依赖 $x$ 的项；这一项可以是 $y$ 的函数，并非数值常数。
+
+\scan{247}{ccc83dc4b080912b9e6550468d40ba6f0ac96154.jpg}
+\textbf{用剩余偏导补出未知函数。}
+记 $V=\int M\,\mathrm dx$，令 $u=V+Y(y)$。要使 $u_y=N$，须令
+\[
+ Y'=N-V_y,\qquad
+ Y(y)=\int(N-V_y)\,\mathrm dy+C .
+\]
+积分号内必须不再含 $x$。事实上 $(N-V_y)_x=N_x-M_y$，所以当先前的等式成立时，便可在矩形域内这样恢复 $u$。\emph{校注。}此计算提供局部充分性及矩形域上的全局充分性；若域有孔则不能直接声称充分。比如穿孔平面上的 $(-y\,\mathrm dx+x\,\mathrm dy)/(x^2+y^2)$，两混合条件相合，却沿单位圆的积分为 $2\pi$，没有全局单值原函数。
+
+\scan{248}{07dd8dfcc4e795cfa11ad3eb4cbb8b5f765af995.jpg}
+\textbf{一个显式例子。}
+因 $V_y=\int M_y\,\mathrm dx=\int N_x\,\mathrm dx$（选用相容的积分常项），也可把前式中的求导改写为积分；作者认为实际计算不一定较便捷。例中
+\[
+ M=\frac1x-\frac{y^2}{(x-y)^2},\qquad
+ N=\frac{x^2}{(x-y)^2}-\frac1y .
+\]
+取 $V=\ln|x|+y^2/(x-y)$，则
+$V_y=2y/(x-y)+y^2/(x-y)^2$，因而 $N-V_y=1-1/y$。得
+\[
+ u=\ln|x/y|+\frac{xy}{x-y}+C .
+\]
+这也可直接对 $x,y$ 分别微分核验。\emph{校注。}补上绝对值后，公式在 $xy(x-y)\ne0$ 的各连通分支内可用，各分支的常数可独立选择。原稿接着以同一 $u=\int M\,\mathrm dx+Y$ 引出有固定积分端点的写法。
+
+\scan{249}{c00bd79dc05572e6ffc67e4e623632ef5dc93b91.jpg}
+\textbf{把两次积分写成坐标折线。}
+现在取 $V=\int_{x_0}^xM(\xi,y)\,\mathrm d\xi$。对 $u-V=Y$ 求 $y$ 偏导并以 $M_y=N_x$ 替换，于是
+\[
+ Y'=N(x,y)-\int_{x_0}^x N_x(\xi,y)\,\mathrm d\xi=N(x_0,y).
+\]
+故
+$u=\int_{x_0}^xM(\xi,y)\,\mathrm d\xi+
+\int_{y_0}^yN(x_0,\eta)\,\mathrm d\eta+C$；
+这些积分等于从 $(x_0,y_0)$ 先沿 $y$、再沿 $x$ 的折线积分。\emph{校注。}须使所用线段都落在定义域里，且可在积分号内求偏导；用包含基点与终点的矩形和 $C^1$ 系数即可。
+
+\scan{250}{78e050188307f016fb4b92ed59d70ec4077a78b6.jpg}
+\textbf{三个自变量的必要条件。}
+作者认为上页写法实际不一定占优，因为引进了额外的基点常量。现设 $\mathrm du=M\,\mathrm dx+N\,\mathrm dy+P\,\mathrm dz$，则
+\[
+ M_y=N_x,\qquad M_z=P_x,\qquad N_z=P_y.
+\]
+一般 $m$ 个变量有 $m(m-1)/2$ 对这样的等式。为证充分性，先固定 $z$，只积分 $M\,\mathrm dx+N\,\mathrm dy$，记所得为 $V(x,y,z)$，于是 $V_x=M,V_y=N$。剩下求 $u-V=Z(z)$。\emph{校注。}原书在固定 $z$ 时写 $\mathrm dV=M\,\mathrm dx+N\,\mathrm dy$；若回到三个变量的全微分，尚有 $V_z\,\mathrm dz$，不能省去。
+
+\scan{251}{bcee39f0dca338123a8f03f9f7521d163897682f.jpg}
+\textbf{由另外两对混合偏导补足。}
+由 $u_z=P$ 可得 $Z'=P-V_z$。由于
+\[
+ (P-V_z)_x=P_x-M_z=0,\qquad (P-V_z)_y=P_y-N_z=0,
+\]
+在坐标盒内，右端确只依赖 $z$，因此 $u=V+\int(P-V_z)\,\mathrm dz+C$。将 $V$ 换回前两步的积分，便是原稿展开写出的三重构造：先对 $M$ 作 $x$ 积分，再对 $N-\partial_y\int M\,\mathrm dx$ 作 $y$ 积分，最后对 $P$ 与前两项之和的 $z$ 导数的差作 $z$ 积分。末尾为继续写显式公式，将三个系数分别记成 $\varphi,\psi,\pi$。
+
+\scan{252}{6a4503a4b761ce257be72831777d6a7f786b7153.jpg}
+\textbf{验证三段折线给出的原函数。}
+取基点 $(x_0,y_0,z_0)$，作者写出的公式，用前文 $M,N,P$ 表示为
+\[
+ \begin{aligned}
+ u={}&\int_{x_0}^x M(\xi,y,z)\,\mathrm d\xi
+     +\int_{y_0}^y N(x_0,\eta,z)\,\mathrm d\eta\\
+     &+\int_{z_0}^z P(x_0,y_0,\zeta)\,\mathrm d\zeta+C.
+ \end{aligned}
+\]
+只第一项含 $x$，故 $u_x=M$。求 $y$ 导数时，利用 $M_y=N_x$，第一项贡献 $N(x,y,z)-N(x_0,y,z)$，正好与第二项的导数相加得 $N(x,y,z)$。对 $z$ 求导时，前两项借 $M_z=P_x, N_z=P_y$ 分别贡献 $P(x,y,z)-P(x_0,y,z)$ 和 $P(x_0,y,z)-P(x_0,y_0,z)$；加上第三项的导数，即得 $P(x,y,z)$。三个关系同时成立，公式得证；其几何解释续下页。\emph{校注。}以上证法直接适用于参数与积分线段均位于同一坐标盒，且 $M,N,P$ 为 $C^1$ 的情形。
+
+
+\scan{253}{c67344a9f762b5d8c01ade240be8ea7e918ba233.jpg}
+上述作法也证明了这一结论具有一般性。
+
+\scan{254}{052167c4f1c35d358d07ce08ba89912f8a9337c5.jpg}
+本面只有页码和上一面透印，无本面正文。
+
+\MapSect{ode}{微分方程的积分理论}
+\scan{255}{463e50216ffc677ff2b8cfe973a9e3a88009ac4f.jpg}
+\textbf{微分方程的积分理论。}微分方程的来由已经知道了。设有含任意参量 $c$ 的关系
+\[
+ f(x,y,c)=0.
+\]
+把 $c$ 固定，对 $x$ 求导，便有 $f_x+f_y\,\mathrm dy/\mathrm dx=0$。这称为直接微分方程，通常仍含 $c$。若在原关系和直接微分式之间消去 $c$，就得到
+$F(x,y,\mathrm dy/\mathrm dx)=0$；它不含 $c$，表达的是原来曲线族的切线共同具有的性质，这才是本段所称的微分方程。现在的任务是反过来，由微分方程找一个只涉及 $x,y$ 及任意常数的有限关系。原稿预告，后文将说明在什么意义下能得到这样的积分。
+\par\textbf{今注。}消参只保证原曲线族满足所得方程，并不自动保证原族包含所得方程的所有解；若消元包含平方或乘除可能为零的式子，还须代回。对一般隐式 $F(x,y,p)=0$，不能不加条件地断言它在任一点都可解成 $p$ 的单值函数。
+
+\scan{256}{bb4dc32f2219672ceae2c2bbeea11e0f6e131205.jpg}
+作者接着说，有时能精确地写出有限形式，有时要借级数近似；所得关系称为所给微分方程的积分。对于一阶方程 $F(x,y,y')=0$，原稿用如下方式解释为什么通常需要一个任意常数：在方程可确定斜率处，先任选 $(a,b)$，方程只告诉我们该点的切线方向。解曲线族应能通过允许范围内的任一点，因此写成 $\varphi(x,y,c)=0$。若有两个真正独立的任意常数，理论上可以既任选点又任选切线，这和方程确定斜率的设定不符。原稿还指出，可用一系列彼此很近的点逼近积分曲线。
+\par\textbf{今注。}上述是正则情形的参数计数。若在某个斜率根处 $F_p\ne0$，可局部化为 $y'=g(x,y)$；若 $g$ 连续并对 $y$ 局部 Lipschitz，则在该局部区域固定初始横坐标后，一个初始纵坐标确定一条唯一的积分曲线。多个斜率根、无实斜率根或唯一性失效的点，不能从参数计数中一概处理。
+
+\scan{257}{27078e9ee5fe1d7b120c995de52d41639c117a55.jpg}
+给定一点 $m$，方程就确定该点的切线。在 $m$ 的邻域，用切线替代曲线，误差为二阶小量。于切线上选一个邻近点，再用同样方法从此点出发，如此得到的一串点可近似描出一条积分曲线。
+\par\textbf{今注。}这正是显式欧拉法：$x_{k+1}=x_k+h$，$y_{k+1}=y_k+h\,g(x_k,y_k)$。二阶误差指由精确点走一步的局部误差（如精确解有有界二阶导数）。在固定区间内走约 $1/h$ 步时，若 $g$ 对 $y$ 有 Lipschitz 常数 $L$，误差满足
+$|e_{k+1}|\le(1+Lh)|e_k|+Ch^2$，所以从精确初值出发，整体误差通常只有一阶。
+
+\scan{258}{360bc33f5f572f440008818a46072538b1d45d52.jpg}
+\textbf{一阶微分方程。}本小节先讨论 $y'$ 只以一次出现的情形：
+\[
+ M+N\frac{\mathrm dy}{\mathrm dx}=0,
+ \qquad\text{或}\qquad M\,\mathrm dx+N\,\mathrm dy=0.
+\]
+作者希望说明何时以及怎样积分；含 $y'$ 高次幂的一阶方程留待后文。
+\par\textbf{一、直接积分。}若 $M\,\mathrm dx+N\,\mathrm dy$ 正好是某个函数的全微分，则令该函数等于常数即可。例如 $x\,\mathrm dx+y\,\mathrm dy=0$ 的积分可写作 $x^2+y^2=C$，$C>0$ 时给出同心圆；在 $C=0$ 时只余原点，$C<0$ 时没有实点。整圆不必是单个 $y(x)$ 图形。接着考虑较少见的另一式：
+\[
+ \frac{y\,\mathrm dy+(x-2y)\,\mathrm dx}{(y-x)^2}=0.
+\]
+
+\scan{259}{3a077b37f36a795bbc95f7fd5cdfc6b41eaa012b.jpg}
+记 $M=(x-2y)/(y-x)^2$、$N=y/(y-x)^2$。两偏导满足 $M_y=N_x=2y/(y-x)^3$，这提示左边是全微分。先对 $M$ 关于 $x$ 积分，再用 $N$ 核对关于 $y$ 的积分余项，得到
+\[
+ \ln|y-x|-\frac{y}{y-x}=C.
+\]
+\textbf{勘误。}原稿两次把分式前写成加号；直接取偏导可见，只有减号使二者分别等于 $M,N$。绝对值覆盖直线 $y=x$ 两侧；该直线不在分式方程定义域内。
+\par 原稿指出，之所以在这里能直接积分，是因为已经有因子 $1/(y-x)^2$。如果推算时先去掉这个因子，写成
+$y\,\mathrm dy+(x-2y)\,\mathrm dx=0$，其左边本身就不再是全微分。后文将讨论欧拉的积分因子方法；这里没有给出能普遍写出积分因子的显式步骤，而是准备考察若干可以求解的特殊情形。
+\par\textbf{今注。}化成不含分母的方程后，$y=x$ 成为额外允许的解，必须与分式原式区分。积分因子的局部存在及全局单值性是不同问题，不能把原稿的“总存在，甚至有无穷多个”无条件延拓到退化点或任意区域。
+
+\scan{260}{ca644782fbab10978f79c280bed432366bf98fa7.jpg}
+\textbf{二、分离变量。}若方程能化作 $\varphi(x)\,\mathrm dx=\psi(y)\,\mathrm dy$，便直接积分为
+$\int\varphi(x)\,\mathrm dx=\int\psi(y)\,\mathrm dy+C$。
+\par 第一例 $x\,\mathrm dy-y\,\mathrm dx=0$。在 $xy\ne0$ 处分离变量有
+$\mathrm dy/y-\mathrm dx/x=0$，因此 $\ln|y|=\ln|x|+C$，可整理为 $y=cx$。也可以在 $x\ne0$ 时把原方程除以 $x^2$，左边就是 $\mathrm d(y/x)$；这样不用除以 $y$，便同时保留 $y=0$。
+\par 第二例 $x\,\mathrm dy-a y\,\mathrm dx=0$，在正半轴可分离。或者乘 $x^{a-1}$，得到 $x^a\,\mathrm dy-y\,\mathrm d(x^a)=0$；令 $z=x^a$，便是上一例，故 $y=cx^a$。实数系数 $a$ 时，负半轴可另写成 $y=c|x|^a$，能否跨过零点则须代回原式并单独检查可微性。
+\par 第三例 $XY\,\mathrm dx+X_1Y_1\,\mathrm dy=0$，其中 $X,X_1$ 只依赖 $x$，$Y,Y_1$ 只依赖 $y$。除以 $X_1Y$，即得分离式
+$(X/X_1)\,\mathrm dx+(Y_1/Y)\,\mathrm dy=0$，然后积分。除去的零点须另审。
+\par 若 $M,N$ 都是同阶齐次函数，可在 $x>0$ 写成
+$x^m\varphi(y/x)\,\mathrm dx+x^m\psi(y/x)\,\mathrm dy=0$。取 $z=y/x$，则 $\mathrm dy=x\,\mathrm dz+z\,\mathrm dx$；下面继续除去共同的因子。若还要除以 $\varphi(z)+z\psi(z)$，其零点所对应的直线 $y=zx$ 要先代回方程判断，不应因除法而遗漏。
+
+
+\MapSect{practice}{现代补证与解析题}
+\subsection*{一\quad 主曲率异号时，曲率半径能不能取平均？}
+在原点考察曲面 $z=(x^2-2y^2)/2$，法向取向上。求与 $x$ 轴夹角为 $\theta$ 的方向上的法曲率及零法曲率方向。
+
+\textbf{解。}在原点，梯度为零，第一基本形式是平面上的欧氏度量，第二基本形式是 Hessian 对应的二次型 $\mathrm dx^2-2\mathrm dy^2$。单位方向 $(\cos\theta,\sin\theta)$ 的法曲率为
+$\kappa_n=\cos^2\theta-2\sin^2\theta$。所以零曲率方向由 $\tan^2\theta=1/2$ 给出。在这些方向上没有有限的法曲率半径，因此不能把两个主曲率半径作这种方向平均；应平均的是带符号的主曲率，权重分别为 $\cos^2\theta$ 与 $\sin^2\theta$。
+
+\subsection*{二\quad 重极点为什么不全给对数？}
+求 $\int [x(x-1)^2]^{-1}\,\mathrm dx$，并标明适用区间。
+\par\textbf{解。}设拆成 $A/x+B/(x-1)+D/(x-1)^2$，通分比较系数得 $A=1$、$B=-1$、$D=1$。因此原函数为
+\[
+ \ln|x|-\ln|x-1|-\frac{1}{x-1}+C.
+\]
+最后一项求导回到二阶极点；只有一次极点给对数。三个区间 $(-\infty,0),(0,1),(1,\infty)$ 应分别取常数；跨越极点不能把这些局部原函数当成同一个跨点原函数。
+
+\subsection*{三\quad 半角换元在断点处会怎样？}
+求 $\int \mathrm dx/(2+\cos x)$ 并说明换元的适用范围。
+
+\textbf{解。}在不跨越 $x=(2k+1)\pi$ 的区间，取 $t=\tan(x/2)$，则
+\[
+ \frac{\mathrm dx}{2+\cos x}
+ =\frac{2\,\mathrm dt}{3+t^2},
+ \qquad
+ \int\frac{\mathrm dx}{2+\cos x}
+ =\frac{2}{\sqrt3}\arctan\frac{\tan(x/2)}{\sqrt3}+C.
+\]
+原函数的这个写法在奇数倍 $\pi$ 处跳跃，但被积函数在那里连续。若要求跨点的原函数，应逐区间选取常数，把相邻单侧极限接成同一个数，而不是删掉原函数应有的定义域。
+
+\subsection*{四\quad 积分因子之外还有解吗？}
+考虑未乘积分因子的方程 $y\,\mathrm dy+(x-2y)\,\mathrm dx=0$。验证原稿第 247 页的全微分修正，并找出被除去的直线解。
+
+\textbf{解。}在 $y\ne x$ 上，把左边乘 $(y-x)^{-2}$。令 $U=\ln|y-x|-y/(y-x)$，则
+\[
+ U_x=\frac{x-2y}{(y-x)^2},\qquad U_y=\frac{y}{(y-x)^2}.
+\]
+因此 $U=C$ 在定义域内给出积分曲线。直接代入 $y=x$、$\mathrm dy=\mathrm dx$，未乘积分因子的原式变为 $[x+(x-2x)]\mathrm dx=0$，所以 $y=x$ 确实是原式的解；它不属于分式方程，因为积分因子在那里没有定义。
+\end{document}
