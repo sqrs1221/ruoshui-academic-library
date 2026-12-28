@@ -60,7 +60,7 @@
 
 ## 巴黎高师历史前身的同期公版印本
 
-[蒙日《画法几何》Rar 5465](https://www.e-rara.ch/zut/content/titleinfo/1436394)（[DOI](https://doi.org/10.3931/e-rara-4796)）是巴黎博杜安共和历七年印本，题名写明共和历三年师范学校课程。图书馆标示 Public Domain Mark。作为历史前身课程单列，不与后来的巴黎高师讲课手稿合算。已译原书至第 88 页，86 面完整译注及 2 面节译，图版 I–XVIII 已核。[PDF（26 页）](monge-descriptive-geometry.pdf) · [TeX](monge-descriptive-geometry.tex) · [索引](monge-rar5465-pages.tsv)。
+[蒙日《画法几何》Rar 5465](https://www.e-rara.ch/zut/content/titleinfo/1436394)（[DOI](https://doi.org/10.3931/e-rara-4796)）是巴黎博杜安共和历七年印本，题名写明共和历三年师范学校课程。图书馆标示 Public Domain Mark。作为历史前身课程单列，不与后来的巴黎高师讲课手稿合算。已译至原书第 132 页正文末，127 页完整译注和 5 页节译，图版 I–XXV 已核。[PDF](monge-descriptive-geometry.pdf) · [TeX](monge-descriptive-geometry.tex) · [索引](monge-rar5465-pages.tsv)。
 
 ## 后续进入译编的条件
 
