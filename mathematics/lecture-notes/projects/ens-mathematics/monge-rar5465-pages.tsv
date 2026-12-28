@@ -1,0 +1,117 @@
+scan_1based	canvas_id	printed_page_or_plate	manifest_label	verified_download_url	download_sha256	status	figure_numbers
+5	1436401	[5]	[5]	https://www.e-rara.ch/download/webcache/1000/1436401	974e6e6b19a43ab6ea41c2b8b4b9e0f3f373359d67153717b62cb9509f466393	front-matter	
+6	1436402	[6]	[6]	https://www.e-rara.ch/download/webcache/1000/1436402	3bd311114c75cb6cb4a7fca88ba4a860139c3a158141b640bd3e96c14e213bbf	front-matter	
+7	1436403	[7]	[7]	https://www.e-rara.ch/download/webcache/1000/1436403	acdf044fe1c1467586188551072f62d944f285852fb09cbd20cee41d11269a42	front-matter	
+8	1436404	[8]	[8]	https://www.e-rara.ch/download/webcache/1000/1436404	c7d45c044f12c37731f83caf7bfcbdee800c3d37d62b1a50ed0aa1082a770c2d	front-matter	
+9	1436405	[9]	[9]	https://www.e-rara.ch/download/webcache/1000/1436405	481b1591734ca63fcfe29a66039cc3c20d5d0a84c9f62f08cd1228a74a03ecec	front-matter	
+10	1436406	VI	VI	https://www.e-rara.ch/download/webcache/1000/1436406	002b6caa9b341cb49b45630c6deefaa7b77486215ef74838d24094fc606d064f	front-matter	
+11	1436407	VII	VII	https://www.e-rara.ch/download/webcache/1000/1436407	d0cdb90346778d338b2899ac8ed643d77448825c89be70b3a9baa38c3db7354c	front-matter	
+12	1436408	勘误	[12]	https://www.e-rara.ch/i3f/v20/1436408/full/full/0/default.jpg	dee933054303ae81cb78eeb549a2a4f382e10366f7de887af3ed47006eec62a9	front-matter	
+13	1436409	1	[13]	https://www.e-rara.ch/download/webcache/1000/1436409	cedd83608476f6749321dbb47255ac9dfe15cf60d0202dfbc1fb9ceb73c0fb79	translated-text	
+14	1436410	2	[14]	https://www.e-rara.ch/download/webcache/1000/1436410	35a77ab7d2323e10e7a7fd149749bd93d0338e49e05ca1a6d4dc41fb11c7300e	translated-text	
+15	1436411	3	[15]	https://www.e-rara.ch/download/webcache/1000/1436411	aa91c0cf9790c46387db9aa8a43fea3e8ec9245da822e8200844d569da23f10a	translated-text	
+16	1436412	4	[16]	https://www.e-rara.ch/download/webcache/1000/1436412	caa4bbcf139fdb48375fcea688f41c6c3771b409ae0fcdee29ff590bb5d93af3	translated-text	
+17	1436413	5	[17]	https://www.e-rara.ch/download/webcache/1000/1436413	b6f0061cd0cc1950803feeefc870e874739e914f418a50159941f8423fbe5e95	translated-text	
+18	1436414	6	[18]	https://www.e-rara.ch/download/webcache/1000/1436414	37c499aa031fec6db5be354d61371ef60dff9bba5a7d628080f49de62f7e5596	translated-text	
+19	1436415	7	[19]	https://www.e-rara.ch/download/webcache/1000/1436415	f9828fe6d9885b62e97f08f717fd2b13ff956f3832baf24ee475fe0ba5e5e4c6	translated-text	
+20	1436416	8	[20]	https://www.e-rara.ch/download/webcache/1000/1436416	2d0ca411e284ffdb606baaab4b460dc54a76704a1c752813f49f0d3fcd6692a1	translated-text	
+21	1436417	9	9	https://www.e-rara.ch/i3f/v20/1436417/full/full/0/default.jpg	b55783d7e2b33ce2eb08e1c57be0930bc2f0ce567cd64d6f05b885216a5ba4b0	translated-text	
+22	1436418	10	10	https://www.e-rara.ch/i3f/v20/1436418/full/full/0/default.jpg	4ee287e64ea4b950fe2375aab2f837e5c2c9cece0b0347b166dac77cd1c30ebf	translated-text	
+23	1436419	11	11	https://www.e-rara.ch/i3f/v20/1436419/full/full/0/default.jpg	ff3a743037a6437e80a967e35d600767149038a3a181f181f12a64a7b722b5f0	translated-text	
+24	1436420	12	12	https://www.e-rara.ch/i3f/v20/1436420/full/full/0/default.jpg	c64a7addb96af2f954224a00c7e4fddb351703151f6c03f7abfb04a21a7f36d2	translated-text	
+25	1436421	13	13	https://www.e-rara.ch/i3f/v20/1436421/full/full/0/default.jpg	22ff412a9202ddffa33f463f6343a7efb790b3b239ff332e75a90f6f42eca4e6	translated-text	
+26	1436422	14	14	https://www.e-rara.ch/i3f/v20/1436422/full/full/0/default.jpg	75f344b4c194d0b45597b1f67916801fb15a6d9e6eaddb89a154349e7641ac94	translated-text	
+27	1436423	15	15	https://www.e-rara.ch/i3f/v20/1436423/full/full/0/default.jpg	6466d54a94ee0953f3662bbad433f2cc3557946fab518cc216d561829d292917	translated-text	
+28	1436424	16	16	https://www.e-rara.ch/i3f/v20/1436424/full/full/0/default.jpg	c5a55a38b87640f7132b165125b62f5e8f79a2f541fd6aebd658579a9388ec14	translated-text	
+29	1436425	17	17	https://www.e-rara.ch/i3f/v20/1436425/full/full/0/default.jpg	cf89202d6e9b68a25f46a2956bc42342a51baf0b40d2a8d6b3ba45cd23b81431	translated-text	
+30	1436426	18	18	https://www.e-rara.ch/i3f/v20/1436426/full/full/0/default.jpg	2079f0ca706ebc13b81459a100af48e6d7dcf9ab33f1bdb93139ec94d540faef	translated-text	
+31	1436427	19	19	https://www.e-rara.ch/i3f/v20/1436427/full/full/0/default.jpg	03bb06c3eaf0c9549e5f30a373ebf1c6157dfa1ee4e5fbc8657e4687668938d2	translated-text	
+32	1436428	20	20	https://www.e-rara.ch/i3f/v20/1436428/full/full/0/default.jpg	c7eb1d1bf20d76310653e8e1470f8549f3dc182bf59a2eba18f80ee9d353caaa	translated-text	
+33	1436429	21	21	https://www.e-rara.ch/i3f/v20/1436429/full/full/0/default.jpg	7a5b6eb5dd6f85bd7b6bd47ee1e19cd08a647b33ebdc1f795885bfc59d310f7d	translated-text	
+34	1436430	22	22	https://www.e-rara.ch/i3f/v20/1436430/full/full/0/default.jpg	10e5495c193d5958278d731cd8ddf12ccf792e854d731ccdd06e0de633d09ed8	translated-text	
+35	1436431	23	23	https://www.e-rara.ch/i3f/v20/1436431/full/full/0/default.jpg	7aa09136411976259c7d19c6891a3e4052c7aa0321e6038c847019fa76786714	translated-text	
+36	1436432	24	24	https://www.e-rara.ch/i3f/v20/1436432/full/full/0/default.jpg	f80682b5c33056b0a92d02b1488d73f837bd47cda2e7f4537349005c0b29f8c1	translated-text	
+37	1436433	25	25	https://www.e-rara.ch/i3f/v20/1436433/full/full/0/default.jpg	8a102afb02e0bd75007cba170e716a0daabd8db7ef8a887ec5e666d1c13b2fb5	translated-text	
+38	1436434	26	26	https://www.e-rara.ch/i3f/v20/1436434/full/full/0/default.jpg	4a49a0fc053349f78f719b0b136cd85b5e4346c37aa4c27a2bf2eeb99b3c1ff6	translated-text	
+39	1436435	27	27	https://www.e-rara.ch/i3f/v20/1436435/full/full/0/default.jpg	eb3edd8e44d5c783015a866308bda627504f3d037bd055f92597c4e10a6916c0	translated-text	
+40	1436436	28	28	https://www.e-rara.ch/i3f/v20/1436436/full/full/0/default.jpg	1adbe88db72bf05b04e38e043594d20188efc9c5833679eb267c84341c659faf	translated-text	
+41	1436437	29	29	https://www.e-rara.ch/i3f/v20/1436437/full/full/0/default.jpg	67f262aae10debadd088c83ce3b7e124c26adf95418acac7dcd052aed17d99fa	translated-text	
+42	1436438	30	30	https://www.e-rara.ch/i3f/v20/1436438/full/full/0/default.jpg	d34756c720c00581f2490b56c0ec561030cbafe756382f5c4c597ecd8f90c050	translated-text	
+43	1436439	31	31	https://www.e-rara.ch/i3f/v20/1436439/full/full/0/default.jpg	2c3da0afc5376372e0d5dc6e2d538bca4d89bc49d04b8898650ccbd378ee8c70	translated-text	
+44	1436440	32	32	https://www.e-rara.ch/i3f/v20/1436440/full/full/0/default.jpg	21109f4573247133f6a045f8a0e907e7bbe487eccc3ed0cc229078b52e1a4ee1	translated-text	
+45	1436441	33	33	https://www.e-rara.ch/download/webcache/1000/1436441	160f44c208be4a7f377e6d5b14fae346b56e4e57077384bcb6ee4d7148143935	translated-text	
+46	1436442	34	34	https://www.e-rara.ch/download/webcache/1000/1436442	e812358dfc7ae7d2f5b5f06095b13870945779103a3d4683f801ef6d04976ee4	translated-text	
+47	1436443	35	35	https://www.e-rara.ch/download/webcache/1000/1436443	37858f344c434bc34ba409687524bc5d3c75639d4dacf47a58cb0ffb25cf797f	translated-text	
+48	1436444	36	36	https://www.e-rara.ch/download/webcache/1000/1436444	646c5a93440cbf7794028aa9115dace173822a6e3bb93cd25500b0c1688cb70e	translated-text	
+49	1436445	37	37	https://www.e-rara.ch/download/webcache/1000/1436445	2659681af48ae3f014d02bc39da8d981de8a4792e1dc9131a4b637e54df14972	translated-text	
+50	1436446	38	38	https://www.e-rara.ch/download/webcache/1000/1436446	83dd408089ad02d7cd98429a6ad918fee10a7bc70ce3f311c85240f1b6403fb5	translated-text	
+51	1436447	39	39	https://www.e-rara.ch/download/webcache/1000/1436447	5da87c4ef6c1eaba9207d477eb9cd1b46c8851698d2c9096e6fe431a27f473fa	translated-text	
+52	1436448	40	40	https://www.e-rara.ch/download/webcache/1000/1436448	f58a9224b66d6a90b0d3b581fcc86eb6479da8b69c7a46e91459b0f566b24476	translated-text	
+53	1436449	41	41	-	3bbb940d559e8fc318837d121ecf989837116a4065da940fadac68e1566e52c7	translated-partial	
+54	1436450	42	42	-	a3bea4625e3ba7f48c540a9ec0132fa3054f58cc876bb633df3e2f40f7e15df0	translated-partial	
+55	1436451	43	43	https://www.e-rara.ch/download/webcache/1000/1436451	de2c56cbc9e4ea55eb3b4e6235cfe4c3295a10a2eb9ad57a090a2ee912d31edf	translated-text	
+56	1436452	44	44	https://www.e-rara.ch/download/webcache/1000/1436452	716b1f6082f6a34fe211bf21fe1d8a7c56316cb83322b4646818e0f4275fa5c1	translated-text	
+57	1436453	45	45	https://www.e-rara.ch/i3f/v20/1436453/full/full/0/default.jpg	b4d45bc7118e2a5f094a35719409ee4aaaa527124350de8f09c323599a7b7d26	translated-text	
+58	1436454	46	46	https://www.e-rara.ch/i3f/v20/1436454/full/full/0/default.jpg	5ffc2d3ef309efe88d15b99cdf983852795ebf9684a97e8357f21d6a33c89337	translated-text	
+59	1436455	47	47	https://www.e-rara.ch/i3f/v20/1436455/full/full/0/default.jpg	8049dbaca1a735f0a793e042eb7a2f65df0341b7960962fd139f271d51f4a700	translated-text	
+60	1436456	48	48	https://www.e-rara.ch/i3f/v20/1436456/full/full/0/default.jpg	7acf57ae9693d1019271c808e7f67214d77160b5c9e7a1d0519843c337ff5217	translated-text	
+61	1436457	49	49	https://www.e-rara.ch/i3f/v20/1436457/full/full/0/default.jpg	e8fec88291ed09e2dbcdcfbe5b9c6952615383789d2342b9ae5803b23979dee5	translated-text	
+62	1436458	50	50	https://www.e-rara.ch/i3f/v20/1436458/full/full/0/default.jpg	d67eeea30a95ba1a65bf1f0ddb07da0deedabd82a1d8bd506f2512d1a3889666	translated-text	
+63	1436459	51	51	https://www.e-rara.ch/i3f/v20/1436459/full/full/0/default.jpg	144932ff1105467e3218f1644be3401bdeb2b9954b3d62f3c5ca7725d0ea3559	translated-text	
+64	1436460	52	52	https://www.e-rara.ch/i3f/v20/1436460/full/full/0/default.jpg	787ec090e5b8d71561ea5c54b3b9898aaa298cd2bf7ef2fc023013b2fb9425ae	translated-text	
+65	1436461	53	53	https://www.e-rara.ch/i3f/v20/1436461/full/full/0/default.jpg	f5541dd60b14612b12011f6ccdaf90b336d974fedd0f073a7cf295505f4ef45b	translated-text	
+66	1436462	54	54	https://www.e-rara.ch/i3f/v20/1436462/full/full/0/default.jpg	c98fcefa8d3758a249e70664dd69414effb2fc591cee6d1a34e3118b99e31425	translated-text	
+67	1436463	55	55	https://www.e-rara.ch/i3f/v20/1436463/full/full/0/default.jpg	105485fa259cd62d7cfbf60eeaa6f908b85c3664247af390ca2039ab4bcf0ec3	translated-text	
+68	1436464	56	56	https://www.e-rara.ch/i3f/v20/1436464/full/full/0/default.jpg	de5ad4e54d5418a72a118c0aa25a235e51f3674338b053bf3cb5a68fbdd82b26	translated-text	
+69	1436465	57	57	https://www.e-rara.ch/i3f/v20/1436465/full/full/0/default.jpg	80a549ca9caa1eb26dfcea82cfa45b0e03d168e11af26bc43f0f016279eab8fb	translated-text	
+70	1436466	58	58	https://www.e-rara.ch/i3f/v20/1436466/full/full/0/default.jpg	233b9f450a08c6d5db9a53a288b8c57e444f11dc59f1c8858d2dcb1b3f257b84	translated-text	
+71	1436467	59	59	https://www.e-rara.ch/i3f/v20/1436467/full/full/0/default.jpg	1cde229bc1e5b1d725f385beed4e3aa76f30ff1dad22253a39f8ee0577ebf6cb	translated-text	
+72	1436468	60	60	https://www.e-rara.ch/i3f/v20/1436468/full/full/0/default.jpg	778cbb7543f15a756b6ec1bfc61c38e4cf2cf2efa300403765ad5440cb9030bf	translated-text	
+73	1436469	61	61	https://www.e-rara.ch/i3f/v20/1436469/full/full/0/default.jpg	39a1b0d0352c80d35a0433193688f4da149c3bd7e7f3363b6368ee3883c5d213	translated-text	
+74	1436470	62	62	https://www.e-rara.ch/i3f/v20/1436470/full/full/0/default.jpg	add16030980da9384af091374339458e25eaf322cbc244d6cd24515e53521148	translated-text	
+75	1436471	63	63	https://www.e-rara.ch/i3f/v20/1436471/full/full/0/default.jpg	36107572f94d2f5a7532195287b55bc3fe6465890400ac09b0cc3eefaab3f74b	translated-text	
+76	1436472	64	64	https://www.e-rara.ch/i3f/v20/1436472/full/full/0/default.jpg	4536c5a83b681c253bf0c70c7be07ff33c51ccda0a78d9896b3c6da81a7f00af	translated-text	
+77	1436473	65	65	https://www.e-rara.ch/i3f/v20/1436473/full/full/0/default.jpg	126fb67ae3c8736378f2006f920199c484b538e433167a5e97ab5b7a16d11f95	translated-text	
+78	1436474	66	66	https://www.e-rara.ch/i3f/v20/1436474/full/full/0/default.jpg	9a3d1595f13df933c6f3a4919d0b515e0fea7afdc4b5f9133b954df74556d33f	translated-text	
+79	1436475	67	67	https://www.e-rara.ch/i3f/v20/1436475/full/full/0/default.jpg	229fd2174dfa0296801f86f07f23673bf4b68bcb218e89119d141c2a0e78dd9f	translated-text	
+80	1436476	68	68	https://www.e-rara.ch/i3f/v20/1436476/full/full/0/default.jpg	44743266a5ff493a44cbc350414760244e99c9b993106a5e08c31ffd8897f88f	translated-text	
+81	1436477	69	69	https://www.e-rara.ch/i3f/v20/1436477/full/full/0/default.jpg	46962f1a151fa205649ac5fe4a6f44d65de8c79bed95667f87d663f53887d382	translated-text	
+82	1436478	70	70	https://www.e-rara.ch/i3f/v20/1436478/full/full/0/default.jpg	8f95b6e014a243caa1fec45f9bf71c39dddce34a930ab7e2fc1ffc5506043ed7	translated-text	
+83	1436479	71	71	https://www.e-rara.ch/i3f/v20/1436479/full/full/0/default.jpg	b3e7e7d69ff0bf2166008a9e3005bd3dfca397f9d9fe6c00af2f2fa17a2f34e0	translated-text	
+84	1436480	72	72	https://www.e-rara.ch/i3f/v20/1436480/full/full/0/default.jpg	5cd4152ca10eafe8bd6cfb20c2b0f4d4fa34405485f3dd175514cb82c86bcf64	translated-text	
+85	1436481	73	73	https://www.e-rara.ch/i3f/v20/1436481/full/full/0/default.jpg	2a952c4aa5ea5add1291e4d9c44762821cce9740052612880aee7a32704f68ec	translated-text	
+86	1436482	74	74	https://www.e-rara.ch/i3f/v20/1436482/full/full/0/default.jpg	3ca44147251c21e83ea670fe94531fc8ca5e235a8e8df375721de9212feb19d9	translated-text	
+87	1436483	75	75	https://www.e-rara.ch/i3f/v20/1436483/full/full/0/default.jpg	f03814f88ee92c1c7e8e1d79965f91e44bf520fd61a7b77a5e3a4a5d7ce512f9	translated-text	
+88	1436484	76	76	https://www.e-rara.ch/i3f/v20/1436484/full/full/0/default.jpg	e7e49686e4501855ba76857740566ee3746452e4e4c50b017cc9b656833380d9	translated-text	
+89	1436485	77	77	https://www.e-rara.ch/i3f/v20/1436485/full/full/0/default.jpg	13f262b6801ed515e7129ca00fe10b76d3bb971ed45f13c6d15a8d13bd5c350d	translated-text	
+90	1436486	78	78	https://www.e-rara.ch/i3f/v20/1436486/full/full/0/default.jpg	21a416e113cf0ed1611ac3ae65f4a536e1b070dc0dc298637e72dab349d0175b	translated-text	
+91	1436487	79	79	https://www.e-rara.ch/i3f/v20/1436487/full/full/0/default.jpg	e01bc637367d253201deac2ee6d013dc5aa4493fae655dccaa1806afaadeb205	translated-text	
+92	1436488	80	80	https://www.e-rara.ch/i3f/v20/1436488/full/full/0/default.jpg	41e0fe732eac055e5c466b2773138d96c274263c3a46e022bcca60cc27d0e20e	translated-text	
+93	1436489	81	81	https://www.e-rara.ch/i3f/v20/1436489/full/full/0/default.jpg	abcca58853d702b852c2fa8e17f23cb34cdf113caca66b4a24766aa94df9023d	translated-text	
+94	1436490	82	82	https://www.e-rara.ch/i3f/v20/1436490/full/full/0/default.jpg	41f61c4f070a4d84ad8ea16d0975306070cd75dee59772c82c4c5befe1e279f6	translated-text	
+95	1436491	83	83	https://www.e-rara.ch/download/webcache/1000/1436491	fbbdc0008df200f16590d6f1ab22e67d7ee7c8ba12b2dd2961f9247e405aac0d	translated-text	
+96	1436492	84	84	https://www.e-rara.ch/download/webcache/1000/1436492	d0d22b6f890c5b2e2f1043d9e6fea7ab4f0e86a84f644fcefacfc2dc21a7ee55	translated-text	
+97	1436493	85	85	https://www.e-rara.ch/download/webcache/1000/1436493	45878a78c271732bf62f581bd417fa9298a74c718f34446ca4b9eea6ad992d10	translated-text	
+98	1436494	86	86	https://www.e-rara.ch/download/webcache/1000/1436494	04df206cec7a347e6072fc4e3d45a07cfacb1644d0a4e483dbbee60840408736	translated-text	
+99	1436495	87	87	https://www.e-rara.ch/download/webcache/1000/1436495	757548fd9440fe1d828877619311342bd68251e96c07a9b9e137f184c7c5e6bd	translated-text	
+100	1436496	88	88	https://www.e-rara.ch/download/webcache/1000/1436496	6f17c7ded2604a7f1867954e011e3193cc50db6833086405838820f8c0237de5	translated-text	
+101	1436497	89	89	https://www.e-rara.ch/download/webcache/1000/1436497	daa5ac9b40b380b26cae0ffcbe954a727c1655f5d0700f318f56bfacc40977fc	next-lecture-boundary	
+145	1436541	I	[145]	https://www.e-rara.ch/i3f/v20/1436541/full/full/0/default.jpg	7246e8a0f8158bba2aa7cb3c95b861700181965d6ec178242b7a950eea9fedc8	figure-plate	1-3
+146	1436542	II	[146]	https://www.e-rara.ch/i3f/v20/1436542/full/full/0/default.jpg	7bbca3637f0fa0989a1ea837d4c9d9d1c208c6db702e6b2645dcb0b9e45241f6	figure-plate	4-7
+147	1436543	III	[147]	https://www.e-rara.ch/i3f/v20/1436543/full/full/0/default.jpg	99dc5037b570d594a95833f8d19f45b04fd00eb61f7c4c67487ab3effef330de	figure-plate	8-11
+148	1436544	IV	[148]	https://www.e-rara.ch/i3f/v20/1436544/full/full/0/default.jpg	54779b84ea6ed73371cbd11322d4a30ad0b08386dd37130f97b4e410764e3204	figure-plate	12-13
+149	1436545	V	[149]	https://www.e-rara.ch/i3f/v20/1436545/full/full/0/default.jpg	9e2572b89e11c6cca81cd30d85a06f24df0944a60723641aca6653b2a128749a	figure-plate	14-15
+150	1436546	VI	[150]	https://www.e-rara.ch/i3f/v20/1436546/full/full/0/default.jpg	ce95f4b5a967b089510c36104510616ad81ac0aae763ce1aadb17f8525c4cacb	figure-plate	16-17
+151	1436547	VII	[151]	https://www.e-rara.ch/i3f/v20/1436547/full/full/0/default.jpg	bc44c27cf3164ace1ba46360b2ab0ebf85429eca0c035536b8437f0501148645	figure-plate	18-20
+152	1436548	VIII	[152]	https://www.e-rara.ch/i3f/v20/1436548/full/full/0/default.jpg	0dfc7193ebf1fce756a64ad30e0b63a7cf3a6b0888c34fb43791d6ef24796832	figure-plate	21-22
+153	1436549	IX	[153]	https://www.e-rara.ch/i3f/v20/1436549/full/full/0/default.jpg	7b0656d52fd3d2d826b3b299cfd515095285137f614835c1a99ff372de6f83df	figure-plate	23-24
+154	1436550	X	[154]	https://www.e-rara.ch/i3f/v20/1436550/full/full/0/default.jpg	c21d290f6d2d87f9803e8c4780eff660cd34ad9a5514ef0b454a3d7650bfd8eb	figure-plate	25
+155	1436551	XI	[155]	https://www.e-rara.ch/i3f/v20/1436551/full/full/0/default.jpg	b5e9b52140d46bd9a1e21734a4ecdb35c8d05425bba25a93ef2ea1e5646677e2	figure-plate	26
+156	1436552	XII	[156]	https://www.e-rara.ch/i3f/v20/1436552/full/full/0/default.jpg	b485111014b410675c88c39b3fb41e512529ddfdae29c7a9133b0157be3d1cf8	figure-plate	27
+157	1436553	XIII	[157]	https://www.e-rara.ch/i3f/v20/1436553/full/full/0/default.jpg	9d86187a8b48f5e8cf153c6b900ffa3ade65da59f196890f298701c98484ed02	figure-plate	28
+158	1436554	XIV	[158]	https://www.e-rara.ch/i3f/v20/1436554/full/full/0/default.jpg	9c1f2b12c053dae4399a0f7b5ade8d749a4bd7d1732e511eecf60f201fadaafe	figure-plate	29
+159	1436555	XV	[159]	https://www.e-rara.ch/i3f/v20/1436555/full/full/0/default.jpg	62f421f09b6ad5c8a1b53e44bab0fffa600d0b2d12f9f56dcf860067d1dfc9b0	figure-plate	30
+160	1436556	XVI	[160]	https://www.e-rara.ch/i3f/v20/1436556/full/full/0/default.jpg	eb8b4958acc32c4e3818b79a3a42505de76f053e64e3e02fb575ee329173734d	figure-plate	31-33
+161	1436557	XVII	[161]	https://www.e-rara.ch/i3f/v20/1436557/full/full/0/default.jpg	1ab44e5939fe0e3842ff1a39661c02dcde9735f9009ce957a9547d7f1ecaee10	figure-plate	34
+162	1436558	XVIII	[162]	https://www.e-rara.ch/i3f/v20/1436558/full/full/0/default.jpg	b7e7a5e48c0c919c724ed7799516891f366a63bdc0db87987e8e3451813cfdef	figure-plate	35-37
+163	1436559	[163]	[163]	https://www.e-rara.ch/download/webcache/1000/1436559	c70340d26803d1a88578a30d19c5900036d6d21a3359dcd30a9501452ceef4d3	next-plate-boundary	
