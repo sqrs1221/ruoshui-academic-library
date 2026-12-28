@@ -7,16 +7,17 @@
 \begin{center}
 {\small 巴黎高师数学讲义精编}\par\medskip
 {\Huge\bfseries 贝特朗的分析与积分学}\par\medskip
-{\large 手稿原文译注 · 正文扫描序次 1—253}\par\smallskip
+{\large 手稿原文译注 · 正文扫描序次 1—337}\par\smallskip
 馆藏 Ms 217\quad 三千弱水杂谈
 \end{center}
-\noindent\textbf{底本。}据\href{https://lucienne.ens.psl.eu/s/lucienne/item/42189}{巴黎高师图书馆馆藏 Ms 217}，目录明示公有领域，未详授课年份。本册为巴黎高师分析与积分学的连续讲稿，与 Ms 222 分日记下的课堂提要不同。原稿页边同时有段落编号与叶码；本册原文按正文出现次序编号，第 1—253 面中有 242 面存文；书前衬页和卷中无独立正文的空面不计为译文。扫描序号不替代页角叶码；原卷 6 bis、38 bis 增叶按实际装订位置保留。编者添加的证明、图和校注另标。勘误请通过公众号「三千弱水杂谈」反馈。
+\noindent\textbf{底本。}据\href{https://lucienne.ens.psl.eu/s/lucienne/item/42189}{巴黎高师图书馆馆藏 Ms 217}，目录明示公有领域，未详授课年份。本册为巴黎高师分析与积分学的连续讲稿，与 Ms 222 分日记下的课堂提要不同。原稿页边同时有段落编号与叶码；本册原文按正文出现次序编号，第 1—337 面中有 322 面存文；书前衬页和卷中无独立正文的空面不计为译文。扫描序号不替代页角叶码；原卷 6 bis、38 bis 增叶按实际装订位置保留。编者添加的证明、图和校注另标。勘误请通过公众号「三千弱水杂谈」反馈。
 \par\smallskip
 \noindent\hyperlink{original}{切线与极值}\quad\hyperlink{geo}{曲线、曲面与作图}\quad\hyperlink{diff}{微分与偏导}\quad\hyperlink{total}{全微分与复合函数}\quad\hyperlink{length}{弧长}
 \par\noindent\hyperlink{tangents}{切线与法线}\quad\hyperlink{ruled}{直纹面}\quad\hyperlink{higher}{高阶微分}
 \par\noindent\hyperlink{coordinates}{高阶换元}\quad\hyperlink{taylor}{泰勒公式}\quad\hyperlink{extrema}{极值判别}
 \par\noindent\hyperlink{singular}{曲线奇点}\quad\hyperlink{curvature}{平面曲率}\quad\hyperlink{evolute}{渐屈线}\quad\hyperlink{envelope}{包络与焦散}\quad\hyperlink{osculating}{密切平面}
-\par\noindent\hyperlink{helices}{柱面螺线}\quad\hyperlink{surfacecurvature}{曲面法截}\quad\hyperlink{notes}{现代校注与练习}
+\par\noindent\hyperlink{helices}{柱面螺线}\quad\hyperlink{surfacecurvature}{曲面法截}\quad\hyperlink{rotations}{旋转曲面续讲}
+\par\noindent\hyperlink{integralbasics}{积分学}\quad\hyperlink{exactform}{全微分}\quad\hyperlink{ode}{微分方程}\quad\hyperlink{notes}{现代校注与练习}
 \section*{\hypertarget{original}{从切线和极值到导数}}
 \subsection*{正文第 1 面：切线与极值}
 \noindent\href{https://lucienne.ens.psl.eu/files/original/7510df9799bf78b655cc93a2e84e92be17b30d76.jpg}{手稿第 2 叶正面}。
@@ -3795,6 +3796,988 @@ $R=2/[\cos i\,(\delta^{-1}+\delta'^{-1})]$，才与本面和 $\delta+\delta'=2a$
 这里用到了 $\mathrm dz=p\,\mathrm dx+q\,\mathrm dy$。书稿以两次求得的 $\mathrm dy/\mathrm dx$ 相比较，再消去方向；用行列式可以免除所有这一类除法。然后由前一面的方程可知：若方向对应非零主曲率，有 $\lambda=1/D$。
 
 \par\textbf{校注。} 原稿第二个分式中有一处把 $t$ 写成 $s$，且末尾把交点在法线上的有向距离错误地除以 $W$。由法线参数式，位移是 $\lambda(-p,-q,1)$，所以有向距离应为 $\lambda W=W/D$，而不是 $\lambda/W$；这也和上面的主曲率半径一致。这一推导描述的是邻法线相交的一阶极限条件，并不保证任取有限间距的两条法线都实际相交。
+
+\Needspace{7\baselineskip}
+\section*{\hypertarget{rotations}{旋转曲面与曲率线（续）}}
+\subsection*{正文第 254 面：旋转曲面的两族曲率线}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/a12d0161bfd2eb3bc1d01fbbfff6106d08f24a50.jpg}{手稿第 126 叶背面}。\par\nobreak
+上页所得的长度，正是相应主截线的曲率半径。现在考察几种特殊的曲面。旋转曲面上，两族曲率线一望可知：一族是子午线，一族是纬圆。同一子午线上各点的法线都落在子午平面内；同一纬圆上各点的法线由旋转而彼此对应，与转轴相交于同一点，合成一个圆锥。一般曲面上讨论的是无穷邻近法线的极限；这里两法线在非平行情形下确实相交，二者间的最短距离严格为零。求两个主曲率半径，只须沿相应曲率线取邻近两点，求两法线交点的极限。图中子午截线为 $AMB$，故第一个主曲率半径就是平面曲线 $AMB$ 在 $M$ 处的曲率半径。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 255 面：法线与转轴；可展曲面的母线}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/0320dcbfbbd43b7610046d9be4eceaa2ebd3edc3.jpg}{手稿第 127 叶正面}。\par\nobreak
+另一个主曲率半径沿纬圆求得：设 $M$ 点法线与转轴交于 $I$，其非负值便是 $MI$。这里说的是曲面的法曲率半径，并非纬圆本身的半径。
+在可展曲面上，一族曲率线就是直母线。沿同一条母线，切平面不变，因而各点的法线平行，并且同处一平面；这些法线组成一个平面，正是最简单的可展面。另一族曲率线在曲面上与各母线正交。母线方向的法曲率为零，半径视为无穷大。另一个半径沿同一母线怎样变化呢？取相邻母线 $OA$、$O'A'$，它们分别在 $O$、$O'$ 处与回归棱相切。令 $AA'$ 为一条正交曲率线上两母线间的微小弧段；从 $A,A'$ 作曲面法线，以其极限交点为 $O_1$，则所求半径为 $R=AO_1$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 256 面：回归棱至曲面点的距离；等半径球族}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b47ee9ad6a4bf580ae6c2ca2623829c8f5bef447.jpg}{手稿第 127 叶背面}。\par\nobreak
+由弧长与转角的关系，若 $\delta$ 是两法线的夹角，便有 $R=\lim AA'/\delta$。对给定的一对邻近母线，法线方向各自不变，故 $\delta$ 不随 $A$ 在母线上的位置而变。把两母线在一阶近似下看作交于回归棱上一点 $I$，记其夹角为 $\varepsilon$，则 $AA'$ 的一阶项为 $IA\,\varepsilon$。于是第二主曲率半径与沿母线量得的距离 $IA$ 成正比。这里 $\varepsilon$ 是回归棱的两切线夹角，$\delta$ 是两密切平面的夹角。以下讨论管道面：取一个半径恒定的球，让球心沿任意给定曲线运动，所得球族的包络就是这里所说的管道面。
+\par\textbf{补证与适用范围。}设回归棱以弧长 $s$ 参数化，写成 $c(s)$，其曲率和挠率分别为 $\kappa>0$、$\tau$。在切线曲面 $X=c+tT$ 上，$X_t=T$，$X_s=T+t\kappa N$。取单位法向为副法向 $B$，则 $dB(T)=0$；沿曲面的单位方向 $N$，有 $dB(N)=(B_s-0)/(t\kappa)=-\tau N/(t\kappa)$。于是另一主曲率为 $\tau/(t\kappa)$，半径为 $|t|\kappa/|\tau|$，与手稿的几何论证吻合。此式要求 $t\ne0$；$\tau=0$ 时两主曲率都为零，不能给出有限半径。这一回归棱论证不能直接套用于平行母线的柱面。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 257 面：管道面上的圆形曲率线}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e10cdbf5636a541b427e542487705d047103728f.jpg}{手稿第 128 叶正面}。\par\nobreak
+相邻两球相交于一圆，其平面垂直于球心连线；球心间距趋于零时，交圆趋向两球的大圆。一个球分别被前、后两球截出两个这样的圆。每球只保留两圆之间的小带，诸小带逐次拼接；间距趋于零，极限便是球族包络。对每个球，接触曲线都是大圆，其平面垂直于中心曲线在球心处的切线。接触大圆是一族曲率线，因为管道面在接触处与球相切，各法线遂同过球心且同在大圆平面内；另一族曲率线在曲面上与这些圆正交。第一族所对应的主曲率半径恒等于球半径。
+\par\textbf{核验。}设球半径为 $r>0$，中心曲线为 $c(s)$。球面方程 $|X-c|^2=r^2$ 对族参数求偏导，得 $(X-c)\cdot c'=0$，这正是大圆平面。沿大圆取法向 $n=(X-c)/r$，则 $D_vn=v/r$，故非负曲率半径为 $r$；结论限于包络的正则部分。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 258 面：由平行直线生成柱面}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/6c34b9c115fef74034beb08a13a0085a8635f9c7.jpg}{手稿第 128 叶背面}。\par\nobreak
+设与柱面母线平行的过原点直线为 $x=az,\ y=bz$。任一母线写成
+\[
+ x=az+p,\qquad y=bz+q.
+\]
+不同母线对应不同的截距 $(p,q)$。每条母线须与给定准线相交，因此两截距之间满足一定关系。手稿先记 $p=\varphi(q)$，随后写出 $y-bz=\varphi(x-az)$。反过来看后一式，对每一个允许的 $p$，取平面 $x=az+p$，相交部分的另一方程为 $y-bz=\varphi(p)$。两个平面相交于一直线，此线随 $p$ 移动，方向恒定。因此所得确为柱面。
+\par\textbf{校注。}手稿前后调换了函数的输入、输出。保留后续计算，应当从 $q=\varphi(p)$ 出发；若保留原先的 $p=\varphi(q)$，则应写 $x-az=\varphi(y-bz)$。更一般的形式是 $F(x-az,y-bz)=0$，不必要求准线能在全域写成单值函数。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 259 面：柱面的偏微分方程与锥面的母线}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/fa37631ea4a6a9a69202839f6060d6b89ca8e78c.jpg}{手稿第 129 叶正面}。\par\nobreak
+在能写成 $z=z(x,y)$ 的正则区域，设 $p=z_x,\ q=z_y,\ h=\varphi'(x-az)$。分别对 $x,y$ 求导，得
+\[
+ -bp=h(1-ap),\qquad 1-bq=-haq.
+\]
+消去 $h$ 可得 $(1-ap)(1-bq)=abpq$；展开即 $ap+bq=1$。\textbf{校注。}原稿据此说各切平面都平行于一个固定平面；实际含义是都含有同一个\emph{方向}。因为图面的法向 $(-p,-q,1)$ 与固定母线方向 $(a,b,1)$ 正交。圆柱侧面已有不相互平行的切平面。
+\par 对锥面，设顶点为 $(\alpha,\beta,\gamma)$，一条母线写作 $x-\alpha=m(z-\gamma)$、$y-\beta=n(z-\gamma)$。母线与准线相交这一要求给出斜率间的关系，例如 $m=\varphi(n)$。消去 $m,n$，即得下页的锥面方程。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 260 面：锥面的切平面必过顶点}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/18b2c6cd089379ca5513958a04f03df8c7c6b2d3.jpg}{手稿第 129 叶背面}。\par\nobreak
+令 $X=x-\alpha,\ Y=y-\beta,\ Z=z-\gamma$。当 $Z\ne0$ 时，锥面的局部方程为 $X/Z=\varphi(Y/Z)$。设 $p=z_x,\ q=z_y$，并记 $h=\varphi'(Y/Z)$。逐项对两个比值求偏导，分别约去公分母 $Z^2$，得
+\[
+ Z-Xp=-hYp,\qquad -Xq=h(Z-Yq).
+\]
+相乘消元得 $(Z-Xp)(Z-Yq)=XYpq$；展开后再约去 $Z$，即
+\[
+ (x-\alpha)z_x+(y-\beta)z_y=z-\gamma.
+\]
+将顶点坐标代入切平面方程，恰好得到此关系，故每个正则点的切平面都经过顶点。以下转到旋转曲面。若轴线为 $x=az+p,\ y=bz+q$，可令一圆的圆心沿轴线移动，而其平面始终垂直于轴线，来生成这一曲面。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 261 面：旋转曲面的高度与球面不变量}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/357962ba399b6d61e336699c9d6cf2519a76a3f0.jpg}{手稿第 130 叶正面}。\par\nobreak
+这样的圆也可以看作平面与球面的交线：平面垂直于旋转轴，球心可取轴上一个固定点，如 $C=(p,q,0)$。因此圆的两条方程可以写为
+\[
+ (x-p)^2+(y-q)^2+z^2=R^2,\qquad ax+by+z=K.
+\]
+要使这个圆属于指定的旋转曲面，须使它与给定子午线相交；这给出 $K,R^2$ 之间的关系。能写成函数时，令 $K=\varphi(R^2)$，消去参数便得到旋转曲面的一个局部方程。手稿接着对它分别求 $x,y$ 偏导并消去 $\varphi'$。
+\par\textbf{符号校勘与推导。}原面在平面方程中混入了系数 $c$，但所给轴方向是 $(a,b,1)$，微分时也按 $z$ 的系数为 $1$ 处理；球心又由 $(p,q,0)$ 改记为 $(\alpha,\beta,\gamma)$，末行右侧还把 $b$ 写成了 $a$。统一取轴上固定点 $C=(\alpha,\beta,\gamma)$，令 $(X,Y,Z)=(x,y,z)-C$，并设 $u=z_x,\ v=z_y$。记 $S=X^2+Y^2+Z^2$。由 $ax+by+z=\varphi(S)$ 得
+\[
+ a+u=2\varphi'(S)(X+Zu),\qquad b+v=2\varphi'(S)(Y+Zv).
+\]
+交叉相乘而不除以可能为零的因子，便有 $(a+u)(Y+Zv)=(b+v)(X+Zu)$。核验其几何意义：旋转轨道的切向是 $(a,b,1)\times(X,Y,Z)$，它与图面法向 $(-u,-v,1)$ 正交；展开内积正给出同一等式。一般关系应写成 $F(K,S)=0$：例如球心在轴上的球面满足 $S=\text{常数}$，其上 $K$ 可变，不能把它整体表示为 $K=\varphi(S)$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 262 面：旋转曲面的法线与转轴}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1ac54c2bdf4b937561f7a161e5bb4acfb06a36ec.jpg}{130v 原稿}。\par\nobreak
+
+原稿把上一面的消元结果写作
+\[
+ z_x(y-\beta)-z_y(x-\alpha)=b(x-\alpha)-a(y-\beta),
+\]
+并说：这条方程表达了曲面上每一点的法线与转轴相遇这一几何事实。
+
+\textbf{校注：共面不能一概说成相交。}
+设轴经过 $O=(\alpha,\beta,0)$，方向为 $d=(a,b,c)$；记 $P-O=(X,Y,z)$，其中 $X=x-\alpha$、$Y=y-\beta$。
+绕轴转动时，点 $P$ 的瞬时速度与 $d\times(P-O)$ 同向。它是曲面的切向量，故与图形 $z=z(x,y)$ 的法向量 $N=(-z_x,-z_y,1)$ 正交。展开混合积，得到适用于任意转轴方向的式子
+\[
+ c(Yz_x-Xz_y)+z(az_y-bz_x)=bX-aY .
+\]
+这表明法线与转轴共面；仅在两者不平行时才能推出相交。例如，旋转曲面在水平切平面处的法线可以平行于竖直转轴而不与它相交。原稿末式不能直接用于斜轴：取球面上半部 $z=\sqrt{1-x^2-y^2}$，以过原点、方向为 $(1,0,1)$ 的直线为轴；球面对这条轴仍具旋转对称性，但原稿末式左端为零，右端为 $-y$，一般不相等。
+
+\Needspace{7\baselineskip}
+\subsection*{扫描第 263 面：空面}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7aaad5d13076791e48256cc4b098ff8719e74743.jpg}{131r 原稿}。\par\nobreak
+
+本叶正面没有课程正文。
+
+\Needspace{7\baselineskip}
+\subsection*{扫描第 264 面：空面}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/da0143954cff2a4d904d23f2b3802768cee92dcd.jpg}{131v 原稿}。\par\nobreak
+
+本叶背面亦无正文。下一叶另起《积分学》，手稿在此重新编写页次。
+
+\section*{\hypertarget{integralbasics}{积分学：原函数与积分计算}}
+\Needspace{7\baselineskip}
+\subsection*{正文第 265 面：积分学：从微分求回函数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/f7a2f41222a258096f55df67270b7fb00cea3a71.jpg}{132r 原稿}。\par\nobreak
+
+积分学与微分学所问的问题方向相反：已知函数的微分，或更一般地，已知这微分所满足的某种性质，要据此求回函数。先从最简单的问题入手：给出微分 $\varphi(x)\,\mathrm dx$，求它的一个原函数。
+
+在直角坐标系中作曲线 $y=\varphi(x)$。固定一条纵线，将它与横坐标为 $x$ 的纵线之间的曲边面积记为 $A(x)$。这块面积随 $x$ 而变，其微分便是 $\varphi(x)\,\mathrm dx$；我们所求的原函数由此得到。起算的纵线可以任取。改动起点，只会使面积增加或减少一个与 $x$ 无关的常数。
+
+\textbf{补证。}这里取区间上的连续函数，并把面积理解为有向面积。固定 $a$，令 $A(x)=\int_a^x\varphi(t)\,\mathrm dt$。对非零的 $h$，差商与 $\varphi(x)$ 的差，绝对值至多为 $\sup_{t\text{ 在 }x\text{ 与 }x+h\text{ 之间}}|\varphi(t)-\varphi(x)|$，由连续性趋于零。于是 $A'(x)=\varphi(x)$。这说明原稿所说的“必然存在”在此假设下成立，而不是说任意函数都有原函数。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 266 面：全体原函数、矩形和与直接积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/aab34be0db9db94b2422bfc29f67914a0f984b6a.jpg}{132v 原稿}。\par\nobreak
+
+不借助面积也能说明积分常数从何而来：若 $F$ 是一个原函数，则 $F+C$ 也是；反之，同一区间上两个原函数的差导数恒为零，由中值定理可知其差为常数。因此 $\int\varphi(x)\,\mathrm dx$ 表示这样一族函数。若定义域分成若干互不相连的区间，各区间的常数可以独立选取。
+
+积分号是表示“和”的字母的延伸写法，提醒我们：曲边面积可用小矩形面积之和取极限来求。手稿以 $a$ 为起点，以 $a+n\,\mathrm dx=x$ 为终点，依次列出从 $\varphi(a)\,\mathrm dx$ 到 $\varphi(a+n\,\mathrm dx)\,\mathrm dx$ 的各项。\textbf{校注。}从 $a$ 到 $x$ 若分成 $n$ 小段，只应取 $n$ 个矩形。写 $h=(x-a)/n$，左端点和为 $h\sum_{k=0}^{n-1}\varphi(a+kh)$；手稿另列的末项 $h\varphi(x)$ 虽不影响连续情形下的极限，却不属于这 $n$ 个矩形。
+
+直接从求导公式可得
+\[
+ \int x^m\,\mathrm dx=\frac{x^{m+1}}{m+1}+C,\qquad
+ \int\frac{\mathrm dx}{x}=\ln|x|+C,\qquad
+ \int a^x\,\mathrm dx=\frac{a^x}{\ln a}+C .
+\]
+第一式对一般实指数取 $x>0$、$m\ne-1$；第二式在不含零的区间取用（原稿写作 $\ln x$）；第三式要求 $a>0$ 且 $a\ne1$。若 $a=1$，原函数是 $x+C$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 267 面：幂积分的临界指数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/64903d139ffde2e9e6fa5475e098527b439397d9.jpg}{133r 原稿}。\par\nobreak
+
+若把 $m=-1$ 直接代入幂积分公式，所得的 $1/0+C$ 并无意义。不过先固定积分常数，再令 $m$ 趋于 $-1$，就能从同一公式得到对数。取 $a,x>0$，令原函数在 $a$ 处为零。于是当 $m\ne-1$ 时，
+\[
+ \int_a^x t^m\,\mathrm dt
+ =\frac{x^{m+1}-a^{m+1}}{m+1}.
+\]
+分子、分母在 $m=-1$ 时同时为零；分别对参数 $m$ 求导再取极限，得到 $\ln x-\ln a$。所以 $1/x$ 在正半轴上的原函数为 $\ln x+C$。
+
+\textbf{补证。}在由 $a$、$x$ 截出的闭区间内，$t$ 与零有正距离；当 $m\to-1$ 时，$t^m$ 一致趋于 $1/t$，故等式左端的极限正是 $\int_a^x \mathrm dt/t$。此处不能把跨过零的区间也代入。
+
+现在依次考察后面要用的各种积分方法。先看换元法：要求 $\int\varphi(x)\,\mathrm dx$，引入新变量 $z$，令 $x=f(z)$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 268 面：换元积分的链式法则}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/0f2c8fda29f9fe29e58aa5e0458f377602a73818.jpg}{133v 原稿}。\par\nobreak
+
+将 $z$ 作为自变量后，$\mathrm dx=f'(z)\,\mathrm dz$，因而
+\[
+ \varphi(x)\,\mathrm dx=\varphi(f(z))f'(z)\,\mathrm dz .
+\]
+若能求出右边的原函数，再在所选区间内以 $x$ 表出 $z$ 并代回，就得到所求积分。这一做法的依据是复合函数求导法则。
+
+例如，求 $\int \sqrt{1+\ln x}\,\mathrm dx/x$。令 $z=1+\ln x$，则 $\mathrm dz=\mathrm dx/x$，故
+\[
+ \int \sqrt{z}\,\mathrm dz=\tfrac23 z^{3/2}+C
+ =\tfrac23(1+\ln x)^{3/2}+C.
+\]
+实数范围内要求 $x\ge e^{-1}$；在开区间内部求导即可验算，左端点可取右导数。
+
+再求 $\int \mathrm dx/\sin x$。手稿在此给出代换 $z=\tan(x/2)$。\textbf{补足计算。}在相邻两个 $\pi$ 的整数倍之间，$z\ne0$，且
+\[
+ \sin x=\frac{2z}{1+z^2},\qquad
+ \mathrm dx=\frac{2\,\mathrm dz}{1+z^2}.
+\]
+两式相除后只须积分 $\mathrm dz/z$，结果为 $\ln|\tan(x/2)|+C$。绝对值使同一写法也适用于正切为负的区间。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 269 面：拆项与分部积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/29ffdeeeb145c6b3535acc63071a66fa61118f12.jpg}{134r 原稿}。\par\nobreak
+
+所谓拆项积分，是把待积的微分分成几个更容易积分的部分。例如，二倍角公式给出 $\sin^2 x=(1-\cos 2x)/2$，从而
+\[
+ \int\sin^2 x\,\mathrm dx
+ =\int\tfrac12\,\mathrm dx-\int\tfrac12\cos(2x)\,\mathrm dx
+ =\tfrac{x}{2}-\tfrac{\sin(2x)}{4}+C .
+\]
+正弦、余弦的幂也可以用类似的三角恒等式处理。这里说的是非负整数次幂；次数为实数时不能照搬有限次降幂的做法。
+
+另一方法是分部积分。由乘积的微分 $\mathrm d(uv)=u\,\mathrm dv+v\,\mathrm du$ 可知
+\[
+ \int u\,\mathrm dv=uv-\int v\,\mathrm du .
+\]
+这样，若能求出右端的积分，原来的积分也就解决了。具体选择时，把待积式拆成两部分，一部分记为 $u$，另一部分记为容易求出原函数的 $\mathrm dv$。难处不在代公式，而在于拆得恰当，使新出现的积分比原积分容易。
+
+\textbf{例题。}求 $\int x\cos x\,\mathrm dx$。取 $u=x$、$\mathrm dv=\cos x\,\mathrm dx$，则 $\mathrm du=\mathrm dx$、$v=\sin x$，新积分只剩 $\int\sin x\,\mathrm dx$，故得 $x\sin x+\cos x+C$。反向求导，两项中的 $\sin x$ 恰好抵消，余下 $x\cos x$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 270 面：分部积分：先选微分因子}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/8bbaf546374e0a15ad9ac42430b103cffd3e1736.jpg}{手稿第 134 叶背面}。\par\nobreak
+求 $\int x^3\sin x\,dx$ 时，可以把被积式拆成 $x^3(\sin x\,dx)$ 或 $\sin x(x^3\,dx)$。前一种选择先降低多项式次数。三次分部积分依次给出
+\[
+\begin{aligned}
+ I&=-x^3\cos x+3\int x^2\cos x\,dx,\\
+ 3\int x^2\cos x\,dx&=3x^2\sin x-6\int x\sin x\,dx,\\
+ -6\int x\sin x\,dx&=6x\cos x-6\sin x.
+\end{aligned}
+\]
+\textbf{校勘。}原稿末步与合式漏乘 $6$；对上式求导，三对低次项相消，恰余 $x^3\sin x$。本节原函数均允许相差常数。
+再以 $x^m\,dx$ 为可积因子，对 $\ln x$ 求微分。在 $x>0$ 且 $m\ne-1$ 时，
+\[
+ \int x^m\ln x\,dx=\frac{x^{m+1}\ln x}{m+1}-\frac{x^{m+1}}{(m+1)^2}+C .
+\]
+遗漏的特例 $m=-1$ 由 $u=\ln x$ 直接给出 $u^2/2+C$。
+\Needspace{7\baselineskip}
+\subsection*{正文第 271 面：反正弦积分与有理分式}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/85f5ce3f91c0a2ab6d8e3bcea9c84b0e6d8e3aff.jpg}{手稿第 135 叶正面}。\par\nobreak
+为求 $I=\int x\arcsin x\,dx$，取 $dv=x\,dx$，得 $I=x^2\arcsin x/2-J/2$，其中 $J=\int x^2/\sqrt{1-x^2}\,dx$。原稿此行漏写 $J$ 前的 $1/2$。在 $-1<x<1$ 内再次分部积分，得到
+\[
+ J=-x\sqrt{1-x^2}+\int\sqrt{1-x^2}\,dx
+   =-x\sqrt{1-x^2}+\arcsin x-J .
+\]
+合并即得 $I=((2x^2-1)\arcsin x+x\sqrt{1-x^2})/4+C$。\par
+原稿随后改论有理分式的积分：先作多项式除法，再把真分式依分母的根拆为部分分式；若 $a,b$ 是单根，便出现 $A/(x-a)$、$B/(x-b)$ 等项。
+\Needspace{7\baselineskip}
+\subsection*{正文第 272 面：共轭根如何合为实原函数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7400e52880f876b0b0c64d58974c208749a05771.jpg}{手稿第 135 叶背面}。\par\nobreak
+多项式部分逐项积分；单极点项给出 $A\ln|x-a|$，重极点项 $A/(x-a)^r$（$r\ge2$）给出 $-A/[(r-1)(x-a)^{r-1}]$，每式限于不穿过极点的区间。实系数分母也可能有共轭非实根。原稿将两项共轭复对数配对；若直接使用实部分式，便不必另选复对数的分支。令 $u=x-\alpha$、$\beta>0$，则
+\[
+ \int\frac{Ax+B}{u^2+\beta^2}\,dx
+ =\frac A2\ln(u^2+\beta^2)
+ +\frac{A\alpha+B}{\beta}\arctan\frac u\beta+C .
+\]
+这是因为分子正好等于 $Au+(A\alpha+B)$。原稿最后提出重因子 $[(x-\alpha)^2+\beta^2]^m$ 的情形；仍先拆分子，剩下偶分母积分可用下文的递推式。
+\Needspace{7\baselineskip}
+\subsection*{正文第 273 面：二次因子幂的降次}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/2184957d018a917018b248ac75aa46f18bd6f1f1.jpg}{手稿第 136 叶正面}。\par\nobreak
+通法之外，须先观察能否换元。例如 $z=x^2$ 给出 $\int x/(1+x^4)\,dx=\tfrac12\arctan(x^2)+C$；原稿最后一步漏掉了 $1/2$。再记 $D=a^2+x^2$，$I_{m,n}=\int x^mD^{-n}\,dx$。当 $n>1$、$m\ge2$ 时，把 $x^m$ 写成 $x^{m-1}x$，先积分 $xD^{-n}$，可得
+\[
+ I_{m,n}=-\frac{x^{m-1}}{2(n-1)D^{n-1}}
+       +\frac{m-1}{2(n-1)}I_{m-2,n-1}.
+\]
+分子次数每次减二，分母指数减一。若 $m,n$ 是整数且 $m\ge2n$，可一直降至分母只余一次 $D$；此时作多项式除法，余项至多是 $(Ax+B)/D$，已知如何求其原函数。这里在 $D\ne0$ 的区间工作。
+\Needspace{7\baselineskip}
+\subsection*{正文第 274 面：两种递推的终点}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7db8f979802fe0b116311e3a623a6e6c9446985b.jpg}{手稿第 136 叶背面}。\par\nobreak
+当分子指数较小时，上一面的降次法可落到 $\int x D^{-k}\,dx$ 或 $\int D^{-k}\,dx$；若已先到 $k=1$，则直接处理。第一式令 $u=D$ 即成；第二式在 $a\ne0$ 时通过 $x=|a|t$ 归结为 $J_k=\int(1+t^2)^{-k}\,dt$。\textbf{编者补证。}求导 $t/(1+t^2)^{k-1}$ 并整理，有
+\[
+ J_k=\frac{t}{2(k-1)(1+t^2)^{k-1}}+\frac{2k-3}{2(k-1)}J_{k-1},\quad J_1=\arctan t.
+\]
+另一类例题是 $K_{p,n}=\int (a+bx)^p x^{-n}\,dx$。若 $p$ 为非负整数，可展开二项式；也可分部积分：
+\[
+ K_{p,n}=\frac{(a+bx)^{p+1}}{b(p+1)x^n}+\frac n{b(p+1)}K_{p+1,n+1}.
+\]
+须有 $b\ne0$、$p\ne-1$，并选取幂有定义的区间。两指数同步增加；把等式反解亦可向相反方向递推。原稿指出应按指数的符号与分数情形选择方向，并非任意次数都以此得到初等原函数。
+\Needspace{7\baselineskip}
+\subsection*{正文第 275 面：一次因子的递推与倒数代换}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/4e9f46acbf9c8b699a9aab372c871121e372331c.jpg}{手稿第 137 叶正面}。\par\nobreak
+设 $a\ne0$，$H_n=\int dx/[x^n(a+bx)]$。在分母非零处，由 $a=(a+bx)-bx$ 得
+\[
+ H_n=\frac1a\int x^{-n}\,dx-\frac ba H_{n-1}.
+\]
+\textbf{校勘。}原稿右端首项漏去 $1/a$；两边通分即可检出。接着转论无理代数函数积分，并提及 Duhamel 等人的课程。对于
+\[
+ \int\frac{dx}{x\sqrt{a+bx+cx^2}},
+\]
+取 $z=1/x$，则 $dx=-dz/z^2$。因实平方根 $\sqrt{(az^2+bz+c)/z^2}=\sqrt{az^2+bz+c}/|z|$，所得为 $-\operatorname{sgn}(z)\int dz/\sqrt{az^2+bz+c}$。原稿写成负号，对应 $x>0$；在 $x<0$ 的区间要反号。两种情形都要求根号内严格为正。
+\Needspace{7\baselineskip}
+\noindent{}扫描第 276 面无独立正文（\href{https://lucienne.ens.psl.eu/files/original/66fa956de8064fb07cdbdfdd8b5aa42c73278772.jpg}{137v 原稿}）。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 277 面：用代换消去根式}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/93ce5c9d18c93c5414380e6c646219dbe654a3e0.jpg}{手稿第 138 叶正面}。\par\nobreak
+当 $F$ 是两个变量的有理函数时，$\int F(x,\sqrt[n]{a+bx})\,dx$ 可令 $z=\sqrt[n]{a+bx}$，于是 $x=(z^n-a)/b$、$dx=nz^{n-1}dz/b$，被积式化为 $z$ 的有理函数。须取 $b\ne0$、正整数 $n$ 及适当的实根分支。若同时含 $\sqrt{a+bx}$ 与 $\sqrt{a'+b'x}$，先置 $z=\sqrt{a+bx}$，仅余 $\sqrt{a'+(b'/b)(z^2-a)}$ 这一个二次根式。\par
+末段引出二项微分 $x^m(a+bx^n)^p\,dx$，另请读者参阅课程著作。\textbf{范围辨析。}原稿称可将 $m,n$ 视为整数；在正实区间且 $m,n$ 为有理数时，取其分母公倍数 $q$，置 $x=t^q$，新指数分别为 $q(m+1)-1$ 与 $qn$，这才给出所说的化归。若允许任意实指数，则该清分母论证不成立。
+
+
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 278 面：指数、对数与三角函数的积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/a040c9167f3ffe6d8c63e2251c8b9fa707a4cb16.jpg}{手稿第 138 叶背面}。\par\nobreak
+本面仅列一个题目：“指数函数、对数函数与圆函数的积分。”接着注明：参见迪阿梅尔与斯图姆的课程。此处的“圆函数”指三角函数；手稿没有展开算例，也没有标出所引课程的卷次。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 279 面：从面积到定积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/f92680a5738eef684f7b737bb32cdd2de630f0bf.jpg}{手稿第 139 叶正面}。\par\nobreak
+先看一条曲线下的面积。设纵坐标为 $y=y(x)$，取其一个原函数 $F$。从横坐标 $a$ 到 $x$ 的面积，等于原函数在 $x$ 处的值减去它在 $a$ 处的值。这便是以 $a$、$x$ 为限的定积分。一般地，
+\[
+ \int_a^b F'(x)\,dx=F(b)-F(a).
+\]
+交换两端点，右边变为 $F(a)-F(b)$；所以交换上下限只改变积分的符号。几何上这里指有向面积；作普通面积解释，还需曲线在横轴上方，且积分方向从左至右。
+
+手稿接着提醒：如果被积函数在积分区间内的某处变为无穷大，就不能不加检查地照搬上述规则。只看原函数在两端的值，可能完全看不出中间的异常。
+\textbf{条件说明。} 例如，在整个闭区间上假设 $F$ 连续可微，上式便成立。原函数若只在被奇点隔开的两段上存在，就不能把它当成整个区间上的一个原函数。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 280 面：两个失效的端点代入}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/25eb9057534524c41a2eec23fded35a2db15c3c9.jpg}{手稿第 139 叶背面}。\par\nobreak
+试算 $\int_{-1}^{1}dx/x$。若把原函数写成对数，直接取两端之差，便遇到 $\log 1-\log(-1)$；手稿指出，如此竟给实积分算出了虚数。再看另一例：
+\[
+ \left[-\frac1x\right]_{-1}^{1}=-2.
+\]
+这竟会是 $1/x^2$ 的“积分”，可是每一个面积元素都非负！原因何在？手稿在图中画出一条竖直渐近线，曲线的两支分别位于两侧。从左端到右端，不能沿曲线连续地从一支走到另一支；刚才用以求面积的推理在这里已经中断。
+
+\textbf{辨析。} 在 $x\ne0$ 的每一侧，$1/x$ 的实原函数均可取 $\log|x|$。若仍只代两端，又会算出零；这并不挽救原算法。左、右两段积分分别趋于 $-\infty$ 和 $+\infty$，不可相消。第二个例子则两侧同向发散。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 281 面：在奇点两侧分别截断}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e2c284ca740350dcc6c47cab235e940212b78ca3.jpg}{手稿第 140 叶正面}。\par\nobreak
+要求 $1/x^2$ 的积分，须在 $0$ 处分开算。把两侧靠近零的端点分别取为 $-\varepsilon$ 和 $\varepsilon$，其中 $0<\varepsilon<1$。于是
+\[
+ \int_{-1}^{-\varepsilon}\frac{dx}{x^2}
+ +\int_{\varepsilon}^{1}\frac{dx}{x^2}
+ =\left(\frac1\varepsilon-1\right)+\left(\frac1\varepsilon-1\right)
+ =\frac2\varepsilon-2.
+\]
+令 $\varepsilon$ 趋于零，即见结果趋于正无穷。
+
+一般地，设 $a<\alpha<b$，$F'$ 在 $\alpha$ 处无界。在两段分别应用端点公式，得到
+\[
+ F(\alpha-\varepsilon)-F(a)+F(b)-F(\alpha+\varepsilon).
+\]
+手稿强调，中间两项 $F(\alpha-\varepsilon)-F(\alpha+\varepsilon)$ 有时消失，有时发散，也可能没有极限；切不可尚未经检验便把它们删去。
+
+\textbf{校勘与辨例。} 原文把同一 $\varepsilon$ 所得的极限称为定积分的值。按现代定义，通常的反常积分要求左右两个单侧积分\emph{各自}收敛；仅要求等距截断后的和收敛，所得是柯西主值。以前页 $1/x$ 为例，截去 $(-\delta,\varepsilon)$ 后，两段的和是 $\log(\delta/\varepsilon)$。取 $\delta=\varepsilon$ 时恒为零，改取 $\delta=2\varepsilon$ 却恒为 $\log2$。这正是必须独立检查两个极限的原因。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 282 面：正弦幂的递推}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/9df67a84c876e11f31faaa9b6807fd4ea6d0fb9d.jpg}{手稿第 140 叶背面}。\par\nobreak
+求定积分时，代入上下限常能使原函数中的复杂项消失。以
+$ I_m=\int_0^{\pi/2}\sin^m x\,dx $ 为例。将 $\sin^m x$ 写成 $\sin^{m-1}x\sin x$，分部积分，并将 $\cos^2x$ 写成 $1-\sin^2x$，移项即得
+\[
+ m\int\sin^m x\,dx=-\sin^{m-1}x\cos x
+ +(m-1)\int\sin^{m-2}x\,dx
+\]
+（不定积分等式相差的常数并入积分常数）。在 $0$ 与 $\pi/2$ 两端，右边第一项均消失，故 $mI_m=(m-1)I_{m-2}$。
+\textbf{适用范围。} 上述消项对实数 $m>1$ 成立，此时右侧积分也收敛。不能把 $m=1$ 直接代入递推式；此时下端点贡献不再为零，应另算 $I_1=1$，另有 $I_0=\pi/2$。
+
+还有些算法非借助上下限不可。例如在 $[0,\pi/2]$ 上，令 $x=\pi/2-y$，便知正弦平方与余弦平方的积分相等。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 283 面：从对称性求积分，再求摆线弧长}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/c6b5ec4ab679e0687fc0c833f2c661d43fecd4da.jpg}{手稿第 141 叶正面}。\par\nobreak
+既然两个积分相等，每个便等于两者之和的一半。因此
+\[
+ \int_0^{\pi/2}\sin^2x\,dx
+ =\tfrac12\int_0^{\pi/2}(\sin^2 x+\cos^2 x)\,dx=\frac\pi4.
+\]
+以下转入几何应用。手稿先列出直角坐标与极坐标下求面积两个题目，继而具体讨论曲线弧长。
+
+图中，一段摆线拱架在水平轴上，最高点处的切线水平。设滚圆半径为 $a>0$，滚过的角为 $u$。按图选取坐标，有 $x=a(u-\sin u)$，$y=a(1-\cos u)$。由两坐标的导数可得
+\[
+ (x')^2+(y')^2
+ =a^2\bigl[(1-\cos u)^2+\sin^2u\bigr]=4a^2\sin^2(u/2).
+\]
+取一拱 $0\le u\le2\pi$，并沿 $u$ 增大方向计长，则 $ds=2a\sin(u/2)\,du$，积分得 $s=-4a\cos(u/2)+C$。一般参数区间上的速率应写 $2a|\sin(u/2)|$；一整拱的弧长为 $8a$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 284 面：从顶点量摆线，沿圆柱量螺线}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ddf86d180fa3c14106f77254f8f04d96bbde33d6.jpg}{手稿第 141 叶背面}。\par\nobreak
+若从摆线顶点 $A$ 向右量至点 $M$，就把参数从 $\pi$ 积到 $\pi+\alpha$（$0\le\alpha\le\pi$），得
+\[
+ s_{AM}=\left[-4a\cos(u/2)\right]_{\pi}^{\pi+\alpha}=4a\sin(\alpha/2).
+\]
+在图中的滚圆上，$I$ 是圆心，$T$ 为其最高点，$\angle TIM=\alpha$。弦 $TM$ 长 $2a\sin(\alpha/2)$，所以摆线弧 $AM$ 的长度恰是这条弦的两倍。
+
+另取顶点为原点，$x$ 轴向下，$y$ 轴向右，考虑右半拱。此时
+\[
+ \frac{dy}{dx}=\sqrt{\frac{2a-x}{x}},\qquad
+ s=\int_0^x\sqrt{\frac{2a}{t}}\,dt=2\sqrt{2ax}.
+\]
+第一式写在 $0<x<2a$ 上；积分虽在下端无界，仍然收敛。代入 $x=a(1-\cos\alpha)$ 可与刚才的结果互验。
+
+圆柱螺线的参数式为 $x=R\cos\omega$、$y=R\sin\omega$、$z=aR\omega$，其中 $R>0$。求导依次为 $-R\sin\omega$、$R\cos\omega$ 和 $aR$；故速率恒为 $R\sqrt{1+a^2}$。自角度零起沿正向走至 $\omega\ge0$，弧长为 $R\sqrt{1+a^2}\,\omega$；若允许两端任意排序，角差应取绝对值。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 285 面：抛物线与椭圆的弧长}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7563c37d0b4a0336e0761db0fedc09342fc0bba5.jpg}{手稿第 142 叶正面}。\par\nobreak
+考虑抛物线 $y^2=2px$，取 $p>0$。用纵坐标作参数，$dx=(y/p)\,dy$，所以从顶点沿上支到纵坐标 $y\ge0$ 处的弧长是
+\[
+ s(y)=\frac1p\int_0^y\sqrt{t^2+p^2}\,dt.
+\]
+记 $Q=\sqrt{t^2+p^2}$。分部积分得 $\int Q\,dt=tQ-\int t^2/Q\,dt$。将分子改写为 $Q^2-p^2$，整理便有 $2\int Q\,dt=tQ+p^2\int dt/Q$。最后一项用 $\log(t+Q)$ 积出。代入上下限，得
+\[
+ s(y)=\frac{y\sqrt{y^2+p^2}}{2p}
+ +\frac p2\log\frac{y+\sqrt{y^2+p^2}}p.
+\]
+式中对数的真数已除以 $p$；在 $y=0$ 处弧长为零。求下支的无向弧长时，把 $y$ 换成 $|y|$。
+
+并非每条曲线的弧长都能如此表示。手稿接着考察椭圆 $x^2/a^2+y^2/b^2=1$（$a,b>0$），引入角参数 $\varphi$。\textbf{校勘。} 页末把两个坐标的振幅都写成了 $a$。正确取法是 $x=a\cos\varphi$、$y=b\sin\varphi$：代回原式，左端才恒等于 $1$。若保留原写法，取 $\varphi=\pi/2$，左端为 $a^2/b^2$，除非椭圆实际是圆，否则不等于 $1$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 286 面：椭圆弧长与摆线旋转体}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ec56e9d539b16edbc282aca2298c154211c3067c.jpg}{手稿第 142 叶背面}。\par\nobreak
+设椭圆的半轴为 $a\ge b>0$，取 $x=a\cos\varphi$、$y=b\sin\varphi$。于是
+\[
+ dx=-a\sin\varphi\,d\varphi,\qquad dy=b\cos\varphi\,d\varphi .
+\]
+令 $e^2=1-b^2/a^2$。在参数递增的方向上，弧长微元为
+\[
+ ds=\sqrt{a^2\sin^2\varphi+b^2\cos^2\varphi}\,d\varphi
+ =a\sqrt{1-e^2\cos^2\varphi}\,d\varphi .
+\]
+原稿说此式不知如何直接积分；按现代术语，这是第二类椭圆积分，圆的情形 $e=0$ 则是例外。
+
+以下转入立体求积。将摆线的一拱及其底边围成的区域绕底边旋转。取
+$x=a(u-\sin u)$、$y=a(1-\cos u)$，其中 $0\le u\le2\pi$。截面为圆盘，故
+\[
+ V=\pi\int y^2\,dx=\pi a^3\int_0^{2\pi}(1-\cos u)^3\,du
+ =32\pi a^3\int_0^{\pi/2}\sin^6\varphi\,d\varphi .
+\]
+最后一步令 $\varphi=u/2$，再用对称性。原稿止于可积的表达式。\textbf{补算：}用降阶关系
+$I_n=(n-1)I_{n-2}/n$，由 $I_0=\pi/2$ 得 $I_6=5\pi/32$，所以 $V=5\pi^2a^3$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 287 面：用平行截面求体积}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/9598378b51befebae9b41c517adadeeddb2907d1.jpg}{手稿第 143 叶正面}。\par\nobreak
+旋转体只需一次积分即可求体积。其实，只要平行于某一固定平面的各个截面都能直接求出面积，同一办法就适用；圆锥和椭球都是例子。对于手稿图中的锥状直纹面（conoïde），若取轴 $ab$ 竖直，所考察立体的水平截面均为三角形，且这些三角形有共同的高 $h$。以 $b(z)$ 记高度 $z$ 处三角形的底，则
+\[
+ V=\frac h2\int b(z)\,dz .
+\]
+\textbf{校读：}原稿文字引入共同高 $h$，显示公式却仅写 $\tfrac12\int b\,dz$；上式补回因子 $h$，也使量纲恢复为体积。接着求第一卦限内，由 $z=xy$、$x+y+z=1$ 和三个坐标面围出的立体体积。所取部分由下一面原图的阴影指明。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 288 面：双曲抛物面与平面所界的薄楔}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/9dff894d42562db17e95fb3a5dfa893680039ffb.jpg}{手稿第 143 叶背面}。\par\nobreak
+曲面 $z=xy$ 为双曲抛物面，$x$ 轴与 $y$ 轴都是它的直母线。它与给定平面的交线在 $xy$ 平面上的投影为 $x+y+xy=1$，即双曲线的一支。图中平面 $ABC$ 上的阴影位于直线 $AB$ 与交线之间；待求部分以 $xy$ 平面为底，上界在双曲抛物面与斜平面之间切换，不能把两者的高度差在整个三角形底上积分。
+
+在 $x\in[0,1]$ 处作平行于 $yz$ 平面的截面。由于 $z=xy$ 在定 $x$ 时是一条直线，截面是三角形：底边沿 $y$ 方向，长 $1-x$；顶点同时满足两曲面的方程，故
+\[
+ z=x(1-x-z),\qquad z=\frac{x(1-x)}{1+x},\qquad
+ T(x)=\frac{x(1-x)^2}{2(1+x)} .
+\]
+原稿给出 $V=\int_0^1 T(x)\,dx$。\textbf{补算：}把 $2T(x)$ 化为
+$x^2-3x+4-4/(1+x)$，积分即得 $V=17/12-2\log 2$。当 $x=0$ 或 $1$ 时截面退化，面积为零，与图形相合。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 289 面：矩形底面上的四角平均公式}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3e0704dcd4b7a62a57a98eedeb40ea0317fbea06.jpg}{手稿第 144 叶正面}。\par\nobreak
+仍取 $z=xy$，现在以四个平行于坐标面的竖直平面截取曲面与底面之间的部分。为避免方向约定混淆，把矩形底写为 $a_1\le x\le a_2$、$b_2\le y\le b_1$。固定 $x$，平行于 $yz$ 平面的截面是梯形：两条竖边长 $b_1x$ 与 $b_2x$，水平间距 $b_1-b_2$。于是
+\[
+ V=\int_{a_1}^{a_2}\frac{b_1-b_2}{2}(b_1x+b_2x)\,dx
+ =\frac{(b_1^2-b_2^2)(a_2^2-a_1^2)}4 .
+\]
+换句话说，体积等于矩形底面积乘以四个顶点处高度的算术平均。\textbf{校读：}手稿末次因式分解将 $a_2-a_1$ 写成反向差；从积分上下限可判定符号。作为普通体积，上述推导默认曲面处处在底面上方；若 $xy$ 跨越零值而仍用同一公式，算到的是有向体积。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 290 面：从截面积过渡到二重积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/301e8c682378eed95549d3c6acf0c5cb16c41c98.jpg}{手稿第 144 叶背面}。\par\nobreak
+平行截面并不总是容易求积。设某个立体由若干方程确定，用相互平行而间距极小的平面切它。若 $x$ 处的截面积为 $B(x)$，厚度为 $dx$ 的薄片给出体积微元 $B(x)\,dx$，把各片累加便得体积。可是 $B$ 本身又是一块面积，往往也要积分才能求出。固定 $x$ 后，设截面在横坐标 $y$ 处的下、上边界分别是 $z_1(x,y)$ 与 $z_2(x,y)$，则
+\[
+ B(x)=\int_{y_-(x)}^{y_+(x)}(z_2-z_1)\,dy .
+\]
+内层积分把 $x$ 当常数，只让 $y$ 从截面的一个端点走到另一个端点，所以结果仍随 $x$ 变化。把 $B(x)$ 再对 $x$ 积分，就是连续作两次积分，亦即这里所说的二重积分。此处最重要的不是积分记号，而是查明每一层的界限。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 291 面：从投影的视轮廓读出积分限}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7ebacc45a0c20330870ffc8325ed3dffee3ecb19.jpg}{手稿第 145 叶正面}。\par\nobreak
+外层积分从最左的 $x=a$ 到最右的 $x=b$，这两个端点是常数。怎样求内层端点及这两个常数？沿 $z$ 轴方向作包络给定物体的柱面：它在 $xy$ 平面上的迹线就是从上方所见的轮廓。若物面由正则隐式方程 $F(x,y,z)=0$ 给出，在光滑的轮廓候选点，竖直直线与曲面相切，因而可从
+\[
+ F(x,y,z)=0,\qquad F_z(x,y,z)=0
+\]
+消去 $z$。给定 $x$ 后，取轮廓上的下、上两个 $y$ 值作为内限；轮廓的横坐标极值给出 $a,b$。
+
+\textbf{条件辨析：}条件 $F_z=0$ 仅表示法向量与竖直方向垂直。消元可能得到投影内部的折叠线，不一定全是外轮廓；物体若另有截面或棱边，还要投影这些边界并筛选。若一条截线分成若干段，就须分段求和。手稿随后换一种解释：用两族竖直平面分别平行于 $xz$、$yz$ 平面，把投影分割成小矩形；取落在各小矩形上方的部分作为体积元。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 292 面：交换累次积分的次序}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/fb12a6d97850d787bff5d9a700d7f37df81be5e2.jpg}{手稿第 145 叶背面}。\par\nobreak
+在底面小矩形 $dx\,dy$ 上，上下两面之间的高度为 $z_2-z_1$，体积元为 $(z_2-z_1)\,dx\,dy$。先把平行于 $yz$ 平面的一条窄带内的体积元相加。这时 $x$ 与带宽 $dx$ 都视作固定，所得为
+\[
+ dx\int_{y_-(x)}^{y_+(x)}(z_2-z_1)\,dy=B(x)\,dx .
+\]
+再叠加全部窄带。反过来，也可以先取平行于 $xz$ 平面的窄带：
+\[
+ \int_a^b\!\left[\int_{y_-(x)}^{y_+(x)}(z_2-z_1)\,dy\right]dx
+ =\int_c^d\!\left[\int_{x_-(y)}^{x_+(y)}(z_2-z_1)\,dx\right]dy .
+\]
+左右均求同一体积；换序时必须按新的切片方向重新读出投影的边界，不能简单互换原来的上下限。这里假设每一方向上的截线都是一个区间，分段情形可逐段处理。
+
+还有一种往往方便的分法：仍先求投影的外轮廓，再从原点 $O$ 作夹角极小的相邻射线，并以 $O$ 为圆心作半径极为接近的同心圆弧。这样得到的微元将在下一面用于球内的圆柱部分。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 293 面：极坐标体积元与球内的双柱}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e42bb1b1a6063bd79474f7e5fa4e919823308756.jpg}{手稿第 146 叶正面}。\par\nobreak
+在投影区域内以极径 $\rho$、极角 $\omega$ 作坐标。两条射线夹角为 $d\omega$，其间小圆弧的长度为 $\rho\,d\omega$；乘上径向宽度 $d\rho$，得到面积元 $\rho\,d\rho\,d\omega$。设立体下界为 $xy$ 平面，上界高度为 $z$。固定两个相邻的竖直半平面，在它们之间先沿径向求和，最后沿角向求和：
+\[
+ V=\int_{\omega_-}^{\omega_+}\!
+ \left[\int_{\rho_-(\omega)}^{\rho_+(\omega)}
+ z(\rho,\omega)\,\rho\,d\rho\right]d\omega .
+\]
+\textbf{例题。}取球的一个大圆，以它的一条直径的两个半段各为直径，在大圆内作两个相切的小圆 $C,C'$。分别以这两个小圆为底作直圆柱，母线均垂直于大圆平面。求两圆柱被球截出的部分的总体积。手稿在本面先用极坐标分割其中一个底面，所得小块面积仍为 $\rho\,d\rho\,d\omega$。注意球在大圆上下各有一半；两圆柱也关于球心对称，一次积分究竟代表哪一部分须分清。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 294 面：球与圆柱：径向积分后的系数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e820ca5b658ed97137bbf548bb49293739e9b704.jpg}{原稿：146v}。\par\nobreak
+沿用上面的极坐标，取球半径 $R>0$。底面上半径为 $\rho$、极角为 $\omega$ 的小扇形，对应的柱高为 $z=\sqrt{R^2-\rho^2}$，故体积元为 $\rho z\,d\rho\,d\omega$。先固定 $\omega$，令 $\rho$ 从 $0$ 变到 $R\cos\omega$，则
+\[
+ \int_0^{R\cos\omega}\rho\sqrt{R^2-\rho^2}\,d\rho
+ =\left[-\tfrac13(R^2-\rho^2)^{3/2}\right]_0^{R\cos\omega}
+ =\tfrac{R^3}{3}(1-|\sin\omega|^3).
+\]
+所用角区间为 $[-\pi/2,\pi/2]$。被积函数为偶函数，所以取半区间积分再加倍。由 $t=\cos\omega$ 得 $\int_0^{\pi/2}\sin^3\omega\,d\omega=\int_0^1(1-t^2)\,dt=2/3$。因此单块体积为 $R^3(\pi/3-4/9)$；照原图取四块，总量为 $R^3(4\pi/3-16/9)$。手稿自拆分积分起，第二项漏乘了三分之一，写成 $R^3(4\pi/3-16/3)$，这甚至会给出负体积。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 295 面：由体积过渡到旋转曲面的面积}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/a1fbdaaba862de011d30977a6b82192bf60038e9.jpg}{原稿：147r}。\par\nobreak
+上例从整球体积中减去的部分是有理系数乘 $R^3$；承上页的勘误，系数为 $16/9$，不是手稿所记的 $16/3$。
+设一段平面母线绕 $x$ 轴转过 $\alpha$ 弧度，旋转半径 $y\ge0$，弧长元为 $ds$。每条窄带扫过的面积元是 $\alpha y\,ds$。原稿先以半周计算，故取 $\alpha=\pi$；整周应取 $2\pi$。椭圆 $x^2/a^2+y^2/b^2=1$ 的上半支可取 $x=a\cos\varphi,\ y=b\sin\varphi$，其中 $0\le\varphi\le\pi$。于是半周面积为
+\[
+ \pi b\int_0^\pi\sin\varphi
+ \sqrt{a^2\sin^2\varphi+b^2\cos^2\varphi}\,d\varphi.
+\]
+根式可改写作 $\sqrt{a^2-(a^2-b^2)\cos^2\varphi}$，从而可用一次换元计算。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 296 面：长旋转椭球：从换元到表面积}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/a17b519a1cee9cd229e2b14ddd1b9b8401b1e7f7.jpg}{原稿：147v}。\par\nobreak
+令 $u=\cos\varphi$，原积分的上下限由 $1,-1$ 调换为 $-1,1$。设 $a>b>0$，$c=\sqrt{a^2-b^2}$，$Q=\sqrt{a^2-c^2u^2}$。将 $Q$ 写成 $(a^2-c^2u^2)/Q$；再注意 $(uQ)'=Q-c^2u^2/Q$，于是
+\[
+ 2\int Q\,du=uQ+\frac{a^2}{c}\arcsin\frac{cu}{a}+C .
+\]
+在两个端点均有 $Q=b$。代入上下限，并把半周所得结果加倍，完整表面积为
+\[
+ S=2\pi b\left(b+\frac{a^2}{c}\arcsin\frac ca\right).
+\]
+这里不能在 $a=b$ 时直接除以 $c$；取极限，利用 $\arcsin t/t\to1$，即回到球面积 $4\pi a^2$。若 $a<b$，应回到上一面积分，而非把虚数代入实反正弦推导。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 297 面：摆线与斜截圆柱：把侧面拆成窄带}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ceafaeb008c6d2043a23121adf239e2be7b10304.jpg}{原稿：148r}。\par\nobreak
+摆线的一拱可写为 $x=a(u-\sin u),\ y=a(1-\cos u)$，其中 $a>0$，$0\le u\le2\pi$。求导后，弧长元为 $2a\sin(u/2)\,du$。所以 $y\,ds=4a^2\sin^3(u/2)\,du$；取 $\varphi=u/2$，\emph{一拱、半周}的面积为 $8\pi a^2\int_0^\pi\sin^3\varphi\,d\varphi=32\pi a^2/3$，转满一周为 $64\pi a^2/3$。原稿积分上限的笔迹含混；此处由一拱的两个尖点确定上下限，不向下一拱延伸。
+这种算法的好处是不用另做一次积分便能得到每条窄带的面积。举例来说，过直圆柱底面的一条直径作斜截平面。要找手稿图中 $BAB'M$ 所围侧面积，只须沿底圆分带：带宽是底圆弧长元 $ds$，带高是该处截线的高度 $z$，故面积元为 $z\,ds$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 298 面：斜截圆柱：四分之一圆弧对应的侧面积}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1f7821ba34b250262b4cb8fd37920bc3b4c1b23e.jpg}{原稿：148v}。\par\nobreak
+设底圆半径为 $R$，$x$ 轴取为垂直于截平面与底面交线的底面直线，二平面夹角为 $0\le\theta<\pi/2$。从直径端点沿四分之一底圆量弧长 $s$，则 $x=R\sin(s/R)$，$z=x\tan\theta$。所求部分沿弧从 $x=0$ 到 $x=R$。由 $dx=\cos(s/R)\,ds$ 得
+\[
+ S=\tan\theta\int_0^R\frac{x\,dx}{\sqrt{1-x^2/R^2}}
+ =\left[-R^2\tan\theta\sqrt{1-x^2/R^2}\right]_0^R
+ =R^2\tan\theta .
+\]
+在 $x=R$ 处须作单侧极限。也可直接对弧长积分，完全避开该端点的表观奇性；另一条对称四分之一圆弧不计入图示单块。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 299 面：一般曲面的面积元}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/cd619a8e5c849af8e6a503a7252da9eca41fb3bc.jpg}{原稿：149r}。\par\nobreak
+把曲面投影在 $xy$ 平面上，将投影区域切成面积 $dx\,dy$ 的小矩形。上方曲面上的小片，用该点切平面内相应的平行四边形作一阶近似。若切平面与水平面的锐夹角为 $\theta$（含零角），投影将面积缩小为原来的 $\cos\theta$ 倍。对连续可微的单值图面 $z=f(x,y)$，写 $p=f_x,\ q=f_y$，即得
+\[
+ dS=\frac{dx\,dy}{\cos\theta}=\sqrt{1+p^2+q^2}\,dx\,dy .
+\]
+也可用两条切向量 $(1,0,p)$、$(0,1,q)$ 的叉积 $(-p,-q,1)$ 核对。先取平行于 $x$ 轴的窄条，令 $x$ 在 $x_2(y),x_1(y)$ 间变动，再把 $y$ 从 $a$ 积到 $b$。若投影区域便于竖切，也可先积 $y$ 再积 $x$；换序时须依实际区域重写上下限。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 300 面：按投影计算球面积}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/21fb4e6c0a523f03040f9fe683625b0c65c1b27f.jpg}{原稿：149v}。\par\nobreak
+球面满足 $x^2+y^2+z^2=R^2$。在开上半球有 $p=-x/z$、$q=-y/z$，面积元为
+\[
+ \frac{R}{\sqrt{R^2-x^2-y^2}}\,\mathrm dx\,\mathrm dy .
+\]
+固定 $|y|<R$，记 $h=\sqrt{R^2-y^2}$，则
+\[
+ \int_{-h}^{h}\frac{dx}{\sqrt{h^2-x^2}}
+ =\left[\arcsin(x/h)\right]_{-h}^{h}=\pi .
+\]
+端点以广义积分理解；亦可取 $x=h\sin t$ 直接计算。剩下沿 $y$ 积分即得 $\int_{-R}^{R}\pi R\,dy=2\pi R^2$，上下半球等面积，故整球为 $4\pi R^2$。赤道是图面坐标失效处，而非面积发散处。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 301 面：球面三角形：选取投影平面}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1c5be81b0bf0d53b008bf35ee9f18f617fc1f4bc.jpg}{原稿：150r}。\par\nobreak
+给定由大圆弧围成的球面三角形 $CAD$。取边 $AD$ 所在的大圆平面为 $xy$ 平面，球心为 $O$，$OA$ 为 $x$ 轴；$C$ 的正投影记作 $C'$。两边 $AC,DC$ 的投影为椭圆弧（特殊位置可退化为线段）。在图中所在半球，以极坐标 $(\rho,\omega)$ 表示投影点，面积元为
+\[
+ \frac{R\rho}{\sqrt{R^2-\rho^2}}\,d\rho\,d\omega .
+\]
+沿一条射线先从投影椭圆弧的半径 $\rho_1$ 积到赤道半径 $R$。若射线在两段不同投影弧之间切换，积分须分区。设 $P$ 在 $AC$ 上，$p$ 是它在底面的投影，$K$ 是 $p$ 在 $OA$ 上的投影，则 $\rho_1^2=Op^2=R^2-Pp^2$。过 $P$ 作垂直于交线 $OA$ 的截面，所见平面角即球面三角形的角 $A$；在原图的锐角配置中，$Pp=pK\tan A$。这一关系把椭圆边界与球面角联系起来；若出现直二面角，应保留直角三角形关系而不除以零。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 302 面：球面三角形的径向积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/54c900da9c8ca7ca5301b8861b8300c7ee02826c.jpg}{手稿第 150 叶背面}。\par\nobreak
+承上，投影中的垂距为 $\rho_1\sin\omega$，故内边界的极径为
+\[
+ \rho_1=\frac R{\sqrt{1+\sin^2\omega\tan^2 A}} .
+\]
+固定 $\omega$，将球面面积元的密度沿径向从 $\rho_1$ 积到 $R$，所得角向密度为
+\[
+ \int_{\rho_1}^{R}\frac{R\rho}{\sqrt{R^2-\rho^2}}\,\mathrm d\rho
+ =R\sqrt{R^2-\rho_1^2}
+ =\frac{R^2\sin\omega\tan A}{\sqrt{1+\sin^2\omega\tan^2 A}} .
+\]
+再从 $0$ 积到 $\theta=\angle AOC'$。把分母写成
+$\sqrt{\sec^2 A-\cos^2\omega\tan^2 A}$，即得这片面积为
+\[
+ R^2\int_0^\theta
+       \frac{\sin A\sin\omega}{\sqrt{1-\sin^2 A\cos^2\omega}}\,
+       \mathrm d\omega
+ =R^2\bigl[A-\arcsin(\sin A\cos\theta)\bigr].
+\]
+\par\textbf{校注。} 原稿写出 $\rho_1^2$ 的上一行时，在右边的 $\rho_1$ 上漏写平方。面积密度一般应含 $|\sin\omega\tan A|$；原稿在所画锐角构型、$0\le\omega\le\theta\le\pi$ 内才可去掉绝对值。末式还用到了主值支上的 $\arcsin(\sin A)=A$；对直角情形可取单侧极限，不直接代入 $\tan A$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 303 面：两片相加得到球面角盈}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/cff9f9ce4a11a3efabb979767fb25774a35dd622.jpg}{手稿第 151 叶正面}。\par\nobreak
+这里 $\theta$ 是 $\angle AOC'$。平面 $ZOC$ 在 $xOy$ 上的迹用来构造 $C_1$；由图中的直角球面关系，有 $\sin A\cos\theta=\cos\angle ACC_1$。因此上一面的积分可写成
+\[
+ R^2\left[A-\left(\frac{\pi}{2}-\angle ACC_1\right)\right] .
+\]
+三角形另一片同理，面积为
+\[
+ R^2\left[B-\left(\frac{\pi}{2}-\angle BCC_1\right)\right] .
+\]
+图中的分界大圆弧在顶点 $C$ 将内角分成上述两角，两面积相加便得
+\[
+ \operatorname{Area}=R^2(A+B+C-\pi),
+\]
+与初等球面几何给出的结果相同。
+\par\textbf{编者补证。} 对由短大圆弧围成的非退化凸球面三角形，角宽为 $\alpha$ 的球面月形可由经度在长为 $\alpha$ 的区间积分，面积为 $2R^2\alpha$。由三条边所在大圆分球；取包含原三角形的三个顶角月形。原三角形被计三次，跨一条边的三个邻接三角形各计一次。后四块恰各从四对对跖区域中取一块，面积总和为半球面积 $2\pi R^2$。故三个顶角月形的面积和等于 $2\pi R^2$ 加原三角形面积的两倍，直接得到上式，而不必把原稿的锐角积分分支机械地套到钝角情形。正八分球三角形以 $A=B=C=\pi/2$ 代入，得 $\pi R^2/2$，恰为整个球面的八分之一。
+
+\Needspace{7\baselineskip}
+\subsection*{扫描第 304 面：无独立正文}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b87f9f6ecc12a43017c6afee885c110732799be2.jpg}{手稿第 151 叶背面}。\par\nobreak
+本面除叶码及纸背透字外，无独立正文。
+
+\section*{\hypertarget{exactform}{全微分与原函数}}
+\Needspace{7\baselineskip}
+\subsection*{正文第 305 面：何时存在二元原函数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b2b24dbd012a28cd3114fcd31f4f983cade27625.jpg}{手稿第 152 叶正面}。\par\nobreak
+具有两个独立变量的函数 $\varphi(x,y)$，其全微分为 $\varphi_x\,\mathrm dx+\varphi_y\,\mathrm dy$。现在反过来：给定两个函数 $M,N$，求一个函数 $\varphi$，使 $\mathrm d\varphi=M\,\mathrm dx+N\,\mathrm dy$。这个逆问题并非总能求解。若原函数存在，则 $\varphi_x=M,\varphi_y=N$。对这些等式分别求另一变量的偏导，并利用混合偏导交换，得到
+\[
+ M_y=N_x .
+\]
+因此两个系数必须满足这个相容关系。原稿接着用实际求积分的方法说明这一条件也足够。
+\par\textbf{校注。} 此处按 $M,N$ 在开矩形内连续可微来陈述；任一点附近可取这样的小矩形。一般有孔的区域上，局部能找到原函数还不保证全域能选择同一个单值原函数。原稿最后一次重述相容式时，把左边分母误写成了 $\mathrm dx$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 306 面：先对一个变量积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/dc15eb41bbbf40c5418622b95b1bcf9e262b1f12.jpg}{手稿第 152 叶背面}。\par\nobreak
+由 $\varphi_x=M$，对 $x$ 积分时把 $y$ 看作常数。所得式子还可以加上任何只依赖 $y$ 的函数。选一个固定的 $x_0$ 作下限，写成
+\[
+ \varphi(x,y)=\int_{x_0}^x M(t,y)\,\mathrm dt+\psi(y) .
+\]
+任取 $\psi$ 都满足第一条偏导方程。再对 $y$ 求导并令结果等于 $N$，便知道
+\[
+ \psi'(y)=N(x,y)-\int_{x_0}^x M_y(t,y)\,\mathrm dt .
+\]
+\par\textbf{校注。} $t$ 是积分哑元，$x$ 是截至的位置；讨论区域必须容纳从 $x_0$ 到 $x$ 的整条线段。被积函数的 $y$ 偏导连续时，可在这里交换求导与积分。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 307 面：相容条件的充分性和复函数的例子}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3a6dc7be5befc7fab5ea19d5c1612b5b32b59d39.jpg}{手稿第 153 叶正面}。\par\nobreak
+要选出 $\psi$，必须且只须使上一面右边不依赖 $x$。其 $x$ 偏导恰为 $N_x-M_y$；相容条件成立后，再作一次单变量积分即得 $\psi$。原稿边注指出，$\int_{x_0}^x N_x(t,y)\,\mathrm dt=N(x,y)-N(x_0,y)$，故 $\psi'(y)=N(x_0,y)$。因此可以写成
+\[
+ \varphi(x,y)=C+\int_{x_0}^x M(t,y)\,\mathrm dt
+                +\int_{y_0}^y N(x_0,v)\,\mathrm dv .
+\]
+这相当于先沿纵线、再沿横线积分。
+
+原稿又取复函数 $\Phi(x+\mathrm i y)=M+\mathrm i N$。分别对 $x,y$ 求导，并由 $\partial_y\Phi=\mathrm i\partial_x\Phi$ 比较实部与虚部，得到
+$M_y=-N_x$、$N_y=M_x$。因此满足全微分条件的是系数对 $(M,-N)$ 和 $(N,M)$，而不能把 $(M,N)$ 直接代入同号条件。这里需要 $\Phi$ 在相应复域内全纯；任意实函数不能仅靠把自变量换成复数来得到全纯延拓。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 308 面：复原函数实例与三元推广}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/477b93d48fb51e66ebf0ceba483f78fc89cb4f13.jpg}{手稿第 153 叶背面}。\par\nobreak
+上页两对系数分别给出 $M\,\mathrm dx-N\,\mathrm dy$ 和 $N\,\mathrm dx+M\,\mathrm dy$。例如对 $z=x+\mathrm i y\ne0$，取 $\Phi(z)=1/z^2$，有
+\[
+ M=\frac{x^2-y^2}{(x^2+y^2)^2},\qquad
+ N=-\frac{2xy}{(x^2+y^2)^2}.
+\]
+两个实微分都可直接积分：$-1/z=(-x+\mathrm i y)/(x^2+y^2)$ 的实部和虚部正是相应的原函数。再对这两个实函数求偏导，便可分别核回两条微分式。
+\par\textbf{校注。} 原稿写出 $\Phi(z)$ 的虚部为负，却在单列 $N$ 时漏掉负号，并把第一个实原函数写成 $+x/(x^2+y^2)$；实际应取负号。第二条实微分的第二项是 $\mathrm dy$，不是 $\mathrm dx$。一般任意复域只保证局部有原函数；本例的 $-1/z$ 则在整个穿孔平面上单值。
+
+接着把问题推广到三变量：给定 $M\,\mathrm dx+N\,\mathrm dy+P\,\mathrm dz$，其中三个系数都是 $x,y,z$ 的已知函数，问它是否是某个 $\varphi(x,y,z)$ 的全微分？
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 309 面：固定第三个变量}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ce35d5dba60d2a2ba4134bdf3a035b989b8ea8e2.jpg}{手稿第 154 叶正面}。\par\nobreak
+必要条件为
+\[
+ M_y=N_x,\qquad M_z=P_x,\qquad N_z=P_y .
+\]
+原稿先把 $z$ 当作常数。第一条条件给出关于 $x,y$ 的原函数
+\[
+ F(x,y,z)=\int_{x_0}^x M(t,y,z)\,\mathrm dt
+           +\int_{y_0}^y N(x_0,v,z)\,\mathrm dv .
+\]
+加上任意只依赖 $z$ 的 $\psi(z)$ 后，所得 $U=F+\psi$ 仍满足 $U_x=M,U_y=N$。余下只要使 $U_z=P$，即令
+\[
+ \psi'(z)=P-\int_{x_0}^x M_z(t,y,z)\,\mathrm dt
+             -\int_{y_0}^y N_z(x_0,v,z)\,\mathrm dv .
+\]
+\par\textbf{校注。} 和二维情形一样，原稿的坐标线段构造适用于长方体内。在一般开域中，可先把结论理解为局部存在；不在没有说明的情况下推广为全域结论。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 310 面：沿三条坐标线恢复原函数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/34b99e1962ceaad4aae41e4c1f0dee389dcd980a.jpg}{手稿第 154 叶背面}。\par\nobreak
+为使上面等式右边只含 $z$，原稿令其 $x$、$y$ 偏导为零，再用 $M_y=N_x$ 化简，正好得到 $P_x=M_z$ 和 $P_y=N_z$。亦可直接把右式中的两个被积函数替换成 $P_x,P_y$，无需再求二阶偏导：
+\[
+\begin{aligned}
+ \psi'(z)
+ &=P(x,y,z)-[P(x,y,z)-P(x_0,y,z)]\\
+ &\quad-[P(x_0,y,z)-P(x_0,y_0,z)]\\
+ &=P(x_0,y_0,z).
+\end{aligned}
+\]
+这里各差由微积分基本定理给出，因此连续的一阶偏导已足够，不必另假定 $M_{yz}$ 连续。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 311 面：三变量公式及总导数问题}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/2beaad30112e3127355727319ef7940aecbcd0f6.jpg}{手稿第 155 叶正面}。\par\nobreak
+从上一面得 $\psi(z)=C+\int_{z_0}^z P(x_0,y_0,w)\,\mathrm dw$，故
+\[
+ U(x,y,z)=C+\int_{x_0}^x M(t,y,z)\,\mathrm dt
+              +\int_{y_0}^y N(x_0,v,z)\,\mathrm dv
+              +\int_{z_0}^z P(x_0,y_0,w)\,\mathrm dw .
+\]
+同法可以推广到任意有限个变量。接下来把问题改写成：给定 $F(x,y,y')$，是否在完全不指定曲线 $y(x)$ 的情况下，存在同一个 $\varphi(x,y)$ 作为它沿各条曲线的原函数？若有，就必须恒有
+\[
+ F(x,y,y')=\varphi_x(x,y)+\varphi_y(x,y)y' .
+\]
+同一点可以指定不同的局部斜率，故这是关于 $y'$ 的恒等式；$F$ 必须对 $y'$ 为仿射式 $M(x,y)+N(x,y)y'$，允许一次项系数为零。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 312 面：总导数的相容条件}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/2eda688022e7b2bbd9edc5d071aa7532467fb2e2.jpg}{手稿第 155 叶背面}。\par\nobreak
+在这种情况下有 $M=\varphi_x$、$N=\varphi_y$，所以问题回到了原先的条件 $M_y=N_x$，它在坐标矩形内是充要的。
+\par\textbf{编者补题。} 在穿孔平面上取
+$M=-y/(x^2+y^2)$、$N=x/(x^2+y^2)$。直接求导可验 $M_y=N_x$。但沿单位圆 $(x,y)=(\cos t,\sin t)$，有 $M\,\mathrm dx+N\,\mathrm dy=\mathrm dt$，一周的积分为 $2\pi$。若有全域原函数，闭路积分应为零，矛盾。这个例子说明局部相容条件与全域单值性应分别检验。
+
+
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\draw[black!35,->] (-1.53,0)--(1.59,0) node[right] {$x$};
+\draw[black!35,->] (0,-1.41)--(0,1.52) node[above] {$y$};
+\draw[structurecolor,thick] (0,0) circle[radius=1];
+\draw[structurecolor,very thick,->] (29:1) arc[start angle=29,end angle=77,radius=1];
+\draw[structurecolor,very thick,->] (205:1) arc[start angle=205,end angle=253,radius=1];
+\draw[black!70,thick,fill=white] (0,0) circle[radius=.044] node[below right=1pt] {$O$};
+\node[structurecolor,above right] at (42:1) {$\gamma(t)$};
+\end{tikzpicture}\par
+{\small 图：穿孔平面上的逆时针单位圆。绕原点一周，局部原函数的增量为 $2\pi$。}
+\end{center}
+
+\section*{\hypertarget{ode}{一阶微分方程}}
+\Needspace{7\baselineskip}
+\subsection*{正文第 313 面：一阶微分方程的定义}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/22bc2fc5aeeb145e40c39353071c023e72cbd9e0.jpg}{手稿第 156 叶正面}。\par\nobreak
+形如 $F(x,y,y')=0$ 的关系叫一阶微分方程，涉及独立变量 $x$、未知函数 $y$ 及其一阶导数。求解就是找出代入后满足该关系的函数。一个函数可以满足许多不同的方程：由 $y=\varphi(x)$ 和 $y'=\varphi'(x)$ 这两个等式，可以构造许多关于 $x,y,y'$ 的关系。
+
+以 $y=x^2$、$y'=2x$ 为例，原稿列出
+\[
+ y'=2\sqrt y,\qquad
+ y'=\frac{2x\cos x}{\cos\sqrt y},\qquad
+ y'=\frac{4x^2}{2\sqrt y}.
+\]
+这三个式子在 $x>0$、且第二式的分母非零的区间内，都由该函数满足。反过来，同一个微分方程也可能为许多不同函数所满足；原稿下接由含参数的关系 $\varphi(x,y,a)=0$ 来构成方程。
+\par\textbf{校注。} 不能在负半轴把 $\sqrt{x^2}$ 写成 $x$。上列第一式和第三式不能直接用于 $x<0$；第二式中的余弦是偶函数，但仍须排除分母零点。历史原文称同一方程对应无穷多个函数，这不是无条件命题。例如 $(y')^2+y^2=0$ 的实值可微解只有零函数。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 314 面：从曲线族到斜率场}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/4d1857192e68603def3c63f22847d5dfa70286d9.jpg}{手稿第 156 叶背面}。\par\nobreak
+在关系 $\varphi(x,y,a)=0$ 中，让参数 $a$ 取不同值，就得到一族曲线。固定 $a$，沿可微曲线求导，得到 $\varphi_x+\varphi_y y'=0$；消去 $a$，便得到这一族曲线所满足的一阶方程 $F(x,y,y')=0$。
+反过来，先假定可以选定一个斜率分支 $y'=\psi(x,y)$。在平面上任选初点 $M$，方程给出此处的切线方向。沿该方向取一个近点 $M'$，忽略二阶小量，把 $M'$ 近似当作曲线上的点；再依 $M'$ 所给的斜率向前，依次构成折线 $MM'M''\cdots$。在每个顶点，折线下一段的方向就是该点应有的切线方向。
+\textbf{编者注。}这是显式欧拉法的几何图解。在 $\psi$ 连续、对 $y$ 局部利普希茨的条件下，它可用来近似唯一局部解；单凭图解不能推出对任意隐式方程都存在一参数通解。
+\Needspace{7\baselineskip}
+\subsection*{正文第 315 面：一参数解与恰当方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/269fc97a68b38a932da609ef6a8c7d70568ad1eb.jpg}{手稿第 157 叶正面}。\par\nobreak
+原稿接上页说，折线取极限即为所求曲线。曲线经过任选的 $M$，因而一般积分含一个任意常数。这里两坐标并非两个独立的曲线参数：固定起始横坐标 $x_0$，只需给定纵坐标 $y(x_0)$。
+给定一阶方程，若可解出 $y'=\psi(x,y)$，便能写成 $M\,dx+N\,dy=0$。若 $M_y=N_x$，左端是恰当微分，求其势函数即可积分。
+\textbf{编者注。}这里默认 $M,N$ 连续可微；条件在小矩形上充分，在单连通区域上也充分，但在有孔区域上未必全局充分。
+\Needspace{7\baselineskip}
+\subsection*{正文第 316 面：从一个积分因子得到无穷多个}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/13edd7309c14ff21157f48fbcd1acfd7d00a4eac.jpg}{手稿第 157 叶背面}。\par\nobreak
+通常 $M\,dx+N\,dy$ 本身不是恰当微分；原稿建议乘以适合的积分因子（并指向 Sturm 的讲授）。设已找到非零因子 $\mu$，使 $\mu(M\,dx+N\,dy)=dV$。再乘以任意函数 $\phi(V)$，得到
+\[
+ \mu\phi(V)(M\,dx+N\,dy)=\phi(V)\,dV .
+\]
+若 $\Phi'=\phi$，右端就是 $d\Phi(V)$，因而又得到一个因子。若要求乘法前后的方程等价，应选择在讨论区间内不为零的 $\phi(V)$。原稿接着指出，其他积分因子可先表示成 $\mu f(x,y)$，再证明 $f$ 仅依赖 $V$。
+\Needspace{7\baselineskip}
+\subsection*{正文第 317 面：为什么新因子依赖第一积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/7ff0c55c925b9f8a97b033de7ba0fbabecc5498f.jpg}{手稿第 158 叶正面}。\par\nobreak
+若新因子使 $f(x,y)\,dV=dU$，沿 $V$ 保持常值的曲线就有 $dU=0$。原稿由此写 $U=G(V)$，从而 $f=G'(V)$，并引出用两个积分因子的比值求积分的想法。
+\textbf{补证与限制。}在 $dV\ne0$ 的点附近，取 $(V,w)$ 为局部坐标。此时 $U_w=0$，在小坐标矩形内即有 $U=G(V)$；比较 $dV$ 的系数，得 $f=G'(V)$。不同连通分支上的等值线不必取同一 $U$，此为局部结论。
+\Needspace{7\baselineskip}
+\subsection*{正文第 318 面：积分因子所满足的方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/42169517e3e29fb3fbac579687f42bea42308edd.jpg}{手稿第 158 叶背面}。\par\nobreak
+两个因子 $\mu f_1(V)$、$\mu f_2(V)$ 的比值只依赖 $V$，原稿令此比值等于常数而得到隐式积分。须补明：在分母非零处，比值确为第一积分；若还要用它替代 $V$ 作为局部参数，须检查其是否在所论范围内可逆，例如导数不为零。常数比值并不提供解族。
+要求 $\mu(M\,dx+N\,dy)$ 恰当，应满足 $(\mu M)_y=(\mu N)_x$，展开即
+\[
+ N\mu_x-M\mu_y=\mu(M_y-N_x).
+\]
+这一偏微分方程一般未必比原问题容易。若因子仅依赖 $x$，记作 $X$，便有 $XM_y=XN_x+NX'$。
+\Needspace{7\baselineskip}
+\subsection*{正文第 319 面：只依赖横坐标的积分因子}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e867eac55887a6900d2348d233cfb4f4fc039505.jpg}{手稿第 159 叶正面}。\par\nobreak
+在 $N\ne0$ 处，若 $(M_y-N_x)/N=\phi(x)$，就有 $X'/X=\phi(x)$，可选 $X=\exp(\int\phi(x)\,dx)$。若因子仅依赖 $y$，同理在 $M\ne0$ 处检验 $(N_x-M_y)/M$。
+例题为 $dy-(x^2y+1)\,dx=0$，故 $\phi(x)=-x^2$，得到 $X=e^{-x^3/3}$。
+\textbf{校勘。}原稿中间行把 $\ln X$ 写作 $x^3/3$，但下一行的指数正确；此处应为 $-x^3/3$。
+\Needspace{7\baselineskip}
+\subsection*{正文第 320 面：从恰当微分读出通解}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/5563cd537aa0e7b8331c510ccc44fea67947b9d5.jpg}{手稿第 159 叶背面}。\par\nobreak
+乘以上页的因子后，左端正是
+\[
+ d\left(ye^{-x^3/3}-\int_{x_0}^{x}e^{-t^3/3}\,dt\right).
+\]
+因而括号内等于常数。这一结论只需使用定积分，不要求积分有初等原函数。
+一般而言，把方程写成 $dy+M(x,y)\,dx=0$ 后，若存在只依赖 $x$ 的非零因子 $X$，则 $X'/X=M_y$。右端必须只依赖 $x$，记作 $P(x)$。在局部矩形上对 $y$ 积分得 $M=P(x)y+Q(x)$，原方程因此是 $y'+P(x)y+Q(x)=0$。反之，对这一形式总可用 $X=\exp(\int P\,dx)$。
+\Needspace{7\baselineskip}
+\subsection*{正文第 321 面：同时使等式两边恰当}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/38f8354c4eebb0b40e56f6a8ef0929438b6f95a5.jpg}{手稿第 160 叶正面}。\par\nobreak
+有时可把方程分成两边，分别找积分因子，再取共同因子。原稿举例
+\[
+ 5\,\frac{dx}{x}+3\,\frac{dy}{y}=\frac{x^4}{y^3}\,dx.
+\]
+左边的势函数是 $\ln|x^5y^3|$；其积分因子可取这个势函数的任意函数。右边乘 $y^3$ 后只依赖 $x$，再乘任何仅依赖 $x$ 的函数也仍然恰当。原稿令该函数为 $x^5$，遂取共同因子 $x^5y^3$。
+\textbf{验算。}在 $xy\ne0$ 的区域乘此因子，等式成为 $d(x^5y^3)=x^9\,dx$，因此 $x^5y^3-x^{10}/10=C$。两边求导即回到乘因子后的方程；边界 $xy=0$ 不在原方程的定义域内。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 322 面：为两项寻找共同的积分因子}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1b2fd44e8721a4e33a80546ea5651915d9c1a0c4.jpg}{手稿第 160 叶背面}。\par\nobreak
+上例中，左端 $5y^3x^4\,dx+3y^2x^5\,dy$ 是 $d(x^5y^3)$，故方程的积分是 $x^5y^3=x^{10}/10+C$。
+再看
+\[
+ (ay-bx)(x\,dy-y\,dx)+ab(x\,dy+y\,dx)=0.
+\]
+第一项乘以 $1/[(ay-bx)(x^2+y^2)]$ 后，恰为 $d\arctan(y/x)$；再乘任意局部函数 $\varphi(y/x)$，仍可直接积分。第二项除去常数 $ab$ 已是 $d(xy)$，可乘 $F'(xy)$。因此须使两因子相等：
+\[
+ \frac{\varphi(y/x)}{(ay-bx)(x^2+y^2)}=F'(xy).
+\]
+左端关于 $(x,y)$ 是 $-3$ 次齐次函数，所以在正象限取 $F'(xy)=(xy)^{-3/2}$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 323 面：共同积分因子的一个成功例}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/619fe1c597efd570d18e64d62ad4e3d69f3e16a1.jpg}{手稿第 161 叶正面}。\par\nobreak
+确实，因子 $(xy)^{-3/2}$ 可写作
+\[
+ \frac{(a\sqrt{y/x}-b\sqrt{x/y})(x/y+y/x)}
+ {(ay-bx)(x^2+y^2)}.
+\]
+从而积分是 $a\sqrt{y/x}+b\sqrt{x/y}-ab/\sqrt{xy}=C$，亦可写成 $(ay+bx-ab)^2=C_1xy$。\textbf{核验。}在正象限，直接对前式左端求微分，得到原微分式乘以 $1/[2(xy)^{3/2}]$。平方时须保留 $C_1=C^2$，并在使用同一个 $C$ 的解支上保持符号不变。
+\par 不能以为拆成两项，总能使各自的积分因子相同。例如，设方程为
+\[
+ e^{-x}(x\,dy+y\,dx)+\frac{x\,dy-y\,dx}{x^2}=0.
+\]
+第一项的积分因子形如 $e^x F'(xy)$，第二项的积分因子形如 $\varphi(y/x)$。\textbf{校注。}原稿写成 $e^{-x}F'$；乘回第一项可知应为 $e^x F'$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 324 面：共同因子不一定存在}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/5a2306c69dafe47ff026070b775eef09d77121ac.jpg}{手稿第 161 叶背面}。\par\nobreak
+取 $u=y/x,\ v=xy$，在正象限有 $x=\sqrt{v/u}$。若共同的非零因子存在，便有 $e^{\sqrt{v/u}}F'(v)=\varphi(u)$；取绝对值再取对数，得到
+\[
+ \sqrt{v/u}=\log|\varphi(u)|-\log|F'(v)|.
+\]
+右端的混合偏导为零，左端却是 $-1/(4u^{3/2}\sqrt v)$，因而不可能。\textbf{校注。}此处一并修正了原稿指数和对数前的符号；反证的实质不变。它排除的是两项各自恰当的共同因子，并非排除原方程的一切积分因子。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 325 面：齐次微分方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/096dc78c143f0b182d29fd290a77ce276c747892.jpg}{手稿第 162 叶正面}。\par\nobreak
+若 $M,N$ 是同次数的齐次函数，就把 $M\,dx+N\,dy=0$ 称为齐次微分方程。取 $z=y/x$，在 $x>0$ 写 $M=x^m\varphi(z)$、$N=x^m\psi(z)$。由 $dy=x\,dz+z\,dx$，方程化为
+\[
+ [\varphi(z)+z\psi(z)]\,dx+x\psi(z)\,dz=0.
+\]
+除以 $x[\varphi(z)+z\psi(z)]$ 后积分，得到
+\[
+ \log x+\int\frac{\psi(z)}{\varphi(z)+z\psi(z)}\,dz=C.
+\]
+回到原方程，相当于乘以积分因子 $1/(xM+yN)$。\textbf{校注。}原稿末行的 $x$ 次幂少写一个 $x$；正确分母是 $x^{m+1}(\varphi+z\psi)$。消去的因子如有根 $z_0$，须把直线 $y=z_0x$ 代回原式；在 $x<0$ 可另取齐次图表并写 $\log|x|$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 326 面：齐次方程的光学例子}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3e813bfb386f7d7e162292610eb1ffc5b76aadc5.jpg}{手稿第 162 叶背面}。\par\nobreak
+由齐次性可直接验证
+\[
+ \partial_y\frac{M}{xM+yN}=\partial_x\frac{N}{xM+yN}.
+\]
+验证时将两边相减、通分，分子为 $M(xN_x+yN_y)-N(xM_x+yM_y)$，由同次齐次性可知为零。
+\par 求一条反光曲线，使平行于 $x$ 轴的入射光都反射至原点 $O$。图中 $M=(x,y)$，$I$ 为切线与 $x$ 轴交点。按图中光线方向，反射定律给出 $OM=OI$，因而 $\sqrt{x^2+y^2}=x-y\,dx/dy$。令 $r=\sqrt{x^2+y^2}$，则原式亦可写作 $(r-x)\,dy+y\,dx=0$，积分因子为 $1/(yr)$。
+\par\textbf{补算。}在 $y\ne0$ 时，乘积恰为 $d\log(r+x)$，因为 $y^2=(r-x)(r+x)$，故 $r+x=c>0$。平方并保留 $r=c-x$ 的符号约束，得到 $y^2=c^2-2cx$，是一条以原点为焦点的抛物线；顶点由连续性补回。手稿底部划去的分项积分不作为定稿。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 327 面：平移化齐次与一阶线性方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/c4d1a18ee25a24305b9b70f6f9ebab80214f1dba.jpg}{手稿第 163 叶正面}。\par\nobreak
+有些方程本身并不齐次，却可经变换变为齐次方程。例如 $(a+mx+ny)\,dx+(b+px+qy)\,dy=0$；手稿此处提示参见 Sturm。
+\par\textbf{补注。}若两仿射系数有公共零点，移原点到该处即可；特别是 $mq-np\ne0$ 时一定可行。没有公共零点时，不能声称平移即可。
+\par 关于 $y$ 与 $y'$ 都是一次的方程称为一阶线性方程，其标准式为 $y'+Py+Q=0$，其中 $P,Q$ 是 $x$ 的函数。令 $y=uv$，则 $u(v'+Pv)+vu'+Q=0$。可先选 $v$ 使 $v'+Pv=0$，方程便化为 $vu'+Q=0$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 328 面：常数变易法和积分因子法}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1a7a09a570d36f463910ea1cb1487ee2dd5bbdec.jpg}{手稿第 163 叶背面}。\par\nobreak
+由 $v'+Pv=0$ 得 $v=Ce^{-\int P\,dx}$。取 $C\ne0$，则
+\[
+ u=C'-C^{-1}\int Qe^{\int P\,dx}\,dx.
+\]
+两式相乘，表面上有 $C,C'$ 两个常数，实则只出现乘积 $CC'$。也可以把原式写为 $dy+(Py+Q)\,dx=0$，直接寻找只依赖于 $x$ 的积分因子 $X$。恰当性条件为 $X'=XP$，故可取 $X=e^{\int P\,dx}$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 329 面：一阶线性积分式与按导数分支}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/bf3ac7526f484776fbc165e214d9f9eca460d029.jpg}{手稿第 164 叶正面}。\par\nobreak
+乘以上页所求的 $X$ 后，微分式 $X\,dy+X(Py+Q)\,dx$ 是恰当的，故 $Xy+\int XQ\,dx=C$；与常数变易法一致。
+\par 若方程含 $y'$ 的高次幂，通常难以直接积分；可尝试先解出 $y'$ 的各个根，把问题拆成较简单的方程。以 $p=y'$ 为记号，原例为
+\[
+ xy p^2+(y^2-x^2)p-xy=0.
+\]
+在 $xy\ne0$ 时，二次公式的判别式是 $(x^2-y^2)^2+4x^2y^2=(x^2+y^2)^2$，于是分别得到 $y'=x/y$ 与 $y'=-y/x$，相应积分为 $y^2-x^2=C$ 与 $xy=C'$。
+\par\textbf{补注。}直接因式分解得到 $(yp-x)(xp+y)=0$；轴上的退化情形应代回这个无除法式。例如 $y=0$ 是解，而 $x=0$ 不能作为 $y(x)$ 的图像。在非原点、能定义的区域，两根不相交；不能随意在两支之间切换。
+
+\par\noindent\textbf{以导数为新未知量}\quad\href{https://lucienne.ens.psl.eu/files/original/5c98cdea4007c9eb7b43fbbcf813e49bf7112645.jpg}{164v 原稿}。
+
+原稿先列出 $F(x,y')=0$ 和 $F(y,y')=0$ 两种形式，并指向别处的讲义。再考虑一般式 $F(x,y,y')=0$。若能把它写成 $y=\varphi(x,y')$，便令 $p=y'$，对上式求导：
+\[
+ p=\varphi_x(x,p)+\varphi_p(x,p)\frac{\mathrm dp}{\mathrm dx}.
+\]
+若能解出这条只含 $x,p$ 的方程，将所得关系与 $y=\varphi(x,p)$ 联立消去 $p$，就得到原方程的一族解。反代检验很直接：由新方程知 $(\varphi(x,p(x)))'=p(x)$。原稿将含任意常数的一族称为通解；求 $p'$ 时若除以可能为零的因子，必须另外查明退化分支。
+
+若原方程能写成 $x=F(p,y)$，沿解曲线求导则有 $1=F_p p'+F_y y'$。
+
+\par\noindent\textbf{消去自变量与拉格朗日型}\quad\href{https://lucienne.ens.psl.eu/files/original/b041a01b0d20f73353428d4e27c58429f26abac2.jpg}{165r 原稿}。
+
+在 $p=y'\ne0$ 的区间上可把 $p$ 看作 $y$ 的函数，利用 $\mathrm dp/\mathrm dx=p\,\mathrm dp/\mathrm dy$，上一面末式便化成
+\[
+ 1=pF_p\frac{\mathrm dp}{\mathrm dy}+pF_y .
+\]
+这条方程已无 $x$。先解出 $p$ 与 $y$ 的关系，再同 $x=F(p,y)$ 联立消去 $p$。校读时应注意：须用导数变换前的原关系回代，而不能用同样不含 $x$ 的导出方程来恢复 $x$。
+
+这些做法一般只是换一种方程，并未提供解新方程的通用方法。原稿指出，对 $y=xf(p)+\varphi(p)$，这种方法能有效推进；还有更简单的一式 $y=xp+\varphi(p)$。
+
+\textbf{补证。}对拉格朗日型求导得 $p-f(p)=(xf'(p)+\varphi'(p))p'$。在可以用 $p$ 作局部参数而且 $p\ne f(p)$ 的分支，得到关于 $x(p)$ 的一阶线性方程
+\[
+ \frac{\mathrm dx}{\mathrm dp}-\frac{f'(p)}{p-f(p)}x
+ =\frac{\varphi'(p)}{p-f(p)}.
+\]
+若 $p_0=f(p_0)$，直线 $y=xp_0+\varphi(p_0)$ 也满足原方程，不能因约去 $p-f(p)$ 而漏掉。
+
+\par\noindent\textbf{克莱罗方程与包络线}\quad\href{https://lucienne.ens.psl.eu/files/original/ed7af974ae54b3be934da064f658af0550fab07e.jpg}{165v 原稿}。
+
+对 $y=xp+\varphi(p)$ 求导，得到 $(x+\varphi'(p))p'=0$。取常数 $p=c$，有直线解族 $y=cx+\varphi(c)$。从这族直线与参数条件 $x+\varphi'(c)=0$ 中消去 $c$，恰与从原方程及 $x+\varphi'(p)=0$ 中消去 $p$ 得到同一关系。因此，若其确实给出一条有别于直线族的正则曲线，便是奇解，也正是这族直线的包络线。
+
+原稿再将此观点推广：若一阶方程的一族解写为 $f(x,y,c)=0$，且它们有包络线，那么包络线在接触点与族中某条曲线有相同的 $x,y$ 及切线斜率。只要这些量有定义，满足原方程的性质就由该成员传给包络线。
+
+\textbf{校注。}消元所得集合未必是可微函数图像。例如 $\varphi(c)=0$ 时，消元只给出原点。若显式方程 $y'=\Phi(x,y)$ 在接触点附近对 $y$ 局部 Lipschitz，则同初值解唯一，不能有两条不同的局部解在那里相切；非平凡奇解通常出现在隐式方程的退化处。以 $\varphi(p)=p^2$ 为例，包络线 $y=-x^2/4$，其斜率 $-x/2$ 代回原方程成立。
+
+\par\noindent\textbf{高阶方程与初始数据}\quad\href{https://lucienne.ens.psl.eu/files/original/e701cc396617ee8444413186f58a8720cb636506.jpg}{166r 原稿}。
+
+对含 $n$ 个参数的曲线族 $\varphi(x,y,c_1,\ldots,c_n)=0$ 连续求导 $n$ 次，连同原式共有 $n+1$ 个关系。若能消去参数，便可得关于 $x,y,y',\ldots,y^{(n)}$ 的方程。反过来，怎样理解 $n$ 阶方程的通解有 $n$ 个常数？原稿先固定 $x_0$，在该点指定 $y,y',\ldots,y^{(n-1)}$ 的值，再把各阶导数换作有限差分之商，尝试逐点构造曲线。
+
+\textbf{校注。}消去参数不确保所得方程仍恰为 $n$ 阶；几个参数可能只以组合的形式出现。反向结论也需要正则条件。例如当 $F_{y^{(n)}}\ne0$ 且 $F$ 为 $C^1$ 时，可在所选分支附近写作 $y^{(n)}=G(x,y,\ldots,y^{(n-1)})$。令状态量为前 $n$ 个导数值，把它改写成一阶系统，局部存在唯一性定理才保证容许邻域内的 $n$ 项初值可以自由指定。
+
+\par\noindent\textbf{用有限差分向前推进}\quad\href{https://lucienne.ens.psl.eu/files/original/8eb4a6f25c8fa632dbc047dd80f47cdd9694ca98.jpg}{166v 原稿}。
+
+记 $h=\Delta x$。给定起始横坐标以及 $y$ 和 $\Delta^k y/h^k$（$1\le k<n$），等于给出从该处起的 $n$ 个网格纵坐标：第 $k$ 阶前向差分中，最远一项的系数为 $1$，故可递推解出。原图用一列等间距竖线标出这些点。若差分方程能解出 $\Delta^n y/h^n$，便可算出再下一个纵坐标。把起点向右平移一步，重复此过程。原稿设想，当 $h\to0$ 时，这列点描成满足原微分方程的曲线，随即指出这一论证不够严密，并提到奇解这一例外。
+
+\textbf{校注。}平移的公式是 $\Delta^k y_{j+1}=\Delta^k y_j+\Delta^{k+1}y_j$，但相应的差分商仍除以 $h^k$；不能把平移值直接换作高一阶的差分商。网格存在不是极限存在的证明。对已能显式解出最高阶差分的正则分支，取状态量 $U_{k,j}=\Delta^k y_j/h^k$；其更新为 $U_{k,j+1}=U_{k,j}+hU_{k+1,j}$，最高分量由 $G$ 更新。这正是对应一阶系统的显式欧拉法，在有局部 Lipschitz 界、适当初值和充分短的固定区间上才可援用其收敛结论。
+
+\par\noindent\textbf{泰勒展开与中间积分}\quad\href{https://lucienne.ens.psl.eu/files/original/d9fdc1dddcf464132fda20bed9f81156cf5bafc3.jpg}{167r 原稿}。
+
+原稿提出另一种说明：将 $y$ 在 $x=a$ 处展开，
+\[
+ y=y(a)+y'(a)(x-a)+\cdots+
+ \frac{y^{(n-1)}(a)}{(n-1)!}(x-a)^{n-1}+\cdots .
+\]
+先给定前 $n$ 项初始数据，便可借方程依次确定其余系数。原稿说这样的级数通常收敛，并据此说明有 $n$ 个任意常数。
+
+\textbf{校注。}对已解出最高阶导数的解析方程，借解析常微分方程的局部存在性可保证解展开为收敛级数；单单形式递推不足以保证收敛。光滑也不足够：取 $g(x)=e^{-1/x^2}$（$x\ne0$）、$g(0)=0$，解 $y'=g(x)$、$y(0)=0$ 的所有泰勒系数都为零，却并不在原点附近恒为零。
+
+原稿接着引入中间积分：对二阶方程 $F(x,y,y',y'')=0$，由原方程得到一条只含 $x,y,y'$ 与一个任意常数的关系，可用它把求解分解为较低阶的问题。
+
+\par\noindent\textbf{第一积分及二次曲线族}\quad\href{https://lucienne.ens.psl.eu/files/original/5153b7bfac06777a8942db8c0c7d4884311c1fdc.jpg}{167v 原稿}。
+
+假设二阶方程的通解为 $\varphi(x,y,c,c')=0$。同它的全导数关系联立，分别消去 $c$ 与 $c'$，可以得到两条一阶关系。还可将两个常数换作 $c_1=f(c,c')$ 和 $c_2=\psi(c,c')$，再消去其中之一，因此能够构造不止两条第一积分。反过来，若掌握两条独立的第一积分，且可消去 $y'$ 并在所考察处分辨解的分支，则能恢复通解。
+
+例如 $y=ax^2+bx$ 给出 $y'=2ax+b$ 与 $y''=2a$，消去 $a,b$ 得
+\[
+ \tfrac12x^2y''-xy'+y=0 .
+\]
+前两式分别消去 $b$ 或 $a$，所得是 $xy'-ax^2-y=0$ 与 $xy'-2y+bx=0$。再消去 $y'$，即回到 $y=ax^2+bx$。
+
+\textbf{校注。}第二条一阶关系中 $bx$ 项取正号，可由 $x(2ax+b)-2(ax^2+bx)=-bx$ 直接核对。第一积分在 $x\ne0$ 上可写为 $a=(xy'-y)/x^2$、$b=(2y-xy')/x$；对 $y,y'$ 的雅可比行列式为 $-1/x^2$，确实独立。原点处不能除以 $x$，而且方程本身仅强制 $y(0)=0$。
+
+\par\noindent\textbf{不显含未知函数或自变量时的降阶}\quad\href{https://lucienne.ens.psl.eu/files/original/07b52159718322ad45cd18ce9739c58d7858116d.jpg}{168r 原稿}。
+
+原稿先列出待积分的形式 $y^{(n)}=\varphi(x)$。若方程不显含 $y$，可置 $p=y'$，使阶数降低一阶。例如 $F(x,y',y'',y''')=0$ 变成 $F(x,p,p',p'')=0$；求得 $p(x)$ 后再积分一次恢复 $y$。
+
+若方程不显含 $x$，也能令 $p=y'$ 降阶，不过此时把 $p$ 看作 $y$ 的函数。链式法则给出
+\[
+ y''=p\,p_y,\qquad y'''=p^2p_{yy}+p(p_y)^2 .
+\]
+\textbf{校注。}这一步只在 $p\ne0$ 的局部区间上成立，恢复解需要积分 $\mathrm dx=\mathrm dy/p(y)$；常值解和转折点应按原方程另行检查。至于开头列出的最简单情形，对连续 $\varphi$ 可取
+\[
+ y(x)=\sum_{k=0}^{n-1}c_k\frac{(x-a)^k}{k!}
+       +\int_a^x\frac{(x-t)^{n-1}}{(n-1)!}\varphi(t)\,\mathrm dt ,
+\]
+逐次求导即可核对初值 $y^{(k)}(a)=c_k$ 与最高阶方程。
 
 \Needspace{8\baselineskip}
 \section*{\hypertarget{notes}{现代校注与练习}}
