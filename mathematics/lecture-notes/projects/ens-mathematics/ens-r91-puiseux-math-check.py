@@ -1,0 +1,55 @@
+"""Independent exact checks for the geodesy and mapping appendices."""
+from sympy import Matrix, symbols, cos, sin, tan, trigsimp, simplify, Rational
+u,w,a,b,c,d,v,r,x,z=symbols('u w a b c d v r x z',real=True)
+q=u*u+w*w
+D=1+q
+P=Matrix([2*u/D,2*w/D,(q-1)/D])
+T=P.diff(u); S=P.diff(w)
+checks={}
+def eq(name,t):
+    assert simplify(trigsimp(t))==0,(name,t)
+    checks[name]=True
+eq('inverse stereography lands on sphere',P.dot(P)-1)
+eq('first coordinate projection',P[0]/(1-P[2])-u)
+eq('second coordinate projection',P[1]/(1-P[2])-w)
+eq('metric off diagonal',T.dot(S))
+eq('metric first coefficient',T.dot(T)-4/D**2)
+eq('metric second coefficient',S.dot(S)-4/D**2)
+eq('plane restriction is degree 2',D*(Matrix([a,b,c]).dot(P)-d)-((c-d)*q+2*a*u+2*b*w-(c+d)))
+eq('north-pole circle degenerates to line',((c-d)*q+2*a*u+2*b*w-(c+d)).subs(d,c)-(2*a*u+2*b*w-2*c))
+eq('centre coordinate x from cone vertex',(a/d)/(1-c/d)-a/(d-c))
+eq('centre coordinate y from cone vertex',(b/d)/(1-c/d)-b/(d-c))
+eq('circle radius squared from completing square',(a*a+b*b)/(c-d)**2+(c+d)/(c-d)-(a*a+b*b+c*c-d*d)/(c-d)**2)
+qg=symbols('q_g',real=True); inc=2*r*qg/(1-qg)
+eq('refraction-corrected reciprocal zenith relation',inc/(2*r+inc)-qg)
+eq('equal elevations',inc.subs(qg,0))
+eq('equal-true-zenith difference',tan(v/2)*tan(z-z))
+eq('geodesic correction relation', b*cos(v)-a-b*sin(v)*((b*cos(v)-a)/(b*sin(v))))
+ee=symbols('E',real=True)
+B=a*cos(ee)/cos(v+ee)
+eq('finite spherical observer-elevation relation',B*cos(v)-a-B*sin(v)*tan(ee))
+eq('horizontal sightline is not equal altitude',B.subs(ee,0)-a/cos(v))
+eq('orthographic meridian ellipse',(cos(v)*cos(z))**2/cos(v)**2+sin(z)**2-1)
+eq('historical terrain scale',Rational(8000,6400000)-Rational(1,800))
+eq('15 degrees an hour',Rational(360,24)-15)
+print(f'{len(checks)} exact symbolic checks passed')
+from sympy import diff, limit, series, pi
+U,V,lam,ph,ux,uy,uz,A,B,theta,psi,M,m,R,Rp,rr,F = symbols(
+    'U V lambda phi ux uy uz A B theta psi M m R Rp rr F',
+    real=True)
+D1=U*cos(ph)+V*cos(lam); D2=U*sin(ph); D3=V*sin(lam)
+eq('aberration cone eliminates velocity phase',(V*sin(lam)*D1 - V*cos(lam)*D3)**2+(V*sin(lam)*D2)**2-U**2*D3**2)
+eq('mean aberration estimate exact arcseconds',360*3600*493/Rational('365.256')/86400 - 493*15/Rational('365.256'))
+near=((1-rr)**-2-1)
+far=(1-(1+rr)**-2)
+eq('near lunar tide first term',diff(near,rr).subs(rr,0)-2)
+eq('far lunar tide first term',diff(far,rr).subs(rr,0)-2)
+eq('spring versus neap ratio',(A+B).subs(A,5*B/2)/(A-B).subs(A,5*B/2)-Rational(7,3))
+eq('mass and distance ratio',(2*F*m*rr/R**3)/(2*F*M*rr/Rp**3)-(m/M)*(Rp/R)**3)
+C=A+B*cos(2*psi); D=B*sin(2*psi)
+height=A*cos(theta)+B*cos(theta+2*psi)
+eq('tide harmonic combination',height-(C*cos(theta)-D*sin(theta)))
+eq('tide stationarity',diff(height,theta)+C*sin(theta)+D*cos(theta))
+eq('quadrature complete cancellation',height.subs({psi:pi/2,A:B}))
+eq('in-phase spring high tide',height.subs({psi:0,theta:0})-(A+B))
+print(f'{len(checks)} total exact symbolic checks passed')
