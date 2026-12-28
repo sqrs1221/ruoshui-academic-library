@@ -64,6 +64,8 @@
 
 [拉格朗日《初等数学讲义》](https://commons.wikimedia.org/wiki/File:Joseph_Louis_de_Lagrange_-_%C5%92uvres,_Tome_7.djvu)与蒙日讲义同属共和国三年师范学校。依据 1877 年《全集》第七卷公版影印，原书第 183–287 页五讲共 105 页已译校，原目录一面另计。[PDF](lagrange-elementary-mathematics.pdf) · [TeX](lagrange-elementary-mathematics.tex) · [逐页索引](lagrange-tome7-pages.tsv)。
 
+[拉普拉斯《数学讲义》](https://commons.wikimedia.org/wiki/File:Laplace_-_%C5%92uvres_compl%C3%A8tes,_Gauthier-Villars,_1878,_tome_14.djvu)同为共和国三年师范学校课程。依卷题名确证的 1912 年《全集》第十四卷公版影印，课程纲要及十讲原书第 10–177 页 167 面完整译注、1 面节译。[PDF](laplace-mathematics-1795.pdf) · [TeX](laplace-mathematics-1795.tex) · [逐页索引](laplace-tome14-pages.tsv)。
+
 ## 后续进入译编的条件
 
 先确认译的是哪一版、作者与许可是否覆盖正文及插图，再登记署名、源链接和衍生稿许可；许可未知的先保留入口，取得明确的翻译及公开再发布许可后再进入排版和发布。对授权文件按原稿节号逐项记录已译、仅导读、原创补证和待验，避免把重复版本或排版页数误计为新增译量。
