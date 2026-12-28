@@ -1,0 +1,1154 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{needspace,tikz}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.20\baselineskip}
+\raggedbottom
+\hypersetup{pdftitle={巴黎高师微分学讲义},pdfauthor={维克托·埃内斯特·莫迪（笔记）}}
+\newcommand{\RawBase}{https://lucienne.ens.psl.eu/files/original/}
+\newcommand{\Original}[2]{\href{\RawBase#1}{#2}}
+\newcommand{\scan}[3]{\par\Needspace{4\baselineskip}\noindent
+{\color{structurecolor}\bfseries #3}\hfill{\small\Original{#2}{扫描第 #1 面}}\par\nobreak}
+\newcommand{\MapSect}[2]{\Needspace{8\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bookmark-#1}}
+\begin{document}
+\begin{center}
+ \vspace*{1.55cm}
+ {\small 巴黎高师数学讲义精编\quad\textcolor{structurecolor}{\textbar}\quad 历史原稿译注\par}
+ \vspace{15mm}
+ {\color{structurecolor}\rule{33mm}{.65pt}\par}
+ \vspace{11mm}
+ {\Huge\bfseries 巴黎高师微分学讲义\par}
+ \vspace{5mm}
+ {\large 第五册　偏微分方程、变分法与曲线几何\par}
+ \vspace{13mm}
+ {\large 维克托·埃内斯特·莫迪\,笔记\par}
+ Victor Ernest Mauduit\par
+ \vspace{8mm}
+ {\small 1848—1849 学年\quad\textperiodcentered\quad 巴黎高师图书馆 Ms 208\par}
+ \vspace{18mm}
+ {\small 三千弱水杂谈\par}
+\end{center}
+\par\vspace{1.1cm}
+\noindent\textbf{底本与范围。}巴黎高师图书馆馆藏 Ms 208（1848—1849）。由馆方与 EMAN 合作发布的\href{https://eman-archives.org/coursENS/items/show/30}{档案专页}标注原稿为公有领域。译文独立据\href{https://lucienne.ens.psl.eu/api/items/42151}{馆方影像}作成，不使用现代转录或复制扫描图。题页署莫迪，未明示任课教师。前四册已核至手写第 340 页；本册续至手写第 433 页，共核读 93 个扫描面，其中 84 面有正文。手写页码有跳号及疑似重号，均用扫描序号定位。
+\par\noindent\textbf{体例。}每一手写页均直接链接馆方原图；原稿论证与译者补证、校注分开标识。档案的数字影像数、纸本著录页数和实读正文页数不是同一个口径。勘误请通过公众号「三千弱水杂谈」反馈。
+
+\clearpage
+\MapSect{read}{阅读地图}
+\noindent\hyperlink{systems}{线性方程组与偏微分方程的引入}\hfill 扫描第 353 面\par
+\noindent\hyperlink{pde}{一阶偏微分方程的特征与振动方程}\hfill 扫描第 367 面\par
+\noindent\hyperlink{variations}{变分法：从驻值到端点条件}\hfill 扫描第 373 面\par
+\noindent\hyperlink{geodesics}{球面、圆柱上的测地线与高阶变分}\hfill 扫描第 390 面\par
+\noindent\hyperlink{supplement}{补编：极值、折射和不定式}\hfill 扫描第 407 面\par
+\noindent\hyperlink{tangent}{切线、螺线、面积与弧长}\hfill 扫描第 422 面\par
+\noindent\hyperlink{curvature}{曲线接触、换元和极坐标曲率}\hfill 扫描第 438 面\par
+\noindent\hyperlink{practice}{现代补证与解析题}\hfill 本册末\par
+\noindent\hyperlink{source}{底本与阅读说明}\hfill 本册末\par
+
+\MapSect{prep}{读前准备}
+\textbf{从常微分到偏微分。}常微分方程的积分常数，到了某些偏微分方程里，会变成任意函数。原因是沿一族曲线积分时，每条曲线仍可以有自己的积分常数。要问这些函数如何由初值和边界条件确定，不能只数积分次数。
+
+\textbf{从对数值求极值到对曲线求极值。}设 \(y_\varepsilon=y+\varepsilon\eta\)，固定端点即要求 \(\eta\) 在两端为零。对参数 \(\varepsilon\) 求导，再对含 \(\eta'\) 的项分部积分，就得到驻值方程。它只提供必要条件；最小值仍需借助二次变分、比较不等式或其他独立论证。
+
+\textbf{从图像转向参数曲线。}通常写 \(y=y(x)\)，但在竖直切线附近宜改用 \((x(t),y(t))\)。曲率的一般表达式只要求参数曲线正则，不要求 \(x'(t)\) 非零；用极坐标时还要区分有符号曲率与普通曲率半径。
+
+\clearpage
+\MapSect{systems}{线性方程组与偏微分方程的引入}
+\scan{353}{c3eafb751178538f9111f0fa30f31fd59e359d7b.jpg}{手写第 341 页}
+若两根重合，可另行计算。这时常值 \(\theta\) 所满足的代数式为 \(P'(\theta-\theta_1)^2=0\)；允许 \(\theta\) 随 \(x\) 变动，则相应方程为
+\[
+\theta'+P'(\theta-\theta_1)^2=0.
+\]
+分离变量，得 \(-d\theta/(\theta-\theta_1)^2=P'\,dx\)，于是
+\(1/(\theta-\theta_1)=C+P'x\)，即 \(\theta=\theta_1+1/(C+P'x)\)。这里只要选两个不同的解就够了。令 \(C=0\) 得 \(\theta=\theta_1+1/(P'x)\)，而原稿用 \(C=\infty\) 指代单独存在的常值解 \(\theta=\theta_1\)。有了这两个解，继续用前述的一般方法即可。
+
+若两根为 \(\alpha\pm i\beta\)，可以不用虚数直接积分实方程
+\(\theta'+P'((\theta-\alpha)^2+\beta^2)=0\)。分离变量再用反正切积分，得
+\[
+\frac1\beta\arctan\frac{\theta-\alpha}{\beta}=C-P'x .
+\]
+
+\scan{354}{593eafea287a9f5a9df568c6173fc3e6c0e91082.jpg}{手写第 342 页}
+所以 \(\theta=\alpha+\beta\tan[\beta(C-P'x)]\)。原稿取 \(\beta C=0,\pi/2\) 来给出两个不同解；正确回代为 \(\theta_1=\alpha-\beta\tan(\beta P'x)\)、\(\theta_2=\alpha+\beta\cot(\beta P'x)\)，原稿所列两式漏去自变量中的系数 \(\beta\)。不同解须在都不碰到极点的区间使用。
+
+\textbf{例。}设 \(x,y\) 是 \(t\) 的函数，且
+\[
+x'-2y'+9y-2x=0,\qquad
+y'-x''+5x'-6x+y=\Phi(t),\quad
+\Phi(t)=\int_0^t\frac{ds}{\sqrt{1+s^4}}.
+\]
+先把它化成一阶组。置 \(v=x'\)，原式变为
+\[
+x'=v,\quad y'=\tfrac12v+\tfrac92y-x,\quad
+v'=\tfrac{11}{2}v+\tfrac{11}{2}y-7x-\Phi(t).
+\]
+达朗贝尔的方法现在可以使用。令 \(Z=x+\theta y+\eta v\)，使 \(Z'+mZ=-\eta\Phi(t)\)。比较系数，第一条条件为 \(m=\theta+7\eta\)。另外两条解为
+\[
+\theta=\frac{11}{2m^2+20m+44},\qquad
+\eta=-\frac{2m+9}{2m^2+20m+44}.
+\]
+代回第一条，得到三次方程 \(2m^3+20m^2+58m+52=0\)。三个根是 \(-2,-4+\sqrt3,-4-\sqrt3\)。
+
+\scan{355}{d530e9f857baf4404b0f0e6318250bd2b8ae1d7d.jpg}{手写第 343 页}
+接下来只需求解线性方程 \(Z'+mZ=-\eta\Phi(t)\)，计算便告完成。
+
+也可不先降成一阶组，直接对原联立方程用常数变易法。先暂时把右端置零，试取 \(x=e^{mt},\ y=\mu e^{mt}\)。代入第二式得
+\(\mu=(m^2-5m+6)/(1+m)\)，而第一式给出
+\((m-2)(1+m)-(2m-9)(m^2-5m+6)=0\)。此三次式与前页本质相同，此处的 \(m\) 是指数而非左端移入的系数，故相差负号。三根是 \(2,m_2=4+\sqrt3,m_3=4-\sqrt3\)。当 \(m=2\) 时 \(\mu=0\)，所以齐次解写成
+\[
+x=C_1e^{2t}+C_2e^{m_2t}+C_3e^{m_3t},\qquad
+y=C_2\mu_2e^{m_2t}+C_3\mu_3e^{m_3t}.
+\]
+
+\scan{356}{3d000b5003823c19a9ea4c51036ec435dda1b468.jpg}{手写第 344 页}
+这些是右端为零时的积分。恢复非零右端后，把三常数改作 \(t\) 的函数，并附加一个条件，例如
+\(e^{2t}C_1'+e^{m_2t}C_2'+e^{m_3t}C_3'=0\)。
+加上两个原方程给出的关系，就可求三未知函数。
+
+\textbf{译校补注。}取 \(m_1=2,\ \mu_1=0\)，令 \(a_j=e^{m_jt}C_j'\)。附加条件使 \(x'=\sum m_j C_je^{m_jt}\)，故进一步代回两式，得
+\(\sum a_j=0,\ \sum\mu_j a_j=0,\ \sum(\mu_j-m_j)a_j=\Phi(t)\)。
+矩阵各列等价于状态方程的三个不同特征值所对应的特征向量 \((1,\mu_j,m_j)\)，因而可逆；解出 \(a_j\) 即可积分得到各 \(C_j\)。
+
+\scan{357}{34f2f0f6cbc6b797a10009fd3788a88ae57d837d.jpg}{手写第 345 页}
+\textbf{偏微分方程。}首先解释这种方程的来源。含任意参数 \(c\) 的方程 \(f(x,y,c)=0\) 可以借助微分来消除 \(c\)。手稿在这个例子即称结果为偏微分方程；若只有 \(x\) 一个自变量且 \(y=y(x)\)，应称常微分方程。真正的偏微分例子如下。
+
+给定 \(f(x,y,z,\varphi(\alpha))=0\)，其中 \(\alpha=\Psi(x,y,z)\)。每选一个函数 \(\varphi\)，通常便确定一个曲面；变动 \(\varphi\)，得到一族曲面，而 \(\alpha\) 的函数形式不变。若能把该关系改写成 \(\beta=\varphi(\alpha)\)，其中 \(\beta=\chi(x,y,z)\)，则消去未知函数更简便。先从一般形式说明此消去步骤。
+
+\scan{358}{944edb08b166526f266c3b40dd8cda91c2ad5f82.jpg}{手写第 346 页}
+令 \(p=z_x,q=z_y\)，把一般关系分别对 \(x,y\) 求导，有
+\[
+f_x+pf_z+f_\varphi\,\varphi'(\alpha)(\alpha_x+p\alpha_z)=0,\qquad
+f_y+qf_z+f_\varphi\,\varphi'(\alpha)(\alpha_y+q\alpha_z)=0.
+\]
+三条式子含 \(\varphi,\varphi'\)，在能消元时所得关系仅含至一阶的导数 \(p,q\)，未必对它们是线性的。
+
+若已解成 \(\beta=\varphi(\alpha)\)，则
+\(\beta_x+p\beta_z=\varphi'(\alpha)(\alpha_x+p\alpha_z)\)，
+\(\beta_y+q\beta_z=\varphi'(\alpha)(\alpha_y+q\alpha_z)\)。
+交叉相乘即可去掉 \(\varphi'\)，不必除任何可能为零的因子。所得式为
+\[
+(\beta_z\alpha_y-\alpha_z\beta_y)p
++(\beta_x\alpha_z-\alpha_x\beta_z)q
+=\beta_y\alpha_x-\beta_x\alpha_y.
+\]
+即 \(Pp+Qq=R\)，系数仅是 \(x,y,z\) 的已知函数。
+
+\scan{359}{757806330793392fa67ab79617687f1c47987393.jpg}{手写第 347 页}
+这样的关系叫偏微分方程；它体现了原曲面族切平面的共同性质。
+
+若原关系有两个任意的单变量函数，写作 \(f(x,y,z,\varphi(\alpha),\psi(\beta))=0\)，则原式只有一条，而未知函数值有两个。求到一阶，增加两条关系和两项未知的一阶导数；求到二阶，新增三条关系、两项二阶导数，合计六式六项未知；到三阶，再添四式及两项未知，共十式八项未知。原稿据此估计一般须微分到三阶，某些结构却在二阶即可消去。例如
+\[
+z=\varphi(x+ay)+\psi(x-ay).
+\]
+一次导数由同号与异号组合给出，再求导得
+\(z_{xx}=\varphi''+\psi''\)、\(z_{yy}=a^2(\varphi''+\psi'')\)，依前面自变量分别取 \(x+ay,x-ay\)。故正确的方程是 \(z_{yy}=a^2 z_{xx}\)，手稿最后一行把因子用反了。若 \(a=0\)，此族实际还有 \(z_y=0\)，仅有二阶条件不足以作逆向等价。
+
+\scan{360}{cac93fb5abbc86b5c7ae235e5934f43abf44680d.jpg}{手写第 348 页}
+一般地，两个自变量、\(n\) 个任意单变量函数时，求到 \(k\) 阶，须计 \(n(k+1)\) 个函数值和导数值，而关系式可数到 \((k+1)(k+2)/2\)。为使后者严格超过前者，需要 \(k>2n-2\)，即从 \(2n-1\) 阶起尝试消去。若各任意函数的自变量沿 \(x\) 的总导数为零，只对 \(x\) 微分并不引入它们的新导数，这时原稿说求 \(n\) 次即可尝试。这里不能只说各自变量的式子不显含 \(x\)；若含 \(z(x,y)\)，仍须检查隐藏的依赖。
+
+若有一个二元任意函数 \(\gamma=\varphi(\alpha,\beta)\)，而独立变量只有两个，则每阶微分新增的未知量和关系式一样多，单凭计数不再给出消元式。这不是不可消元的证明；例如 \(\alpha=x,\beta=x\) 退化时，若 \(\gamma\) 是未知函数 \(z\)，则 \(z_y=0\)。下面考虑三个自变量 \(x,y,z\)，未知函数为 \(u\)：这时再从 \(\gamma=\varphi(\alpha,\beta)\)（或局部可解成此形的隐式关系）出发，便可消去 \(\varphi\) 的导数。
+
+\scan{361}{ad97aba7bbbcc1bc8439ebe9fb3a09355154c9f7.jpg}{手写第 349 页}
+设 \(p=u_x,q=u_y,r=u_z\)。对 \(x\) 的总导数为
+\[
+\gamma_x+p\gamma_u
+=\varphi_\alpha(\alpha_x+p\alpha_u)
+ +\varphi_\beta(\beta_x+p\beta_u).
+\]
+对 \(y,z\) 类推。三式共有两个待消去的偏导，故条件是由三个总梯度组成的 \(3\) 阶行列式为零。展开行列式，高于一次的项都含两个平行的列向量而消失，于是得到 \(Pp+Qq+Rr=V\)。一般地，从任意函数联系 \(n\) 个指定量的正则关系出发，若独立变量也有 \(n\) 个，可由总梯度矩阵行列式得到一阶条件。是否非平凡，仍要检查秩，不能只用方程的数目作保证。
+
+应用：设 \(u\) 是 \(x,y,z\) 的 \(m\) 次齐次函数。在 \(x>0\) 写 \(u=x^m\varphi(\alpha,\beta)\)，\(\alpha=y/x,\beta=z/x\)。微分得
+\(u_x=mx^{m-1}\varphi-yx^{m-2}\varphi_\alpha-zx^{m-2}\varphi_\beta\)，
+\(u_y=x^{m-1}\varphi_\alpha,\ u_z=x^{m-1}\varphi_\beta\)。
+
+\scan{362}{da267cd1abbc4f2a839dcdd9dd4ae0d2045b7001.jpg}{手写第 350 页}
+消去 \(\varphi,\varphi_\alpha,\varphi_\beta\)，得到 \(xu_x+yu_y+zu_z=mu\)，这便是齐次函数的欧拉公式；也可直接对 \(u(\lambda x,\lambda y,\lambda z)=\lambda^m u(x,y,z)\) 在 \(\lambda=1\) 微分。
+
+\textbf{积分偏微分方程。}先研究 \(Pp+Qq+Rr=V\)，其系数可以依赖 \(x,y,z,u\)。设积分可写成 \(f(x,y,z,u)=0\)。沿它的图像微分，得到 \(f_x+pf_u=0,\ f_y+qf_u=0,\ f_z+rf_u=0\)。若 \(f_u\ne0\)，求出这些偏导并代入，有
+\(P f_x+Q f_y+R f_z+V f_u=0\)。
+原稿指出，在解出的图像上成立即可，不必在图像外也恒等成立。只要有上述局部图像条件，这一等式与原方程等价。
+
+\scan{363}{e16c9d56c1ba4de306f80b3e2fb8a60bfb403138.jpg}{手写第 351 页}
+再看联立的特征微分式
+\[
+dx/P=dy/Q=dz/R=du/V .
+\]
+其意是四个坐标沿同一参数的速度依次为 \(P,Q,R,V\)，不要求把零速度当成分母。在正则邻域可取三个独立积分 \(\varphi=c,\psi=c',\pi=c''\)。例如在 \(P\ne0\) 时可用 \(x\) 作参数。每个积分函数 \(I\) 都满足
+\[
+P I_x+Q I_y+R I_z+V I_u=0.
+\]
+所以三个积分的任意可微复合 \(\Lambda(\varphi,\psi,\pi)\) 也满足同式。把分别作用在三个积分上的等式乘以 \(\Lambda\) 对相应参数的偏导再相加，就是链式法则的证明。故可取 \(\Lambda(\varphi,\psi,\pi)=0\) 作为积分曲面的隐式方程。
+
+\textbf{译校补注。}原稿本页多处把 \(V I_u\) 简写成 \(V\)。若照抄成非齐次式，任意复合的结论并不成立；纠正后是同一个齐次的方向导数算子，方可用链式法则。
+
+\scan{364}{e93f678e444f4de8ab729bd337b95ebda765c4cd.jpg}{手写第 352 页}
+这一形式是否已涵盖一般积分？原稿将 \((\varphi,\psi,\pi)\) 简记为 \((\alpha,\beta,\gamma)\)，在可逆的特征坐标下，将 \(y,z,u\) 都写成 \(x,\alpha,\beta,\gamma\) 的函数。任一积分关系便改写成 \(\chi(x,\alpha,\beta,\gamma)=0\)。若它可以解成 \(x=G(\alpha,\beta,\gamma)\)，那么右边沿特征保持常数，而左边以速度 \(P\ne0\) 改变，矛盾。原稿把这个矛盾具体写成：分别对 \(x,y,z\) 求导得到 \(1=G_x+pG_u,\ 0=G_y+qG_u,\ 0=G_z+rG_u\)。将三式分别乘 \(P,Q,R\) 后相加，利用原偏微分方程和 \(G\) 为第一积分的性质，得 \(P=0\)。
+
+\scan{365}{98df23e7ffe6c70b232d437cfed7abff834e543e.jpg}{手写第 353 页}
+因此在以 \(x\) 作特征时间的正则坐标中，解应只对 \(\alpha,\beta,\gamma\) 加一个关系，写成 \(\Lambda(\alpha,\beta,\gamma)=0\)。
+
+原稿又给出一种求积分的方法。对两自变量的 \(Pp+Qq=R\)，将积分曲面参数化为 \(y=f_1(x,\alpha), z=f_2(x,\alpha)\)，以便消去 \(\alpha\) 得到一个关系 \(f(x,y,z)=0\)。在 \(\alpha\) 固定时，\(dz/dx=p+q\,dy/dx\)，即 \(p=dz/dx-q\,dy/dx\)。代入方程化为
+\[
+P\,dz/dx-R+q(Q-P\,dy/dx)=0 .
+\]
+于是选取参数曲线，使最后括号为零。
+
+\scan{366}{06f00a037a19b821f2761bf5e9c4f07015cad170.jpg}{手写第 354 页}
+这样便剩下 \(P\,dy/dx=Q,\ P\,dz/dx=R\)，也就是特征组 \(dx/P=dy/Q=dz/R\)。当 \(P\ne0\)，这是以 \(x\) 为自变量的两条联立常微分方程。因为没有对 \(\alpha\) 的导数，积分常数可以随 \(\alpha\) 任意变化。若 \(I,J\) 是两个独立积分，写作 \(I=\pi(\alpha),J=\pi_1(\alpha)\)，消去 \(\alpha\)，在能把 \(I\) 解作 \(J\) 函数的分支便有 \(I=\varphi(J)\)。一般宜写成两者间的隐式关系，以免漏掉 \(J\) 为常数等分支。
+
+同一种方法也适用于三个自变量：对 \(Pp+Qq+Rr=V\)，先写 \(y=f(x,\alpha,\beta), z=f_1(x,\alpha,\beta), u=f_2(x,\alpha,\beta)\)，让 \(f,f_1\) 与 \(f_2\) 配合，使消去 \(\alpha,\beta\) 后得到积分；以下继续选择使式子简化的特征参数。
+
+\textbf{译校补注。}在速度场 \((P,Q,R,V)\ne0\) 且具局部唯一流的区域，可用流盒坐标 \((s,\alpha,\beta,\gamma)\)。任一正则解图像是沿特征流不变的超曲面，因而正是三维横截面内某正则曲面沿流扫过的集合，局部写成 \(\Lambda(\alpha,\beta,\gamma)=0\)。这既证明一般性，又避开“不显含 \(x\)”与“不能解出 \(x\)”间的逻辑跳步。还需检查复合定义函数对 \(u\) 的偏导非零；否则隐式关系未必能解成所需的 \(u(x,y,z)\)。
+
+\MapSect{pde}{一阶偏微分方程的特征与振动方程}
+\scan{367}{cd9a277d508ca601ccd6ce571dda87f839d8659a.jpg}{手写第 355 页}
+沿以 \(x\) 为参数的曲线，若 \(p=u_x,\ q=u_y,\ r=u_z\)，则
+\[
+\frac{du}{dx}=p+q\frac{dy}{dx}+r\frac{dz}{dx}.
+\]
+从中解出 \(p\)，代入给定方程 \(Pp+Qq+Rr=V\)，得到
+\[
+\left(P\frac{du}{dx}-V\right)
++q\left(Q-P\frac{dy}{dx}\right)
++r\left(R-P\frac{dz}{dx}\right)=0.
+\]
+令三个括号分别为零，即得特征方程
+\[
+\frac{dx}{P}=\frac{dy}{Q}=\frac{dz}{R}=\frac{du}{V}.
+\]
+设积分得到三个独立常量 \(U_1,U_2,U_3\)。沿各条特征它们恒定，可让它们依赖用来标识特征的两个参数 \(\alpha,\beta\)，写作 \(U_j=\psi_j(\alpha,\beta)\)。消去两参数，得到 \(U_3=\varphi(U_1,U_2)\)，或一般地写成 \(\Phi(U_1,U_2,U_3)=0\)。自变量更多时亦可照样推导。
+\par\textbf{校注。} 分式仅为简写，严格形式是 \((\dot x,\dot y,\dot z,\dot u)=(P,Q,R,V)\)。隐式关系要定义 \(u(x,y,z)\)，还须能对 \(u\) 局部解出；若用初值曲面传播，须检查非特征性和投影正则性。这里改用 \(U_j\)，避免与方程右端 \(V\) 混淆。
+
+\scan{368}{e7abd202ddcf34bc0bc356664597ca40c0ab5894.jpg}{手写第 356 页}
+\textbf{例一。} 求这样的曲面：从原点 \(O\) 向点 \(M\) 的切平面作垂线 \(OA\)，再作 \(M\) 的法线，与 \(xy\) 平面交于 \(N\)，要求 \(OA\cdot MN=OM^2\)（见原稿页边图）。
+设曲面为 \(z=z(x,y)\)，\(p=z_x,q=z_y\)。切平面为
+\(z'-z=p(x'-x)+q(y'-y)\)，故 \(OA=|z-px-qy|/\sqrt{1+p^2+q^2}\)，而 \(MN=|z|\sqrt{1+p^2+q^2}\)。条件是
+\[
+\pm z(z-px-qy)=x^2+y^2+z^2.
+\]
+先取正号，得 \(zxp+zyq=-(x^2+y^2)\)，其特征方程为
+\[
+\frac{dx}{zx}=\frac{dy}{zy}=-\frac{dz}{x^2+y^2}.
+\]
+前两式给 \(y=Cx\)，余下得 \(x\,dx=-z\,dz/(1+C^2)\)，积分为
+\((1+C^2)x^2+z^2=C_1\)。也就是 \(y/x\) 和 \(x^2+y^2+z^2\) 恒定，故通积分可在适当区域写成 \(y/x=\varphi(x^2+y^2+z^2)\)。比较之下，若把左边的 \(y/x\) 换成 \(z\)，所得关系会定义绕 \(z\) 轴的旋转面。现在 \(y/x\) 是 \(OM\) 投影 \(OP\) 的斜率，故此处的关系是方位角与 \(OM\) 长度之间的关系。特征是过 \(z\) 轴的固定方向半平面内、以原点为圆心的圆弧。
+改取负号，则 \(zxp+zyq=x^2+y^2+2z^2\)。（下页续。）
+\par\textbf{校注。} 方位角关系宜写成隐式形式，以免漏掉方位角固定或无法作上述参数图形的情形；原稿说「每个轴截面都是圆」过强，应理解为正则区域的特征圆弧。两支均应回查原绝对值关系，在原点或法线平行 \(xy\) 平面等退化情况另检。
+
+\scan{369}{c04f1e6feeb9b8cb8844381f9380f2d34ed81c71.jpg}{手写第 357 页}
+负号支的特征方程是
+\[
+\frac{dx}{zx}=\frac{dy}{zy}=\frac{dz}{x^2+y^2+2z^2}.
+\]
+先得 \(y=Cx\)，再得
+\(dx/x=z\,dz/[x^2(1+C^2)+2z^2]\)，是一个可积分的齐次方程。
+\par\textbf{校注。} 此处右端分子是 \(z\,dz\)，来自将第一条和第三条特征方程联立。在 \(\varrho^2=x^2+y^2>0\) 区域，可直接检验 \((\varrho^2+z^2)/\varrho^4\) 沿负号支特征恒定。
+\par\textbf{例二。} 求函数，使各偏导数乘相应变量再求和，所得为函数的 \(m\) 倍。以三个变量为例：
+\[
+xu_x+yu_y+zu_z=mu,\qquad
+\frac{dx}{x}=\frac{dy}{y}=\frac{dz}{z}=\frac{du}{mu}.
+\]
+积分得 \(y=Cx,\ z=C_1x,\ u=C_2x^m\)，故 \(u=x^m\varphi(y/x,z/x)\)，即齐次函数的一般形式。这里先取 \(x>0\)；参数方程形式还包括 \(m=0\) 与 \(u=0\)。
+若在原式交换所解出的因变量，例如改解 \(y=y(x,z,u)\) 或 \(z=z(x,y,u)\)，所遇特征方程仍相同。一般而言，\(P u_x+Q u_y+R u_z=V\) 和 \(P z_x+Q z_y+V z_u=R\) 是同一关系在不同图形坐标下的表达，只在可做局部换元时如此。
+\par\textbf{例三。} 求法线总与一条定直线相交的曲面。
+
+\scan{370}{33c1e927093b3fc57ddd90a1873b9a67a4f76128.jpg}{手写第 358 页}
+将所给定直线取作通过原点的 \(x'=az',\ y'=bz'\)。切平面方程为 \(z'-z=p(x'-x)+q(y'-y)\)，故法线满足
+\[
+x'-x+p(z'-z)=0,\qquad y'-y+q(z'-z)=0 .
+\]
+消元得
+\[
+p(y-bz)+q(az-x)+ay-bx=0,
+\]
+因而特征方程是 \(dx/(y-bz)=dy/(az-x)=dz/(bx-ay)\)。直接解出 \(dy/dx,dz/dx\) 形式较繁，遂以 \(a,b,1\) 分别加权三个参数方程，相加后得 \(a\,dx+b\,dy+dz=0\)。再取权 \(x,y,z\)，得 \(x\,dx+y\,dy+z\,dz=0\)。因此
+\[
+ax+by+z=C,\quad x^2+y^2+z^2=C_1,\quad
+ax+by+z=\varphi(x^2+y^2+z^2)
+\]
+给出特征积分及一种通积分形式。这是绕定直线旋转的一族曲面。定直线若为 \(z\) 轴，则写成 \(z=\varphi(x^2+y^2+z^2)\)。（下页续。）
+\par\textbf{校注。} 原稿的分母相加成零不是可以作商的表达，应当写成参数方程后再加权。消元所给只是两直线共面的条件；若法线与定轴平行且不重合（例如旋转面中的一块水平平面），便不相交，须剔除。一般通积分也可写成两个不变量的隐式关系。
+
+\scan{371}{aed78c46ba1eaf30c0b2dc3fb23a7eff3ccdc42c.jpg}{手写第 359 页}
+在能作相应局部反解时，上页的 \(z=\varphi(x^2+y^2+z^2)\) 可依次改写为
+\(x^2+y^2+z^2=\varphi_1(z)\)、\(z^2-\varphi_1(z)=-(x^2+y^2)\)，也可写成 \(z=\psi(x^2+y^2)\)；这些是对局部图形的描述，并非所有隐式关系都能按每一种形式解出。
+\par\textbf{弦振动方程。}
+阶数高于一阶的偏微分方程，没有一种通用求积方法。最著名、也是较早得到积分的一例是振弦方程。手稿第347页从
+\(y=\varphi(x+at)+\psi(x-at)\) 消去两个任意函数，得到这一方程。
+\par\textbf{校注。} 本页原稿把 \(a^2\) 写在 \(y_{tt}\) 前，即 \(y_{xx}=a^2 y_{tt}\)，与同页换元 \(x\pm at\) 及所写行波不一致。按后者，取 \(a\ne0\)，应为 \(y_{tt}=a^2 y_{xx}\)；若保留原式，换元应是 \(x\pm t/a\)。
+\par
+置 \(\alpha=x+at,\ \beta=x-at\)。链式法则给出 \(y_{tt}-a^2y_{xx}=-4a^2y_{\alpha\beta}\)，所以方程化为 \(y_{\alpha\beta}=0\)。由此 \(y_\beta\) 只依赖于 \(\beta\)；对 \(\beta\) 积分时，积分常数可取为 \(\alpha\) 的任意函数。
+
+\scan{372}{2ff6ec36bcb3a0e6da97abd5c17b9c47e85e12de.jpg}{手写第 360 页}
+故 \(y=\pi(\beta)+\pi_1(\alpha)\)，也就是
+\[
+y=\pi(x-at)+\pi_1(x+at).
+\]
+实际问题的要点，是按照每种情形所给的数据确定这两个任意函数。
+\par\textbf{校注。} 该分解在特征坐标的矩形邻域成立。对于整条实线上的初值 \(y(0,x)=f(x),\ y_t(0,x)=g(x)\)，若 \(a>0\) 且数据有足够正则性，可确定合成解为
+\[
+y(t,x)=\tfrac12[f(x-at)+f(x+at)]
+ +\frac1{2a}\int_{x-at}^{x+at}g(\xi)\,d\xi .
+\]
+有限长弦还须另加端点边界条件；自由的行波函数不能单凭方程确定。
+
+\MapSect{variations}{变分法：从驻值到端点条件}
+\scan{373}{4ea9dd3f9eff2bd3c44825a248018c660af399d8.jpg}{手写第 361 页（题页）}
+\textbf{变分法。} 本扫描仅为该部分的题页，没有正文。
+
+\scan{374}{dc543a3072acbd567395ce0890d56538c0022db5.jpg}{手写第 362 页（无正文）}
+本扫描只有手写页码；可见上一页题字的透印，没有本页正文。
+
+\scan{375}{a1bc42bca5e749bab26a517b7c793ec0637e755e.jpg}{手写第 363 页}
+\textbf{变分法的起源。}
+变分法源于把求最大、最小的问题作一般化处理。在通常微分学里，给定 \(V=f(x,y,z)\)，要找使 \(V\) 取极大的或极小的 \(x,y,z\)，可以先在使 \(V_x,V_y,V_z\) 同时为零的点中寻找。
+在变分法里，改研究一个定积分
+\[
+\int_{x_0}^{x_1} V\,dx,\qquad
+V=f(x,y,y',y'',\ldots,z,z',z'',\ldots).
+\]
+这里 \(f\) 已知，\(y,z\) 是未知的函数。若指定 \(y=\varphi(x),z=\psi(x)\)，把它们与诸阶导数代入，则 \(V\) 成为 \(x\) 的函数，积分得到一个确定的数。更换 \(\varphi,\psi\)，这一数值也随之变化。于是问：应取怎样的两个函数，才能使定积分比取相近函数时所得的值都大，或都小？现在设把 \(y,z\) 分别换成与其相差很小的函数。（下页续。）
+\par\textbf{校注。} 梯度为零只是在可微、无约束的内点取得极值的必要条件，不是充分条件；边界或非光滑点须另查。「相近的函数」在严格表述中要由可行函数类及所用范数明确。
+
+\scan{376}{d514cb702bda4d4aab2193d4d1407deaf6055bc8.jpg}{手写第 364 页}
+将 \(y,z\) 换成 \(y+\delta y,z+\delta z\)，其中 \(\delta y,\delta z\) 是 \(x\) 的任意允许的小函数改变量，积分成为 \(\int_{x_0}^{x_1}\widetilde V\,dx\)。若原来的曲线给出局部极值，则原积分和新积分的差
+\(\int_{x_0}^{x_1} V\,dx-\int_{x_0}^{x_1}\widetilde V\,dx\)
+对邻近的允许曲线保持同一弱符号。
+\par
+从几何上说，就是在以 \(y=\varphi(x),z=\psi(x)\) 表示的曲线中，寻找一条 \(AB\)，使它所对应的定积分相较邻近曲线为大或为小。与 \(x_0,x_1\) 相应的端点不总固定。例如，可以问在空间中由一条给定曲线走向另一条给定曲线的最短线段或曲线；此时定积分表示连接 \(A,B\) 的弧长。又如，可以问经过固定点 \(A,B\) 的哪一条平面曲线，绕某一定直线旋转所成的曲面面积取得极大或极小；此时积分量是旋转面积，端点则已给定。现在回到两固定点 \(A,B\) 间的最短线问题。
+
+\scan{377}{4db60fb1215caa5778a1069df8a8f9fccaa40b18.jpg}{手写第 365 页}
+在这一问题中 \(V\,dx=ds\)。若用单调递增的横坐标 \(x\) 表示曲线，弧长为
+\[
+\int_{x_0}^{x_1}\sqrt{1+(dy/dx)^2+(dz/dx)^2}\,dx .
+\]
+设 \(AmB\) 为所求最短曲线，另取邻近曲线 \(Am'B\)。把 \(x_1-x_0\) 等分，并过分点作垂直于 \(Ox\) 的平面，把两曲线分为对应的小段 \(mn,m'n'\)（见原稿页边图）。从 \(m\) 换到 \(m'\) 时，\(x\) 不变，而 \(y,z\) 改为 \(y+\delta y,z+\delta z\)。这些允许的小增量称为变分；新弧长为
+\[
+\int_{x_0}^{x_1}
+ \sqrt{1+\left(\frac{d(y+\delta y)}{dx}\right)^2
+         +\left(\frac{d(z+\delta z)}{dx}\right)^2}\,dx .
+\]
+所求最短曲线的弧长不得大于这条邻近曲线的弧长。也可允许 \(x\) 变成 \(x+\delta x\)：两条曲线仍可分成同样数目的小段，但其端点不必有相同的横坐标。在本例中这样做并无额外方便，不过其他问题可能需要。
+\par\textbf{校注。} 原稿这一页先两次写作「最大」，但前页题设及本页随后比较均明确要求最短，故改为「最小」。以 \(x\) 参数化只是适用于图形曲线的限制；一般弧长可用固定参数 \(t\) 写成 \(\int|\gamma'(t)|\,dt\)。两定点间长度下界是端点距离，从 \(|\int\gamma'dt|\le\int|\gamma'|dt\) 即得，沿同向线段达到等号。
+
+\scan{378}{420bddc2fee0f4d2bd7a17eeb7e183a1b3fd12a1.jpg}{手写第 366 页}
+允许运动端点时，必须区分两条曲线的全部区间。例如，若 \(A,B\) 不固定，而是分别限制在两条给定曲线上，用最初那组垂直于 \(Ox\) 的平面切分 \(AmB\)，未必能切到全部的邻近曲线 \(A'm'B'\)。因此要逐段比较，应给三个坐标都加上变分。如果 \(A=(x_0,y_0,z_0)\)，就写
+\(A'=(x_0+\delta x_0,y_0+\delta y_0,z_0+\delta z_0)\)；三个端点改变量并不独立，因为 \(A,A'\) 同在给定的一条曲线上（见原稿页边图）。
+\par
+为能应用通常的微分法，把 \(\delta x,\delta y,\delta z\) 视为来自一个新参数的任意小改变量。原曲线用参数 \(t\) 表示为 \(x=f(t),y=f_1(t),z=f_2(t)\)。引入 \(m\)，邻近曲线可隐式写作
+\[
+\begin{aligned}
+x&=f(t)+(m-a)\varphi(x,y,z),\\
+y&=f_1(t)+(m-a)\varphi_1(x,y,z),\\
+z&=f_2(t)+(m-a)\varphi_2(x,y,z).
+\end{aligned}
+\]
+在 \(m=a\) 时恰好还原原曲线。
+\par\textbf{校注。} 平滑的 \(\varphi_j\) 使这组方程在 \(m=a\) 处关于三坐标的雅可比矩阵为单位矩阵，故可局部解出。更普遍地，可直接写平滑参数族 \(\gamma(t,m)\)，以某一 \(m\) 为基准；变动端点的一阶位移必须切于其约束曲线，不能把三个坐标变分任意独立取值。
+
+\scan{379}{bd3b48a0221364614cd0409650f029d0bf5cbaed.jpg}{手写第 367 页}
+因为 \(x,y,z\) 均依赖于 \(t\)，也可将族直接表示为
+\(x=\varphi(t,m),\ y=\psi(t,m),\ z=\pi(t,m)\)。
+选定 \(m\) 即得到一条确定的曲线 \(AB\)。沿同一条曲线从 \(M\) 到 \(M'\)，改变的是 \(t\)，对应微分为
+\[
+dx=\varphi_t\,dt,\qquad dy=\psi_t\,dt,\qquad dz=\pi_t\,dt.
+\]
+反过来，固定 \(t\)，把 \(m\) 改成 \(m+\delta m\)，便移到邻近曲线 \(A'NB'\) 上的对应点 \(N\)，它的坐标一阶改变为
+\[
+\delta x=\varphi_m\,\delta m,\qquad
+\delta y=\psi_m\,\delta m,\qquad
+\delta z=\pi_m\,\delta m .
+\]
+由此区分了沿同一曲线的微分 \(d\) 和在相邻曲线间的变分 \(\delta\)。下一页把这个区别用于任意 \(V=f(x,y,z)\)。
+
+\scan{380}{b3d67a5df56cb5574ade15a88f3be865ce2e4825.jpg}{手写第 368 页}
+通常链式法则给出
+\[
+\delta V=V_x\,\delta x+V_y\,\delta y+V_z\,\delta z.
+\]
+代入上页各变分，设替换后三变量的函数为 \(\lambda(t,m)\)，便有
+\(\delta V=\lambda_m\,\delta m\)。引入这些辅助函数，是要将变分化成普通的微分计算。
+\par\textbf{定理。} 变分的微分等于微分的变分，即 \(d\,\delta V=\delta\,dV\)。
+固定 \(m\) 看曲线内的微分，则 \(dV=\lambda_t\,dt\)；固定 \(t\) 看相邻曲线的变分，则 \(\delta V=\lambda_m\,\delta m\)。在 \(\delta m\) 不随 \(t\) 变化且 \(dt\) 与 \(m\) 无关时，
+\[
+d\,\delta V=\lambda_{tm}\,\delta m\,dt,\qquad
+\delta\,dV=\lambda_{mt}\,\delta m\,dt .
+\]
+混合偏导相等，就证明了所说等式。反复应用，还能得到 \(\delta\,d^nV=d^n\delta V\)。
+\par\textbf{校注。} 这里 \(d^n\) 表示同一固定参数下的反复微分，不是外微分的 \(n\) 次复合。若以 \(D_t\) 记参数导数、\(\delta=\partial_m|_{m=a}\) 记一阶变分，\(\lambda\in C^{n+1}\) 时即有 \(\delta D_t^n=D_t^n\delta\)。直接改用随 \(m\) 变化的横坐标或弧长作独立参数，不能不加说明便沿用这一换序公式。
+
+\scan{381}{8e69cca020e77ecae42c6fdbc023779e2437e8b5.jpg}{手写第 369 页}
+\paragraph{积分的变分}
+定理：积分的变分等于积分元的变分的积分。求 \(\delta\int_{x_0}^{x_1}V\,\mathrm dx\)，其中 \(x_0,x_1\) 也可以依赖变分参数 \(m\)。引入 \(t,m\)，令与 \(x_0,x_1\) 对应的 \(t_0,t_1\) 不随 \(m\) 改变，于是
+\[
+ \delta\!\int_{x_0}^{x_1}V\,\mathrm dx
+ =\delta\!\int_{t_0}^{t_1}Vx_t\,\mathrm dt
+ =\int_{t_0}^{t_1}\delta(Vx_t)\,\mathrm dt.
+\]
+因为 \(t\) 与 \(m\) 独立，\(\mathrm dt\) 可移出变分号。这又可记作 \(\int_{x_0}^{x_1}\delta(V\,\mathrm dx)\)。
+
+另证：若 \(v_0,v_1,\ldots,v_n\) 是各积分元，则该积分是其和在划分细化时的极限。当 \(m\) 变为 \(m+\delta m\) 时，把新积分也划分成相同数目的积分元（续下页）。
+
+\emph{校注。} 固定的是参数区间，而非原来的 \(x\) 端点；\(\delta\) 作用于整个积分元，不能漏掉 \(V\delta(\mathrm dx)\)。在紧参数区间上，若变分族及相关偏导连续，便可按上述方式在积分号下求导。
+
+\scan{382}{0df5e4b198dd54dcc38afb812881a8009f6ba14d.jpg}{手写第 370 页}
+新积分为 \(v_0'+\cdots+v_n'\) 的极限。用新和减原和，原稿写成各积分元变分的和，遂得
+\[
+ \delta\!\int_{x_0}^{x_1}V\,\mathrm dx
+   =\lim\sum_j\delta v_j=\int_{x_0}^{x_1}\delta(V\,\mathrm dx).
+\]
+现在要使 \(U=\int_{x_0}^{x_1}V\,\mathrm dx\) 取极大或极小。两种情形都要求 \(\delta U=0\)。设已找到使 \(U\) 取极大的 \(y,z\)，改变参数 \(m\) 后，\(U'-U=(\mathrm dU/\mathrm dm)\delta m+R\)。如果首项非零，余项比首项更小，差的符号就随 \(\delta m\) 改变；在极值处这不可能。极小的论证相同。
+
+\emph{校注。} 黎曼和的两值可先相减，但进一步将参数导数与划分极限互换需要一致控制；例如固定参数划分并对连续的参数导数应用黎曼和收敛。极值论证中准确的余项是 \(R=o(|\delta m|)\)，且该结论只适用于正负两侧均可取的可行变分。驻值仅是必要条件。
+
+\scan{383}{94c9bb9ac2b301e5428805687718e7aa467eb9b2.jpg}{手写第 371 页}
+区分极大和极小可以考察二阶项；倘若已从几何或其他条件预先知道只有一种极值可取，有时便无须另作这种区分。
+
+\paragraph{例：两曲线之间的最短线}
+图中的 \(A,B\) 分属两曲线。要使 \(\int_{x_0}^{x_1}\mathrm ds\) 最小，就应使它的一阶变分、也就是 \(\int_{x_0}^{x_1}\delta(\mathrm ds)\) 为零。由 \((\mathrm ds)^2=(\mathrm dx)^2+(\mathrm dy)^2+(\mathrm dz)^2\) 得
+\[
+ \mathrm ds\,\delta(\mathrm ds)
+   =\mathrm dx\,\delta(\mathrm dx)+\mathrm dy\,\delta(\mathrm dy)
+       +\mathrm dz\,\delta(\mathrm dz).
+\]
+因此必须有
+\[
+ \int_{x_0}^{x_1}\left(\frac{\mathrm dx}{\mathrm ds}\delta(\mathrm dx)
+    +\frac{\mathrm dy}{\mathrm ds}\delta(\mathrm dy)
+    +\frac{\mathrm dz}{\mathrm ds}\delta(\mathrm dz)\right)=0 .
+\]
+例如第一项可分部积分：利用 \(\delta(\mathrm dx)=\mathrm d(\delta x)\)，得到端点项 \([(\mathrm dx/\mathrm ds)\delta x]_{x_0}^{x_1}\)，减去 \(\int\delta x\,\mathrm d(\mathrm dx/\mathrm ds)\)。
+
+\scan{384}{bf24edbcc24e5423248956ee1af6b02056bbe0ef.jpg}{手写第 372 页}
+记位置向量为 \(\mathbf r=(x,y,z)\)，单位切向量为 \(\mathbf T=\mathrm d\mathbf r/\mathrm ds\)。原稿把三个方向分部积分所得合写为
+\[
+ [\mathbf T\cdot\delta\mathbf r]_0^1-\int\delta\mathbf r\cdot\mathrm d\mathbf T=0 .
+\]
+第一项只依赖端点处的变分。保持这些端点量不变，曲线内部的变分仍能改变；若积分中的线性式不消失，就可改变积分而不改变第一项，违反恒等式。于是必须分别满足
+\[
+ \delta\mathbf r\cdot\mathrm d\mathbf T=0 \quad\text{（内部方程）},\qquad
+ \mathbf T_1\cdot\delta\mathbf r_1-\mathbf T_0\cdot\delta\mathbf r_0=0
+ \quad\text{（端点方程）}.
+\]
+先假设最短线内部不受任何约束，则任意内点的三个变分分量可以自由选择（续下页）。
+
+\emph{校注。} 内部结论用紧支撑可行变分及变分法基本引理；不能从一次给定变分的积分为零，直接推出其被积式逐点为零。以上记法假定常规曲线和足够光滑的变分。
+
+\scan{385}{18f9e01a0399f0f40db13865988b335feba37730.jpg}{手写第 373 页}
+因为三个分量可自由选取，内部方程给出
+\(\mathrm d(\mathrm dx/\mathrm ds)=\mathrm d(\mathrm dy/\mathrm ds)=\mathrm d(\mathrm dz/\mathrm ds)=0\)。
+其中三式并非独立：分别乘以 \(\mathrm dx/\mathrm ds,\mathrm dy/\mathrm ds,\mathrm dz/\mathrm ds\) 后求和，就是单位切向量模方恒定的微分。积分得
+\(\mathrm dx/\mathrm ds=c,\ \mathrm dy/\mathrm ds=c',\ \mathrm dz/\mathrm ds=c''\)，且 \(c^2+c'^2+c''^2=1\)。再相除并积分，得
+\[
+ y=Ax+A',\qquad z=Bx+B',
+\]
+即一条直线。如何确定四个常数？若两端点 \(A,B\) 固定，六个端点坐标都已知，其变分全为零，端点方程不再提供新信息；令直线通过两点即可。若两个端点只被约束在 \(D,D_1\) 上，就设其方程为
+\[
+ D:\ y=\varphi(x),\ z=\psi(x),\qquad
+ D_1:\ y=\varphi_1(x),\ z=\psi_1(x).
+\]
+\emph{校注。} 用 \(x\) 作自变量须 \(\mathrm dx/\mathrm ds\ne0\)；向量式 \(\mathbf r(s)=\mathbf r(0)+s\mathbf T\) 则不丢失横坐标恒定的直线。固定异端点时，由三角不等式知线段确为最短。
+
+\scan{386}{1704773b80584cd13feb702d5c834c3267ae8bde.jpg}{手写第 374 页}
+由于变动后的第一个端点仍在 \(D\) 上，有
+\(\delta y_0=\varphi'(x_0)\delta x_0,\ \delta z_0=\psi'(x_0)\delta x_0\)。
+两个端点独立变化，所以端点方程在两端各给一式。对第一个端点，代入上述两个变分、约去自由的 \(\delta x_0\)，得到
+\[
+ (\mathrm dx/\mathrm ds)_0+(\mathrm dy/\mathrm ds)_0\varphi'(x_0)
+    +(\mathrm dz/\mathrm ds)_0\psi'(x_0)=0.
+\]
+除以 \(\mathrm dx/\mathrm ds\)，连同在另一端所得的关系，就是
+\[
+ 1+A\varphi'(x_0)+B\psi'(x_0)=0,\qquad
+ 1+A\varphi_1'(x_1)+B\psi_1'(x_1)=0.
+\]
+再加两端分别属于 \(D,D_1\) 的四个方程，以及
+\(y_i=Ax_i+A',\ z_i=Bx_i+B'\)（\(i=0,1\)）四式，原稿计得十个方程，未知量是六个端点坐标与四个直线常数。
+
+\scan{387}{c4d7630b794d94ae842bf5da32c819439017edd3.jpg}{手写第 375 页}
+原稿由此认为可以求得上述各量。端点方程揭示最短线的一个性质：它与两条曲线正交。事实上，以 \(\delta s_0\) 表示 \(D\) 上 \(AA'\) 的弧长变分，把第一个端点方程除以 \(\delta s_0\)，便是最短线单位切向量与 \(D\) 的单位切向量的点积等于零；另一端同理。
+
+若端点 \(A\) 被约束在曲面 \(z=f(x,y)\)，则有 \(z_0=f(x_0,y_0)\) 与
+\(\delta z_0=f_x(x_0,y_0)\delta x_0+f_y(x_0,y_0)\delta y_0\)。
+代入端点方程后，仅余两个独立的变分，形式为
+\(M\delta x_0+N\delta y_0=0\)，所以 \(M=N=0\)；再加曲面方程，原稿说所需方程数已经补足。
+
+\emph{校注。} 方程和未知量同数不保证解存在、唯一或最短。在端点为约束曲线内点、可作双侧独立变分且端点不同的条件下，公共法线只是驻值要求；曲面情形给出垂直于切平面的同类条件。闭而不紧的曲线也可能达不到距离下确界。
+
+\scan{388}{fc1b889ac0d93f0f7bdeb137bc95d13c69e71121.jpg}{手写第 376 页}
+若整条最短线都要留在曲面 \(f(x,y,z)=0\) 上，则任一点的变分满足
+\[
+ f_x\delta x+f_y\delta y+f_z\delta z=0 .
+\]
+在 \(f_z\ne0\) 处，可由 \(\delta x,\delta y\) 决定
+\(\delta z=-(f_x/f_z)\delta x-(f_y/f_z)\delta y\)。把它代入内部方程，不再分别把三项系数置零，而是由两个独立变分得到
+\[
+ f_z\,\mathrm d(\mathrm dx/\mathrm ds)-f_x\,\mathrm d(\mathrm dz/\mathrm ds)=0,\qquad
+ f_z\,\mathrm d(\mathrm dy/\mathrm ds)-f_y\,\mathrm d(\mathrm dz/\mathrm ds)=0 .
+\]
+原稿说，两式分别乘 \(\mathrm dx/\mathrm ds,\mathrm dy/\mathrm ds\) 后相加，会因曲线在曲面上且切向量单位化而成为恒等式；因此可以设法积分其中一式或它们的合适组合。
+
+\emph{校注。} 在正则曲面上本质条件是 \(\mathrm d\mathbf T/\mathrm ds\) 平行于 \(\nabla f\)，无须预先选定 \(f_z\ne0\)。从线性组合为零回推单式时，不能直接约掉可能为零的方向系数。
+
+\scan{389}{e0464a0cf14c2ac3bfcb4227977d331b9523422c.jpg}{手写第 377 页}
+上面两式表明：最短线在曲面上的密切平面包含曲面法线。设主法线的方向角为 \(\lambda,\mu,\nu\)，曲面法线的方向角为 \(\alpha,\beta,\gamma\)。令 \(\rho\) 为曲率半径，则两者的方向余弦向量分别为
+\[
+ \rho\,\frac{\mathrm d\mathbf T}{\mathrm ds},\qquad
+ \frac{(f_x,f_y,f_z)}{\sqrt{f_x^2+f_y^2+f_z^2}}.
+\]
+因为原稿已得对应分量成比例，且两组余弦的平方和都等于 \(1\)，它便选择同向的法线，令 \(\alpha=\lambda,\ \beta=\mu,\ \gamma=\nu\)。故最短线是一条测地线。
+
+\emph{校注。} 比例因子一般是 \(+1\) 或 \(-1\)，取决于法线的定向；某些分量为零时不可写成逐分量相除。曲率为零处没有唯一主法线或密切平面，但 \(\mathrm d\mathbf T/\mathrm ds\) 的切向投影为零的测地线条件仍有意义。驻值测地线未必全局最短。
+
+\MapSect{geodesics}{球面、圆柱上的测地线与高阶变分}
+\scan{390}{19ce3ee2b54045ece4a476369500f8b4cfff9a05.jpg}{手写第 379 页}
+球面 \(x^2+y^2+z^2=R^2\) 上，有 \(x\delta x+y\delta y+z\delta z=0\)。在 \(z\ne0\) 处解出 \(\delta z\)，前式给出
+\[
+ z\,\mathrm d(x_s)-x\,\mathrm d(z_s)=0,\qquad
+ z\,\mathrm d(y_s)-y\,\mathrm d(z_s)=0
+ \quad(x_s=\mathrm dx/\mathrm ds,\ \text{其余同}).
+\]
+积分后 \(zx_s-xz_s=C,\ zy_s-yz_s=C'\)。相除得
+\(z\,\mathrm dx-x\,\mathrm dz=k(z\,\mathrm dy-y\,\mathrm dz)\)；
+再除以 \(z^2\)，就是 \(\mathrm d(x/z)=k\,\mathrm d(y/z)\)。积分得 \(x/z=k(y/z)+k'\)，即曲线在过球心的平面 \(x=ky+k'z\) 内，因此最短线是大圆上的弧。
+
+圆柱面 \(x^2+y^2=R^2\) 上，约束给出 \(x\delta x+y\delta y=0\)，并没有限制 \(\delta z\)（续下页）。
+
+\emph{校注。} 本面手写为第379页，前一面为第377页；两面的页码在对面互相透印，故较可信的是原稿跳号，而不是两面之间缺了一张图。若以上述相除式为准，比例常量应为 \(k=C/C'\)，原稿写成倒数；\(C'=0\) 或 \(z=0\) 的退化不能靠相除处理。无除法证明：球面测地线的 \(\mathbf r''\) 与 \(\mathbf r\) 平行，故 \(\mathbf r\times\mathbf r'\) 恒定，非平凡单位速度弧所在平面过球心。两异点的短弧最短；对径点有多条等长半圆。
+
+\scan{391}{de245a1b33d61c17608d67c4af68f38e2da8bac8.jpg}{手写第 380 页}
+既然 \(\delta z\) 独立，其系数仍须为零，故 \(\mathrm d(\mathrm dz/\mathrm ds)=0\)，也即 \(\mathrm dz/\mathrm ds=C\)。因此最短线与平行于 \(Oz\) 的母线所成的角为常量，是螺旋线的弧。由
+\[
+ \frac{\mathrm dz}{\sqrt{(\mathrm dx)^2+(\mathrm dy)^2+(\mathrm dz)^2}}=C
+\]
+可得 \((1-C^2)(\mathrm dz)^2/C^2=(\mathrm dx)^2+(\mathrm dy)^2\)。把 \(\mathrm dy=-(x/y)\mathrm dx\) 代入并积分，原稿写得 \(x=R\sin(kz)\)。
+
+接着一般地展开 \(\delta\int_{x_0}^{x_1}V\,\mathrm dx=0\)。设 \(V=f(x,y,y',y'',\ldots,z,z',z'',\ldots)\)，则
+\[
+ \delta\!\int_{x_0}^{x_1}V\,\mathrm dx
+ =\int_{x_0}^{x_1}\bigl(\delta V\,\mathrm dx+V\delta(\mathrm dx)\bigr).
+\]
+
+\emph{校注。} 圆柱面的展开坐标 \((R\theta,z)\) 把测地线化为直线，故一般螺线的正弦相位可含任意常量。\(C=0\) 给水平圆周，\(|C|=1\) 给母线；前述除法须分开这些情形。给定两端点时，不同绕数都可能给出测地线，求全局最短须比较展开后的线段长度。
+
+\scan{392}{ad95913ed9eb5a14f6d4a4f30afcfa41bbfb1f66.jpg}{手写第 381 页}
+将第二项分部积分：
+\(\int V\delta(\mathrm dx)=[V\delta x]-\int\delta x\,\mathrm dV\)。
+因此
+\[
+ \delta\!\int_{x_0}^{x_1}V\,\mathrm dx
+ =[V\delta x]_{x_0}^{x_1}+\int_{x_0}^{x_1}
+      (\delta V\,\mathrm dx-\delta x\,\mathrm dV).
+\]
+下面展开最后一项。原稿把偏导依次记为 \(M=V_x,\ N=V_y,\ P=V_{y'},\ Q=V_{y''},\ R=V_{y'''},\ldots\)，对 \(z\) 组用 \(N',P',Q',R',\ldots\)。于是 \(\mathrm dV\) 按这些系数乘相应微分相加；把每个 \(\mathrm d\) 换成 \(\delta\)，便得到 \(\delta V\)。如果 \(V\) 还显含端点数据 \(x_0,y_0,y'_0,\ldots\)，则后者另含这些参数的变分项，如 \(V_{x_0}\delta x_0+V_{y_0}\delta y_0+\cdots\)。这里先假定不显含端点数据。此时
+\[
+ \delta V\,\mathrm dx-\delta x\,\mathrm dV
+ =\bigl[N(\delta y-y'\delta x)+P(\delta y'-y''\delta x)
+   +Q(\delta y''-y'''\delta x)+\cdots+N'(\delta z-z'\delta x)+\cdots\bigr]\mathrm dx .
+\]
+为简化，置 \(\omega=\delta y-y'\delta x,\ \widetilde\omega=\delta z-z'\delta x\)。
+
+\scan{393}{e8d611b1f0ebdd0a4f0a2068803fba761b62a469.jpg}{手写第 382 页}
+由商的微分和乘积法则，
+\[
+ \delta y'=\frac{\mathrm d(\delta y)-y'\mathrm d(\delta x)}{\mathrm dx}
+ =\frac{\mathrm d(\delta y-y'\delta x)}{\mathrm dx}+y''\delta x .
+\]
+故 \(\delta y'-y''\delta x=\mathrm d\omega/\mathrm dx\)；以同法递推高阶项，在 \(z\) 组换用 \(\widetilde\omega\)。于是
+\[
+ \delta\!\int_{x_0}^{x_1}V\,\mathrm dx
+ =[V\delta x]_{x_0}^{x_1}+
+ \int_{x_0}^{x_1}\bigl(N\omega+P\omega_x+Q\omega_{xx}+\cdots
+       +N'\widetilde\omega+P'\widetilde\omega_x+\cdots\bigr)\,\mathrm dx .
+\]
+几何上，先在平面曲线 \(AB\) 上取 \(m\)，把横坐标移至 \(x+\delta x\)，原曲线纵坐标的一阶改变为 \(y'\delta x\)；再沿同一条竖线移至邻曲线 \(A'B'\)，两曲线在这个相同横坐标处的纵距，在一阶上就是 \(\omega\)。三变量时，对两个坐标投影分别作同样的解释。
+
+\scan{394}{6241723acb00dfb334ab158a553f623b584dffac.jpg}{手写第 383 页}
+现在逐次分部积分。以下略去积分上下限的重复显示，方括号均表示从 \(x_0\) 到 \(x_1\) 的端点差：
+\begin{align*}
+ \int P\omega_x\,\mathrm dx&=[P\omega]-\int P_x\omega\,\mathrm dx,\\
+ \int Q\omega_{xx}\,\mathrm dx&=[Q\omega_x-Q_x\omega]+\int Q_{xx}\omega\,\mathrm dx,\\
+ \int R\omega_{xxx}\,\mathrm dx
+   &=[R\omega_{xx}-R_x\omega_x+R_{xx}\omega]-\int R_{xxx}\omega\,\mathrm dx.
+\end{align*}
+以后类推，\(\widetilde\omega\) 组也同样处理。若把总边界表达式记为 \(A\)，则
+\[
+ \delta\!\int V\,\mathrm dx=[A]+\int(K\omega+\widetilde K\widetilde\omega)\,\mathrm dx,
+ \qquad
+ K=N-P_x+Q_{xx}-R_{xxx}+\cdots
+\]
+且 \(\widetilde K=N'-(P')_x+(Q')_{xx}-\cdots\)。此处
+\(A=V\delta x+\omega(P-Q_x+R_{xx}-\cdots)
++\omega_x(Q-R_x+\cdots)+\omega_{xx}(R-\cdots)+\cdots\)，并加上 \(\widetilde\omega\) 组的对应项。原稿说，为使变分恒为零，必须分别有端点方程 \(A_1-A_0=0\) 和内部方程 \(K\omega+\widetilde K\widetilde\omega=0\)，论证同第372页（续下页）。
+
+\emph{校注。} 若内部的 \(\omega,\widetilde\omega\) 能独立作紧支撑变分，便得 \(K=\widetilde K=0\)。这里各组省略号代表有限阶导数的模式；若另有等式约束，则只能对可行变分应用该论证。
+
+\scan{395}{79b237bff3268029d456af63113c072281e4d294.jpg}{手写页码疑似 384}
+接前页。因为 \(\omega,\omega'\) 是任意函数，可以在两个端点之间赋予它们无穷多种值。原稿的论证是：若 \(K\omega+K'\omega'\) 不恒为零，便可在一小段上保持同号；只改变那一段内的变分，积分便改变，而两个端点处的值保持不变。因此内点的系数必须消失。以 \(\omega=\delta y-y'\delta x\)、第二个变分函数 \(\omega'=\delta z-z'\delta x\) 代回，得
+\[
+K\delta y+K'\delta z-(Ky'+K'z')\delta x=0.
+\]
+若曲线内部没有附加限制，原稿把三种变分视为独立，得 \(K=0,\ K'=0,\ Ky'+K'z'=0\)。最后一式由前两式自动满足。于是决定曲线形状的是
+\[
+N-\frac{\mathrm dP}{\mathrm dx}+\frac{\mathrm d^2Q}{\mathrm dx^2}-\cdots=0,\qquad
+N'-\frac{\mathrm dP'}{\mathrm dx}+\frac{\mathrm d^2Q'}{\mathrm dx^2}-\cdots=0.
+\]
+这是含 \(x,y,z\) 的联立方程。接下来要问：它们通常是几阶？
+
+\textbf{补证。} 这里 \(K'\) 与 \(\omega'\) 的撇均指第二份对应量，不表示求导；\(y',z'\) 则仍为导数。可直接固定 \(x\)，若 \(K(x_*)>0\)，连续性给出一段 \(K>0\)，取非负且不恒零的光滑紧支集变分 \(\omega\)，并令 \(\omega'=0\)，则一阶变分为正，与驻值矛盾。\(K<0\) 和第二份系数同理。
+
+\scan{396}{0c1a8a4bfd81b7b87f5b14e4903a9a4e4704d78a.jpg}{手写第 384 页}
+设 \(V=f(x,y,y',y'',\ldots,z,z',z'',\ldots)\)，最高只含 \(n\) 阶导数。原稿说所得方程通常为 \(2n\) 阶。例如 \(n=2\) 时，不出现三阶导数的系数，\(y\) 方向的变分最高一项为 \(Q\,\delta y''\)。一般 \(Q\) 可以依赖 \(y''\)，而方程中对 \(Q\) 求两遍总导数，便出现三、四阶导数。一般情形相同。但若 \(V\) 对全部最高阶导数都是仿射的，阶数至多为 \(2n-1\)。通常两条方程合有 \(4n\) 个积分常数待定。
+
+若曲线须保持在给定曲面 \(F(x,y,z)=0\) 上，变动后仍在该曲面，故有线性化条件
+\[
+F_x\delta x+F_y\delta y+F_z\delta z=0 .
+\]
+把 \(\delta y=\omega+y'\delta x,\ \delta z=\omega'+z'\delta x\) 代入，其中 \(\delta x\) 的系数为 \(F_x+F_y y'+F_z z'\)，沿原曲线恒为零。因而只剩 \(F_y\omega+F_z\omega'=0\)。
+
+\textbf{校注。} 阶数及常数计数都依赖非退化性。以 \(q=(y,z)\) 记，最高阶 \(q^{(2n)}\) 的系数矩阵是 \((-1)^nV_{q^{(n)}q^{(n)}}\)；只有在可解出全部最高导数的正则分支上，才可用通常的初值常数计数。
+
+\scan{397}{abfb96924ff523ee5e6c4bdfb03bd9f0341cf241.jpg}{手写第 385 页}
+再与 \(K\omega+K'\omega'=0\) 联立。消去变分比值，得到
+\[
+K'F_y-KF_z=0.
+\]
+此式与 \(F(x,y,z)=0\) 一起给出曲面约束下的内点方程。原稿说，通常只剩 \(2n\) 个积分常数，代替无约束时的 \(4n\) 个。
+
+边界方程用来确定积分常数。若两端的变分彼此独立，\(A_1-A_0=0\) 就可拆成 \(A_1=0,\ A_0=0\)。例如 \(V\) 只含到二阶导数，对上端点 \(x_1\)，方程是
+\[
+\begin{aligned}
+0={}&V_1\delta x_1+(\delta y_1-y'_1\delta x_1)(P-Q_x)_1
+       +(\delta y'_1-y''_1\delta x_1)Q_1\\
+ &+(\delta z_1-z'_1\delta x_1)(P'-Q'_x)_1
+       +(\delta z'_1-z''_1\delta x_1)Q'_1.
+\end{aligned}
+\]
+这里 \(Q_x,Q'_x\) 表示沿曲线的总导数。按变分重排，即具有
+\(a_1\delta x_1+b_1\delta y_1+c_1\delta z_1+b'_1\delta y'_1+c'_1\delta z'_1=0\)
+的形式。
+
+\textbf{补证。} 仅需用允许方向 \((\omega,\omega')=(-F_z,F_y)\eta\)，再对任意紧支集 \(\eta\) 应用前述原则；不必除以任一种变分。这要求 \((F_y,F_z)\) 在所在坐标片不同时为零，才能将曲面内非重参数方向写成这样。
+
+\scan{398}{5f0bb5423c8149beca3a6f2b5b02a2c497f1cbac.jpg}{手写第 386 页}
+上一式的导数变分最高只到一阶。一般，若 \(V\) 含到 \(n\) 阶导数，边界式只含到 \(n-1\) 阶导数的变分；另一个端点有相似方程。还须积分
+\[
+N-\frac{\mathrm dP}{\mathrm dx}+\frac{\mathrm d^2Q}{\mathrm dx^2}=0,\qquad
+N'-\frac{\mathrm dP'}{\mathrm dx}+\frac{\mathrm d^2Q'}{\mathrm dx^2}=0.
+\]
+在通常的非退化情形下有八个积分常数。设含这些常数的两项积分分别写成 \(\varphi(x,y,z)=0,\ \psi(x,y,z)=0\)。两端点固定，代入 \((x_0,y_0,z_0)\)、\((x_1,y_1,z_1)\)，得四个方程 \(\varphi_0=\psi_0=\varphi_1=\psi_1=0\)。在固定的 \(B\) 点，\(\delta x_1=\delta y_1=\delta z_1=0\)，但 \(\delta y'_1,\delta z'_1\) 可以独立指定，故 \(b'_1=c'_1=0\)。另一端同理得 \(b'_0=c'_0=0\)。原稿合计八个方程对应八个未知常数。
+
+\textbf{校注。} 固定端点而自由斜率的变分可取端点附近的光滑函数构造；条件计数不保证边值问题有解、唯一，亦不保证驻值给出极值。
+
+\scan{399}{c2e76ef14ac9e7ca794d2abe578c69160a4fe2eb.jpg}{手写第 387 页}
+若 \(B\) 已给定，而 \(A\) 只能在给定曲线 \(D_0:\ y=\lambda(x),\ z=\mu(x)\) 上移动，就多出三个未知坐标 \(x_0,y_0,z_0\)。首先有 \(y_0=\lambda(x_0),\ z_0=\mu(x_0)\) 两个条件。变动后 \(A\) 仍在 \(D_0\)，所以
+\[
+\delta y_0=\lambda'(x_0)\delta x_0,\qquad
+\delta z_0=\mu'(x_0)\delta x_0.
+\]
+代入下端的边界式，\(\delta x_0\) 的系数变为 \(a_0+b_0\lambda'(x_0)+c_0\mu'(x_0)\)，应为零；故确实增加三个方程。若 \(B\) 也不固定，则可同样处理。原稿指出，若曲线全程受曲面 \(F=0\) 约束，通常只余 \(2n\) 个常数，因此条件的计数需要重新考虑。
+
+\textbf{校注。} 手稿代入时未重写 \(b'_0\delta y'_0+c'_0\delta z'_0\)；这两项不因端点在 \(D_0\) 上而自动消失。若边界斜率仍自由，则依旧分别令 \(b'_0=c'_0=0\)；新增的第三式正是沿 \(D_0\) 的横截条件。
+
+\scan{400}{bab4dde65f29933ddc383d58ae4f118acdeb137d.jpg}{手写第 388 页}
+承接曲面约束的情形。以二阶 \(V\) 为例，先用 \(F=0\) 消去 \(z\)，设所得积分为含四个常数的 \(y=\varphi(x)\)。固定两端时，首先有 \(y_0=\varphi(x_0),\ y_1=\varphi(x_1)\)。下端的边界式是
+\[
+a_0\delta x_0+b_0\delta y_0+c_0\delta z_0+b'_0\delta y'_0+c'_0\delta z'_0=0 .
+\]
+位置变分均为零，斜率却不独立。曲面的微分为 \(\mathrm dz=p\,\mathrm dx+q\,\mathrm dy\)，故 \(z'=p+q y'\)，端点固定便有 \(\delta z'_0=q_0\delta y'_0\)。代入得 \((b'_0+c'_0q_0)\delta y'_0=0\)，所以 \(b'_0+c'_0 q_0=0\)，同时还须满足斜率关系 \(z'_0=p_0+q_0y'_0\)。
+
+\textbf{校注。} 本页称「待积分方程二阶」却列四个常数；在消元后非退化的二阶泛函通常给出四阶方程。又说有六条方程决定四个常数，是把曲面给出的两条端点斜率关系也算成独立条件；消去 \(z=Z(x,y)\) 后它们自动成立，每端只有一条位置约束、一条自然斜率条件。原稿末行斜率关系后又写「\(=0\)」，没有根据；一般 \(z'_0\) 不为零。
+
+\scan{401}{05e99add536cb9ea4a710643b8ea7b2985a4d42b.jpg}{手写第 389 页}
+另一端也有同样的两式（同样应区分斜率恒等式与独立边界条件）。如果 \(V\) 只含一阶导数，端点固定时没有额外自然条件。也可规定其他端点限制。例如给定点 \(B\) 处，所有候选曲线的切向与 \(z\) 轴成固定角 \(\gamma\)，则
+\[
+\cos\gamma=\frac{\mathrm dz}{\mathrm ds}=\frac{z'_1}{\sqrt{1+(y'_1)^2+(z'_1)^2}}.
+\]
+取变分并整理，得
+\(\delta z'_1=z'_1y'_1\delta y'_1/(1+(y'_1)^2)\)。
+代入 \(b'_1\delta y'_1+c'_1\delta z'_1=0\)，便得到
+\[
+b'_1+\frac{c'_1 z'_1 y'_1}{1+(y'_1)^2}=0 .
+\]
+这条自然条件和固定角的方程，合为两条边界条件。此例用 \(x\) 递增来定向，要求切向能以 \(x\) 参数化，因而不能覆盖与 \(z\) 轴方向完全平行的情形。
+
+\scan{402}{462f1b01ccffe737ca01aea04b64d8cb215b2843.jpg}{手写第 390 页}
+这样便保持了条件的数目。但如果 \(A\) 与 \(B\) 的变分相互关联，边界式就不能再拆成两式。例如平面曲线的两端切线在 \(T\) 相交，要求两端的切向角差为常数。若该角差的正切为有限值 \(K\)，原稿写成
+\[
+K=\frac{y'_1-y'_0}{1+y'_1y'_0}.
+\]
+微分后有 \(\delta y'_1=M\delta y'_0\)。这时不能分别置 \(A_1=A_0=0\)，而须保留 \(A_1-A_0=0\)，将允许的端点变分关系代入。再如若给定空间中端点直线距离 \(\ell\)，则
+\[
+(x_1-x_0)^2+(y_1-y_0)^2+(z_1-z_0)^2=\ell^2.
+\]
+微分后同样代入联合边界式，再令剩下独立变分的系数为零。
+
+\textbf{校注。} 直接用定向角差来微分得到 \(M=(1+(y'_1)^2)/(1+(y'_0)^2)\)，即使角差为直角也适用（两端斜率仍须有限）。距离约束在 \(\ell>0\) 时对端点位移给出一条正则线性关系；\(\ell=0\) 时应直接用两端坐标重合条件，不能用平方式的一阶微分替代。
+
+\textbf{附记。} 若全程在平面内，内点方程为
+\(N-\mathrm dP/\mathrm dx+\mathrm d^2Q/\mathrm dx^2-\mathrm d^3R/\mathrm dx^3+\cdots=0\)。
+
+\scan{403}{8c8d407945b3886a69ec16e5d4266db54e9cb3a4.jpg}{手写第 391 页}
+对二阶 \(V\)，平面内只剩 \(N-\mathrm dP/\mathrm dx+\mathrm d^2Q/\mathrm dx^2=0\)。第一种可以立即积分的情形是 \(V=f(x,y',y'')\) 不显含 \(y\)，故 \(N=V_y=0\)，从而
+\[
+P-\frac{\mathrm dQ}{\mathrm dx}=C .
+\]
+另一种是 \(V\) 不显含自变量 \(x\)。此时 \(V_x=0\)，有 \(\mathrm dV=N\,\mathrm dy+P\,\mathrm dy'+Q\,\mathrm dy''\)。代入 \(N=\mathrm dP/\mathrm dx-\mathrm d^2Q/\mathrm dx^2\) 可得
+\[
+\begin{aligned}
+\mathrm dV&=P\,\mathrm dy'+\frac{\mathrm dP}{\mathrm dx}\,\mathrm dy+
+  Q\,\mathrm dy''-\frac{\mathrm d^2Q}{\mathrm dx^2}\,\mathrm dy\\
+&=\mathrm d(Py')+\mathrm d\left(Qy''-\frac{\mathrm dQ}{\mathrm dx}y'\right).
+\end{aligned}
+\]
+因此
+\[
+V-y'\left(P-\frac{\mathrm dQ}{\mathrm dx}\right)-Qy''=C_1 .
+\]
+两种情形都得到一个低一阶的首次积分。这里 \(P=V_{y'},\ Q=V_{y''}\)，沿曲线求总导数。此式可直接验算：一般 \(H=V-y'(P-\mathrm dQ/\mathrm dx)-Qy''\) 有 \(\mathrm dH/\mathrm dx=V_x+y'(N-\mathrm dP/\mathrm dx+\mathrm d^2Q/\mathrm dx^2)\)。
+
+\scan{404}{d9e4843db0c00354eda801e5dacbf92061239afc.jpg}{手写第 392 页（无正文）}
+本面仅有页码 392，背页透字不计正文。
+
+\scan{405}{3c97da6b0ea7f67c201df362f5908b431ba3e626.jpg}{手写第 393 页（无正文）}
+本面仅有页码 393，无正文。
+
+\scan{406}{c5f4e7df0c9d6cd183b3430b5f1143f4566b8aa4.jpg}{手写第 394 页（无正文）}
+本面仅有页码 394，无正文。
+
+\MapSect{supplement}{补编：极值、折射和不定式}
+\scan{407}{832744568a985586ba157c1497bd186c48af8e34.jpg}{手写第 395 页（题签）}
+\textbf{补编。} 本面是题签页（手写页码 395），无正文。
+
+\scan{408}{50546d36f3afa9d5cb93ba7b748332187138f8af.jpg}{手写第 396 页（无正文）}
+本面仅有页码 396；所见「补编」字样为题签透印，无正文。
+
+\scan{409}{ae4694ce77f44dbcc74a56c63e4825c69cac6dd8.jpg}{手写第 397 页（题页）}
+\textbf{微分学补篇。}
+本面为分册题页，题作「微分学补篇」。
+
+\scan{410}{1425c91c114478f60f1625f2839417aa4b63ecc6.jpg}{手写第 398 页（无正文）}
+本面除手写页码外无正文；中部为上一面题名的透字。
+
+\scan{411}{7758687f5ff562feceb891bb7b33005d283622c0.jpg}{手写第 399 页}
+\paragraph{两光源之间照度最低的点。}
+两点光源强度为 \(a,b>0\)，相距 \(d>0\)，待求点距第一光源为 \(x\)。沿连线段，两处照度按平方反比相加：
+\[
+ I(x)=\frac a{x^2}+\frac b{(d-x)^2},\qquad 0<x<d.
+\]
+两端的照度均趋于无穷大，故至少有一个内部最小点。令导数为零，约去因子 \(2\)，得 \(b/(d-x)^3=a/x^3\)，于是
+\[
+ x=\frac{d}{1+\sqrt[3]{b/a}}.
+\]
+原稿对约去因子的导数再求导，得到 \(3a/x^4+3b/(d-x)^4>0\)；等价地，\(I''(x)>0\)，所以最小点唯一。边注说，若同样用平方反比律描述两热源之间的照射，也可作此计算；并将其他例题指向手写第594页。
+
+\paragraph{导数无穷大的极小点。}
+考察 \(y=b+(x-a)^{2/3}\)，分数次幂须取实立方根再平方。在 \(x\ne a\) 处，
+\(dy/dx=2/(3\sqrt[3]{x-a})\)。令导数等于零找不到有限点；但 \(x=a\) 处不可微，应当另作检查，不能直接代入通常的二阶判别。
+
+\scan{412}{36295bc843eab0cf47d7c2038f45e87f0fea13ed.jpg}{手写第 400 页}
+\paragraph{尖点与幂函数。}
+上一页的导数在 \(x<a\) 时为负，在 \(x>a\) 时为正，故 \(x=a\) 是极小点。也可直接写 \(f(a+h)-f(a)=\sqrt[3]{h^2}>0\)（\(h\ne0\)）。这是一个尖点，其切线平行于纵轴；不是所有竖直切线都对应极值。
+再看 \(x^x\)（\(x>0\)）。因对数递增，可改考察 \(x\ln x\)。其导数为 \(\ln x+1\)，零点是 \(x=1/e\)，且二阶导数 \(1/x>0\)，故该点给出唯一全局最小值 \(e^{-1/e}\)；没有最大值。
+
+\paragraph{两介质间的最短传播时间。}
+点 \(A,B\) 位于平面 \(MN\) 两侧，两个介质中的速度分别恒为 \(u,v>0\)。对于给定的穿越点，平面两侧各走一条直线最省时。令 \(H,C\) 为 \(A,B\) 在平面上的垂足；若交点 \(E\) 不在 \(HC\) 所在直线上，将它正投影到直线上的 \(D\)，所得 \(AD<AE\)、\(BD<BE\)，时间更短。若 \(D\) 在 \(HC\) 线段外，向线段移至较近端点也能缩短两段路程。令 \(AH=a\)、\(BC=b\)、\(HC=d\)、\(HD=x\)。
+
+\scan{413}{6eb1f61a2c6b3654f7a8b4769c5dacba29108136.jpg}{手写第 401 页}
+\paragraph{折射关系。}
+总时间为
+\[
+ T(x)=\frac{\sqrt{x^2+a^2}}{u}+\frac{\sqrt{(d-x)^2+b^2}}{v}.
+\]
+令 \(T'(x)=0\)，整理得 \(vx/\sqrt{x^2+a^2}=u(d-x)/\sqrt{(d-x)^2+b^2}\)。令 \(i,r\) 分别为两段直线与界面法线的夹角，则两分式依次为 \(\sin i,\sin r\)，即 \(v\sin i=u\sin r\)。在非正入射时可写成 \(u/v=\sin i/\sin r\)，也就是由第一介质入射到第二介质时的相对折射率。
+\textbf{校注。} 若 \(a,b>0\)，则
+\(T''(x)=a^2/[u(x^2+a^2)^{3/2}]+b^2/[v((d-x)^2+b^2)^{3/2}]>0\)。
+若 \(d>0\)，两端导数异号，给出唯一内点；若 \(d=0\)，垂直路径最短，应用等式而不除以 \(\sin r=0\)。
+
+\paragraph{隐式约束下的极值。}
+设 \(f(x,y,z,w)\) 的四个变量由三个方程 \(\phi_0=\phi_1=\phi_2=0\) 联系。若局部能把 \(y,z,w\) 都看作 \(x\) 的函数，就把它归为一元问题，令其全导数
+\[
+ f_x+f_y y'+f_z z'+f_w w'=0.
+\]
+此处的偏导在同一约束点计算。
+
+\scan{414}{de698f609b8bba81c748936157b47b088d0bfee4.jpg}{手写第 402 页}
+\paragraph{消去约束变量的导数。}
+分别微分三个约束，即得
+\[
+ (\phi_j)_x+(\phi_j)_y y'+(\phi_j)_z z'+(\phi_j)_w w'=0,\qquad j=0,1,2 .
+\]
+用三式消去 \(y',z',w'\)，可得到只含 \(x,y,z,w\) 的驻点条件；与原约束联立后，将候选点代回 \(f\)。要分辨其为极大、极小还是非极值，可以看一阶全导数是否变号；原稿也建议改验二阶全导数。再次微分三个约束，可解出 \(y'',z'',w''\)，代回 \(d^2f/dx^2\) 后，以其符号判别。
+
+\textbf{校注。} 这套消元要求 \(\partial(\phi_0,\phi_1,\phi_2)/\partial(y,z,w)\) 可逆，并要求相应可微性。二阶全导数为零，或约束在这里不正则时，须另作分析；驻点不等于极值，区间端点也不能漏掉。
+
+\scan{415}{02a8b1b2ada9d4bee4e4182168e87dac9ee272ac.jpg}{手写第 403 页}
+\paragraph{点到曲线的最短距离。}
+从 \(M=(a,b)\) 到 \(F(x,y)=0\) 上一点的距离平方是 \((x-a)^2+(y-b)^2\)。在可用 \(y=y(x)\) 表示的局部，候选点满足
+\(x-a+(y-b)y'=0\)。这表明连线与切向量正交，即非零连线沿曲线法线。若曲线为 \(x^2+y^2=R^2\)，则在 \(y\ne0\) 处 \(y'=-x/y\)，从而约去分母后有 \(ay=bx\)；手稿进一步写为 \(y=(b/a)x\)。这一直线与圆的交点给出最近、最远的候选点。
+
+若 \(M\) 在横轴，即 \(b=0\)，距离平方化为 \(R^2-2ax+a^2\)，对 \(x\) 的导数是常数 \(-2a\)，不会通过令导数为零找出最近点。原因在于这两个候选端点是投影区间的边界；横坐标越过 \(R\) 时，圆上已无实点。若 \(a=0\) 而 \(b\ne0\)，仍可用 \(ay=bx\)，不能除以 \(a\)；若 \(a=b=0\)，圆上距离恒为 \(R\)。
+
+\scan{416}{430b73bed0808911fdb068d59ef1b57a3854e63e.jpg}{手写第 404 页}
+\paragraph{坐标端点与固定弧长的弓形。}
+上例在 \(a>0\) 时，虽无内部驻点，常负的导数说明距离平方随 \(x\) 递减，故 \(x=-R\) 最远，\(x=R\) 最近；\(a<0\) 时对调。手稿接着举出可有无穷多个局部极值的函数，如正弦、余弦，并讨论下例的极值族。
+设圆弧 \(AmB\) 弧长 \(\ell>0\) 固定、半径 \(x>0\) 可变，求弧与弦所夹面积的极值。按圆心 \(O\) 的扇形减去有向三角形 \(AOB\)，手稿写成
+\[
+ Y(x)=\frac{\ell x}{2}-\frac{x^2}{2}\sin\frac{\ell}{x}.
+\]
+令 \(t=\ell/(2x)\)，则 \(Y'(x)=\cos t\,(\ell\cos t-2x\sin t)\)。第一组驻点来自 \(\cos t=0\)，即 \(x=\ell/((2k+1)\pi)\)，\(k=0,1,\ldots\)。在这些点，\(Y''(x)=-(\ell/x)\sin^2t<0\)。
+
+\textbf{校注。} 若题意是通常不绕行的单一弓形，须限制圆心角 \(0<\ell/x\le2\pi\)（取等为整圆边界）；\(k\ge1\) 只是将面积公式按有向扫掠延伸的极值，不是普通弓形。
+
+\scan{417}{60aa1280949232ba0b08d128319b1f618ca9439c.jpg}{手写第 405 页}
+\paragraph{另一组驻点与弓形的最值。}
+第一组驻点的函数值依次为
+\(\ell^2/(2\pi),\ell^2/(6\pi),\ell^2/(10\pi),\ldots\)，即
+\(\ell^2/[2(2k+1)\pi]\)。其中最大的是 \(k=0\)，圆心角为 \(\pi\)，弧为半圆。为求夹在这些极大点之间的极小点，令另一因子 \(\ell\cos t-2x\sin t=0\)，即 \(\tan t=t\)。除 \(t=0\) 仅对应 \(x\to\infty\) 外，依次在 \((\pi,3\pi/2),(2\pi,5\pi/2),\ldots\) 各有一根。手稿说相应的有限 \(x\) 夹在极大点之间；在这些驻点，\(Y''(x)=(\ell/x)\sin^2t>0\)，确为极小。末句另提出球缺中的类似问题。
+
+\textbf{校注。} 每个所列区间内，\(\tan t-t\) 由负值增加至正无穷，导数为 \(\tan^2t\)，所以恰有一根；其余正区间无根。在通常弓形域 \(0<t\le\pi\) 内，只有 \(t=\pi/2\) 这一内点使 \(Y'\) 为零；\(x\to\infty\) 时 \(Y\sim\ell^3/(12x)\to0\)，所以零只是下确界，不由有限半径取得。
+
+\scan{418}{5489740a0649e6bd9ca10fb7aab3157a21b0612d.jpg}{手写第 406 页}
+\paragraph{函数的不定式：零比零。}
+原稿先讨论用泰勒展开比较分子分母：逐次求导直到首个不同时为零的阶次时，所需各阶导数须可用。若一般的泰勒展开不可用，则可在允许的方向考虑首项
+\[
+ \frac{F(a+h)}{f(a+h)}
+ =\frac{Ah^\alpha+o(h^\alpha)}{A'h^{\alpha'}+o(h^{\alpha'})},\qquad AA'\ne0.
+\]
+如 \(h\downarrow0\)，两指数相等时极限为 \(A/A'\)；\(\alpha>\alpha'\) 时极限为零；\(\alpha<\alpha'\) 时绝对值发散，符号依 \(A/A'\) 而定。如果 \(0/0\) 出现在无穷远，可置 \(x=1/y\)。分子分母对 \(y\) 求导时同带因子 \(-1/y^2\)，约去之后仍得到 \(F'(x)/f'(x)\)。
+
+\textbf{校注。} 现代洛必达法则不要求在端点具有泰勒展开。例如可使用以下单侧版本：二函数在相邻开区间可导，分母导数不为零，二函数同趋零，且导数比有（允许带符号无穷的）极限，则函数比趋于同一极限。不能把此结论反过来讲。
+
+\scan{419}{245a0f2b23eaf6003ef3a61fe6f674c5cdb064c7.jpg}{手写第 407 页}
+\paragraph{割线说明及无穷比无穷的历史处理。}
+两函数图像 \(F,f\) 都在 \(A=(a,0)\) 交横轴。横坐标为 \(a+h\) 处的垂线分别相交于 \(Q,P\)，于是 \(F(a+h)/f(a+h)\) 等于两条有向纵距之比，也等于割线 \(AQ,AP\) 斜率之比。令 \(h\to0\)，两割线趋于切线；如果分母对应的切线斜率不为零，就得到
+\(\lim_{h\to0} F(a+h)/f(a+h)=F'(a)/f'(a)\)。（原稿在极限式左侧简写 \(F(a)/f(a)\)，不应作实际除法。）
+
+第二类是 \(\infty/\infty\)。手稿归于柯西的论述按函数商极限为有限非零、零或无穷分类。第一类先把 \(F/f\) 写成 \((1/f)/(1/F)\)，这样倒数后的两函数同趋零；随后试用导数比表示它的极限。
+
+\scan{420}{2028a97d29917a789968e07903e9cff11c63dd92.jpg}{手写第 408 页}
+\par\noindent\textbf{历史论证的三种变换及其限制。}\par
+若 \(\lim F/f=A\ne0\) 为有限数，则倒数变换后的导数商为 \((F/f)^2 f'/F'\)。手稿形式上写 \(A=A^2\lim(f'/F')\)，进而写 \(A=\lim(F'/f')\)。若 \(\lim F/f=0\)，原稿借用刘维尔的变换，取任意非零常数 \(g\)，把 \(F/f+g\) 写成 \((F+gf)/f\)，试图用第一种情形将导数商的极限减去 \(g\)。若函数商趋无穷，则倒置后落到零极限的情形，最后再取倒数。
+
+\textbf{校注。} 上述等式不能从函数商已有极限推出导数商也收敛。例如 \(F(x)=x+\sin x\)、\(f(x)=x\)，都趋 \(+\infty\)，\(F/f\to1\)，而 \(F'/f'=1+\cos x\) 不收敛。正确证明从导数比的极限出发：在趋 \(+\infty\) 的一侧，若 \(f'\ne0\)，对固定的充分大 \(X\) 与 \(x>X\) 用柯西中值定理，可得
+\((F(x)-F(X))/(f(x)-f(X))=F'(\xi)/f'(\xi)\)，\(X<\xi<x\)。
+先取 \(X\) 足够大，使导数比在尾区间满足所需界，再令 \(x\to\infty\) 并用 \(|f(x)|\to\infty\)，便得到同样的函数比极限；带符号无穷的极限用相应单侧界处理。
+
+\scan{421}{2a51d1999cca1682e4b2cec1f3a4858d349c5e55.jpg}{手写第 409 页}
+\paragraph{含根式的不定式。}
+求
+\(\displaystyle \lim_{x\to1^+}\frac{\sqrt{x^2-1}}{1-\sqrt x+\sqrt{x-1}}\)。
+原稿提醒 \(x<1\) 的邻近点使根式不再是实数，故仅从右侧计算。令 \(x=1+h\)，原式变为
+\[
+ \frac{\sqrt{2}\sqrt h\,(1+h/2)^{1/2}}{1+\sqrt h-(1+h)^{1/2}}.
+\]
+按牛顿二项式作展开，分母的常数项抵消，再约去 \(\sqrt h\)，分母趋于一，分子趋于 \(\sqrt2\)；故所求为 \(\sqrt2\)。也可以不展开，分子分母乘 \(1+\sqrt h+\sqrt{1+h}\)，分母变为 \(2\sqrt h\)。原稿仅是在这里改用适合单侧根式的办法，不意味着现代洛必达法则不适用于单侧问题。
+
+\MapSect{tangent}{切线、螺线、面积与弧长}
+\scan{422}{bb32aa56159551ce06d0b7eb8af6dde7e4b51340.jpg}{手写第 410 页}
+\paragraph{平面曲线的切线族。}
+设 \(f(x,y)=0\) 给出一条平面曲线。在正则点 \((x,y)\)，切线上动点 \((X,Y)\) 满足
+\(Xf_x+Yf_y=xf_x+yf_y\)。若把曲线改成等值族 \(f(x,y)=c\)，切线方程不改。要求这条切线还过定点 \((\alpha,\beta)\)，便联立
+\[
+ \alpha f_x+\beta f_y=xf_x+yf_y,\qquad f(x,y)=c.
+\]
+固定 \(c\) 时，此联立方程寻找相应等值线的切点；让 \(c\) 变动，第一式给出切点轨迹的条件（限正则点）。若 \(f\) 是 \(m\) 次多项式，左边次数至多 \(m-1\)，但右边对每项 \(Ax^py^q\) 乘上 \(p+q\)。因此若用 \(q_j\) 表示 \(f\) 的 \(m-j\) 次齐次部分，右边可写为 \(mq_0+(m-1)q_1+(m-2)q_2+\cdots\)。
+
+\textbf{校注。} 原稿在本面说方程可降到 \(m-1\) 次；在固定 \(c\) 的等值线上，可以用 \(f=c\) 将右侧改成 \(mc-q_1-2q_2-\cdots\)，故得到一个等价的联立条件。但若只是让 \(c\) 变化并保留独立于 \(c\) 的整族轨迹方程，次数一般仍为 \(m\)；例如圆族 \(f=x^2+y^2\) 的轨迹为 \(x^2+y^2=\alpha x+\beta y\)，要排除梯度为零的圆心。
+
+\scan{423}{88e824e99d636d247351a3bfe03d09538ff052e8.jpg}{手写第 411 页}
+令 $q,q_1,q_2,\ldots$ 分别收集 $m,m-1,m-2,\ldots$ 次的项，则前页所得式可写为
+\[
+ m(q+q_1+q_2+\cdots)-q_1-2q_2-3q_3-\cdots.
+\]
+$m$ 所乘的式子正是曲线方程的左端，因而在曲线上为零，余下的式子至多为 $m-1$ 次。于是，对于由 $f(x,y)=c$ 给出的二次曲线，若两个切点存在且不同，二者所在的接触弦是一条直线。
+
+\textbf{极坐标中的切线。} 切线的方向由它与过切点的向径所成的角确定。原稿取向径与这样一支切线射线之间的角：当向径由极轴转过的角增大时，这支射线指向运动方向的反面。来求这个角。点 $M'$ 不断趋近 $M$ 时，割线 $MM'$ 的极限位置是 $M$ 处的切线，割线角 $\angle PM'M$ 的极限在图中为 $\angle PMT$。以极点 $P$ 为圆心、$PM$ 为半径画弧，与 $PM'$ 交于 $K$。设 $\alpha=\angle PM'M$、$\beta=\angle KMM'$，对三角形 $KMM'$ 用正弦定理，
+\[
+ \frac{\sin\alpha}{\sin\beta}=\frac{KM}{KM'}
+ =\frac{KM/\operatorname{arc}KM}{KM'/\operatorname{arc}KM}.
+\]
+\textit{校注：} 原稿在引出正弦定理时写成三角形 $PMM'$；两条所用边属于 $KMM'$。对二次曲线还须区分没有实切点、重合切点或退化二次曲线，不能把它们当成两个不同实切点。
+
+\scan{424}{4b72362c4ff6a25ffcbb25ded20486d6421a1565.jpg}{手写第 412 页}
+现求上述各量的极限。$\sin\alpha$ 趋于 $\sin V$；$\beta$ 趋于切线 $MT'$ 与以 $PM$ 为半径的圆在 $M$ 处的切线所成的角，即 $V$ 的余角。左端因此趋于 $\tan V$。右端分子是弦弧比，趋于 $1$。记半径增量为 $k$、极角增量为 $h$，则圆弧的增量为 $rh$，右端分母的极限为 $\lim k/(rh)$。因此
+\[
+ \tan V=\frac{1}{\lim k/(rh)}=r\lim\frac{h}{k}=r\frac{d\theta}{dr}.
+\]
+上面的论证按向径增长的情形说明；向径减小时也可作相应调整。还有一种较不直观、但便于避免图形歧义的证法。由三角形 $PMT$，若直角坐标以 $P$ 为原点、$PX$ 为横轴，且 $\gamma$ 为切线倾角，则
+\[
+ V=\gamma-\theta,\qquad
+ \tan V=\frac{\tan\gamma-\tan\theta}{1+\tan\gamma\tan\theta},
+ \qquad \tan\gamma=\frac{dy}{dx},\quad \tan\theta=\frac yx.
+\]
+
+\scan{425}{a3c402d56fee7f119f50d1ccb0fd2fba086c7d0d.jpg}{手写第 413 页}
+代入上式得
+\[
+ \tan V=\frac{x\,dy-y\,dx}{x\,dx+y\,dy}.
+\]
+现在用 $x=r\cos\theta$、$y=r\sin\theta$ 变换。由 $x^2+y^2=r^2$ 得 $x\,dx+y\,dy=r\,dr$；由 $y/x=\tan\theta$ 得
+\[
+ \frac{x\,dy-y\,dx}{r^2\cos^2\theta}
+ =\frac{d\theta}{\cos^2\theta},
+ \qquad x\,dy-y\,dx=r^2\,d\theta.
+\]
+于是仍得 $\tan V=r\,d\theta/dr$。过极点 $P$ 作向径的垂线，与切线交于 $T$，则从极点至交点的截段称极次切线；与法线交于 $N$，相应截段称极次法线。按原稿的分别定向，
+\[
+ S_t=TP=r^2\frac{d\theta}{dr},\qquad
+ S_n=NP=r\cot V=\frac{dr}{d\theta}.
+\]
+\textit{补注：} 若 $r>0$ 且 $M(\theta)$ 可微，其切向量在径向与横向的分量是 $(r',r)$，毋须除以 $x$ 或 $dx$。在同一横向有向轴上，切线与法线的实际截距分别是 $-r^2/r'$ 和 $r'$；原稿对两段采用不同定向。当 $r'=0$ 时，切线与过极点的横向线平行，不存在有限极次切线，但极次法线为零。极点本身须单独分析。
+
+\scan{426}{adbf5e6c13ddd915e62e1665417b38242a752306.jpg}{手写第 414 页}
+\textbf{阿基米德螺线。} 方程是 $r=a\theta$。可以把这条曲线看作动点的轨迹：点沿向径做匀速运动，向径起初与极轴重合，同时绕极点匀速转动。因此点到极点的距离与向径相对极轴转过的角成正比。若转完一周，点到达 $A$，记 $PA=l$，画出半径 $l$ 的圆。由 $2\pi a=l$，
+\[
+ r=\frac{l}{2\pi}\theta.
+\]
+依次取 $\theta=0,\pi/2,\pi,3\pi/2$，得 $r=0,l/4,l/2,3l/4$，对应图中的 $P,a,b,c$。超过 $2\pi$ 后，只须把前一圈的每条向径增加 $l$ 即得下一圈。的确，同一方位角 $\alpha$ 的相邻两圈半径为 $l(2m\pi+\alpha)/(2\pi)$ 与 $l(2(m+1)\pi+\alpha)/(2\pi)$，相减即为 $l$。现在求任一点的切线。
+
+\scan{427}{157c759aeffb0d90b176fe97d5367c3223972b7b.jpg}{手写第 415 页}
+代入得
+\[
+ \tan V=\theta,\qquad S_n=\frac{l}{2\pi},\qquad
+ S_t=\frac{l}{2\pi}\theta^2.
+\]
+在 $A$ 点，即 $\theta=2\pi$ 时，$S_t=2\pi l$，等于以 $PA$ 为半径的圆周长。若 $\theta=2m\pi$，则 $S_t$ 等于以当时向径为半径的圆周长的 $m$ 倍。
+
+切线可由以下作图得到。作半径为 $PA=l$ 的圆，向径 $PM$ 与其交于 $D$，过 $D$ 作圆的切线，沿图示方向取 $DS$ 等于从 $D$ 转至 $A$ 的剩余圆弧长。连 $PS$；过 $M$ 作 $MK\parallel DS$，交 $PS$ 于 $K$；过 $K$ 作 $KI\parallel PD$，交 $DS$ 于 $I$。则 $MI$ 即所求切线。事实上，
+\[
+ \tan\angle DMI=\frac{DI}{DM}=\frac{MK}{DM},\qquad
+ \frac{MK}{DS}=\frac{PM}{PD}=\frac{\theta}{2\pi}.
+\]
+在图示第一圈内，$DS=(2\pi-\theta)l$、$DM=(2\pi-\theta)l/(2\pi)$，故 $MK=\theta DM$，所求角的正切确为 $\theta$。
+\textit{校注：} 该图式按 $0<\theta<2\pi$ 解释；两端作图退化，可用切向量或极限确定切线。对后续圈须使用累计角，不得用模 $2\pi$ 的方位角代替。
+
+\scan{428}{dc08924122e73fe381b66c75e0b515a136aeb4fb.jpg}{手写第 416 页}
+\textbf{双曲螺线。} 方程是 $r\theta=a$。在 $a>0,\theta>0$ 的支上，$\theta$ 趋于零时 $r$ 趋于无穷，$\theta$ 趋于无穷时 $r$ 趋于零。无界支的渐近线平行于极轴。求导得到
+\[
+ \tan V=r\left(-\frac{\theta}{r}\right)=-\frac a r,
+ \qquad S_t=-a,\qquad S_n=-\frac{a}{\theta^2}=-\frac{r^2}{a}.
+\]
+极次切线的长度恒等于图中的 $AP$，故其端点轨迹是以极点为圆心、$AP$ 为半径的圆。关于符号，原稿以切线与向径所成的补角一侧说明 $S_t$ 为负。
+\textit{补注：} 渐近线确为 $y=a$，因 $x=a\cos\theta/\theta\to+\infty$，$y=a\sin\theta/\theta\to a$。极次切线端点在同一横向有向轴上的截距是 $a$；$\theta$ 连续转过完整一周时该端点遍历整圆。
+
+\scan{429}{e69aff5fb6298295861786b8a9ea7507f96f47ea.jpg}{手写第 417 页}
+\textbf{曲线的凹向和凸向。} 给定曲线所在平面内的一条直线；按原稿用语，弧在该直线与切线所夹的锐角之外，就称其相对于该直线为凸；在锐角之内，就称其为凹。当曲线在 $M$ 点处朝横轴凹时，邻近两点 $M',M''$ 的纵坐标绝对值，小于切线在同样横坐标处的纵坐标绝对值。设曲线为 $f(x,y)=0$，局部写成 $y=y(x)$。图中两侧的横坐标改变量的大小同为 $h$；右侧 $P''$ 的横坐标为 $x+h$。在 $P''$ 上方，曲线和切线的纵坐标之差为
+\[
+ P''M''-P''K''=
+ \left[y+y'h+\frac{h^2}{2}y''(x+\vartheta h)\right]-
+ (y+y'h)=\frac{h^2}{2}y''(x+\vartheta h),
+ \quad 0<\vartheta<1.
+\]
+在图示上半平面，这个差为负；在下半平面则符号相反。因此，在二阶导数不为零的情形下，朝横轴凹时，二阶导数与纵坐标异号。
+
+\scan{430}{e4436ea95d6ebd075485f1f2c65005eda66bfa85.jpg}{手写第 418 页}
+概括起来，纵坐标与二阶导数异号时，曲线在该点朝横轴凹。也可让 $M$ 处的切线沿曲线移至邻点 $M'$。图示情形中，切线与横轴的交点 $T$ 离纵坐标的垂足 $P$ 越来越远，$\angle MTP$ 随之减小，斜率 $dy/dx$ 也减小；若弧在横轴上方，就得到二阶导数为负的判别。类似地，纵坐标与二阶导数同号时，曲线在该点朝横轴凸。若二阶导数为零，要看二阶以上第一个不为零的导数：其阶数须为偶数；与纵坐标异号时朝横轴凹，同号时朝横轴凸。
+\textit{校注：} 这些是相对于横轴的局部术语，不等同于现代凸函数的命名。判别设 $y(x)\ne0$，并以切线余项
+$y(x+h)-y(x)-y'(x)h$ 为准。若首个非零的高阶项是奇次，两侧符号相反；若所有高阶导数都为零，不能据此判定，例如 $1\pm e^{-1/x^2}$（在零点补为 $1$）分别落在同一切线的两侧。图示斜率论证不能替代这些条件。
+
+\scan{431}{e628c2838c27bf5157c0c43d1749736160f590ec.jpg}{手写第 419 页}
+\textbf{极坐标下面积的微分。} 若曲线方程为 $r=f(\theta)$，则固定向径 $OA$ 与可动向径 $OM$ 围出的面积是 $\theta$ 的函数，记作 $z=\varphi(\theta)$。令 $OMM'$ 为面积的增量 $\Delta z$。原稿取小段内向径单调，在递增图示下，分别以 $r$ 和 $r+\Delta r$ 为半径作同角扇形 $OMN'$ 和 $OM'N$，于是
+\[
+ \frac{r^2}{2}\Delta\theta\le\Delta z\le
+ \frac{(r+\Delta r)^2}{2}\Delta\theta.
+\]
+除以正的 $\Delta\theta$ 再取极限，便得 $dz/d\theta=r^2/2$，即 $dz=\tfrac12r^2\,d\theta$。结果也可由扇形近似得到：面积等于半径的一半乘弧长，而弧长的一阶项为 $r\,d\theta$。
+\textit{补注：} 若向径递减，两界互换；只假定 $r\ge0$ 且连续，也可用小角区间的最小和最大半径夹逼。超过一周或有重叠时，积分计扫掠面积，未必等于区域并集面积。
+
+\scan{432}{f85c1c817aaafb3593c6585ae0f50be6a096d294.jpg}{手写第 420 页}
+前页所谓以 $d\theta$ 代替全增量，是取一阶项的意思。也可从直角坐标面积推出同一结论。沿用图中标号，面积增量为 $OM'P'$、$PMM'P'$ 与 $OMP$ 三部分的按向代数组合；一阶计算是
+\[
+ \Delta z=\tfrac12(x+\Delta x)(y+\Delta y)
+            -y\,\Delta x-\tfrac12xy+o(|\Delta x|),
+ \qquad dz=\tfrac12(x\,dy-y\,dx).
+\]
+再由 $y/x=\tan\theta$ 的微分，得 $x\,dy-y\,dx=r^2\,d\theta$，所以 $dz=\tfrac12r^2\,d\theta$。
+\textit{校注：} 曲边条带以矩形 $y\,\Delta x$ 替换只在一阶成立，故补标余项；此处以曲线局部可用 $x$ 参数为前提。更一般地，直接代入 $x=r\cos\theta,y=r\sin\theta$ 的导数，无须假设 $x\neq0$ 或 $dx\neq0$。
+
+\scan{433}{a29a9bbf9538093f82f0c70d2eace466f7437738.jpg}{手写第 421 页}
+\textbf{弧长的微分。} 平面区域的面积不难领会，曲线弧长却不一样。直线由相同的直线成分组成，一段是另一段的二倍、三倍，并不难想象；同圆弧的曲率相同，彼此也能直接比较。但一般曲线的各小段形状不一，不能靠叠合直接比较。于是把弧看作内接或外接折线在不断细分时的极限：折线由线段组成，长度易于理解，再以其极限定义弧长，从而能和线段作比较。首先须证明折线长度有极限，并且极限与分割方式无关。若曲线上相邻点为 $M,N$，横坐标按递增排列，则
+\[
+ MN=\sqrt{(\Delta x)^2+(\Delta y)^2}
+ =\Delta x\sqrt{1+(\Delta y/\Delta x)^2}.
+\]
+\textit{校注：} 仅令边数增加不够，须使分割网格趋零；以下实际证明的是按曲线次序取点的内接折线，不能无条件推及任意外接折线。
+
+\scan{434}{2cec7ef4ee89aa7d632b0f4ee16b284c07d57e9a.jpg}{手写第 422 页}
+当 $N$ 趋近 $M$，差商 $\Delta y/\Delta x$ 趋于 $dy/dx$，因而可写成
+\[
+ MN=\Delta x\left[\sqrt{1+(dy/dx)^2}+\varepsilon\right],
+ \qquad \varepsilon\longrightarrow0.
+\]
+折线总长分为 $\sum\varepsilon\Delta x$ 与 $\sum\sqrt{1+(dy/dx)^2}\,\Delta x$。取各小段误差绝对值的最大值 $\alpha$，则前一和的绝对值不超过 $\alpha\sum\Delta x$。横坐标的总跨度 $PP'$ 固定，而 $\alpha$ 趋于零，所以第一和趋于零。再令
+\[
+ Y=\sqrt{1+(dy/dx)^2}.
+\]
+这是 $x$ 的连续函数，可作为辅助曲线的纵坐标。原曲线各分点的竖线与辅助曲线依次相交于图中的 $a,\ldots,m,n,\ldots,b$；每小段下的曲边面积与高为 $Y$ 的小矩形仅差高阶量。因此 $\sum Y\,\Delta x$ 的极限为 $abP'P$ 的面积 $\lambda$，是确定的有限量。
+\textit{补注：} 在闭区间上设 $y\in C^1$。由中值定理，每段 $\Delta y/\Delta x=y'(\xi)$，再用 $y'$ 的一致连续性和 $u\mapsto\sqrt{1+u^2}$ 的 $1$-Lipschitz 性，最大误差随网格趋零。这一步把分段的点态趋近提升为求和所需的统一控制。
+
+\scan{435}{fd660b32755eccb9353f541c2984c8f49e27834c.jpg}{手写第 423 页}
+因此，内接折线长度的极限即为弧 $AMB$ 的长度 $s$，且 $s=\lambda$。由此前的面积微分公式，
+\[
+ \frac{ds}{dx}=\frac{d\lambda}{dx}=Y
+   =\sqrt{1+(dy/dx)^2},\qquad ds=\sqrt{dx^2+dy^2}
+\]
+（最后一式表示非负长度元）。容易推出短弧与其弦的比趋于 $1$。事实上，令 $\Delta s$ 为弧 $AmB$ 的长度，则
+\[
+ \frac{\Delta s}{AB}
+ =\frac{\Delta s/\Delta x}{\sqrt{1+(\Delta y/\Delta x)^2}}\longrightarrow1.
+\]
+分子、分母趋于同一正数。因而在求这种短弧的比值极限时，可以用弦代替弧：弧与弦之差，相对二者均为高阶小量。原稿继续指出，在更光滑的通常情形，这个差可为三阶，并以下页圆弧为例。
+
+\scan{436}{7ff93812177efda7aeb51a865151c29400244359.jpg}{手写第 424 页}
+原稿以无穷小曲线弧可同圆弧作局部比较为动机，先证明圆的情形。令圆心为 $O$、半径为 $R$，弧 $AMB$ 长 $2x$，弦 $AB$ 长 $2a$，则 $a=R\sin(x/R)$。展开得
+\[
+ a=x-\frac{x^3}{3!R^2}+\frac{x^5}{5!R^4}-\cdots,
+ \qquad
+ x-a=\frac{x^3}{3!R^2}-\frac{x^5}{5!R^4}+\cdots.
+\]
+所以半弧与半弦之差为三阶量。
+
+再用极坐标求弧长。令 $M,M'$ 相应于 $(r,\theta)$ 与 $(r+\Delta r,\theta+\Delta\theta)$，以 $H$ 表示 $M$ 向 $OM'$ 所作垂足。$MH=r\sin\Delta\theta$（按向取值），$HM'=\Delta r+2r\sin^2(\Delta\theta/2)$。把弧长增量 $\Delta s$ 写成弧弦比乘弦长，弦长由这两个直角分量平方和开根号得到。然后除以 $\Delta\theta>0$，令增量趋零：弧弦比趋于 $1$，$\sin\Delta\theta/\Delta\theta$ 趋于 $1$，而 $\sin^2(\Delta\theta/2)/\Delta\theta$ 趋于 $0$。于是
+\[
+ \frac{ds}{d\theta}=\sqrt{r^2+(dr/d\theta)^2},
+ \qquad ds=\sqrt{dr^2+r^2\,d\theta^2}.
+\]
+还可直接从图中用无穷小量证明。连 $MM'$ 和 $MI$，以圆弧与第二条向径交点 $I$ 为中间点，得到由 $MI$、$IM'$、$MM'$ 构成的三角形。用内角 $\angle MIM'$ 写余弦定理时，交叉项应为 $-2\,MI\,IM'\cos\angle MIM'$；若取其补角，则写加号。该证法续于下页。
+
+\textit{校注：} 原稿圆弧差式高次项的半径幂有笔误，按 $R\sin(x/R)$ 展开校正；余弦定理的加号须配外角而非内角。一般正则 $C^3$ 曲线以弧长 $s$ 参数化时，$\mathbf T=\gamma'$ 满足 $\mathbf T\cdot\mathbf T'=0$、$\mathbf T\cdot\mathbf T''=-\|\mathbf T'\|^2$。对 $\gamma(s+h)-\gamma(s)$ 的 Taylor 式取模，得弧弦差 $\kappa(s)^2h^3/24+o(h^3)$（$h>0$）；曲率为零时不保证恰为三阶。
+
+\scan{437}{cd2ab90a1d30442361f8beb03b3998664b9227b4.jpg}{手写第 425 页}
+回到三角形 \(MIM'\)。余弦定理左边及右边的两个平方项都是二阶小量；夹角 \(\angle MIM'\) 趋近直角，其余弦趋零，乘积项是更高阶小量。于是原稿把平方关系在极限下写成
+\[
+\frac{ds^2}{r^2\,d\theta^2}
+   =\frac{dr^2}{r^2\,d\theta^2}+1,
+\qquad ds^2=dr^2+r^2\,d\theta^2.
+\]
+这里以弧长增量代替弦 \(MM'\)，以半径增量的绝对值代替 \(M'I\)，以半径为 \(r\) 的小圆弧代替弦 \(MI\)。
+
+\textbf{译校补注。}余弦趋零只保证交叉项相对于曲线参数增量的平方是小量，不能任意除以更快趋零的 \(r^2(\Delta\theta)^2\)。无需相除：在 \(x=r\cos\theta,\ y=r\sin\theta\) 中直接求微分，平方相加，混合项恰好抵消。这样也涵盖 \(d\theta=0\) 的径向运动；原点处则不能把极坐标当作正则坐标系。
+
+\MapSect{curvature}{曲线接触、换元和极坐标曲率}
+\scan{438}{77b61892a9acf05efbb55e4a4b4239f8d4206f06.jpg}{手写第 426 页}
+\paragraph{曲线的接触。}原稿把 \(y=ax+bx^2+cx^3+\cdots+kx^m\) 所给的曲线称为「抛物型曲线」，并问如何选系数，使它在给定点 \((x_0,f(x_0))\) 与 \(y=f(x)\) 密切接触。比起沿用求密切圆的计算，更简便的办法是把该多项式记为 \(\varphi\)，以 \(x=x_0+(x-x_0)\) 展开。因为 \(\varphi\) 是多项式，展开恰在 \(m\) 次终止。若在 \(x_0\) 使函数值及第 \(1,\ldots,m\) 阶导数分别与 \(f\) 相等，所得密切多项式便是
+\[
+P_m(x)=\sum_{j=0}^{m}\frac{f^{(j)}(x_0)}{j!}(x-x_0)^j .
+\]
+\textbf{译校补注。}原稿说有 \(m\) 个参数，应取 \(m-1\) 阶接触，随后的公式却匹配到第 \(m\) 阶。允许常数项时有 \(m+1\) 个系数，以上公式成立且唯一；不允许常数项时，匹配到第 \(m\) 阶还须 \(P_m(0)=0\)。若 \(x_0\ne0\)，匹配到第 \(m-1\) 阶并要求过原点，则应取 \(P_{m-1}(x)+C(x-x_0)^m\)，以 \(C=-P_{m-1}(0)/(-x_0)^m\) 满足额外条件。当 \(x_0=0\) 时，若 \(f(0)\ne0\)，无常数项的曲线连交点也无法匹配。
+
+\scan{439}{81adab0bd8edc16642b47c01401258450739d2cf.jpg}{手写第 427 页}
+通常两曲线的接触阶有限，但超越曲线也可以有无穷阶接触。原稿画出 \(y=e^{1/x}\) 的两支：负半轴上的一支贴近原点处的横轴，正半轴上的一支则在靠近纵轴时向上逸去。左支反复求导，各阶导数仍是 \(e^{1/x}\) 乘以 \(1/x\) 的多项式，因而从左趋于原点时都趋零。
+
+\textbf{译校补注。}原式在原点没有定义，右极限为 \(+\infty\)，不能直接宣称它在原点有双侧各阶导数。把左支接上 \(x\ge0\) 时恒为零的函数，才得到与横轴在原点无穷阶接触的光滑曲线。令 \(u=-1/x>0\)，对任意非负整数 \(k\)，有 \(u^k e^{-u}\to0\)。这个结论也适用于导数的差商中多出的一个 \(1/x\) 因子，故可逐阶证明延拓在原点的导数都为零。
+
+\scan{440}{ac290a9a2532d7519529601bb0080f486f04256a.jpg}{手写第 428 页}
+\paragraph{更换自变量。}令 \(x=\varphi(t),\ y=\psi(t)\)，例如它们是运动点位置的两个坐标。写出轨迹的直角坐标方程可能需要消去 \(t\)，但求切线并不需要先完成消元。如果 \(x\) 可作局部自变量，链式法则给出
+\[
+\frac{dy}{dx}=\frac{dy}{dt}\frac{dt}{dx}
+             =\frac{\psi'(t)}{\varphi'(t)} .
+\]
+原稿因此指出，在只涉及一阶导数的计算中，若改用 \(t\) 作自变量，仍可写 \(dy/dx\) 来表示两个相对于 \(t\) 的微分之比。用现代语言说，\(\varphi'(t)\ne0\) 时可在该点附近用 \(x\) 描述同一曲线；如果分母为零而 \(\psi'(t)\ne0\)，切向量仍非零，切线竖直。
+
+\scan{441}{9c7e8f8b582e0fab9aed812a4d7a17f4b249beaf.jpg}{手写第 429 页}
+二阶导数用同一办法：把 \(y'/x'\) 对参数 \(t\) 求导，再除以 \(x'\)。此处撇号表示关于 \(t\) 的导数，故
+\[
+\frac{d^2y}{dx^2}=\frac{x'y''-y'x''}{(x')^3}.
+\]
+三阶导数也由再次应用 \((x')^{-1}d/dt\) 得到。原稿接着考虑 \(f(y,dy/dx,d^2y/dx^2)=0\)，要把弧长 \(s\) 换作自变量。由
+\[
+ds^2=dx^2+dy^2,\qquad x_s^2+y_s^2=1
+\]
+可在 \(x_s>0\) 的局部分支取 \(x_s=\sqrt{1-y_s^2}\)，从而 \(dy/dx=y_s/\sqrt{1-y_s^2}\)。若所取弧长方向使 \(x_s<0\)，平方根前须加负号；\(x_s=0\) 处不能用此式以 \(x\) 为自变量。
+
+\scan{442}{4de97569ea23782ceee7f35239a9179f1f6291b4.jpg}{手写第 430 页}
+沿 \(x_s>0\) 的弧段，对上式求导得 \(x_{ss}=-y_s y_{ss}/\sqrt{1-y_s^2}\)。代入通用的二阶导数式，有
+\[
+\frac{d^2y}{dx^2}=\frac{y_{ss}}{(1-y_s^2)^2}.
+\]
+继续以 \(x_s^{-1}d/ds\) 可求更高阶。原稿分母把 \(1-y_s^2\) 写成三次幂；由 \(x_s x_{ss}=-y_s y_{ss}\) 可见分子 \(x_s y_{ss}-y_s x_{ss}=y_{ss}/x_s\)，故实际总分母为 \(x_s^4\)，即上式的平方。在 \(x_s<0\) 的局部弧段，二阶导数式仍相同。
+
+原稿进一步设两个坐标系由 \(\varphi(x,y,r,\theta)=\psi(x,y,r,\theta)=0\) 关联，要把 \(f(x,y,y_x,y_{xx},\ldots)=0\) 改写成关于 \(r(\theta)\) 的方程。先以 \(\theta\) 代入前述一、二阶导数公式，再对两条坐标关系求全导数：
+\[
+\begin{cases}
+ \varphi_\theta+\varphi_r r_\theta+\varphi_y y_\theta+\varphi_x x_\theta=0,\\
+ \psi_\theta+\psi_r r_\theta+\psi_y y_\theta+\psi_x x_\theta=0 .
+\end{cases}
+\]
+
+\scan{443}{91491283f46dd4d4d4effcf8e90c770bc2fc50b9.jpg}{手写第 431 页}
+这两式在关于 \(x,y\) 的雅可比行列式非零时确定 \(x_\theta,y_\theta\)；再求导一次即可在 \(x_\theta\ne0\) 的坐标片内得到 \(y_{xx}\)。以极坐标的曲率半径为例，若 \(p=y_x,\ q=y_{xx}\)，原稿从 \((1+p^2)^{3/2}/q\) 出发。对于 \(x=r\cos\theta,\ y=r\sin\theta\)，两次求导得
+\[
+\begin{aligned}
+ x_\theta &=r'\cos\theta-r\sin\theta,&
+ y_\theta &=r'\sin\theta+r\cos\theta,\\
+ x_{\theta\theta}&=(r''-r)\cos\theta-2r'\sin\theta,&
+ y_{\theta\theta}&=(r''-r)\sin\theta+2r'\cos\theta .
+\end{aligned}
+\]
+此处 \(r'=dr/d\theta\)。曲率半径不会因为旋转极轴而改变；为了在所求点计算，可以把新极轴取作该点的径向，使新极角在该点为零。这里是在固定点进行刚性转轴，不是在整段曲线上把角变量设为常数。原稿的 \(1/q\) 是以 \(x\) 增加为定向的有符号量，普通半径还须取绝对值。
+
+\scan{444}{0a3dddc27f79fac8b97a6811ebb4e77eb8484997.jpg}{手写第 432 页}
+在上述极轴下，所求点有 \(x_\theta=r',\, y_\theta=r,\,
+x_{\theta\theta}=r''-r,\,y_{\theta\theta}=2r'\)。于是 \(r'\ne0\) 时
+\[
+y_x=\frac{r}{r'},\qquad y_{xx}=\frac{r^2+2r'^2-rr''}{(r')^3}.
+\]
+第一式也说明了切线同径向的夹角。设 \(N=r^2+2r'^2-rr''\)。普通曲率半径为
+\[
+\rho=\frac{(r^2+r'^2)^{3/2}}{|N|}.
+\]
+在参数曲线正则且 \(N\ne0\) 时有效：直接用切向量和加速度向量的行列式（即 \(x_\theta y_{\theta\theta}-y_\theta x_{\theta\theta}=N\)），便能将结论延至 \(r'=0\)。若 \(N=0\)，曲率为零，没有有限曲率半径。原稿本页末次整理式的二次项符号与前一行不一致；按行列式计算、并与下一页的角度推导对照，应为 \(+2r'^2\)。
+
+原稿另给一个直接求法。取相邻点 \(M,M'\)，引两条切线 \(MT,M'T'\)，以其有向夹角增量记为 \(\Delta\phi\)。在 \(M\) 作 \(MN\parallel M'T'\)、\(MP\parallel OM'\)，借平行线搬移夹角，得到
+\[
+\Delta\phi=\angle OMN-\angle OMT
+           =\Delta\theta+\angle OM'T'-\angle OMT.
+\]
+末两项就是切线相对于各自径向的有向角之差。
+
+\scan{445}{87910e57e5e7c779c376f0592b3a4d591326c0fe.jpg}{手写第 433 页}
+以 \(v\) 为径向到切线的有向夹角，则切线方向角 \(\phi=\theta+v\)，故 \(\Delta\phi=\Delta\theta+\Delta v\)，取极限得 \(\phi'=1+v'\)。由切向量在径向和横向上的两个分量 \(r'\) 与 \(r\)，得到
+\[
+\tan v=\frac{r}{r'},\quad
+(\sec^2 v)v'=\frac{r'^2-rr''}{r'^2},\quad
+\cos^2v=\frac{r'^2}{r'^2+r^2}.
+\]
+因此 \(v'=(r'^2-rr'')/(r'^2+r^2)\)，进而
+\[
+\phi'=\frac{r^2+2r'^2-rr''}{r^2+r'^2},\qquad
+\frac{ds}{d\theta}=\sqrt{r^2+r'^2}.
+\]
+将后一式除以前一式得到有符号半径 \(ds/d\phi=(r^2+r'^2)^{3/2}/N\)。原稿最后还把它写成微分形式：以 \(\theta\) 为自变量（即 \(d^2\theta=0\)）、取 \(d\theta>0\)，可写成 \((dr^2+r^2d\theta^2)^{3/2}/[d\theta(r^2d\theta^2+2dr^2-r\,d^2r)]\)。在 \(r'=0\) 处不必使用正切公式：正则时从 \((r',r)\) 的连续辐角直接求导，便得到同样的 \(v'\)。
+
+\textbf{译校补注。}两种推导给出的有符号曲率都按 \(\theta\) 增加的方向取定；沿反向遍历时符号相反。若 \(r=R>0\) 不变，正曲率为 \(1/R\)；若 \(r=a\sec\theta\)（\(a>0,\ |\theta|<\pi/2\)），直角坐标方程是 \(x=a\)，代入得 \(N=0\)。后一个例子也表明直接用 \(y(x)\) 的图像公式并非所有参数点都适用。
+
+
+\clearpage
+\MapSect{practice}{现代补证与解析题}
+\paragraph{一道初值题：波为什么分成左右两支？}
+设 \(u_{tt}=c^2u_{xx}\)（\(c>0\)），全实线初值为 \(u(x,0)=f(x)\)、\(u_t(x,0)=g(x)\)，其中 \(f\in C^2,g\in C^1\)。令 \(\xi=x+ct,\ \eta=x-ct\)，则方程化为 \(u_{\xi\eta}=0\)，故 \(u=F(\xi)+G(\eta)\)。取 \(t=0\)，有
+\[
+F+G=f,\qquad c(F'-G')=g .
+\]
+对第一式求导后联立，得到 \(F'=(f'+g/c)/2,\ G'=(f'-g/c)/2\)。积分常数的和由 \(F+G=f\) 固定；代回可得
+\[
+u(x,t)=\tfrac12[f(x+ct)+f(x-ct)]
+          +\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds.
+\]
+两支分别沿斜率相反的特征线传播；仅给 \(f\) 而不给 \(g\)，一般不能确定解。
+
+\paragraph{一道比较题：怎样从驻值证明最短？}
+固定 \(x=a,b\) 的端点高度，对光滑图像 \(y\) 考虑长度 \(J[y]=\int_a^b\sqrt{1+y'^2}\,dx\)。驻值方程是 \((y'/\sqrt{1+y'^2})'=0\)，故驻值图像为直线。要证明最小，令 \(m=[y(b)-y(a)]/(b-a)\)，以严格凸函数 \(\Phi(v)=\sqrt{1+v^2}\) 的切线估计 \(\Phi(v)\ge\Phi(m)+\Phi'(m)(v-m)\)。积分时线性项为零，所以 \(J[y]\ge(b-a)\sqrt{1+m^2}\)。等号当且仅当 \(y'\equiv m\)。如此区分了「一阶变分为零」与「对所有竞争曲线比较」。
+
+\paragraph{一道反例题：驻曲线也可能没有极值吗？}
+在 \([0,\pi]\) 固定两端为零，取 \(J[y]=\int_0^\pi(y'^2-2y^2)\,dx\)。零曲线满足 \(y''+2y=0\)，但代入 \(y=\varepsilon\sin x\) 得 \(-\pi\varepsilon^2/2\)，代入 \(y=\varepsilon\sin 2x\) 得 \(\pi\varepsilon^2\)。任取充分小的非零 \(\varepsilon\) 都可同时找到更大和更小的泛函值。因此它既非局部极大，也非局部极小。
+
+\paragraph{一道参数题：极坐标下怎样核对螺线曲率？}
+令 \(r=a e^{b\theta}\)，其中 \(a>0\)。由 \(r'=br,\ r''=b^2r\)，得 \(r^2+r'^2=(1+b^2)r^2\)、\(N=(1+b^2)r^2\)。因此
+\(\kappa=[r\sqrt{1+b^2}]^{-1}>0\)。
+也可用切线方向独立验证：切向量在随径向转动的标架中是 \(r(b,1)\)，其相对径向的夹角恒定，故 \(d\phi/d\theta=1\)，而 \(ds/d\theta=r\sqrt{1+b^2}\)。\(b=0\) 情形自动退为圆，不必除以 \(b\)。
+
+\MapSect{source}{底本与阅读说明}
+手稿原文以每一页的馆方影像为准。本册所列附加条件、反例与现代证明均为编译者补注。档案页号依墨书标示，扫描序号依馆方排序，两者若不一致，分别记载。馆方公开可读但未核实可译和可发布的现代材料，不纳入全文译注。
+\par\medskip\noindent 读者反馈：公众号「三千弱水杂谈」。
+\end{document}

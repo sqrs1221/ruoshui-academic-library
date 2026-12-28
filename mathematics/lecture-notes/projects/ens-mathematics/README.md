@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第一百零一轮 · 莫迪《巴黎高师微分学讲义》第五册
+
+- 依据 [ENS/EMAN 公有领域手稿 Ms 208](https://eman-archives.org/coursENS/items/show/30)，核读扫描第 353–445 面，正文新增 84 面，另有题页、题签和无正文面 9 面。累计译注 419 面，核至手写第 433 页；跳号和疑似重号以扫描序号核对。
+- 覆盖偏微分方程特征、弦振动、变分法和端点条件，以及补编的极值、曲线接触与极坐标曲率。附 4 道现代详解。下一段从扫描第 446 面开始。
+- [第五册 PDF（29 页）](mauduit-differential-calculus-ms208-part5.pdf) · [LaTeX](mauduit-differential-calculus-ms208-part5.tex) · [累计逐面索引](mauduit-ms208-pages.tsv) · [核校记录](ens-r101-mauduit-audit.md)。
+
 ### 第一百轮 · 莫迪《巴黎高师微分学讲义》第四册
 
 - 依据 [ENS/EMAN 公有领域手稿 Ms 208](https://eman-archives.org/coursENS/items/show/30)，续译手写第 249–340 页（扫描第 261–352 面）。92 面均有正文；前四册累计译注 335 面，核至手写第 340 页。
