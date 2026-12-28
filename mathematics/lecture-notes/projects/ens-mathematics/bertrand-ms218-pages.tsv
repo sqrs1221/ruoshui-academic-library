@@ -1,0 +1,5 @@
+collection_item	shelfmark	printed_page	media_id	scan_source_file	direct_scan_url	scan_sha256	status
+42184	Ms 218	3r	138913	ENS01_Ms0218_0012.jpg	https://lucienne.ens.psl.eu/files/original/54a4427bd436c8dec6616570ee36f5f1e236ca71.jpg	e4a8debb850901d3c8c8ea90344f0bfed7d6442d1c79e5595441ea7f6a2e1cdd	translated-text
+42184	Ms 218	3v	138914	ENS01_Ms0218_0013.jpg	https://lucienne.ens.psl.eu/files/original/15ba93076a84b47e512aab7871c42c9c1594f975.jpg	25c4e896f39d0aca3e78a12758ebaee90488a98c5345d978eb0b3a90169afb67	translated-text
+42184	Ms 218	4r	138915	ENS01_Ms0218_0014.jpg	https://lucienne.ens.psl.eu/files/original/578d0248b4b45fb92f3f640c0160937a24314bb0.jpg	2489b65376834efb3f147e4d456b6226bb8ceb0bca60cf668b2576ab48703e70	translated-text
+42184	Ms 218	4v	138916	ENS01_Ms0218_0015.jpg	https://lucienne.ens.psl.eu/files/original/c84559fa43d51a125b8644f4b203bca68e50f3b2.jpg	7707d607bf28c536f6686ae416d62996d6abeee497547e2fc875836d0a740810	translated-text

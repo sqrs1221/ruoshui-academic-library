@@ -7,17 +7,18 @@
 \begin{center}
 {\small 巴黎高师数学讲义精编}\par\medskip
 {\Huge\bfseries 贝特朗的分析与积分学}\par\medskip
-{\large 手稿原文译注 · 正文扫描序次 1—337}\par\smallskip
+{\large 手稿原文译注 · 全卷扫描序次 1—394}\par\smallskip
 馆藏 Ms 217\quad 三千弱水杂谈
 \end{center}
-\noindent\textbf{底本。}据\href{https://lucienne.ens.psl.eu/s/lucienne/item/42189}{巴黎高师图书馆馆藏 Ms 217}，目录明示公有领域，未详授课年份。本册为巴黎高师分析与积分学的连续讲稿，与 Ms 222 分日记下的课堂提要不同。原稿页边同时有段落编号与叶码；本册原文按正文出现次序编号，第 1—337 面中有 322 面存文；书前衬页和卷中无独立正文的空面不计为译文。扫描序号不替代页角叶码；原卷 6 bis、38 bis 增叶按实际装订位置保留。编者添加的证明、图和校注另标。勘误请通过公众号「三千弱水杂谈」反馈。
+\noindent\textbf{底本。}据\href{https://lucienne.ens.psl.eu/s/lucienne/item/42189}{巴黎高师图书馆馆藏 Ms 217}，目录明示公有领域，未详授课年份。本册为巴黎高师分析与积分学的连续讲稿，与 Ms 222 分日记下的课堂提要不同。原稿页边同时有段落编号与叶码；本册原文按正文出现次序编号，第 1—394 面中有 366 面存文；书前衬页和卷中无独立正文的空面不计为译文。扫描序号不替代页角叶码；原卷 6 bis、38 bis 增叶按实际装订位置保留。编者添加的证明、图和校注另标。勘误请通过公众号「三千弱水杂谈」反馈。
 \par\smallskip
 \noindent\hyperlink{original}{切线与极值}\quad\hyperlink{geo}{曲线、曲面与作图}\quad\hyperlink{diff}{微分与偏导}\quad\hyperlink{total}{全微分与复合函数}\quad\hyperlink{length}{弧长}
 \par\noindent\hyperlink{tangents}{切线与法线}\quad\hyperlink{ruled}{直纹面}\quad\hyperlink{higher}{高阶微分}
 \par\noindent\hyperlink{coordinates}{高阶换元}\quad\hyperlink{taylor}{泰勒公式}\quad\hyperlink{extrema}{极值判别}
 \par\noindent\hyperlink{singular}{曲线奇点}\quad\hyperlink{curvature}{平面曲率}\quad\hyperlink{evolute}{渐屈线}\quad\hyperlink{envelope}{包络与焦散}\quad\hyperlink{osculating}{密切平面}
 \par\noindent\hyperlink{helices}{柱面螺线}\quad\hyperlink{surfacecurvature}{曲面法截}\quad\hyperlink{rotations}{旋转曲面续讲}
-\par\noindent\hyperlink{integralbasics}{积分学}\quad\hyperlink{exactform}{全微分}\quad\hyperlink{ode}{微分方程}\quad\hyperlink{notes}{现代校注与练习}
+\par\noindent\hyperlink{integralbasics}{积分学}\quad\hyperlink{exactform}{全微分}\quad\hyperlink{ode}{微分方程}
+\par\noindent\hyperlink{linearode}{高阶线性方程}\quad\hyperlink{endmodern}{卷末补讲}\quad\hyperlink{notes}{现代校注与练习}
 \section*{\hypertarget{original}{从切线和极值到导数}}
 \subsection*{正文第 1 面：切线与极值}
 \noindent\href{https://lucienne.ens.psl.eu/files/original/7510df9799bf78b655cc93a2e84e92be17b30d76.jpg}{手稿第 2 叶正面}。
@@ -4778,6 +4779,570 @@ $M=-y/(x^2+y^2)$、$N=x/(x^2+y^2)$。直接求导可验 $M_y=N_x$。但沿单位
        +\int_a^x\frac{(x-t)^{n-1}}{(n-1)!}\varphi(t)\,\mathrm dt ,
 \]
 逐次求导即可核对初值 $y^{(k)}(a)=c_k$ 与最高阶方程。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{linearode}{高阶线性方程及后续讲义}}
+\Needspace{7\baselineskip}
+\subsection*{正文第 338 面：高阶线性方程的叠加原理}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1f49d5431f204d1602aff7d81f6b5325b463ab88.jpg}{手稿第 168 叶背面}。\par\nobreak
+所谓 $m$ 阶线性方程，形如
+\[
+ Ly:=y^{(m)}+P_1y^{(m-1)}+\cdots+P_{m-1}y'+P_my=U.
+\]
+各阶导数不彼此相乘，$y$ 也只以一次出现，系数 $P_j$ 都是 $x$ 的函数。先取 $U=0$。若 $y_1$ 为解，任意常数 $C$ 所给的 $Cy_1$ 仍为解；若有若干个解，它们的和亦为解。所以任意线性组合 $C_1y_1+\cdots+C_my_m$ 都是解。手稿说，若还有未被通解包含的奇解，就可以再加一个独立的常数倍，得到超过 $m$ 个常数；线性方程的任一特解因而包含在通解之中。
+\par\textbf{补证。}正规方程的系数若在同一开区间连续，任取其中一点 $x_0$，初值 $(y,y',\ldots,y^{(m-1)})(x_0)$ 唯一决定一组解；将导数依次组成一阶线性系统即可应用存在唯一性定理。于是把解映到该组初值，是到 $m$ 维向量空间的线性同构；$m$ 个线性无关解确实穷尽所有解。并非任选 $m$ 个解都能构成通解。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 339 面：从一族函数反求线性方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/24f9b923d09b34e6a3a530de115aff47b053ef82.jpg}{手稿第 169 叶正面}。\par\nobreak
+反过来，给出 $y=\sum_{j=1}^m C_jy_j$，可求以此族为解的线性方程。对原式逐次求导，得到
+\[
+ y^{(k)}=\sum_{j=1}^m C_j y_j^{(k)}\qquad(0\le k\le m).
+\]
+由前 $m$ 行解出 $C_1,\ldots,C_m$，再代回最后一行。各 $C_j$ 都是 $y,y',\ldots,y^{(m-1)}$ 的线性函数，故结果是线性方程。
+\par\textbf{校注。}能否消元，取决于前 $m$ 行的系数矩阵 $W=(y_j^{(k)})_{0\le k<m}$ 是否可逆，而不取决于给常数取不同的值。即使函数线性无关，也可能只能在子区间消元：例如 $1,x^3$ 的行列式为 $3x^2$，在 $x=0$ 消失。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 340 面：常系数齐次方程的特征多项式}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/68d8136b25af191cedd4b3204dd3e7e12a91415e.jpg}{手稿第 169 叶背面}。\par\nobreak
+上页所谓 $m$ 个真正独立的常数，意指在给定点，函数值及前 $m-1$ 阶导数值可以独立指定。这正是前述线性系统可解的条件。
+\par 现在令系数 $A_1,\ldots,A_m$ 都是常数。代入 $y=e^{\alpha x}$，方程左边成为
+\[
+ e^{\alpha x}\varphi(\alpha),\qquad
+ \varphi(t)=t^m+A_1t^{m-1}+A_2t^{m-2}+\cdots+A_m.
+\]
+若 $\alpha$ 是特征多项式的根，相应指数函数即为一个解。对 $m$ 个两两不同的根，指数函数的线性组合含 $m$ 个彼此独立的常数，故给出通解。下页验证其独立性。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 341 面：由初值解出指数项的系数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/c9f98cf53de5246d6fecaf912e3f9fbef992d4b2.jpg}{手稿第 170 叶正面}。\par\nobreak
+对 $y=\sum_{j=1}^m C_je^{\alpha_j x}$ 连续求导至 $m-1$ 阶。在一点 $x_0$ 上令 $P_j=e^{\alpha_j x_0}$，又令 $K_k=y^{(k-1)}(x_0)$，所得到的全部方程可写作
+\[
+ K_k=\sum_{j=1}^m P_j\alpha_j^{k-1} C_j\qquad(1\le k\le m).
+\]
+分别把各行乘以 $\lambda_1,\ldots,\lambda_m$，再求和。以 $\psi(t)=\sum_{k=1}^m \lambda_k t^{k-1}$ 表示这些乘数，有
+\[
+ \sum_{k=1}^m\lambda_kK_k=\sum_{j=1}^m P_j C_j\psi(\alpha_j).
+\]
+现在选取多项式 $\psi$，使右端只留下要计算的那一项。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 342 面：插值消元与共轭根的实解}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/23f533dc12696fcb8de9bd864cf65b6ade20fb47.jpg}{手稿第 170 叶背面}。\par\nobreak
+例如要解出 $C_1$，可令 $\psi(t)=\prod_{j=2}^m(t-\alpha_j)$。于是右端仅余 $C_1P_1\psi(\alpha_1)$，且分母非零。其余系数也能照此求出；若有重根，这种逐项分离便失效。
+\par 对实系数方程，若有一对非实根 $p\pm qi$，对应指数函数为 $e^{px}(\cos qx\pm i\sin qx)$。令 $M=C_1+C_2$、$N=i(C_1-C_2)$，则两指数项之和化为
+\[
+ e^{px}(M\cos qx+N\sin qx).
+\]
+取任意实数 $M,N$ 可得到实解。\textbf{校注。}原稿末行把正弦项也写成了余弦；依据前一行的欧拉公式应当区分。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 343 面：从特征参数求导补出重根解}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/46b30c7ee2535beac555914385bcff8c1a53ad4f.jpg}{手稿第 171 叶正面}。\par\nobreak
+根重复时，两个指数项合并，原来的表达式便少了独立常数。为找补充解，重新使用对任意 $\alpha$ 成立的恒等式 $L(e^{\alpha x})=e^{\alpha x}\varphi(\alpha)$，暂不把 $\alpha$ 固定在根上。对参数求导，得到
+\[
+ L(xe^{\alpha x})=e^{\alpha x}\bigl(x\varphi(\alpha)+\varphi'(\alpha)\bigr).
+\]
+若 $\alpha$ 是二重根，右端为零，故 $xe^{\alpha x}$ 也是解。再求一次导数，右端为 $e^{\alpha x}(x^2\varphi+2x\varphi'+\varphi'')$；若是三重根，右端也为零，故还可取 $x^2e^{\alpha x}$。这里用的严格条件分别是至少二重、至少三重。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 344 面：重根阶数与复重根的实解}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ddae39701dc9a1f8d3b77ce5d20545e1fbf35449.jpg}{手稿第 171 叶背面}。\par\nobreak
+沿用参数求导法，若 $\alpha$ 的重数为 $r$，应把对应部分写成 $e^{\alpha x}\sum_{j=0}^{r-1}c_jx^j$。手稿另提到达朗贝尔的方法，并指出常数变易法也可得到同一结果。
+\par 若一对非实共轭根 $p\pm qi$ 各是三重根，对应解可以写成两个指数与任意二次多项式的乘积之和。按上一页的欧拉公式逐次合并，实形式为
+\[
+ e^{px}\bigl[(a_0+a_1x+a_2x^2)\cos qx
+            +(b_0+b_1x+b_2x^2)\sin qx\bigr].
+\]
+\textbf{校注。}手稿本段把余弦的参数笔误为 $px$；$p$ 是指数的增长率，$q$ 才是三角函数的频率。
+\par\textbf{补证。}对不同根，设 $\sum_i e^{\alpha_i x}Q_i(x)=0$ 且 $\deg Q_i<r_i$。固定 $i$ 并施加 $\prod_{j\ne i}(D-\alpha_j)^{r_j}$，其余项全消失；在剩下的多项式上，每个因子变成 $D+(\alpha_i-\alpha_j)$，对有界次数的多项式空间可逆，因为它是非零常数加幂零算子。故 $Q_i=0$；由此补出的解的确线性无关。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 345 面：非齐次线性方程的常数变易法}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/6cbd8df8a69514f92971e8b55753335c3e64f8cf.jpg}{手稿第 172 叶正面}。\par\nobreak
+现考虑 $L y=T(x)$，其中算子的系数 $A_j$ 与右端 $T$ 都可依赖于 $x$。若已知对应齐次方程 $Ly=0$ 的通解 $\sum C_j y_j$，拉格朗日的方法是把常数 $C_j$ 改成 $x$ 的函数。适当选取这些函数，只须逐项积分就能求得非齐次解；所以通解形如 $y=\sum C_j'y_j+\chi(x)$，其中 $C_j'$ 都是常数，$L\chi=T$。
+\par\textbf{补证。}令 $y=\sum c_j(x)y_j(x)$，并约束 $\sum c_j' y_j^{(k)}=0$（$0\le k<m-1$）；最后规定 $\sum c_j' y_j^{(m-1)}=T$。这样连续求导时，直到第 $m-1$ 阶都不出现 $c_j'$，而第 $m$ 阶恰好多出 $T$，遂有 $Ly=T$。基本解组的朗斯基矩阵在正规区间上可逆，故能求出 $c_j'$ 再积分。任意两非齐次解之差属齐次解空间，故所列形式穷尽解。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 346 面：只掌握部分齐次解时}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/b1a087f7ab23aeff58f0a1a467ccc4cdf47228b5.jpg}{手稿第 172 叶背面}。\par\nobreak
+手稿依次提出只知道 $m-1$ 个、只知道 $m-2$ 个，以及一般只知道 $p$ 个齐次解的情形，并提示参见施图姆与迪阿梅；本面没有展开计算。
+\par\textbf{补充。}若只知道一个非零齐次解 $y_1$，可在它不为零的子区间上令 $y=y_1u$。由乘积公式，展开 $L(y_1u)$ 时不含导数的 $u$ 项恰为 $uL(y_1)=0$，其余项均含 $u'$，最高项为 $y_1 u^{(m)}$。因而以 $v=u'$ 为新未知量可把阶数降为 $m-1$。作逐步降阶还需检查所用齐次解的独立性及所选区间，不能仅凭列出若干解的数目。
+
+
+\par\noindent\textbf{空面}\quad\href{https://lucienne.ens.psl.eu/files/original/92bfd475291df557d4943cac2d93a550a84032a9.jpg}{173r 原稿}。
+
+本面无正文。
+
+\par\noindent\textbf{空面}\quad\href{https://lucienne.ens.psl.eu/files/original/c4c955717857d9ac580cef3a3f06139847c54b5c.jpg}{173v 原稿}。
+
+本面无正文。
+
+\par\noindent\textbf{从一个特解归约到齐次方程}\quad\href{https://lucienne.ens.psl.eu/files/original/ad1a36302d1dbc22291e79bb9d9af9ac92c9af91.jpg}{174r 原稿}。
+
+若已知非齐次线性方程
+\[
+ y^{(m)}+A_1y^{(m-1)}+\cdots+A_{m-1}y'+A_my=T
+\]
+的一个特解 $u$，令 $y=u+z$。代入原方程，凡含 $u$ 的项之和恰等于 $T$，故留下一条对应的齐次方程
+\[
+ z^{(m)}+A_1z^{(m-1)}+\cdots+A_{m-1}z'+A_mz=0.
+\]
+解非齐次方程，便归结为求这条齐次方程的通解。
+
+手稿先列举右端为多项式 $ax^n+bx^{n-1}+\cdots+px+q$ 的常系数情形；第二种情形是右端为 $Ce^{\alpha x}$。试令 $y=Ke^{\alpha x}$，代入待定 $K$。
+
+\textbf{补注。}设 $D=\mathrm d/\mathrm dx$、$P(D)$ 为左端的微分算子。若 $P(0)\ne0$，则 $P(D)$ 在次数不超过 $n$ 的多项式空间上是三角算子，对角元均为 $P(0)$，因此可从最高次项起逐次求系数。若 $P(t)=t^sQ(t)$ 且 $Q(0)\ne0$，可先求多项式 $v$ 使 $Q(D)v$ 等于右端，再取 $D^sy=v$。
+
+\par\noindent\textbf{指数输入与特解的叠加}\quad\href{https://lucienne.ens.psl.eu/files/original/272583f414fffed18d8821469b6bd3c88e3744c9.jpg}{174v 原稿}。
+
+将 $Ke^{\alpha x}$ 代入并约去两边共有的因子 $e^{\alpha x}$，得到
+\[
+ K(\alpha^m+A_1\alpha^{m-1}+\cdots+A_{m-1}\alpha+A_m)=C.
+\]
+括号内非零时，$K$ 由此确定，剩下只需解齐次方程。若右端为若干形如 $C_j e^{\alpha_jx}$ 的项加一个多项式，可分别求每项的特解，再把这些特解相加。因为左端算子线性，相加后的函数正好给出所求的一个特解，不必为每项另外携带齐次解的任意常数。
+
+这也适用于共轭的复指数项。若指数取 $p\pm iq$，系数分别取 $(A-iB)/2$ 和 $(A+iB)/2$，则二者之和是 $e^{px}(A\cos qx+B\sin qx)$。
+
+\par\noindent\textbf{非共振试形何时失效}\quad\href{https://lucienne.ens.psl.eu/files/original/bb6b38e8baf1b1165a1d36bd4207c16110313207.jpg}{175r 原稿}。
+
+上一面的实振荡形式在 $p=0$ 时包括 $A\cos qx+B\sin qx$。但若右端也恰是齐次方程的非零解，原来的试形便失效。例如
+\[
+ y''-3y'+2y=e^x
+\]
+中，代入 $Ke^x$ 得 $K(1-3+2)=1$，这不可能成立。又如 $y''+y=\cos x$，将右端写成 $(e^{ix}+e^{-ix})/2$。若只对第一项试 $Ke^{ix}$，求二阶导后有 $y''=-Ke^{ix}$，因此左端仍为零；对第二项同理。困难在于试形落入齐次算子的核，并非方程本身无解。
+
+\par\noindent\textbf{变动指数以避开共振}\quad\href{https://lucienne.ens.psl.eu/files/original/307be9b95a663f5729926ff8e2dfe0806cca91d1.jpg}{175v 原稿}。
+
+回到 $y''-3y'+2y=e^x$。先把右端替换为 $e^{mx}$，待解出后再令参数 $m$ 趋于 $1$。非共振时即 $m\ne1,2$ 时，试形 $Ke^{mx}$ 给出 $K=1/(m^2-3m+2)$，相应通解是
+\[
+ y=\frac{e^{mx}}{m^2-3m+2}+Ce^x+C'e^{2x}.
+\]
+若保持 $C$ 不变，特解项在 $m\to1$ 时发散。不过对每一个 $m$，$C$ 原本任意；允许它随 $m$ 选取。令 $C=-C_1/(m^2-3m+2)$，便可把前两项合成
+\[
+ \frac{e^{mx}-C_1e^x}{m^2-3m+2}.
+\]
+两个分别发散的项相减，仍有可能得到有限极限。原稿此处的参数极限是 $m\to1$，不能将之读作固定空间变量 $x=1$。
+
+\par\noindent\textbf{从差商取得一次共振特解}\quad\href{https://lucienne.ens.psl.eu/files/original/3e3759ac9ff6e8fab1878b3847edccb3d7e00a54.jpg}{176r 原稿}。
+
+令 $C_1=\varphi(m)$，其中 $\varphi$ 在 $1$ 处可微且 $\varphi(1)=1$。这样分子、分母同趋于零。将各自的一阶展开相除，在 $m=1$ 取导数比：
+\[
+ \lim_{m\to1}\frac{e^{mx}-\varphi(m)e^x}{m^2-3m+2}
+ =\frac{xe^x-\varphi'(1)e^x}{-1}
+ =e^x\bigl(\varphi'(1)-x\bigr).
+\]
+条件 $\varphi(1)=1$ 不限制其导数，故通解可写成 $y=e^x(A-x)+C'e^{2x}$。
+
+\textbf{校注。}原稿本面首次重写分母时尾项形似 $+1$；上一面的代入结果与本面的 $0/0$ 推导都要求尾项为 $+2$。直接算得 $P(D)(-xe^x)=e^x$，因为 $P(D)=(D-1)(D-2)$，先用 $D-2$ 得 $(x-1)e^x$，再用 $D-1$ 得 $e^x$。
+
+\par\noindent\textbf{三角共振的频率极限}\quad\href{https://lucienne.ens.psl.eu/files/original/1449a371e1bb181494a1c9cb33b3870aed75551a.jpg}{176v 原稿}。
+
+第二个例子原为 $y''+y=\cos x$。先解 $y''+y=\cos(mx)$，其中 $m\ne\pm1$。取 $y=B\cos(mx)$，得到 $B=1/(1-m^2)$，于是
+\[
+ y=\frac{\cos(mx)}{1-m^2}+C\cos x+C'\sin x.
+\]
+如上令 $C=-\varphi(m)/(1-m^2)$ 并令 $\varphi(1)=1$，得到有限极限
+\[
+ \lim_{m\to1}\frac{\cos(mx)-\varphi(m)\cos x}{1-m^2}
+ =\frac{x\sin x+\varphi'(1)\cos x}{2}.
+\]
+加上齐次解，写成 $y=\tfrac12x\sin x+A\sin x+B\cos x$。原稿中途把未参与抵消的那项改写成余弦，末式仍给出两种齐次项；这里始终保留 $C'\sin x$ 以使参数不混淆。对 $x\sin x$ 连续求导两次并加回原式，正好得 $2\cos x$。
+
+\par\noindent\textbf{二重根要求抵消两阶}\quad\href{https://lucienne.ens.psl.eu/files/original/04025db7a16466918765f6263aef9629c76193c6.jpg}{177r 原稿}。
+
+同一方法用于 $y''-2y'+y=e^x$ 时更费一步。对应的齐次方程不但有解 $e^x$，也有解 $xe^x$。暂以 $e^{mx}$ 为右端，代入 $Ke^{mx}$ 得 $K=1/(m-1)^2$。因此当 $m\ne1$ 时，
+\[
+ y=\frac{e^{mx}}{(m-1)^2}+Ce^x+C'xe^x.
+\]
+原稿接着仿照前例，取 $C=-\varphi(m)/(m-1)^2$、$\varphi(1)=1$，先抵消分子的常数项；本面尚未完成余下的抵消。
+
+\textbf{补证。}仅有 $\varphi(1)=1$ 不够，因为分子的线性项仍为 $e^x(x-\varphi'(1))(m-1)$，不可能对所有 $x$ 都靠同一个 $\varphi'(1)$ 消去。利用两条齐次解，改取
+\[
+ \frac{e^{mx}-e^x-(m-1)xe^x}{(m-1)^2}
+ \longrightarrow \tfrac12x^2e^x .
+\]
+这个特解确实成立：$(D-1)^2(e^xf)=e^xf''$，代入 $f=x^2/2$ 即得右端。两个齐次项则仍可自由添加。
+
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 356 面：指数强迫项与二重共振}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e1a4d7e789d2d77719276eba65bf34bb7ba49764.jpg}{手稿第 177 叶背面}。\par\nobreak
+续上面，在 $m\to1$ 时，指数试探解的分母 $(m-1)^2$ 消失；单从分子减去 $\varphi(m)e^x$，一般只能先消去一次零点。原稿再利用齐次解 $xe^x$，把待取极限的表达式写成
+\[
+ y_m=\frac{e^{mx}-\varphi(m)e^x-\psi(m)xe^x}{(m-1)^2}.
+\]
+令 $\varphi(1)=1,\ \psi(1)=0$，分子在 $m=1$ 为零。再令 $\varphi'(1)=0,\ \psi'(1)=1$，其一阶导数也为零。若两函数在 $1$ 附近二次连续可微，则分子二阶导数除以 $2$ 给出极限
+\[
+ y=e^x\left(-\tfrac12\varphi''(1)-\tfrac12\psi''(1)x+\tfrac12x^2\right).
+\]
+\textbf{校勘。}原稿末行将二次项系数写作任意常数；对固定方程 $(D-1)^2y=e^x$，该系数必须是 $1/2$，只有常数项和一次项系数任意。令 $y=e^xv$，两次应用 $(D-1)(e^xv)=e^xv'$ 即可验明。
+\Needspace{7\baselineskip}
+\subsection*{正文第 357 面：欧拉型变系数线性方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/01cb92ff025681325a0f2f8485e223f4e4981e75.jpg}{手稿第 178 叶正面}。\par\nobreak
+令 $s=ax+b$，讨论
+\[
+ s^ny^{(n)}+A_1s^{n-1}y^{(n-1)}+\cdots+A_{n-1}sy'+A_ny=0 .
+\]
+原稿从常系数方程反向说明：若 $s=e^t$，则 $d/dt=s\,d/ds$；逐次求导可见，每阶导数由 $s^j d^j/ds^j$ 的常系数组合给出。前三阶依次为 $s\,d/ds$、$s\,d/ds+s^2d^2/ds^2$、$s\,d/ds+3s^2d^2/ds^2+s^3d^3/ds^3$。再用仿射变换 $s=ax+b$，有 $d^j/ds^j=a^{-j}d^j/dx^j$。因此在 $a\ne0$ 且 $s>0$ 时，常系数方程的指数试探解 $e^{\alpha t}$ 对应于 $s^\alpha$。
+\textbf{编者注。}在 $s<0$ 一侧改用 $t=\ln|s|$；一旦穿过 $s=0$，最高阶系数消失，不能沿用同一套一般解。
+\Needspace{7\baselineskip}
+\subsection*{正文第 358 面：指标方程与共轭根}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/0a1a1b03f4b2dd295661add786a02141f9a26c35.jpg}{手稿第 178 叶背面}。\par\nobreak
+把 $y=s^\alpha$ 代回上面的方程。记 $(\alpha)_{\underline j}=\alpha(\alpha-1)\cdots(\alpha-j+1)$，且 $(\alpha)_{\underline0}=1$，所得指标方程为
+\[
+ \sum_{j=0}^n A_{n-j}a^j(\alpha)_{\underline j}=0,\qquad A_0=1.
+\]
+若诸根 $\alpha_1,\dots,\alpha_n$ 互异，通解是相应幂函数的任意线性组合。在实系数情形，若两根为 $p\pm iq$（$q\ne0$），令 $s=e^t$，用欧拉公式将两个复指数合并，其实解部分是
+\[
+ s^p\bigl(B\cos(q\ln s)+C\sin(q\ln s)\bigr) .
+\]
+若在 $s<0$ 的一侧解方程，各处换成 $|s|$。
+\Needspace{7\baselineskip}
+\subsection*{正文第 359 面：重根为什么产生对数因子}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e85a4011e5ac96868b63f740b13239eefd88b612.jpg}{手稿第 179 叶正面}。\par\nobreak
+以 $L$ 表示原方程左端，指标多项式记为 $P(\alpha)$。对任意 $\alpha$ 恒有 $L(s^\alpha)=s^\alpha P(\alpha)$（先取 $s>0$），故可对 $\alpha$ 求导：
+\[
+ L(s^\alpha\ln s)=s^\alpha\bigl(P(\alpha)\ln s+P'(\alpha)\bigr).
+\]
+落在二重根时，右端两项同为零，故除了 $s^\alpha$，还有 $s^\alpha\ln s$；原稿并提及可参阅达朗贝尔方法与 Sturm 的讲授。
+\textbf{推广。}若重数为 $r$，参数求导 $j<r$ 次所得右端每项均含某个 $P^{(k)}(\alpha)$（$k\le j$），故 $s^\alpha(\ln s)^j$ 都是解。它们在 $t=\ln s$ 下化为常系数方程的标准解，按重数合成完整解系。
+\Needspace{7\baselineskip}
+\subsection*{正文第 361 面：联立方程与高阶方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/017be24e5e107d6e857b120bae9486cefc5ef742.jpg}{手稿第 180 叶正面}。\par\nobreak
+原稿先考虑两条联立微分关系，变量为 $x,y,z$；把 $x$ 视为自变量，尝试消去 $z$ 及其导数，从而只留下关于 $y$ 的关系，并指向 Vieille 的笔记。
+\textbf{编者注。}原稿称总能化为一个未知函数的一条方程，不能不加条件理解。譬如 $y'=0,\ z'=0$ 投影到 $y$ 只得到 $y'=0$，不能由 $y$ 恢复 $z$ 的独立初值；若消元中求导或除以某表达式，也须检查解的对应和漏解。
+反过来，降阶确有直接构造。对 $F(x,y,y',\ldots,y^{(n)})=0$，引进 $u_j=y^{(j)}$（$0\le j<n$），以 $u'_j=u_{j+1}$（$j<n-1$）和 $F(x,u_0,\ldots,u_{n-1},u'_{n-1})=0$ 代替原式。
+\Needspace{7\baselineskip}
+\subsection*{正文第 362 面：三阶例题与混合阶数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/369c6273671fa9c47d67bb4af10882e876bb67ec.jpg}{手稿第 180 叶背面}。\par\nobreak
+对 $y'''+2xy''+4xy'+y=0$，设 $z=y'$、$u=z'$，得到
+\[
+ y'=z,\qquad z'=u,\qquad u'+2xu+4xz+y=0 .
+\]
+这是三条方程，未知函数也有三个。联立方程中不同未知函数可以取不同的最高阶。原稿继而考虑两式 $F(x,y,y',y'',z,z',z'')=0$、$\varphi(x,y,y',z,z',z'',z''')=0$，准备以 $p=y'$, $q=z'$, $r=q'$ 代替相应导数。
+\Needspace{7\baselineskip}
+\subsection*{正文第 363 面：一阶系统的统一形式}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/845aa1888bbf689e86d096b74e3e9cadd383a686.jpg}{手稿第 181 叶正面}。\par\nobreak
+接上页，所求一阶系统写为
+\[
+ \begin{aligned}
+ y'&=p,\qquad z'=q,\qquad q'=r,\\
+ F(x,y,p,p',z,q,r)&=0,\\
+ \varphi(x,y,p,z,q,r,r')&=0 .
+ \end{aligned}
+\]
+它有五个未知函数、五条方程，且不再出现二阶及以上导数。若进一步可把一阶导数都解出，便得到统一形式
+\[
+ \frac{dx_i}{dt}=f_i(x_1,\ldots,x_n,t),\qquad i=1,\ldots,n .
+\]
+\textbf{编者注。}引入新变量无需解出最高阶导数；从隐式一阶关系得到上述显式系统则需要额外条件，例如有关导数的雅可比矩阵在所选解点可逆。
+\Needspace{7\baselineskip}
+\subsection*{正文第 364 面：逐次求导决定泰勒系数}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/d1b27abcd4aaa20f80c4ccfd8b473aac49f88039.jpg}{手稿第 181 叶背面}。\par\nobreak
+以三式 $y'=f_1(x,y,z,u)$、$z'=f_2(x,y,z,u)$、$u'=f_3(x,y,z,u)$ 为例。给定 $x=a$ 时的 $y_a,z_a,u_a$，第一阶导数由右端取值得到。对第一式沿解求导，
+\[
+ y''=(f_1)_x+(f_1)_y f_1+(f_1)_z f_2+(f_1)_u f_3 .
+\]
+在初点取值，就得到 $y$ 在 $a$ 的泰勒展开二阶项；再逐次求导，可求其余系数。对 $z,u$ 同样进行。三个展开共同依赖三个初值；反过来，原稿建议解出这三个常数，将其写成 $C_i=G_i(x,y,z,u)$。
+\textbf{编者注。}若右端解析，解析初值问题定理保证所得级数在初点附近收敛到解；仅有无穷可微性时不能由泰勒系数认定收敛到原函数。若右端连续且关于状态局部利普希茨，可通过局部流的逆映射恢复初值，但不必诉诸级数。
+\par\noindent{}扫描第 360 面未见独立正文；\href{https://lucienne.ens.psl.eu/files/original/bbb1ca1e5cf9a1b287583474c334780dd06c3461.jpg}{179v 原图}。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 365 面：第一积分的判据}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3589e5c74d362cc53b0b6f9be96f2bddca2967bd.jpg}{手稿第 182 叶正面}。\par\nobreak
+给定三个联立的一阶方程 $y'=f_1$、$z'=f_2$、$u'=f_3$，怎样判断 $\varphi(x,y,z,u)=C$ 是否给出方程组的一个第一积分？所谓第一积分，是指只要 $y,z,u$ 满足给定方程，$\varphi$ 就沿解保持常值。对等式沿解求导，得到
+\[
+ \varphi_x+\varphi_y y'+\varphi_z z'+\varphi_u u'=0.
+\]
+代入各导数的值，就有
+\[
+ \varphi_x+f_1\varphi_y+f_2\varphi_z+f_3\varphi_u=0.
+\]
+这应当是恒等式。否则便会另行限制 $x,y,z,u$，在指定 $x$ 时无法任意赋予 $y,z,u$ 初值。反过来，若恒等式成立，则沿每条解曲线，$\varphi$ 的全导数为零，令 $\varphi=C$ 便得到一个第一积分。
+
+\textbf{条件补充。} 必要性的论证要求域内每一点都有局部解通过，例如 $f_i$ 连续且对因变量局部利普希茨；充分性只需 $\varphi$ 可微且沿解应用链式法则。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 366 面：齐次线性方程组的叠加}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/e963dfac0b6652c8b766556dfcd6256e0a486086.jpg}{手稿第 182 叶背面}。\par\nobreak
+现在来积分这些方程。考虑
+\[
+ \begin{aligned}
+ y'+Py+Qz+Ru&=V,\\
+ z'+P'y+Q'z+R'u&=V',\\
+ u'+P''y+Q''z+R''u&=V''.
+ \end{aligned}
+\]
+各系数及右端仅依赖 $x$；系数和右端上的撇号只是区分行，不表示导数。先设三个右端都是零。若 $(y_j,z_j,u_j)$（$j=1,2,3$）各给出一组解，则把对应坐标相加，仍得一组解。更一般地，对任意常数 $C_j$，有
+\[
+ (y,z,u)=\sum_{j=1}^3 C_j(y_j,z_j,u_j).
+\]
+检验方法与只有一个未知量的线性方程相同：将和式代入，逐项相加即可。
+
+\textbf{条件补充。} 手稿将后一式称为通解；应补明三组解在某一共同初始时刻线性无关。其初值构成三维空间的一组基，因而由初值唯一性可得到全部解；选取重复的三组解并不能做到这一点。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 367 面：常系数齐次组的指数试解}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/a2e153cafe374d1cd783ee785ffa90b6e5030d15.jpg}{手稿第 183 叶正面}。\par\nobreak
+先取常系数，尝试 $y=e^{mx}$、$z=ae^{mx}$、$u=be^{mx}$。约去公共因子，得到
+\[
+ \begin{aligned}
+ m+P+Qa+Rb&=0,\\
+ P'+(Q'+m)a+R'b&=0,\\
+ P''+Q''a+(R''+m)b&=0.
+ \end{aligned}
+\]
+手稿用三式消去 $a,b$，得到关于 $m$ 的三次方程。若有三个不同的根 $m_j$，且各自能取到所示归一化，求得 $(a_j,b_j)$ 后，即有三组解 $(1,a_j,b_j)e^{m_jx}$；乘以各自的任意常数并相加，得到通解。
+
+\textbf{校勘。} 设 $A$ 为原方程左边的系数矩阵，正确的普遍判据是 $\det(mI+A)=0$，继而在 $\ker(mI+A)$ 中选非零向量。手稿固定第一分量为 $1$ 会漏掉第一分量为零的向量，例如 $A=\operatorname{diag}(1,2,3)$ 的后两个坐标方向。实系数遇共轭复根，可取相应复解的实部与虚部。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 368 面：重根与消元的条件}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/73c5eea9085346550f732eb628f0dbb2ce3dd7b9.jpg}{手稿第 183 叶背面}。\par\nobreak
+若三次方程有重根，手稿建议改用消元。当确能化为关于 $y$ 的三阶常系数方程，且有一个恰好二重的根 $m_1$ 时，标量方程有 $y=e^{m_1x}$ 和 $y=xe^{m_1x}$ 两个解。把后一式代进第一式 $y'+Py+Qz+Ru=0$，再利用第一式求导所得的关系，便可求出相应的 $z,u$。与两个不同指数 $m_1,m_3$ 分别给出的解合用，就得到通解。
+
+\textbf{校勘。} 以上须能从 $y,y',y''$ 唯一恢复原向量。例如以 $D=-A$、以 $\ell=(1,0,0)$ 取首分量，则由 $\ell,\ell D,\ell D^2$ 作成的矩阵必须可逆，三阶降维才无损。仅凭矩阵的重特征根不能断言每组解必有 $xe^{m_1x}$ 项：取 $D=\operatorname{diag}(1,1,2)$，两个独立解已有因子 $e^x$，无需乘 $x$。若 $(D-m_1I)v=0$、$(D-m_1I)w=v$，直接求导可验 $e^{m_1x}(w+xv)$ 才是对应的广义特征向量解。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 369 面：有右端时的常数变易}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/0fa4ca5ba2b93e360f4c8e10b10afa7521be45b0.jpg}{手稿第 184 叶正面}。\par\nobreak
+回到三条有右端的方程。已知去掉右端后的通解写为 $\mathbf{w}=\sum C_j\mathbf{w}_j$，就把三个常数看成待定的 $x$ 的函数，如同一个未知量的线性方程。如能求出齐次方程组，即使各系数并非常数，这个方法仍可用。手稿说，确定三个 $C_j'$ 的方程总是相容，并指读者参阅维埃伊的课程。
+
+\textbf{补证。} 以齐次解为列作基本矩阵 $\Phi$，原系统写作 $\mathbf{w}'+A(x)\mathbf{w}=\mathbf{v}$。代入 $\mathbf{w}=\Phi\mathbf{C}$，齐次项消去，剩下 $\Phi\mathbf{C}'=\mathbf{v}$。只要 $\Phi$ 在一点可逆，在同一系数连续区间内就始终可逆：若某处列向量有非平凡线性组合为零，这个组合是具有零初值的齐次解，按唯一性应恒为零，矛盾。故逐分量积分即可确定 $\mathbf{C}$，并保留三个积分常数。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 370 面：达朗贝尔方法：先解一个线性组合}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/9a42ddc66716676d0d58decf1330c408190f45af.jpg}{手稿第 184 叶背面}。\par\nobreak
+先考虑两条方程 $y'+Py+Qz=V$、$z'+P'y+Q'z=V'$，左端系数均为常数，右端是 $x$ 的函数。将第二式乘以常数 $\theta$ 后与第一式相加，得到
+\[
+ (y+\theta z)' +(P+P'\theta)y+(Q+Q'\theta)z=V+\theta V'.
+\]
+若令 $a=P+P'\theta$，并使 $Q+Q'\theta=a\theta$，则 $u=y+\theta z$ 满足 $u'+au=X$，其中 $X=V+\theta V'$。
+
+\textbf{校勘。} 手稿以系数之比表达比例条件；上述无分母写法不会漏掉 $a=0$。页末积分式的正负号也应改正：将方程乘以 $e^{ax}$ 可得 $(e^{ax}u)'=e^{ax}X$，故
+\[
+ u(x)=e^{-ax}\left(C+\int_{x_0}^x e^{at}X(t)\,dt\right).
+\]
+手稿所写的 $e^{ax}(C-\int Xe^{-ax}\,dx)$ 实际满足 $u'-au=-X$，并非本页所得的方程。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 371 面：两个独立组合及算例}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/a6155beaf772cd55bb7896f437633274c8b4c795.jpg}{手稿第 185 叶正面}。\par\nobreak
+如果比例条件给出两个不同的有限值 $\theta_1,\theta_2$，可分别求 $u_1,u_2$，每个解各含一个任意常数。再解 $y+\theta_1z=u_1$、$y+\theta_2z=u_2$，就能得到含两个独立常数的 $y,z$。若某个左特征向量的首坐标为零，则用该向量直接取组合，不必硬写为 $(1,\theta)$。
+
+例如 $y'-3y+2z=x$、$z'+z+y=3x^2$。第二式乘 $\theta$ 后相加，给出
+\[
+ (y+\theta z)' +(\theta-3)y+(2+\theta)z=x+3\theta x^2.
+\]
+令 $u=y+\theta z$、$a=\theta-3$、$2+\theta=a\theta$，得到 $u'+au=x+3\theta x^2$。消去 $\theta$，即 $2+a+3=a(a+3)$。由此得 $a=-1\pm\sqrt6$，对应 $\theta=2\pm\sqrt6$，确为两个不同的组合。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 372 面：只能得到一个组合时}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/551050e80db39b550fa103f50f71454209d85c10.jpg}{手稿第 185 叶背面}。\par\nobreak
+上一页的两个标量方程各含一常数；把它们的解代回即可求原变量。若关于 $a$ 的方程出现二重根，不能再依靠两个不同根构造两组组合。设已得 $y+\theta_1z=u_1$，其中 $u_1$ 含一常数。用 $y=u_1-\theta_1 z$ 代回原方程，得到另一条关于 $z$ 的一阶线性方程。解出 $z$ 后再恢复 $y$，整个过程引入第二个任意常数。
+
+\textbf{补证。} 代入第二式可明确得到 $z'+(Q'-P'\theta_1)z=V'-P'u_1$。设原来两式的残差分别为 $r_1,r_2$，构造保证 $r_1+\theta_1r_2=0$，而求 $z$ 保证 $r_2=0$，故原两式均满足。重根本身不等于没有两个独立组合；若系数矩阵为标量矩阵，任意非零常系数组合都满足各自的标量方程。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 373 面：推广到任意多个方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ddebe9d5f863664f472709387f4cb9022eac7c47.jpg}{手稿第 186 叶正面}。\par\nobreak
+手稿将达朗贝尔方法推广到 $m$ 个联立线性方程，写出首两行与末行：
+\[
+ \begin{aligned}
+ y'+A_1y+B_1z+\cdots+P_1u&=X_1,\\
+ z'+A_2y+B_2z+\cdots+P_2u&=X_2,\\
+ &\ \vdots\\
+ u'+A_my+B_mz+\cdots+P_mu&=X_m.
+ \end{aligned}
+\]
+接着指读者参阅迪阿梅尔的课程，并区别两种情形：系数为常数，或系数随 $x$ 变化。本面没有写出进一步的求解步骤。
+
+\textbf{现代说明。} 对 $\mathbf{w}'+A(x)\mathbf{w}=\mathbf{v}$，若存在常行向量 $\ell$ 使 $\ell A(x)=a(x)\ell$，则 $s=\ell\mathbf{w}$ 满足 $s'+a(x)s=\ell\mathbf{v}$。不能把每点的左特征向量直接当作常向量；若 $\ell=\ell(x)$，求导还会多出 $\ell'\mathbf{w}$。
+
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 374 面：一阶偏微分方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/6eeff4cf4458f0784a64489daa9062b74671df74.jpg}{手稿第 186 叶背面}。\par\nobreak
+设未知函数为 $z=z(x,y)$。含有 $x,y,z,z_x,z_y$ 的关系 $F(x,y,z,z_x,z_y)=0$，若确实含有一阶偏导数，就是一阶偏微分方程；含二阶偏导 $z_{xx},z_{yy},z_{xy}$ 而不含更高阶导数的方程是二阶方程，依此类推。以下只研究 $Pz_x+Qz_y=R$，其中 $P,Q,R$ 可以依赖 $x,y,z$。记 $p=z_x,q=z_y$，则方程写为 $Pp+Qq=R$。求解就是寻找满足这条斜率关系的曲面。原稿称所研究者为「线性」，但 $P,Q,R$ 若依赖于 $z$，现代术语称之为拟线性。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 375 面：同过一条直线的切平面}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3793e9a8dbc6548677167e9b81931abe9a2f4396.jpg}{手稿第 187 叶正面}。\par\nobreak
+曲面在 $(x,y,z)$ 处的切平面，以 $(t,u,v)$ 为平面上的点，方程为 $v-z=p(t-x)+q(u-y)$。若 $P\ne0$，代入 $p=(R-Qq)/P$，得
+\[
+ v-z=\frac RP(t-x)+q\left[u-y-\frac QP(t-x)\right].
+\]
+令方括号及移项后的常数部分同时为零，即得所有允许的切平面共同包含的直线。手稿以对称分式表示；为兼容分量为零的情形，宜写为
+\[
+ (t,u,v)=(x,y,z)+\lambda(P,Q,R).
+\]
+原稿第二条消元式的 $t+x$，由前一行直接验得应为 $t-x$。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 376 面：一阶方程组的第一积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/0aecdc3a0de260c4b659be5c17bd660c988e66ef.jpg}{手稿第 187 叶背面}。\par\nobreak
+把上一面的直线代入切平面方程，切平面包含该直线恰好等价于 $Pp+Qq=R$。接下来考虑一个常微分方程组：
+\[
+ y'=\varphi_1(x,y,z,u),\quad z'=\varphi_2(x,y,z,u),\quad u'=\varphi_3(x,y,z,u),
+\]
+撇号指对 $x$ 求导。其局部通解中的三个积分常数，设可分别表示为 $\alpha_i=F_i(x,y,z,u)$。每个 $F_i$ 都满足
+\[
+ (F_i)_x+\varphi_1(F_i)_y+\varphi_2(F_i)_z+\varphi_3(F_i)_u=0 .
+\]
+原稿以 $F_1$ 展示，另两个同理。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 377 面：对解求导与复合第一积分}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/2a9fce23ad6fa10fd20b3bbfe8ce1e48c473de92.jpg}{手稿第 188 叶正面}。\par\nobreak
+方程组的每条解上，$F_1$ 恒定。将 $F_1(x,y(x),z(x),u(x))$ 对 $x$ 求导并代入方程组，便得到上一面的关系。通过区域内任一点都可取一条局部解，因此这条关系在该区域逐点成立。任一光滑复合 $G(F_1,F_2,F_3)$ 沿同一条解也保持常值。计算上，将对应于三个 $F_i$ 的等式分别乘以 $G$ 对第 $i$ 个变元的偏导，再相加，即得下一面的式子。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 378 面：第一积分与输运方程的等价}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/23d350743f118199aca2aa997165dd946249d4b3.jpg}{手稿第 188 叶背面}。\par\nobreak
+对上面的和按 $x,y,z,u$ 四种偏导重新分组，链式法则给出
+\[
+ \Psi_x+\varphi_1\Psi_y+\varphi_2\Psi_z+\varphi_3\Psi_u=0,
+ \qquad \Psi=G(F_1,F_2,F_3).
+\]
+反过来，若 $\Psi$ 满足此式，沿常微分方程组的解求导恰好等于左边，所以 $\Psi$ 沿每条解为常数，$\Psi=C$ 就是一个第一积分。给定三个独立的第一积分便可据此写出输运方程的通解。独立是必要条件：局部可取解在同一初始截面 $x=x_0$ 上的三个值作为积分常数；若它们不能区分解曲线，就不能用任意复合表示所有解。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 379 面：从等值面转入特征方程}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/ef18f0433ab8855ee8ada2ba7844ac3a529068ed.jpg}{手稿第 189 叶正面}。\par\nobreak
+因此一般局部解为 $\Psi=G(F_1,F_2,F_3)$，其中 $G$ 任意。回到 $Pz_x+Qz_y=R$。若一族解以 $\Psi(x,y,z)=C$ 表示，且 $\Psi_z\ne0$，则 $z_x=-\Psi_x/\Psi_z$、$z_y=-\Psi_y/\Psi_z$。代入即得
+\[
+ P\Psi_x+Q\Psi_y+R\Psi_z=0.
+\]
+当这一族图面覆盖一个三维邻域时，等式在该邻域成立，不只是在某个固定等值面上成立。在 $P\ne0$ 时除以 $P$，转而积分 $dy/dx=Q/P$、$dz/dx=R/P$；不用除法的表述是 $\dot x=P,\dot y=Q,\dot z=R$，也适用于 $P=0$ 的点。要从等值面解出 $z$，仍须验证隐函数条件。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 380 面：两个第一积分之间的关系}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/bd19e8a6df332ab930f5ed47dd0f88b667ad9224.jpg}{手稿第 189 叶背面}。\par\nobreak
+若特征方程有两个独立的第一积分 $f_1,f_2$，即 $\alpha_1=f_1(x,y,z)$、$\alpha_2=f_2(x,y,z)$，则取 $\Psi=G(f_1,f_2)$，解曲面写成 $G(f_1,f_2)=C$。例如 $z_x-K(x,y)z_y=0$ 的特征满足 $dz/dx=0$、$dy/dx=-K(x,y)$。第一积分之一为 $z$；若 $\varphi(x,y)$ 为平面特征的独立第一积分，则局部图解为 $z=H(\varphi(x,y))$。把它代回，左边是 $H'(\varphi)(\varphi_x-K\varphi_y)=0$。原稿的 $dz/0$ 是特征比例的旧式速记，并非可作除法。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 381 面：柱面与锥面的特征}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/146640c534f0dc32d562f38b345ff31cc3cf52c5.jpg}{手稿第 190 叶正面}。\par\nobreak
+柱面各点的切平面平行于同一方向。若方向取 $(a,b,1)$，方程为 $az_x+bz_y=1$。特征满足 $(\dot x,\dot y,\dot z)=(a,b,1)$，故 $x-az$ 与 $y-bz$ 都是第一积分。原稿写 $x-az=\varphi(y-bz)$；这只是一种局部参数图，例如 $a=0,b=1$ 时，解 $z=y$ 给出 $y-bz=0$，不能这样写，须反过来或保留任意隐式关系。
+ 
+锥面各点的切平面穿过定点 $(\alpha,\beta,\gamma)$，所以
+\[
+ \gamma-z=(\alpha-x)z_x+(\beta-y)z_y .
+\]
+取特征参数，三个坐标与顶点的差各满足 $\dot w=-w$。因此在 $z\ne\gamma$ 的坐标片内，$(x-\alpha)/(z-\gamma)$、$(y-\beta)/(z-\gamma)$ 为第一积分。
+
+\Needspace{7\baselineskip}
+\subsection*{正文第 382 面：锥面的局部方程与锥状直纹面}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/3d479cc16b374133c665898fafe89ef265d546d4.jpg}{手稿第 190 叶背面}。\par\nobreak
+承上，在适用的坐标片内，原稿将锥面方程写为
+\[
+ \frac{x-\alpha}{z-\gamma}
+   =\varphi\left(\frac{y-\beta}{z-\gamma}\right).
+\]
+两比值相当于射线方向在某截面上的坐标；上述写法仍需该关系可解为左侧比值的函数，且不能用于 $z=\gamma$。可选另一非零分量作分母；顶点本身不在这一正则参数片中。
+
+锥状直纹面（conoïde）由直线移动生成：直线始终平行于一固定平面，并与一条给定直线及一条给定曲线相交。取给定直线为 $z$ 轴、固定平面为 $xy$ 平面，则在 $(x,y,z)$ 处，沿母线的切平面经过 $(0,0,z)$。代入切平面得 $xz_x+yz_y=0$。特征方程为 $\dot x=x,\dot y=y,\dot z=0$；在 $x\ne0$ 时，第一积分为 $z$ 与 $y/x$，从而 $z=\varphi(y/x)$。此式直接代入可核验；在 $y\ne0$ 时也可用 $x/y$，不应用任何一个比值跨过轴线。
+
+
+\Needspace{7\baselineskip}
+\subsection*{扫描第383面：旋转曲面的法线}
+\noindent 原稿第191叶正面（扫描\href{https://lucienne.ens.psl.eu/files/original/5f0da1daf234e59d4f1f4913707d8adf309d73cf.jpg}{383}）。\par\nobreak
+手稿以法线与轴相交为旋转曲面的特征。设轴为 $X=aZ+\alpha,\ Y=bZ+\beta$。在图面 $z=z(x,y)$ 的点 $(x,y,z)$ 处，记 $p=z_x$、$q=z_y$。法线上一点 $(X,Y,Z)$ 满足
+\[
+ X-x+p(Z-z)=0,\qquad Y-y+q(Z-z)=0 .
+\]
+代入轴方程，若分母非零，交点的高度必须同时等于
+\[
+ \frac{x-\alpha+zp}{a+p}=\frac{y-\beta+zq}{b+q}.
+\]
+消去 $Z$，便有
+\[
+ (y-bz-\beta)p-(x-az-\alpha)q=b(x-\alpha)-a(y-\beta).
+\]
+把原点取在轴上，即取 $\alpha=\beta=0$，可写出相应的特征方向：$dx:dy:dz=(y-bz):-(x-az):(bx-ay)$。
+
+\textbf{编者校注。} 允许法线平行于轴，才能覆盖圆环面上法线平行于轴的圆周。分母皆零时，原交点条件还要求两个分子皆零；消元式此时只表示法线和轴共面，并不保证它们相交。旋转轴上一点处特征向量退化为零，不能把上述方向写成三个商。
+
+\Needspace{7\baselineskip}
+\subsection*{扫描第384面：旋转的两个不变量}
+\noindent 原稿第191叶背面（扫描\href{https://lucienne.ens.psl.eu/files/original/5cbde744f54face41ae8c66963963ed10e807610.jpg}{384}）。\par\nobreak
+引入辅助变量 $t$，把特征方程写成
+\[
+ dx=(y-bz)\,dt,\qquad dy=-(x-az)\,dt,\qquad dz=(bx-ay)\,dt .
+\]
+将三式分别乘以 $x,y,z$ 后相加，得到 $x\,dx+y\,dy+z\,dz=0$，故 $x^2+y^2+z^2=C$。改乘 $a,b,1$ 后相加，得 $a\,dx+b\,dy+dz=0$，故 $ax+by+z=C'$。手稿据此写成 $ax+by+z=\varphi(x^2+y^2+z^2)$。
+
+\textbf{编者补证。} 令 $\mathbf v=(a,b,1)$、$\mathbf r=(x,y,z)$。上述特征向量就是 $\mathbf r\times\mathbf v$，因此正交于 $\mathbf r$ 和 $\mathbf v$；离轴时，其轨道为球面与垂直于轴的平面的交圆。若特征方向处处与曲面相切，唯一性定理使转动流在局部留在曲面内；由此可用母线描述曲面。设轴向高度 $h=\mathbf v\cdot\mathbf r/\lVert\mathbf v\rVert$、到轴的距离为 $\rho$，则两个积分等价于 $h$ 与 $\rho^2+h^2$。一般应取二者之间的局部隐式关系，不一定能解成手稿的单值函数。例：半径 $r_0>0$ 的圆柱约束是 $\rho=r_0$；跨越 $h=0$ 时，$h$ 与 $-h$ 对应同一个平方距离，不能单值反解。
+
+\subsection*{卷末扫描：空白叶及装订}\noindent
+
+\href{https://lucienne.ens.psl.eu/files/original/adcad860fb01e90448d995ebb5146d63531ea2cb.jpg}{385}：仅有叶码及馆藏章。
+
+\href{https://lucienne.ens.psl.eu/files/original/47efea606db40332acc375559e0e4f18ccea085b.jpg}{386}：有叶码，无正文。
+
+\href{https://lucienne.ens.psl.eu/files/original/31c183b88c1a0f604648a17828de4229f24770ff.jpg}{387}：有叶码，无正文。
+
+\href{https://lucienne.ens.psl.eu/files/original/2a769466b5b84f1922174dd3e5103ad5aebeb830.jpg}{388}：有叶码，无正文。
+
+\href{https://lucienne.ens.psl.eu/files/original/1ea3b2900251f7adf51a0a87b25b560ece243363.jpg}{389}：有叶码，无正文。
+
+\href{https://lucienne.ens.psl.eu/files/original/09a40c89738425f556c2a356bf7bde5d297a7116.jpg}{390}：有叶码，无正文。
+
+\href{https://lucienne.ens.psl.eu/files/original/d1f51fc21cf12b163fb886c84961461282f1b89c.jpg}{391}：无叶码的空白页。\par
+
+\href{https://lucienne.ens.psl.eu/files/original/479404291536ca88b2c1cc930b0fd707c4c5dfd2.jpg}{392}：后衬页（大理石纹）。
+
+\href{https://lucienne.ens.psl.eu/files/original/8f49fcba77a9b34e3b59e0c4dc811aa33e10766f.jpg}{393}：后封里（大理石纹）。
+
+\href{https://lucienne.ens.psl.eu/files/original/4f702278c31fa89021f3d1d685db9b50ec754ae9.jpg}{394}：后封及书脊。\par
+
+
+
+\Needspace{8\baselineskip}
+\section*{\hypertarget{endmodern}{卷末补讲：线性方程的通解怎样验收？}}
+
+\subsection*{前置知识：初值映射与解的个数}
+在开区间 $I$ 上考虑首项系数已化为 $1$ 的方程
+\[
+ Ly=y^{(n)}+a_{n-1}(x)y^{(n-1)}+\cdots+a_0(x)y=f(x),
+\]
+其中系数与右边连续。若首项系数本来可能为零，须先分出它非零的区间，不能跨过零点照搬下面的结论。
+
+固定 $x_0\in I$。对齐次方程，线性映射
+\[
+ y\longmapsto\bigl(y(x_0),y'(x_0),\ldots,y^{(n-1)}(x_0)\bigr)
+\]
+是解空间到 $\mathbb R^n$ 的同构。将前 $n$ 阶状态记为 $Y=(y,y',\ldots,y^{(n-1)})$，原方程变为连续系数的一阶线性系统；任给初值向量，系统的解存在且唯一。于是取标准基向量作初值，即得一组基本解。反过来，找到 $n$ 个表达式还不够：要验它们各自满足方程，并确认初值列满秩。非齐次时，任一特解加上齐次解空间恰给出全部解，因为任意两个非齐次解作差都满足齐次方程。
+
+\subsection*{习题一：重根与两次共振}
+求解 $y''-2y'+y=e^x$，并满足 $y(0)=1$、$y'(0)=0$。
+
+\par\textbf{解。} 特征多项式为 $(r-1)^2$。不能把同一个 $e^x$ 写两遍充当基本解；令 $y=e^xv$，逐步计算
+\[
+\begin{aligned}
+  y'&=e^x(v+v'),\\
+  y''&=e^x(v+2v'+v''),\\
+  y''-2y'+y&=e^xv'' .
+\end{aligned}
+\]
+所以 $v''=1$，有 $v=x^2/2+C_1x+C_0$。初值给出 $C_0=1$、$C_0+C_1=0$，故
+\[
+  y=e^x(1-x+x^2/2).
+\]
+这个例子中非齐次项已经落在齐次解空间里，乘一个 $x$ 仍得到齐次解，因此试探特解必须乘 $x^2$。将答案代回，上式立即给出 $Ly=e^x$；两条初值也可直接检验。
+
+\subsection*{习题二：奇点处为什么不能沿用通解常数？}
+设 $y$ 在包含 $0$ 的开区间上二阶连续可微，并处处满足 $x y''-y'=0$。说明求解时哪些常数能跨过原点。
+
+\par\textbf{解。} 对 $x\ne0$，有 $(y'/x)'=0$。因而在左右两侧分别有
+\[
+ y=A_++B_+x^2\quad(x>0),\qquad
+ y=A_-+B_-x^2\quad(x<0).
+\]
+函数连续给出 $A_+=A_-$；在原点有 $y'(0)=0$。二阶导数连续又给出 $2B_+=2B_-$。故全区间的二阶连续可微解为 $A+Bx^2$。代回原方程可验成立。注意：给出 $y(0)$ 和 $y'(0)=0$，仍不能决定 $B$；若要求 $y'(0)\ne0$，反而没有解。这个首项系数为零的初值点，不满足前置定理的假设。
+
+
 
 \Needspace{8\baselineskip}
 \section*{\hypertarget{notes}{现代校注与练习}}

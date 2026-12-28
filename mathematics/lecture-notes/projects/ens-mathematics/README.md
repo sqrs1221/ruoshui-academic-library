@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第八十五轮 · 贝特朗分析与积分学完卷，天文学讲义开译
+
+- **Ms 217 已译至卷末**：扫描第 338—394 面，新增 44 面正文、1 面题签；最后正文止于第 384 面（第 191 叶背面），累计 366 面存文。406 个馆方媒体全部对齐登记。[PDF（135 页）](bertrand-analysis-ms217.pdf) · [TeX](bertrand-analysis-ms217.tex) · [全卷索引](bertrand-ms217-pages.tsv)。
+- **Ms 218 天文学开篇**：译出第 3–4 叶正反四面，增补两次中天的有向角距及子午线判定条件。[PDF（3 页）](bertrand-astronomy-ms218.pdf) · [TeX](bertrand-astronomy-ms218.tex) · [本卷扫描索引](bertrand-ms218-pages.tsv)。下一面为媒体 138917。
+- **验收**：两册均用 ElegantBook 4.7 / XeLaTeX 实编；本轮 61 幅原图完整核验，23 项符号代回通过。[本轮核校记录](ens-r85-bertrand-audit.md)。
+
 ### 第八十四轮 · 贝特朗《分析与积分学》续译至微分方程
 
 - **Ms 217**：扫描第 254—337 面，新增 80 面正文、4 面无文索引，累计 322 面正文。[PDF（121 页）](bertrand-analysis-ms217.pdf) · [TeX](bertrand-analysis-ms217.tex) · [逐帧索引](bertrand-ms217-pages.tsv)。
