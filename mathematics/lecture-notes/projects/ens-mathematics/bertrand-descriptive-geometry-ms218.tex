@@ -11,10 +11,10 @@
 Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 三千弱水杂谈
 \end{center}
-\noindent\textbf{底本。}巴黎高师图书馆\href{https://lucienne.ens.psl.eu/s/lucienne/item/42184}{馆藏 Ms 218}，馆方标为公有领域。画法几何从第 108 叶正面开始。保留原图链接；今加校注、补证与习题不混入原文。勘误请通过公众号「三千弱水杂谈」反馈。
+\noindent\textbf{底本。}巴黎高师图书馆\href{https://lucienne.ens.psl.eu/s/lucienne/item/42184}{馆藏 Ms 218}，馆方标为公有领域。画法几何从第 108 叶正面开始，末一正文面为第 150 叶正面。保留原图链接；今加校注、补证与习题不混入原文。勘误请通过公众号「三千弱水杂谈」反馈。
 \par\smallskip
 \noindent\hyperlink{orthographic}{投影与换面}\quad\hyperlink{firstcones}{曲线曲面}\quad\hyperlink{developable}{直纹面}\quad\hyperlink{rotation}{回转面}
-\par\noindent\hyperlink{sphere}{球面切平面}\quad\hyperlink{quadrics}{二次曲面}\quad\hyperlink{contactorder}{展开与接触阶}\quad\hyperlink{geoexample}{习题}
+\par\noindent\hyperlink{sphere}{球面切平面}\quad\hyperlink{quadrics}{二次曲面}\quad\hyperlink{contactorder}{展开与接触阶}\par\noindent\hyperlink{georulings}{双曲面与相贯线}\quad\hyperlink{geoshadow}{阴影与透视}\quad\hyperlink{geoexample}{习题}
 
 \Needspace{8\baselineskip}
 \section*{读图前先会这两件事}
@@ -419,8 +419,218 @@ Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 \]
 手稿行末的近似不能当成恒等式；其精确变形须同时保留分母、负号和系数 $2$。
 
-\clearpage
-\section*{\hypertarget{geoexample}{例题：一条直线能确定几个球面切平面？}}
+\Needspace{8\baselineskip}
+\section*{回转面的截线与直母线}
+\Needspace{4\baselineskip}\par\noindent\textbf{平行截面法}\quad \href{https://lucienne.ens.psl.eu/files/original/e6a047988882fd885e4842f48bd9e2b1dc615d86.jpg}{137r 原稿}。
+
+怎样求回转面与一个平面的交线？用一族互相平行的辅助平面，同时去截回转面和给定平面。原作图在基线上、下两侧画出对应投影，用联络线把同一点的两像对齐。此前的 \href{https://lucienne.ens.psl.eu/files/original/ee5f36e5636f80f596d29636da04ab7f68095a96.jpg}{136r 原稿}、\href{https://lucienne.ens.psl.eu/files/original/d26e6ace19057c8173e53f2dd9cd4bb88c84f0a6.jpg}{136v 原稿} 只有浅淡透影，没有另一段正文。
+
+\textbf{作图说明。}不妨取辅助平面垂直于回转轴。在每一层上，先作回转面截得的圆，再作给定平面截得的直线；两者的交点就是所求截线在这一层上的点。相离时该层没有实点，相切时只有一个。若同一高度对应几个半径，各圆应分别检查；若给定平面本身就是这一层，则要直接取整条截圆。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{回转双曲面的平面截线}\quad \href{https://lucienne.ens.psl.eu/files/original/95be0859eddf427667b018eae7e7dfda210ee7b3.jpg}{137v 原稿}、\href{https://lucienne.ens.psl.eu/files/original/10234fed18b3ab2116a7bb4adbe2b8883ca0e02a.jpg}{138r 原稿}。
+
+第 137 叶背面的题签为「用平面截回转双曲面」，下附前视与俯视的作图线。第 138 叶正面另绘两组图，上图以粗线标出曲线，下图保留直线、水平线及联络线；两图均无独立题解，不能仅凭曲线的示意形状判定方程。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{用两条直线约束一个动圆}\quad \href{https://lucienne.ens.psl.eu/files/original/c8f72184df0b113164e786bea742e5c8716fddba.jpg}{138v 原稿}。
+
+一条直线垂直于水平投影面，另一条是任意给定的直线。一圆在运动时，其所在平面始终平行于竖直投影面；圆的一条直径的两个端点分别落在两条给定直线上。原稿把其中一条直线写成 $y=B$、$z=kx$（将斜率统一记作 $k$），再用一个平面方程和一个球面方程表示圆。用统一的字母表示后一组方程，即
+\[
+ z=c,\qquad (x-a)^2+(y-b)^2+(z-c)^2=R^2 .
+\]
+这里的坐标轴可随圆平面选取，不应把 $z=c$ 同时解释为原作图中的水平面。
+
+\textbf{补题及解。}在一张允许的位置平面内，如果两端点已确定为不同的 $P,Q$，怎样不求角度就写出圆？令 $C=(P+Q)/2$。对该平面内的任一点 $X$，展开点积即得
+\[
+ (X-P)\cdot(X-Q)=\lVert X-C\rVert^2-\tfrac14\lVert P-Q\rVert^2 .
+\]
+故所求轨迹的方程是左端等于零，圆心为 $C$，半径为 $\lVert P-Q\rVert/2$。若漏掉平面限制，三维空间中得到的是球面；若 $P=Q$，圆退化成点。如果给定直线平行于这张平面，则还须先判定它与平面是否相交或完全包含在平面内。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{为什么轴截线是双曲线}\quad \href{https://lucienne.ens.psl.eu/files/original/52708812268bf1ba80b865c39cf26e5d8f808825.jpg}{139r 原稿}。
+
+将一条直母线 $AG$ 绕轴旋转，它在喉圆平面上的正投影是喉圆在 $A$ 处的切线。事实上，过 $AG$ 作垂直于半径 $OA$ 的平面；这个面也垂直于喉圆的平面，正是母线的投影平面。取过回转轴的平面 $zOx$，它与转到当前位置的母线交于 $M$。设 $I$ 为 $M$ 在喉圆平面上的投影，喉圆半径为 $R=OA$，母线相对于其投影的倾角为 $\alpha$。于是 $MI=|z|$，$OI=|x|$，且 $|z|=AI\tan\alpha$。由平面内的直角三角形 $OAI$ 得
+\[
+ x^2=R^2+AI^2=R^2+\frac{z^2}{\tan^2\alpha}.
+\]
+旋转不改变倾角。若 $R>0$ 且 $0<\alpha<\pi/2$，这确为一条双曲线；$x$ 轴为实轴，$z$ 轴为虚轴（即共轭轴）。原稿接着给出作图：知道一条母线，便可将它绕轴旋转，作出同族的其余母线。这里的「其余」是这一旋转族，不排除单叶双曲面还具有另一族直母线。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{正视图中的切线与渐近线}\quad \href{https://lucienne.ens.psl.eu/files/original/84e69048822dec72bb02fed0af9055e873f76ee3.jpg}{139v 原稿}。
+
+直母线投影到竖直投影面，其像通常与子午双曲线相切。说明如下：对回转面，过轴的子午面垂直于相应点处的切平面。若取平行于正投影面的子午面，则在两者相交的正则点 $M$，切平面垂直于正投影面，正视图积聚成子午线的切线。通过 $M$ 的直母线在此切平面内，因此投影就沿该切线。给定母线以后，要找它的切点，只须求它与上述子午面的交点，再作正投影。如果母线平行于正投影面而不与这个子午面相交，那么切点移至无穷远，其正视图成为渐近线。
+
+\textbf{解析复核。}另取坐标，使 $y=0$ 为正投影面，令 $k=\cot\alpha>0$。把一族母线写成
+\[
+ (x,y,z)=(R\cos t-kz\sin t,\;R\sin t+kz\cos t,\;z).
+\]
+它恒满足 $x^2+y^2-k^2z^2=R^2$。若 $\cos t\ne0$，在 $y=0$ 处有 $z_0=-R\tan t/k$、$x_0=R/\cos t$。代入子午线切线方程 $x_0x-k^2z_0z=R^2$，恰好得到投影直线 $x=R\cos t-kz\sin t$。若 $\cos t=0$，则 $y=\pm R$ 恒定，投影给出 $x=\mp kz$，正是两条渐近线，不是穿过有限切点的切线。
+
+\section*{\hypertarget{georulings}{双曲面的母线与二次曲面的交线}}
+\Needspace{4\baselineskip}\par\noindent\textbf{两族母线}\quad\href{https://lucienne.ens.psl.eu/files/original/cec87bab209572c16cbdb4f414018720dde034af.jpg}{140r 原稿}。
+
+把经过腰圆上一点的母线关于腰圆所在平面反射，便得到另一条母线。它与腰圆切线所成的锐角不变，转动后扫出的仍是同一个曲面。因此，过单叶回转双曲面的每一点有两条母线。俯视图中，每一条母线都投影成腰圆的切线；原图借交点在切点两侧的位置，区分属于同族和异族的直线。
+
+\textbf{补证。}取腰圆半径 $R>0$，取高度尺度 $h>0$，用 $u$ 表示腰圆上切点的方位。两族母线可以同时写为
+\[
+ (x,y,z)=(R\cos u,R\sin u,0)+t(-R\sin u,R\cos u,\pm h).
+\]
+代入即得 $(x^2+y^2)/R^2-z^2/h^2=1$。反之，给定曲面上任一点和任一符号，先由高度唯一确定 $t$，再由平面向量 $(1,t)$ 旋转至 $(x/R,y/R)$ 唯一确定 $u$（模 $2\pi$）。同族的不同母线不相交，其方向也不平行，故为异面直线。手稿所说异族母线相交，须区分仿射与射影的意义：两族切点如在腰圆直径两端，相应母线平行，在有限处并不相交。例如取 $u=0$ 的正号母线与 $u=\pi$ 的负号母线，它们分别位于 $x=R$ 与 $x=-R$ 两个平面，方向相反。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{由两条母线作切平面}\quad\href{https://lucienne.ens.psl.eu/files/original/f3f3f9a338df531922946ad4b36d7a94f60a1f4a.jpg}{140v 原稿}。
+
+原图给定腰圆下方一点的水平投影：从投影点向腰圆作两条切线，它们就是过该点的两条母线的水平投影。结合高度恢复母线后，两线确定切平面。本面下图另指出，这个曲面有一个渐近锥。
+
+\textbf{补证。}在前页坐标下，令 $P=(x_0,y_0,z_0)$ 为曲面上一点。切平面为
+\[
+ (x_0x+y_0y)/R^2-z_0z/h^2=1.
+\]
+渐近锥则是将曲面方程右端的 $1$ 换成 $0$。在高度 $z$ 处，双曲面截圆与锥面截圆的半径之差为
+$R/(\sqrt{1+(z/h)^2}+|z|/h)$，当 $|z|$ 增大时趋于零。腰圆上两条母线的水平投影重合，此时不应将重合的投影视为只有一条空间母线。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{平面截双曲面：怎样找顶点}\quad\href{https://lucienne.ens.psl.eu/files/original/f5f42a133c8d98adad93ef308e489d3cb3932517.jpg}{141r 原稿}。
+
+在图示位置，先作过旋转轴、且垂直于截平面的子午面。它与截平面交于一条直线；截线关于这条直线对称。沿轴旋转该直线，通常得到一个圆锥面；它与双曲面共有的纬圆给出候选顶点的高度。为找出纬圆，取双曲面的一条母线，过它与锥顶作辅助平面。辅助平面若割锥面于两条实母线，只需分别求这两条母线与已取直线的交点。手稿在这里结束作图，不另列坐标。
+
+\textbf{适用范围。}这是求对称轴上截点的办法，不能把图中两个实交点推广到所有截平面。譬如水平面截出整圆，不能靠唯一的对称直线选出顶点；辅助平面与锥面相切时，两条割线也会合并。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{任意直线截双曲面}\quad\href{https://lucienne.ens.psl.eu/files/original/d1cc621a91c09ea5be227f9fe041350b44a7dd22.jpg}{141v 原稿}。
+
+先考虑给定直线的水平投影与腰圆相交的情形。使给定直线绕双曲面的轴旋转，引入辅助回转面，把所求交点转化成两个同轴回转面的交线问题。两面共有的每一个纬圆还要与原来的直线相交，才能取回所求点。原图用直线的两幅投影说明取点，下方另画平行辅助线及两条截线上的对应点。
+
+\textbf{验算办法。}令直线为 $P+tV$，$V\ne0$，记 $q(X)=(X_x^2+X_y^2)/R^2-X_z^2/h^2$，其极化双线性形式为 $B$。交点参数满足
+\[
+ q(V)t^2+2B(P,V)t+q(P)-1=0.
+\]
+当首项为零时应重新按一次方程或常数方程处理；若三个系数同时为零，整条直线就是母线，不能只报两个交点。辅助直线与旋转轴相交或平行时，旋转所得也不一定是非退化双曲面。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{同底的两个柱面}\quad\href{https://lucienne.ens.psl.eu/files/original/9cf1e0cd646e61e4b2c0b4d34174ca921b0854c0.jpg}{142r 原稿}。
+
+图上用一组平行辅助线依次标出两条截线上的对应点，并将配对分为第一支与第二支。随后手稿记下：两个柱面如果共有一条二次底线，除去已知底线，余下的一条交线仍为二次曲线。
+
+\textbf{为什么余下的交线共面？}取底面为 $z=0$。设它与两柱面横截相交，公共底线是非退化二次曲线 $f(x,y)=0$。把两柱面的方程分别乘以适当的非零常数后，可使其在底面上的限制都等于 $f$。两个二次多项式之差于是等于 $zL(x,y,z)$，其中 $L$ 至多为一次式。因此底面以外的每个公共点都满足 $L=0$；当 $L=0$ 是平面时，余下交线是该平面对其中一个柱面的二次截线。此截线可以退化，两个柱面重合时更不能声称有唯一的第二条交线。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{等高椭圆与漏掉的第二支}\quad\href{https://lucienne.ens.psl.eu/files/original/9019a9322e3d3e18c41bacc1f7b80be83b22e830.jpg}{142v 原稿}。
+
+原图用互相垂直的投影方向作两个柱面，并指定水平辅助平面。另取图示的两个椭圆截线：它们具有相同的半高度 $b$，横向半轴分别为 $a,a'>0$。以各自左端点起算横坐标 $x,x'$，以共同的中线为纵坐标零线，手稿列出的关系为
+\[
+ y^2=b^2\bigl[2(x/a)-(x/a)^2\bigr],
+ \qquad
+ y^2=b^2\bigl[2(x'/a')-(x'/a')^2\bigr].
+\]
+它据此写出 $x/a=x'/a'$，并判定点的投影共线。
+
+\textbf{校正与验算。}仅写这一个比例会漏掉另一支。令 $u=x/a$、$v=x'/a'$，相减即可得到 $(u-v)(2-u-v)=0$。因此在图示坐标中，两条水平投影所在的直线分别为 $v=u$ 与 $v=2-u$，实际投影只取 $0\le u,v\le2$ 的部分。例取 $u=1/2$；$v=1/2$ 与 $v=3/2$ 均给出 $y^2=3b^2/4$。两支在 $u=v=1$ 处相遇，对应共同的最高点或最低点，而不是两个不同的高度中间值。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{从柱面交线到可展曲面}\quad\href{https://lucienne.ens.psl.eu/files/original/c5d6fd3135e51994c5b455e06fb58bd3d2e2f2ef.jpg}{143r 原稿}。
+
+先设两柱面有一条公共底线，底线位于正立投影面；第一柱面的母线垂直于该面，第二柱面的母线可取另一给定方向。随后手稿把直纹面分为不可展与可展两类。可展直纹面的一种典型形式是同一空间曲线的切线族。原图以多条相邻切线说明其构成，并提示反向构造：沿同一曲线取一族切线，考察相应的曲面。
+
+\textbf{校注。}「可展面的母线皆切于同一曲线」不能无条件地反用。取光滑曲线 $c$，其切线面为 $X(u,t)=c(u)+t c'(u)$，则
+$X_u\times X_t=t\,c''\times c'$。若 $t\ne0$ 且 $c'\times c''\ne0$，其切平面沿每条母线不变；在 $t=0$ 处参数化不正则。圆柱面与圆锥面的正则部分同样可展，却不宜说它们都是普通正则空间曲线的切线面。页右末句只留下取短段的说明，未见完整论证。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{图版：两锥面的交线}\quad\href{https://lucienne.ens.psl.eu/files/original/98025682af7f1ca717135b0cf9aabd066310a76a.jpg}{143v 原稿}。
+
+原页以「两锥面的交线」为题，图中两条封闭轮廓共用一束辅助射线。旁列数字将两轮廓上的点分支配对；例如第一组可辨 $6,4'$、$7,3'$、$8,2'$，另列「第二条曲线」，有 $1,10'$ 和 $5,6'$。个别数字有涂改，不据此补造整张点表。
+
+\textbf{读图。}常用作法是让辅助平面经过两个锥顶；它在每个锥面上截出母线。属于同一辅助平面的两组母线两两求交，即得交点，再按相邻平面上的对应关系追踪各支。遇到相切、平行或重合的母线时要另作判断。这段说明用于解释图法，原页没有写出一般性证明。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{交线有没有无穷远分支？}\quad\href{https://lucienne.ens.psl.eu/files/original/82ab6fc7b06f1f5195210f7ee016c41dc45d204f.jpg}{144r 原稿}。
+
+先看两个锥面上有没有互相平行的母线。保留第一个锥面的顶点，把第二个锥面平移到同一顶点；若两者有公共母线，就找到了原两锥面上的一对平行母线。可在同一底平面上截这两个共顶锥面，观察两条准线是否相交；新截得的底线与相应的原底线在平行截面中相似。渐近线可看作切线的极限，但并非每一条无穷远分支都有直线渐近线。笔记特别指出，平移后两底线相切的情形不能照搬横截时的渐近线作法。
+
+\textbf{校注。}公共方向只是无穷远分支的候选，不能单凭一个平行方向断言存在实分支，更不能据此画出有限位置的渐近线。例如，$x^2+y^2=z^2$ 与 $x^2+y^2=(z-1)^2$ 的母线方向完全相同，但两式相减即得 $z=1/2$，交线只是半径为 $1/2$ 的圆。若求锥面与柱面的交线，可换用一族过锥顶且平行于柱面母线的截平面：每一个这样的平面把两曲面分别截成若干条直母线，取同一平面内母线的交点即可。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{以锥顶为球心的球面；两个共顶锥面}\quad\href{https://lucienne.ens.psl.eu/files/original/03d958f850d96c2cd50a7284dbb35ea8b03fe049.jpg}{144v 原稿}。
+
+上图给出以锥顶为球心的球面与锥面的交线，以及相应的两面投影。下图另论两共顶锥面，图中交线归结为两条直线。为找出它们，用第二个锥面的底平面截第一个锥面；所得截线与第二条底线相交于何处，就从公共锥顶向何处连线。
+
+\textbf{补证。}设截平面不经过锥顶，而且不平行于所求母线，则每条公共母线在截平面上给出且只给出一个公共点。原图中的「两条」取决于两底线的相交情形，并非适用于任意一对锥面。例如两条底圆可以相离、相切或相交于两点。对共顶球面的作图，则在每条单位母线方向 $u$ 上从锥顶 $S$ 量取球半径 $R$，点 $S+Ru$ 就同时落在球面和该锥面上。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{两锥面相交的配置}\quad\href{https://lucienne.ens.psl.eu/files/original/5f4504d5e0feace4727f1a1d7fcd036105a5da4a.jpg}{145r 原稿}。
+
+两锥顶都在水平面内，两条底线则分别位于两个任意的竖直面内。原页在同一图上标出两锥的位置；没有另列求交步骤。
+
+\textbf{作图说明。}过两个不同的锥顶作一族平面。在每个平面内，先分别画出两个锥面的母线，再求属于不同锥面的两条母线的交点。这样取得的是同一截平面内的空间交点，不可将平面图上任意两条投影线的交叉误当成交点。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{两回转轴相交：用同心球求交线}\quad\href{https://lucienne.ens.psl.eu/files/original/e474a755c0d82b290e431a588ecab72121ebef18.jpg}{145v 原稿}。
+
+两回转面若有相交的轴，可以两轴交点为球心作辅助球。球面与每一回转面相交所得的是纬圆；两个曲面在同一个辅助球面上的公共点，就是两组纬圆的公共点。改变球半径，逐次取得交线上的点。
+
+在一个这样的点作交线切线。切线应同时垂直于两个曲面的法线，因此先确定两条法线所在的平面。笔记指出，如果已经知道这个平面内三个不共线的点，就无须再另外指定该平面；又建议选一个由母线给定的回转双曲面作例子。
+
+\textbf{校注。}纬圆可能不止一个，也可能缩成极点。若两法向量 $n_1,n_2$ 不平行，交线切向是 $n_1\times n_2$；若法向量平行，叉积为零，本法不能判定切向。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{换用已知纬圆；以平面分层截取交线}\quad\href{https://lucienne.ens.psl.eu/files/original/bbcf8c320442ba5ce883e70892bd7fc4b10bf939.jpg}{146r 原稿}。
+
+对于上述双曲面，可先作出它的一个纬圆，再以两轴交点为球心作经过该纬圆的球面；求切线仍须确定两曲面的法线平面。接着，原稿把「过已知直线作曲面的切平面」与前面过直线作球面切平面的题相联系。这个类比给出作图思路，并不意味着任意曲面都与球面有同样多的解。
+
+另求锥面与回转面的交线。取垂直于回转轴的截平面 $AB$，它从回转面上截出纬圆，从图示锥面上截出一条与底线相似的曲线。以原锥顶为共同顶点、以两条截线分别为准线作辅助锥面；其公共母线与 $AB$ 相交处，就是这一层的交点。柱面与回转面相交时也可按层求点。
+
+\textbf{图解的条件。}锥面截线与底线相似，还用到了截平面与底平面平行。原稿用单数「直线」指所取的一条公共母线，并不保证一层只有一个交点。以球心为轴上原点，则纬圆上各点与球心等距，故由一个已知纬圆反求辅助球确有依据。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{圆柱螺线的两面投影与切线}\quad\href{https://lucienne.ens.psl.eu/files/original/cd76aa3aca3d0612662f03dfd29c7260e037234e.jpg}{146v 原稿}。
+
+作圆柱螺线的水平投影和竖直投影。图中把底圆等分，再将各点向立面引投影线。沿一条母线剪开圆柱面，把它展平，螺线便展开为直线。各点的螺线切线与水平面的交点，构成底圆的一条渐开线。原稿接着记下作图题：求平行于给定方向的螺线切线。
+
+\textbf{为何是渐开线？}设螺线为 $H(t)=(a\cos t,a\sin t,bt)$，其中 $a>0$、$b\ne0$。展开坐标为 $(at,bt)$，确在同一直线上。切线上一点是 $H(t)+sH'(t)$，令其高度 $b(t+s)$ 为零，得到 $s=-t$。故水平面上的交点为
+\[
+  \bigl(a\cos t+at\sin t,\ a\sin t-at\cos t,\ 0\bigr).
+\]
+它正是由底圆上的点沿切线反向量取弧长 $at$ 所得的点。这里的渐开线不是螺线在水平面上的正投影，后者仍是底圆。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{螺线切线生成的可展曲面}\quad\href{https://lucienne.ens.psl.eu/files/original/30f03e80d5bf3de14bda380bc99436a3cfdedc11.jpg}{147r 原稿}。
+
+这一可展螺旋面被垂直于轴的平面截得圆的渐开线，被同轴圆柱面截得螺线。从原螺线的各点作切线，沿每一切线按同一取向截取相同长度；各切线的水平投影都是底圆的切线，而所取端点的水平投影位于同一个同心圆上。页末列出作图项目：螺线、平行于给定直线的切线以及底圆的渐开线。
+
+\textbf{补证及解数。}用上一页的记号写 $X(t,s)=H(t)+sH'(t)$。因 $\lVert H'(t)\rVert=\sqrt{a^2+b^2}$ 与 $t$ 无关，固定 $s$ 即固定有向截取长度。此时
+\[
+ x+iy=a(1+is)e^{it},\qquad z=b(t+s).
+\]
+于是半径恒为 $a\sqrt{1+s^2}$，高度随转角线性改变。与半径 $\rho>a$ 的同轴柱面相交，须取 $s=\pm\sqrt{(\rho/a)^2-1}$，一般有两支；$\rho=a$ 时两支并回原螺线，$\rho<a$ 时无实交线。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{可展面的展开；球的明暗分界}\quad\href{https://lucienne.ens.psl.eu/files/original/cb34032ed4ac9fafb48dbff9795dcb0ce3bffe9f.jpg}{147v 原稿}。
+
+上半页题作「螺旋面的展开」，留有投影作图，没有另写推导。下半页转入球的影。设光线彼此平行，则沿这些光线作与球面相切的圆柱面。先取光线平行于竖直投影面的情形。过球心作与光线垂直的平面；它截球所得的大圆就是明暗分界线。原页又标出球在水平面上的投影阴影。
+
+\textbf{辨析。}前一条大圆在球上，是自影的边界；落影则在承影平面上。设球心为 $O$，光线的非零方向为 $d$，分界条件为 $(P-O)\cdot d=0$。将此大圆沿光线投到不平行于光线的平面上，所得椭圆是落影的边界；当光线垂直于承影平面时，椭圆为圆。图中所说的阴影区域还包括边界围住的内部，而不仅是这条曲线。
+
+\section*{\hypertarget{geoshadow}{壁龛的阴影与透视作图}}
+\Needspace{4\baselineskip}\par\noindent\textbf{第 148 叶正面}\quad\href{https://lucienne.ens.psl.eu/files/original/2929c45e1c38da1cdaf6b10c0987379ae5e2c0f2.jpg}{148r 原稿}。
+
+光线的方向若不处在原先选定的位置，就另取一个与光线平行的竖直辅助平面，问题便归结为前一种情形。接下来考察壁龛的龛口在龛内投下的影子。图中配合使用两个视图：从边缘引出平行于光线的直线，再在相应的投影线上寻找交点。
+原稿指出：以球的大圆为底、母线彼此平行而不平行于底面的柱面，与球面相交，除原来的大圆外，还得到第二个大圆。这可以从对称性看出：过球心作垂直于母线的平面，图形关于它对称。
+
+\smallskip\noindent\textbf{为什么第二条曲线仍是大圆？}
+记球心为原点，半径为 $R$，母线的单位方向为 $u$，初始大圆在平面 $n\cdot x=0$ 内。由大圆上一点 $p$ 出发的整条母线与球相交时满足
+\[
+ \lVert p+tu\rVert^2-R^2=t(2p\cdot u+t)=0.
+\]
+第一交点是 $p$，另一交点是 $p-2(p\cdot u)u$，恰为 $p$ 关于平面 $u^\perp$ 的镜像。过原点的圆平面在反射下仍为过原点的平面，所以第二条截线也是大圆。这是对整条母线和整个球面的结论；用作壁龛阴影时，还须保留沿实际光线方向、落在龛内的那段弧。若光线正对圆面，两大圆重合；若母线平行于圆面，则不再得到通常意义下的柱面。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{第 148 叶背面}\quad\href{https://lucienne.ens.psl.eu/files/original/f43b694c547e924e293d1fb96166e1ea85ca4594.jpg}{148v 原稿}。
+
+图中以斜置的辅助投影轴，把龛口和影线转到另一视图中。原稿要确定的是椭圆与四次曲线的接合点。这里的四次曲线指前文作出的相贯线；「接合点」表示图中两段边界在此相接，并不单凭图形断定它们相切。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{第 149 叶正面}\quad\href{https://lucienne.ens.psl.eu/files/original/3991c7f00ce7e3b76658af60a8850c00a44e2a7a.jpg}{149r 原稿}。
+
+现在讨论几条平行直线在透视图中的情形。先假定画面是竖直平面，指定视点。原图以上下两条基准线与一条经过视平高度的直线组织作图，在相应位置联结视线和物体的投影。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{第 149 叶背面}\quad\href{https://lucienne.ens.psl.eu/files/original/2e6b63586c39efb22d63887541af7b4dc9ef9a04.jpg}{149v 原稿}。
+
+原稿按三个题目列出作图：水平面内一条直线的透视；有关一条直线的第二种情形（原文写到「当……时」便中断）；任意直线的透视。下文只起了一个句头：「每当一些点在一条直线上，……」，结论没有写完。
+\smallskip\noindent\textbf{补证：平行线是否一定相交于同一消失点？}
+把视点取作原点，画面取为 $z=f$（$f>0$）。点 $P=(x,y,z)$ 在 $z>0$ 时的像为 $(fx/z,fy/z)$。若空间直线的参数式为 $P(t)=a+td$，且 $d_z\ne0$，沿着使深度趋向正无穷的方向取极限，就得到
+\[
+ V=\left(f\frac{d_x}{d_z},\,f\frac{d_y}{d_z}\right).
+\]
+因此消失点只取决于方向。若 $d_z=0$，则不能用上式求有限消失点；与画面平行且位于画面前方的线段，其像仍与原方向平行。一般直线与视点张成一个平面，此平面同画面的交线就是直线的像所在之处；直线若通过视点，投影则退化为一点。这些都是补证，不是对原稿未完句的补写。
+
+\Needspace{4\baselineskip}\par\noindent\textbf{第 150 叶正面}\quad\href{https://lucienne.ens.psl.eu/files/original/2a5b720512f5f46decad5b74458758c8a59a71f2.jpg}{150r 原稿}。
+
+本面依次列出三个作图题目：「用透视法证明圆的性质」「礼拜堂的透视图」「交叉拱顶的透视图」。中部有一幅直线构图；末行提示，切线的作法与椭圆的情形相同。原页没有指出第一题特指圆的哪一条性质，也没有画出完整的拱顶，故不把下例冒充原讲的证明。
+\smallskip\noindent\textbf{例：透视作图中切线为什么仍可使用？}
+若视点不在圆所在的平面上，取圆上一点 $P$，其切线为 $l$。令另一点 $Q$ 沿圆趋近 $P$。在 $P$ 的像为有限点、投影在此处非退化时，割线 $PQ$ 的像仍是连接两像点的直线；令 $Q\to P$，即得 $l$ 的像是像曲线在 $P$ 的像处的切线。这里必须先检查视点与圆面的位置；不能把所有圆的透视像一概称作椭圆。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{geoexample}{例题一：一条直线能确定几个球面切平面？}}
 \textbf{题目。}求经过直线 $L=\{(2,0,z):z\in\mathbb R\}$、且与单位球面相切的全部平面。
 
 \textbf{解。}这些平面都平行于 $z$ 轴，可写成 $u(x-2)+vy=0$，其中 $u^2+v^2=1$。球心到平面的距离为 $2|u|$；令其等于半径 $1$。取 $u=1/2$ 即可代表所有未定向平面，因为把两系数同时变号不改变平面。于是 $v=\pm\sqrt3/2$，所求为
@@ -447,4 +657,18 @@ Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 \end{center}
 
 \textbf{推广。}从球心作与给定直线垂直的截面，球面截出半径为 $R$ 的大圆，给定直线截出一点，距圆心 $d$。因此 $d>R$ 有两切面，$d=R$ 有一切面，$d<R$ 无切面。三种情况分别对应圆外、圆上、圆内一点可作的切线条数。
+\Needspace{8\baselineskip}
+\subsection*{习题二：为何两个圆柱的交线会落在两个平面内？}
+\textbf{题目。}在同一正交坐标系中，两个直圆柱的轴线分别为 $x$ 轴与 $y$ 轴，半径同为 $R>0$。求公共曲线，并判断两支会合在哪里。若两半径改为 $R_1\ne R_2$，交线是否仍落在这两个平面内？
+
+\textbf{解。}两圆柱方程为 $y^2+z^2=R^2$ 和 $x^2+z^2=R^2$。相减后得到 $(x-y)(x+y)=0$。反之，若点在第一圆柱上并满足 $x=y$ 或 $x=-y$，代回可知它也在第二圆柱上。因此交线恰为这两个斜平面各自截第一圆柱所得的椭圆，没有漏掉另一支。
+
+在平面 $x=y$ 上，取单位坐标轴 $e=(1,1,0)/\sqrt2$ 和 $k=(0,0,1)$。写点为 $ue+vk$，则 $y=u/\sqrt2$，$z=v$，因而椭圆方程为
+\[
+ \frac{u^2}{2R^2}+\frac{v^2}{R^2}=1 .
+\]
+另一支的半轴同为 $\sqrt2 R$ 和 $R$。两平面只在 $z$ 轴相交；再代入任一圆柱，得公共点 $(0,0,\pm R)$。两椭圆在这些点的切向分别平行于 $(1,1,0)$ 和 $(1,-1,0)$，故非同一支光滑曲线延续过去。
+
+若半径不同，相减得到 $x^2-y^2=R_2^2-R_1^2\ne0$。这时公共点均不在 $x=\pm y$ 内。消去同一项并不自动产生两个平面，关键在于剩下的二次式是否能分解。
+
 \end{document}
