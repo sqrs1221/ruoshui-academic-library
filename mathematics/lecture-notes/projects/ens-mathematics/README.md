@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第九十八轮 · 莫迪《巴黎高师微分学讲义》续编
+
+- 以 [ENS/EMAN 标注公有领域的 Ms 208](https://eman-archives.org/coursENS/items/show/30) 为底本，续译手写第 68–156 页（扫描第 80–168 面），新增 89 页正文。前册不重译，合计第 1–156 页。
+- 涵盖高阶微分、泰勒余项、极值与不定式、曲线的接触与曲率、空间挠率及曲面的生成。补充前置知识、现代推导、4 道详解及 1 幅重绘图。下一段为手写第 157 页（扫描第 169 面）。
+- [续编 PDF（30 页）](mauduit-differential-calculus-ms208-continuation.pdf) · [LaTeX](mauduit-differential-calculus-ms208-continuation.tex) · [累计逐面索引](mauduit-ms208-pages.tsv) · [核校记录](ens-r98-mauduit-audit.md)。
+
 ### 第九十七轮 · 莫迪《巴黎高师微分学讲义》开篇
 
 - 根据巴黎高师图书馆与 EMAN [公有领域原稿记录](https://eman-archives.org/coursENS/items/show/30)，独立译注手写第 1–67 页（扫描第 13–79 面），不附现代转录或影像。档案的卷首 12 面和卷末 9 面另核，不计入译页。
