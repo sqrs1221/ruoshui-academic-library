@@ -11,10 +11,10 @@
 Joseph Bertrand 授课\quad Claude Lignier 笔记\par
 三千弱水杂谈
 \end{center}
-\noindent\textbf{底本。}巴黎高师图书馆\href{https://lucienne.ens.psl.eu/s/lucienne/item/42184}{馆藏 Ms 218}，馆方标为公有领域。力学正文由第 64 叶正面开始。现代术语、推导与习题均与手稿正文区分；勘误请通过公众号「三千弱水杂谈」反馈。
+\noindent\textbf{底本。}巴黎高师图书馆\href{https://lucienne.ens.psl.eu/s/lucienne/item/42184}{馆藏 Ms 218}，馆方标为公有领域。本册收录第 64 叶正面至第 105 叶背面的力学正文；第 108 叶正面开始的画法几何另编。现代术语、推导与习题均与手稿正文区分；勘误请通过公众号「三千弱水杂谈」反馈。
 \par\smallskip\noindent\hyperlink{motion}{基本概念}\quad\hyperlink{kinematic}{速度合成}\quad\hyperlink{curvature}{曲率与功}\quad\hyperlink{virtualwork}{变力做功与虚位移}
 \par\noindent\hyperlink{reduction}{刚体力系}\quad\hyperlink{energy}{飞轮与碰撞}\quad\hyperlink{coulomb}{摩擦与滑轮}\quad\hyperlink{incline}{斜面与动能}
-\par\noindent\hyperlink{mechex}{位移与路程例题}\quad\hyperlink{r88ex}{斜面摩擦例题}
+\par\noindent\hyperlink{winch}{粗糙斜面与滑轮}\quad\hyperlink{mechex}{位移与路程例题}\quad\hyperlink{r88ex}{斜面摩擦例题}
 \section*{\hypertarget{motion}{从相对运动到瞬时速度}}
 \Needspace{7\baselineskip}
 \subsection*{相对运动、惯性与力的平衡}
@@ -660,6 +660,96 @@ $\mathrm d(\mathbf r\cdot\mathbf e_x)/\mathrm dt=\mathbf r'\cdot\mathbf e_x$。
 
 \textbf{现代写法。}手稿的「活力」是 $Mv^2$。现代动能定义为 $\tfrac12M|\mathbf v|^2$；对恒质量质点，由
 $\frac{\mathrm d}{\mathrm dt}(\tfrac12M|\mathbf v|^2)=M\dot{\mathbf v}\cdot\mathbf v=\mathbf F_{\rm net}\cdot\mathbf v$，沿时间积分即得合力的功等于动能变化。此证不除以加速度，零加速度、一般变力和曲线路径同样适用。
+
+\Needspace{9\baselineskip}
+\section*{\hypertarget{winch}{斜面、滑轮与绞车}}
+\Needspace{7\baselineskip}
+\subsection*{粗糙斜面上的下滑}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/8875ddf8764541343bc323eaf607ce473e231598.jpg}{手稿第 101 叶正面}。\par\nobreak
+物体沿斜面自由下滑时，各质点走过相同的直线位移。把总重量 $P$ 沿斜面和垂直斜面分解，得 $P\sin i$ 和 $P\cos i$；其中 $i$ 是斜面的倾角。摩擦力大小 $fP\cos i$，方向与滑动相反。手稿用惯性力表述：给各质点加上与其加速度相反的惯性力，等效于在质心处加上大小为 $Ma$ 的一项。在斜面方向列平衡式，便得
+\[
+ Ma+fP\cos i-P\sin i=0,qquad
+ a=g(\sin i-f\cos i)=g\frac{\sin(i-\alpha)}{\cos\alpha},
+ \quad f=\tan\alpha.
+\]
+当 $i=\alpha$ 时，正在滑动的物体匀速下行；否则在同一下滑状态中加速度为常量。手稿以此与伽利略的斜面实验联系起来。
+\par\textbf{校注。}此处须用 $P=Mg$；手稿边写的 $P=M/g$ 与上式不合。上述式子是在已有向下滑动且摩擦遵从库仑模型时成立；若所得加速度为负，表示下滑减速，不表示会自行反向。由静止释放时还须检查静摩擦的阈值。该简化模型针对滑动，不直接等同于滚动实验。
+
+\Needspace{7\baselineskip}
+\subsection*{沿粗糙斜面提升时的效率}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/bf4b68895d20f0d782c6ab3d32840699ab519a27.jpg}{手稿第 101 叶背面}。\par\nobreak
+沿斜面匀速向上牵引物体，设拉力 $Q$ 与斜面向上方向夹角为 $\theta$，重量为 $P$，摩擦角为 $\alpha$。前文得到 $Q=P\sin(i+\alpha)/\cos(\theta-\alpha)$。若物体沿坡面走过 $s$，输入功为 $Qs\cos\theta$，有用功是重量乘提升高度，即 $Ps\sin i$。将上式代入，
+\[
+ Qs\cos\theta=Ps\sin i\left(1+
+ \frac{\sin\alpha\cos(i+\theta)}{\sin i\cos(\theta-\alpha)}\right).
+\]
+效率即有用功除以输入功；越接近一，损失越少。
+\par\textbf{补证。}法向力 $N=P\cos i-Q\sin\theta$；把 $Q\cos\theta=P\sin i+N\tan\alpha$ 乘以 $s$，便看出输入与有用功之差恰为 $Ns\tan\alpha$。在维持接触、输入功为正且摩擦确实耗能时，效率小于一；无摩擦等理想极限取等号。上述分式还要求 $\sin i$ 与 $\cos(\theta-\alpha)$ 不为零。
+
+\Needspace{7\baselineskip}
+\subsection*{等半径定滑轮与轴摩擦}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/f1a0233af54412c7b46cc91282ded3fe80e6219b.jpg}{手稿第 102 叶正面}。\par\nobreak
+现在取两侧作用半径同为 $r$ 的滑轮，并假定两侧力 $P,Q$ 都竖直。记滑轮重量为 $V$，轴颈半径为 $\rho$，摩擦角为 $\alpha$。原稿给出匀速时所需的力
+\[
+ P=\frac{Q(r+\rho\sin\alpha)+V\rho\sin\alpha}{r-\rho\sin\alpha}.
+\]
+设轮缘一点走过距离 $s$，输入功和有用功分别是 $Ps$、$Qs$，故效率为 $Q/P$。原稿后面的输入功和效率分母留空；末行说滑轮摩擦的损失不大，准备说明理由，但本面未给出进一步数据或证明。
+\par\textbf{校注。}置 $b=\rho\sin\alpha$，前式等价于 $r(P-Q)=b(P+Q+V)$，因而 $P=Q+b(2Q+V)/(r-b)$。原稿另一次展开漏掉了 $Vb$ 项的分母；此处按代数恒等式校正。效率在 $Q>0$、$0\le b<r$ 的模型中为 $Q(r-b)/[Q(r+b)+Vb]$；是否接近一要看 $b/r$ 及 $V/Q$，不能无条件从滑轮结构推出。
+
+\Needspace{7\baselineskip}
+\subsection*{空白}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/61c4f2e50ab63df444a7ac7bda4b00cc12faae2e.jpg}{手稿第 102 叶背面}。\par\nobreak
+本面有前页透字，没有独立正文。
+
+\Needspace{7\baselineskip}
+\subsection*{动滑轮}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/00e633579b31946796c4a6316ab0501a488d5b7e.jpg}{手稿第 103 叶正面}。\par\nobreak
+本面只有标题「动滑轮」，没有论述或计算。
+
+\Needspace{7\baselineskip}
+\subsection*{空白}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/4289f9b24cfa4934c9a382ffac44ae7e600ac3b6.jpg}{手稿第 103 叶背面}。\par\nobreak
+本面只有前页标题透字，没有独立正文。
+
+\Needspace{7\baselineskip}
+\subsection*{冰上雪橇与绳索弯曲阻力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/4164fee33d60fdf74c72a5ed1e50d58d5107f581.jpg}{手稿第 104 叶正面}。\par\nobreak
+原稿记一次实验：装有光滑滑板的雪橇在冰面滑行，距离 $E=20.4$，时间 $T=10.2$；摩擦系数记为约 $0.04$，但手稿计算的分母未填。
+\par\textbf{补算。}如果这是从开始滑行到完全停止的距离和时间，冰面水平、减速度恒为 $fg$，则速度的时间平均值等于初速度的一半，$E=fgT^2/2$，从而 $f=2E/(gT^2)$。以米、秒计并取 $g=9.81\,\mathrm{m\,s^{-2}}$，得约 $0.03998$。若观测时段不是一直量到停止，这两项记录不足以单独确定摩擦系数。
+\par 原稿另记一条关于绳索刚性的经验关系：将绳索绕过滑轮时，克服弯曲所需的附加力随张力增大，随滑轮半径增大而减小，原文分别写为正比和反比。这里应作历史经验式理解；比例关系还取决于绳索材料、构造及工作区间。
+
+\Needspace{7\baselineskip}
+\subsection*{绞车轴颈的反力}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/c110933f5eeedb365ed00f2cb79c95d4f6561037.jpg}{手稿第 104 叶背面}。\par\nobreak
+取绞车的一个竖直剖面；原图画出卷筒及支承轴颈。手稿设 $R$ 为轴瓦作用于轴颈的反力，取其作用点在接触区域中部，并引入摩擦角 $\alpha$。原图之后关于轴颈移动至何处和角符号的两句未写完。整体所受的是外力 $P,Q$、机器重量 $V$ 和两处支承反力 $R_1,R_2$；在手稿所述的偏心施力配置中，不能先将这两处支承反力视为相等。
+\par\textbf{补注。}两轴承是否等载应由完整的力与力矩平衡判断；仅凭外力之一不在中点，不能排除其他外力的力矩恰好补偿。下一面的投影式能决定合反力的大小，却不能单独决定其在两轴承间的分配。
+
+\Needspace{7\baselineskip}
+\subsection*{绞车的力投影与转矩}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/1172e2dbbb6d8cd75a9263502efcdc25bdd22f23.jpg}{手稿第 105 叶正面}。\par\nobreak
+以圆柱轴为 $x$ 轴，竖直方向为 $z$ 轴，第三轴取 $y$。三项外力 $P,Q,V$ 的轴向分量均为零，故两反力的轴向分量相消。按草图的角度和符号，设 $P,Q$ 各与竖直方向成 $\gamma,\beta$，合支承反力在横截面相对竖直方向取角 $\lambda-\alpha$。原稿所列截面平衡式为
+\[
+ \begin{aligned}
+ P\cos\gamma+Q\cos\beta+V-(R_1+R_2)\cos(\lambda-\alpha)&=0,\\
+ P\sin\gamma-Q\sin\beta-(R_1+R_2)\sin(\lambda-\alpha)&=0.
+ \end{aligned}
+\]
+取关于圆柱轴的力矩，若两侧卷绕半径为 $R,r$，轴颈半径为 $\rho$，则按图示转向写成
+\[
+ PR-Qr-(R_1+R_2)\rho\sin\alpha=0.
+\]
+\par\textbf{校注。}截面合力以两反力大小直接相加，意味着手稿把它们在截面中的方向取为相同；若方向不同，需要先对反力作向量合成。此处的 $R$ 为卷绕半径，不是上一面泛指的支承反力。
+
+\Needspace{7\baselineskip}
+\subsection*{合反力的平方和及未完成的题问}
+\noindent\href{https://lucienne.ens.psl.eu/files/original/6f954ae04700b9bdcd2bdf5365e8a1e6a289b426.jpg}{手稿第 105 叶背面}。\par\nobreak
+手稿说前面的方程足以描述该状态。它将横截面上的两个分量平方相加，写出合支承反力；但根式中的竖向分量没有写入机器重量 $V$。与前一页所列投影式一致的结果应为
+\[
+ R_1+R_2=\sqrt{(P\cos\gamma+Q\cos\beta+V)^2+
+                    (P\sin\gamma-Q\sin\beta)^2}.
+\]
+原稿随后只留下平衡方程的根号线，未填根式内容，又提出确定能使系统平衡的 $P$，未见解答。
+\par\textbf{补注。}若采用上页同向反力与临界摩擦模型，可把上式代入轴向力矩式；漏去 $V$ 只适用于在该方程中确实可忽略自重的特例。对尚未滑动的静态问题，应允许轴承摩擦转矩在其允许范围内变化，不能从极限摩擦等式断言一切静力平衡都恰取等号。
 
 \clearpage
 \section*{\hypertarget{mechex}{补讲：位移为什么会小于路程？}}
