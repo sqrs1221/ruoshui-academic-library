@@ -283,6 +283,7 @@
 - **现代配套教学讲义续编**：[《Gromov–Wasserstein 的最优性与计算》（PDF）](ot4ml-compact-gw-optimality-zh.pdf) · [LaTeX](ot4ml-compact-gw-optimality-zh.tex) · [核校记录](ens-r128-ot4ml-gw-audit.md)。译校原稿第 85–91 页、至 §13.4 之前；§13.3 译齐。涵盖冻结代价、高斯与 Monge 模型、熵正则、融合 GW 和对应失真；未扩张许可范围。
 - **现代配套教学讲义续编**：[《量子最优输运与动态时间规整》（PDF）](ot4ml-compact-quantum-dtw-zh.pdf) · [LaTeX](ot4ml-compact-quantum-dtw-zh.tex) · [核校记录](ens-r129-ot4ml-quantum-dtw-audit.md)。译校第 91 页 §13.4 起至第 95 页末，§13.4–13.5 与第十三章译齐；涵盖密度矩阵、熵正则、算子缩放和序列对齐。未扩张许可范围。
 - **现代配套教学讲义续编**：[《动态最优输运》§14.1–14.4（PDF）](ot4ml-compact-dynamic-ot-zh.pdf) · [LaTeX](ot4ml-compact-dynamic-ot-zh.tex) · [核校记录](ens-r130-ot4ml-dynamic-audit.md)。译校原稿第 96–103 页，止于 §14.5 之前。含连续性方程、Benamou–Brenier 对偶、薛定谔桥与广义动态距离。未扩张许可范围。
+- **现代配套教学讲义续编**：[《动态输运中的跳跃、反应与拥挤》§14.5–14.7（PDF）](ot4ml-compact-nonlocal-wfr-mfg-zh.pdf) · [LaTeX](ot4ml-compact-nonlocal-wfr-mfg-zh.tex) · [核校记录](ens-r131-ot4ml-nonlocal-audit.md)。译校原稿第 103–106 页，至第十四章末。含连续和离散跳跃度量、WFR 与锥模型，以及势型平均场博弈。未扩张许可范围。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 

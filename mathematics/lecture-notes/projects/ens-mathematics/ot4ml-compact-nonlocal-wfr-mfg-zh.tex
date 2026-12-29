@@ -1,0 +1,380 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-jump\endcsname{103}
+\expandafter\def\csname pg-metric\endcsname{104}
+\expandafter\def\csname pg-chain\endcsname{104}
+\expandafter\def\csname pg-wfr\endcsname{105}
+\expandafter\def\csname pg-mfg\endcsname{105}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 动态输运中的跳跃、反应与拥挤\par}
+\vspace{5mm}
+{\Large 非局部距离、非平衡输运与变分平均场博弈\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第 14.5--14.7 节 · 中文译校\par}
+\vspace{2mm}
+{\small 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版。
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/dynamic-ot.tex#L845-L1215}{固定章节源码}
+与\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=103}{原稿第 103--106 页}。
+本册是作者授权配套讲义，不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{jump}{非局部跳跃：对数平均与边通量}\hfill 原稿第 103 页起\par
+\noindent\hyperlink{metric}{非局部作用量为何给出距离}\hfill 原稿第 104 页起\par
+\noindent\hyperlink{chain}{可逆马尔可夫链上的输运}\hfill 原稿第 104 页起\par
+\noindent\hyperlink{wfr}{质量也可变化：输运与反应}\hfill 原稿第 105 页起\par
+\noindent\hyperlink{mfg}{变分平均场博弈与拥挤约束}\hfill 原稿第 105 页起\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+连续方程的通量可以是局部的，也可以沿一条边把质量从一个点移到另一个点。
+若模型允许在原地产生或消灭质量，还需单独计入反应代价。
+读平均场博弈时，要区分规划者的总能量与单个参与者感受到的边际代价：
+总能量中相互作用项的导数，才出现在个人决策方程里。
+\clearpage
+\Sec{jump}{非局部输运：质量怎样沿跳跃边流动}
+\noindent\textbf{原稿对照：}紧凑版第103--104页，定义14.21、14.22及其后的密度形式。
+
+\paragraph{对数平均与真空。}
+当 $a,b>0$ 且 $a\ne b$ 时，定义对数平均
+\[
+ \theta(a,b)=\frac{a-b}{\log a-\log b}.
+\]
+相等时取 $\theta(a,a)=a$；只要 $ab=0$，就取 $\theta(a,b)=0$。两项约定在原点相容。
+在正象限，$\theta(a,b)(\log a-\log b)=a-b$。这个恒等式把对数的边差转化为密度的边差，是熵驱动的流与可逆跳跃动力学相联系的关键。若一个端点是真空，只能对正密度的恒等式取极限，不能直接计算 $0\cdot\infty$。
+
+\paragraph{连续状态空间上的跳跃。}
+设 $(\mathcal X,d)$ 为可分完备度量空间，$\mathfrak m$ 为 Radon 参考测度，$K(x,\cdot)$ 为非负 Borel 核，容许其总质量无穷。只在非对角边集
+$\mathcal G=\{(x,y)\in\mathcal X^2:x\ne y\}$ 上考察跳跃，并假定所用的边测度在这里局部有限。跳跃测度 $\mathsf J$ 满足：对每个非负 Borel 函数 $\Phi$，
+\[
+ \int_{\mathcal G}\Phi\,\mathrm d\mathsf J
+ =\int_{\mathcal X}\int_{\mathcal X\setminus\{x\}}\!
+ \Phi(x,y)\,K(x,\mathrm dy)\,\mathfrak m(\mathrm dx).
+\]
+给定概率测度 $\alpha$，先以 $\alpha$ 选起点，再以 $K$ 选终点，得到
+$\alpha^1(\mathrm dx,\mathrm dy)=\alpha(\mathrm dx)K(x,\mathrm dy)$。
+交换两端得到 $\alpha^2=T_\#\alpha^1$，其中 $T(x,y)=(y,x)$，下标 $\#$ 表示推前测度。对有符号 Radon 通量测度 $\nu$，取同时支配 $\alpha^1,\alpha^2,|\nu|$ 的测度 $\varsigma$，例如三者之和。记它们之中 $\alpha^1,\alpha^2,\nu$ 相对于 $\varsigma$ 的密度为 $r_1,r_2,q$（最后一个可取负值）。
+
+\paragraph{从边作用量到动态输运代价。}
+以 $\theta=\theta(r_1,r_2)$ 简记边上的平均密度，定义
+\[
+ \mathbb A_K(\alpha,\nu)=\frac12\int_{\mathcal G}
+ \begin{cases}
+ |q|^2/\theta,&\theta>0,\\
+ 0,&\theta=0,\ q=0,\\
+ +\infty,&\theta=0,\ q\ne0
+ \end{cases}
+ \,\mathrm d\varsigma .
+\]
+前面的二分之一对应同一条边的两个方向。被积函数对 $(r_1,r_2,q)$ 同时作正比例缩放时具有一次齐次性；因此积分与支配测度的选取无关。
+
+称 $(\alpha_t,\nu_t)_{0\le t\le1}$ 为可容许的曲线与通量，如果概率分布曲线关于窄收敛连续（对每个有界连续函数的积分随时间连续），通量为 Borel 可测的反对称测度族，即 $T_\#\nu_t=-\nu_t$，同时
+\[
+ \int_0^1\!\int_{\mathcal G}\min\{1,d(x,y)\}\,
+ \mathrm d|\nu_t|(x,y)\,\mathrm dt<\infty .
+\]
+此外，对时间上为 $C^1$、空间上有界且 Lipschitz 的测试函数 $\varphi$（需要时要求空间支集紧），应有
+\begin{align*}
+ \int_0^1\!\int_{\mathcal X}\partial_t\varphi_t\,\mathrm d\alpha_t\,\mathrm dt
+ &+\frac12\int_0^1\!\int_{\mathcal G}
+ [\varphi_t(y)-\varphi_t(x)]\,\mathrm d\nu_t(x,y)\,\mathrm dt\\
+ &=\int_{\mathcal X}\varphi_1\,\mathrm d\alpha_1
+   -\int_{\mathcal X}\varphi_0\,\mathrm d\alpha_0 .
+\end{align*}
+这就是跳跃情形的弱连续性方程。固定两个端点，对所有可容许连接取下确界：
+\[
+ \mathcal W_K^2(\alpha_0,\alpha_1)
+ =\inf_{(\alpha_t,\nu_t)}\int_0^1\mathbb A_K(\alpha_t,\nu_t)\,\mathrm dt .
+\]
+没有可容许连接时约定下确界为 $+\infty$。
+
+\paragraph{密度形式与可逆性。}
+设 $\alpha=\rho\mathfrak m$，且 $K$ 关于 $\mathfrak m$ 可逆，即 $T_\#\mathsf J=\mathsf J$。此时 $\alpha^1=\rho(x)\mathsf J$，$\alpha^2=\rho(y)\mathsf J$。对反对称速度 $v$，若
+$\nu=v(x,y)\theta(\rho(x),\rho(y))\mathsf J$，取 $\varsigma=\mathsf J$ 即得
+\[
+ \mathbb A_K(\alpha,\nu)=
+ \frac12\int_{\mathcal G}|v(x,y)|^2\theta(\rho(x),\rho(y))\,\mathrm d\mathsf J .
+\]
+这里显式写出可逆性，是因为一般只能得到 $\alpha^2=\rho(y)T_\#\mathsf J$。此式恢复了密度与速度的表述，却不保证放宽到测度后，最小作用量曲线在每个时刻都对 $\mathfrak m$ 绝对连续。
+
+\paragraph{编者习题：用两点模型检验符号与系数。}
+在 $\{0,1\}$ 上取计数测度，双向跳跃率均为 $k>0$。设时刻 $t$ 两点质量依次为 $1-p(t),p(t)$，其中 $p$ 光滑且 $0<p<1$。若从 $0$ 到 $1$ 的通量是 $j(t)$，反向通量就是 $-j(t)$。取空间测试函数 $\varphi(0)=0,\ \varphi(1)=1$，再乘任意光滑时间测试函数，弱方程的边项化为
+$\tfrac12[j\cdot1+(-j)(-1)]=j$，故 $p'=j$。在两个有向边上取计数测度作 $\varsigma$；正向的边密度为 $k(1-p),kp$，反向正好互换。由于 $\theta$ 对称且一次齐次，两边贡献相等，故
+\[
+ \mathbb A_K(\alpha_t,\nu_t)=\frac{|p'(t)|^2}{k\,\theta(1-p(t),p(t))}.
+\]
+特别地，$p=1/2$ 时分母为 $k/2$，并非零；若在真空边上指定非零瞬时通量，则应回到分段定义，作用量为无穷大。这是对单个时刻的判定，不能据此断言抵达边界的整条曲线必有无穷作用量。
+
+\Sec{metric}{非局部距离：什么样的曲线具有有限长度？}
+\textbf{原稿定位。}紧凑版第104页命题14.23及其后的段落；小跳跃归一化与线性变换亦见该页。以下用 $G=\{(x,y):x\ne y\}$，记 $D f(x,y)=f(y)-f(x)$。
+
+\textbf{命题（有限距离分支）。}在 $\mathbb R^d$ 上，设跳跃核关于参考测度可逆；对每一有界连续检验函数，加权核 $(1\wedge |x-y|^2)K(x,\mathrm dy)$ 的积分随 $x$ 连续，近对角线和远距离部分满足原命题的一致可积条件。则 $\mathcal W_K$ 是允许取无穷大的距离。在每个有限距离分支中，它是完备的；任意两点之间都存在等速最短曲线。这里的分支指按“二者距离有限”所定的等价类，不是欧氏空间的连通分支。
+
+\textbf{证明与补注。}动作密度是下半连续的凸函数，对两份端点密度和通量密度同时一次齐次；故更换支配测度不改变动作。设 $A_t$ 为瞬时动作，$\Theta_t=\theta(r_1,r_2)\,\mathrm d\varsigma$ 为边上的迁移率测度，并令
+\[
+ M=\sup_x\int(1\wedge |y-x|^2)K(x,\mathrm dy)<\infty .
+\]
+若总动作有限，则通量对 $\Theta_t$ 绝对连续，且其密度的平方积分为 $2A_t$（几乎处处成立）。对于有界 Lipschitz 函数 $f$，令 $L_f=\max\{\operatorname{Lip}(f),2\|f\|_\infty\}$。由对数平均不超过算术平均，及 $|Df|^2$ 交换两端不变，可得
+\[
+ \int_G |Df|^2\,\mathrm d\Theta_t
+ \le \int |Df(x,y)|^2\,\alpha_t(\mathrm dx)K(x,\mathrm dy)
+ \le L_f^2 M .
+\]
+将 $Df$ 换成 $1\wedge |x-y|$ 作同样估计，再用柯西不等式，即得
+$\int_G(1\wedge|x-y|)\,\mathrm d|\nu_t|\le\sqrt{2MA_t}$。
+这解释了为何可能无穷大的总跳跃率并不妨碍弱连续性方程中的积分。空间检验函数配以时间截断，先得分布导数，再用绝对连续代表及端点条件，得到
+\[
+ \left|\int f\,\mathrm d(\alpha_t-\alpha_s)\right|
+ \le L_f\sqrt{\frac{M(t-s)}{2}}\,
+       \left(\int_s^t A_u\,\mathrm du\right)^{1/2}\quad(s<t).
+\]
+右端的 $1/2$ 来自有向边的双计数。此估计说明有限动作控制窄连续性；更准确地说，原定义已选定窄连续代表，而取遍有界 Lipschitz 检验即可刻画概率测度的窄收敛。取端点及动作下确界，距离为零时全部上述积分相等，故两测度相同。
+
+反向走一条曲线并取通量的相反数，动作不变。拼接动作分别为 $E_1,E_2$ 的曲线，第一段占时间 $a$，第二段占 $1-a$，相应通量须分别乘 $1/a$ 和 $1/(1-a)$。因动作对通量是二次的，总动作变为 $E_1/a+E_2/(1-a)$。当两者均正时，取 $a=\sqrt{E_1}/(\sqrt{E_1}+\sqrt{E_2})$；若其中一个为零，则可略去常值段，或令 $a$ 趋于端点。取近极小曲线再取极限，即得三角不等式。极小值的取得还要用到有界动作曲线的紧性、弱连续性方程的闭性及动作下半连续性；完备性和等速测地线结论依赖原稿所引定理，而非上述检验估计的直接推论。原稿此处的作者名脱落。核对 \href{https://arxiv.org/abs/1204.2190}{Erbar 原论文}：命题 4.3 给出有限距离下的等速极小曲线，定理 4.4 给出完备性与测地性。原文的假设 1.1 要求对有界连续检验函数，加权核积分与 $x$ 的关系有界且连续；紧凑版另明列近对角线和远处的一致可积要求，本文保留这一较强表述。
+
+\textbf{从小跳跃到局部距离。}固定跳跃核的距离一般不同于 $W_2$。设非负径向核 $\eta$ 满足 \href{https://arxiv.org/abs/2209.08407}{Slep\v{c}ev--Warren} 定理 1.3 的核条件（包括径向剖面不增、在正值集上连续），且 $0<M_2=\int |z|^2\eta(z)\,\mathrm dz<\infty$，且在 $0<|z|<r_0$ 上有 $\eta(z)\ge c|z|^{-d-s}$，其中 $0<s<2$。设
+\[
+ K_\varepsilon(x,\mathrm dy)=\varepsilon^{-d}\eta((y-x)/\varepsilon)\,\mathrm dy .
+\]
+换元 $y-x=\varepsilon z$ 表明其二阶矩为 $\varepsilon^2 M_2$；坐标反射使二阶矩阵的非对角元为零，坐标置换使各对角元相等。因此加速核 $\widehat K_\varepsilon=2d K_\varepsilon/(\varepsilon^2 M_2)$ 的二阶矩阵恰为 $2I$。端点支集包含于固定紧集时，原稿引用的小跳跃定理给出
+\[
+ \mathcal W_{\widehat K_\varepsilon}
+ =\varepsilon\sqrt{M_2/(2d)}\,\mathcal W_{K_\varepsilon}\longrightarrow W_2 .
+\]
+此处奇异下界是所述结果的假设，不应反过来说凡不满足这个幂次下界者均无局部极限。对可逆矩阵 $B$，把核密度换为 $|\det B|^{-1}\eta(B^{-1}z)$，仍用原来的 $M_2$ 作归一化。将两端测度与边通量同时作 $B^{-1}$ 推送，弱方程及动作不变，故极限为 $W_2((B^{-1})_\sharp\alpha_0,(B^{-1})_\sharp\alpha_1)$，一般不等于原坐标中的欧氏运输距离。
+
+\textbf{习题与解答（编者补充）。}取 $B=\operatorname{diag}(2,1)$，从原点分别运送单位点质量至 $(2,0)$ 和 $(0,2)$，比较两个极限距离。两点质量之间仅有一种耦合，故经 $B^{-1}$ 推回后，距离分别为 $\|(1,0)\|=1$ 与 $\|(0,2)\|=2$。这也检验了公式应取逆矩阵，而不是 $B$。另取零核作边界检验：有限动作强制通量为零，弱方程强制曲线常值；不同端点的距离为无穷大。因此“每一分支完备”绝不意味着任意两点之间距离有限。
+
+\Sec{chain}{有限马尔可夫链上的动态输运距离}
+\noindent\textbf{原文位置：}紧凑版 PDF 第 104 至 105 页，定义 14.24；源稿第 977 至 1016 行。
+
+\textbf{原文精译。}设 $K$ 是有限状态空间上的可逆马尔可夫核，$\pi$ 是各分量严格为正的不变概率分布。细致平衡意味着
+\[
+ J_{ij}:=\pi_iK_{ij}=\pi_jK_{ji}=J_{ji}.
+\]
+实际输运的是质量向量 $a\in\{a_i\geq0:\sum_i a_i=1\}$，而不是相对密度。后者仅是辅助变量，定义为 $\rho_i=a_i/\pi_i$，故 $a_i=\pi_i\rho_i$。对于正数 $u,v$，对数平均值 $\theta$ 满足
+\[
+ \theta(u,v)(\log u-\log v)=u-v .
+\]
+这一恒等式把沿边的熵梯度转化为密度差。在边界上，应对正密度取极限，不应直接把零代入对数。记势函数沿有向边的差为 $\bar\nabla\psi(i,j)=\psi_j-\psi_i$。定义两个算子
+\[
+ (\mathcal K_\rho\psi)_i=\sum_j K_{ij}\theta(\rho_i,\rho_j)(\psi_i-\psi_j),
+ \qquad
+ (\mathcal L_a\psi)_i=\pi_i(\mathcal K_\rho\psi)_i .
+\]
+与之对应的切向作用量及距离分别为
+\[
+ A_K(a,\psi)=\tfrac12\sum_{i,j}J_{ij}\theta(\rho_i,\rho_j)(\psi_j-\psi_i)^2 ,
+ \qquad
+ \mathcal W_K^2(a_0,a_1)=\inf_{a,\psi}\int_0^1 A_K(a_t,\psi_t)\,dt .
+\]
+下确界取遍连接给定端点 $a_0,a_1$、满足质量连续性方程 $\dot a_t+\mathcal L_{a_t}\psi_t=0$ 的路径。
+
+\textbf{编者补证：权重与计数。}记 $c_{ij}=J_{ij}\theta(\rho_i,\rho_j)$。由 $c_{ij}=c_{ji}$，边流 $c_{ij}(\psi_i-\psi_j)$ 在反向时变号。因此 $\sum_i(\mathcal L_a\psi)_i=0$，总质量守恒。按无向边合并求和，得到
+\[
+ \sum_i\psi_i(\mathcal L_a\psi)_i
+ =\sum_{i<j}c_{ij}(\psi_i-\psi_j)^2=A_K(a,\psi).
+\]
+这里的 $1/2$ 只消去正反向重复计数。若用密度描述同一路径，连续性方程须除以 $\pi_i$，即 $\dot\rho_i+(\mathcal K_\rho\psi)_i=0$。把各非对角跳跃速率同时放大 $s>0$ 时，$c_{ij}$ 放大 $s$ 倍，而同一路径可取原势除以 $s$；反向缩放亦成立，故距离缩小为原来的 $1/\sqrt{s}$。这里缩放的是速率，并非声称 $sK$ 仍是概率转移矩阵。
+
+\textbf{编者习题：两个状态。}设 $K_{12}=K_{21}=k$，其中 $0<k\leq1$，其余概率留在原地。求 $a=(x,1-x)$ 从 $x=u$ 移至 $x=v$ 的距离，其中 $0<u<v<1$。
+
+\textbf{解。}平稳质量为 $(1/2,1/2)$，故唯一无向边的权重是
+\[
+ c(x)=\tfrac{k}{2}\theta(2x,2(1-x))=k\theta(x,1-x).
+\]
+最后一步用到了对数平均值的一次齐次性。第一条质量方程给出 $\dot x=-c(x)(\psi_1-\psi_2)$，第二条与之等价。消去势差，作用量恰为 $\dot x^2/c(x)$。令 $F(x)=\int_{1/2}^x c(z)^{-1/2}\,dz$，则总作用量是 $\int_0^1|(F\circ x)'|^2dt$，不小于 $|F(v)-F(u)|^2$。当 $F(x_t)=(1-t)F(u)+tF(v)$ 时等号成立，因为 $F$ 严格递增，此式确实给出可行路径。因此
+\[
+ \mathcal W_K\big((u,1-u),(v,1-v)\big)
+ =\frac{1}{\sqrt{k}}\int_u^v
+ \sqrt{\frac{\log z-\log(1-z)}{2z-1}}\,dz .
+\]
+在 $z=1/2$，根号内的商取极限 $2$，不是奇点；在 $z\downarrow0$，被积函数与 $\sqrt{|\log z|}$ 等价，因而可积，另一端由对称性亦然。内点距离故可按极限延拓到端点，无须在零密度处直接消去势差。
+
+\Sec{wfr}{质量既能移动，也能增减：非平衡输运}
+\noindent\textbf{原稿对照：}紧凑版第105页，第14.6节。下文的质量均为有限非负测度，空间取 $\mathbb R^d$，时间区间取 $[0,1]$。
+
+\paragraph{先分清两种变化。}
+固定参数 $\kappa>0$。设 $\alpha_t$ 表示质量分布，$\omega_t$ 表示向量值通量，$\sigma_t$ 表示有正有负的源项。
+质量平衡写成 $\partial_t\alpha_t+\nabla\!\cdot\omega_t=\sigma_t$。
+具体说，对光滑且空间紧支的检验函数 $\varphi(t,x)$，端点之差
+$\int\varphi(1,x)\,d\alpha_1-\int\varphi(0,x)\,d\alpha_0$
+等于 $\int_0^1(\int\partial_t\varphi\,d\alpha_t+
+\int\nabla\varphi\cdot d\omega_t+\int\varphi\,d\sigma_t)\,dt$。
+在密度 $a>0$ 处，若 $w$ 是速度、$g$ 是单位质量的增长率，则通量和源密度分别为 $m=aw$ 与 $u=ag$。单位时间、单位体积的作用量为
+\[
+ A_\kappa(a,w,g)=a(|w|^2+\kappa^2g^2),\qquad
+ J_\kappa(a,m,u)=\frac{|m|^2+\kappa^2u^2}{a}.
+\]
+真空处令 $J_\kappa(0,0,0)=0$；若 $a=0$ 而 $(m,u)\ne(0,0)$，则令其为 $+\infty$。这并不排除质量从零开始增长：作用量只积分几乎处处的瞬时耗费。
+
+\paragraph{如何容纳集中在点上的质量。}
+取支配 $\alpha,|\omega|,|\sigma|$ 的正测度 $\lambda$，定义
+\[
+ \mathbb J_\kappa(\alpha,\omega,\sigma)=
+ \int J_\kappa\!\left(\frac{d\alpha}{d\lambda},
+ \frac{d\omega}{d\lambda},\frac{d\sigma}{d\lambda}\right)d\lambda .
+\]
+被积函数正一次齐次，改换支配测度不改变积分。
+在连接给定端点的窄连续质量曲线以及满足上述弱平衡式的通量和源项中取下确界，得到
+$\mathrm{WFR}_\kappa^2(\alpha_0,\alpha_1)=\inf\int_0^1
+\mathbb J_\kappa(\alpha_t,\omega_t,\sigma_t)\,dt$。
+注意：作用量给出的是距离的\emph{平方}。
+
+\paragraph{把质量看作半径的平方。}
+在锥空间中将所有 $(x,0)$ 视为同一锥顶。两点 $(x,r),(y,s)$ 的平方代价为
+\[
+ D_\kappa^2=4\kappa^2(r^2+s^2-2rs\cos\theta),\qquad
+ \theta=\min\!\left\{\frac{|x-y|}{2\kappa},\frac{\pi}{2}\right\}.
+\]
+若 $\eta$ 是锥上的测度，其加权投影由
+$\int f\,d(\mathsf P_2\eta)=\int r^2f(x)\,d\eta(x,r)$ 定义。
+令 $C_\kappa$ 为 $\int D_\kappa^2\,d\gamma$ 的下确界，其中 $\gamma$ 的两边缘分别满足 $\mathsf P_2\gamma_1=\alpha_0$ 和 $\mathsf P_2\gamma_2=\alpha_1$。静态与动态等价命题断言
+\[
+ C_\kappa=\mathrm{WFR}_\kappa^2(\alpha_0,\alpha_1).
+\]
+取 $\kappa=1/2$，外部系数恰为一，余弦的自变量为 $|x-y|\wedge(\pi/2)$，正好回到第11.1节，而非对任意大距离直接取余弦。
+
+\paragraph{证明思路与引文缺口。}
+沿光滑锥轨道，$a=r^2$，在 $r>0$ 处 $g=2\dot r/r$。在相邻时刻对余弦作二阶展开，得到
+$4\kappa^2\dot r^2+r^2|\dot x|^2=a(|\dot x|^2+\kappa^2g^2)$。
+这是局部耗费的核对，\emph{不是}任意测度下的完整证明。一般情形还需把弱平衡方程的有限作用量解表示成锥上的动态计划，并作双向作用量比较。紧凑版未列出相应作者；核对 \href{https://arxiv.org/abs/1509.00068}{Liero、Mielke 与 Savar\'e 的原论文}后，可定位到定理 4.3、4.5、4.6，以及定理 3.6 第 (v) 项的证明。前者从距离曲线给出动态计划及反应场，后者证明任一有限作用的弱解控制距离；两个方向合起来才得到一般等价。按原稿换元 $g=4\xi$，在 $\kappa=1/2$ 时反应项确为 $g^2/4=4\xi^2$；一般参数则先把底空间长度除以 $2\kappa$，再把锥距离乘以 $2\kappa$。
+
+\paragraph{编者习题：两个点质量何时不必搬运？}
+设起点与终点分别为 $a\delta_x,b\delta_y$。任一可行计划满足 $\int r^2\,d\gamma=a$、$\int s^2\,d\gamma=b$；只要 $rs>0$，两端位置就只能是 $x,y$。由柯西不等式，$\int rs\,d\gamma\le\sqrt{ab}$。因 $\cos\theta\ge0$，代入即得下界；将单位计划集中在 $((x,\sqrt a),(y,\sqrt b))$ 即达下界。因此平方距离为
+\[
+ 4\kappa^2\bigl(a+b-2\sqrt{ab}\cos\theta\bigr).
+\]
+若 $x=y$，质量曲线 $a_t=((1-t)\sqrt a+t\sqrt b)^2$ 在原地增长或衰减，耗费恰为 $4\kappa^2(\sqrt a-\sqrt b)^2$。若 $b=0$，取 $a_t=a(1-t)^2$，直接积分得 $4\kappa^2a$，终点的零密度不造成发散。若 $a,b>0$ 且 $|x-y|\ge\pi\kappa$，可在 $x$ 处以质量 $a(1-t)^2$ 衰减，在 $y$ 处以 $bt^2$ 增长；总耗费 $4\kappa^2(a+b)$ 已最优。临界距离只说明这种方案最优，不要求最优方案唯一；低于临界距离时，最优耗费严格小于该数。
+
+\Sec{mfg}{从个体最优到群体均衡：势型平均场博弈}
+\noindent 原稿第14.7节，印刷页105末至106；本节译至原节末句。设运动区域为 $\Omega$，时间为 $0\le t\le1$。先把人群密度 $\rho_t$ 看成已知：从 $x$ 出发的人在所有留在 $\overline\Omega$ 内的绝对连续路径中选择一条，使
+\[
+ \int_0^1\left[\tfrac12|\dot\gamma(t)|^2+
+ g\bigl(\rho_t(\gamma(t))\bigr)\right]\,dt+\Psi(\gamma(1)),
+ \qquad \gamma(0)=x,
+\]
+达到最小。第一项衡量赶路的代价，第二项衡量沿途拥挤给此人带来的代价，最后一项表示目的地偏好。均衡还要求：所有人依最优策略运动，产生的恰是先前给定的密度。这个逐点表述以密度具有适当的点值为前提。
+
+\paragraph{把均衡写成一个变分问题。}
+设 $G:[0,\infty)\to[0,\infty]$ 为正常、闭、凸函数，$G(0)=0$，在可微处有 $g=G'$。这里“正常”是指函数并非恒为正无穷。给定初始质量分布 $\alpha_0$，在连续性方程及无通量边界条件下极小化
+\[
+ \int_0^1\!\int_\Omega
+ \left[\tfrac12\rho|v|^2+G(\rho)\right]dx\,dt+
+ \int_\Omega\Psi\rho_1\,dx,\qquad
+ \partial_t\rho+\nabla\!\cdot(\rho v)=0,\quad
+ \rho_0\,dx=\alpha_0,\quad(\rho v)\cdot n=0.
+\]
+和固定两端的输运问题不同，这里不指定终点分布。$\Psi$ 只是给终点定价，并没有把质量强行送往某一位置。
+\emph{校注：}此泛函是博弈的势，不宜解释为所有个体实际支付费用的总和。若个体费用为 $g(r)$，后者的拥挤部分为 $rg(r)$；其导数为 $g(r)+rg'(r)$，一般并非 $g(r)$。
+
+\paragraph{为何改用动量。}
+令 $m=\rho v$。动能密度 $|m|^2/(2\rho)$ 是平方范数的一半的透视函数，因此对 $(\rho,m)$ 联合凸；在真空处约定 $(0,0)$ 的值为零，$(0,m\ne0)$ 的值为正无穷。连续性方程随之成为线性约束。为容许质量集中，写 $\alpha=\rho\,dx+\alpha^s$，定义
+\[
+ \mathcal C_G(\alpha)=\int_\Omega G(\rho)\,dx+
+ G^\infty\alpha^s(\overline\Omega),\qquad
+ G^\infty=\lim_{r\to\infty}G(r)/r.
+\]
+零奇异质量的贡献按零计。超线性增长排除有限拥挤能量下的奇异质量；只有线性增长时，不可丢掉奇异部分的费用。记 $\mathbb J(\alpha,\omega)=\int|d\omega/d\alpha|^2d\alpha$（若 $\omega\not\ll\alpha$ 则取正无穷）。测度形式即极小化
+\[
+ \int_0^1[\mathbb J(\alpha_t,\omega_t)/2+\mathcal C_G(\alpha_t)]\,dt
+ +\int_{\overline\Omega}\Psi\,d\alpha_1,
+\]
+其中 $\partial_t\alpha+\nabla\!\cdot\omega=0$，初始测度固定，边界无通量。
+
+\paragraph{最优性方程及符号检验。}
+在光滑、密度严格为正且可作经典变分的情形，以 $-u$ 乘连续性方程并分部积分。初始项固定，边界通量为零，终点项为 $\int(\Psi-u_1)\rho_1\,dx$；内域被积函数则为
+\[
+ |m|^2/(2\rho)+G(\rho)+\rho\partial_tu+m\cdot\nabla u .
+\]
+先对 $m$ 求导得 $m=-\rho\nabla u$；再保持 $m$ 不变对 $\rho$ 求导，得到
+$-|m|^2/(2\rho^2)+g(\rho)+\partial_tu=0$。两式合并为
+\[
+ -\partial_tu+\tfrac12|\nabla u|^2=g(\rho),\qquad
+ \partial_t\rho-\nabla\!\cdot(\rho\nabla u)=0.
+\]
+终点可以自由变化，但总质量不变，故 $u_1-\Psi$ 为常数（此处取连通区域）；平移 $u$ 后可令 $u_1=\Psi$。初值仍为 $\rho_0\,dx=\alpha_0$，边界仍要求 $\rho\nabla u\cdot n=0$。故给定均衡密度时，个体向价值函数下降的方向行走，而非上升方向。
+
+\paragraph{硬容量限制与瓶颈。}
+取 $G_\kappa$ 为区间 $[0,\kappa]$ 的凸示性函数：区间内为零，区间外为正无穷。这不是处处可微的费用，不能直接代入上面的经典导数公式。若希望终点靠近指定密度而不固定它，可将线性终点费用换为
+\[
+ \Gamma_\eta(\rho_1)=\frac\eta2\int_\Omega(\rho_1-\rho_\star)^2\,dx,\qquad \eta>0 .
+\]
+这样可以设置拥挤情形，却不能保证任意目标都会触及容量。无其他活跃终点约束时，终点一阶条件相应改为 $u_1=\eta(\rho_1-\rho_\star)$，差一个质量归一化常数。原节末句指出：在整个欧氏空间，若固定两端密度都不超过同一常数 $\kappa$，普通二次输运测地线本就满足这一上界。其原因是位移插值的雅可比行列式的 $1/d$ 次方具有凹性；在光滑可逆情形沿输运射线可得
+\[
+ \rho_t((1-t)x+tT(x))^{-1/d}\ge
+ (1-t)\rho_0(x)^{-1/d}+t\rho_1(T(x))^{-1/d}\ge\kappa^{-1/d}
+\]
+（在质量所在处）。这里没有断言同样结论适用于有障碍物的区域。
+
+\paragraph{编者习题：终点偏好能否挤破容量？}
+在单位区间上，总质量为一，初始密度恒为一，硬容量 $\kappa=1$。取 $\rho_\star=2\mathbf 1_{[0,1/2]}$，求上述二次终点费用下的极小值。\emph{解：}由于 $0\le\rho_t\le1$ 且 $\int_0^1\rho_t\,dx=1$，必有 $\rho_t=1$ 几乎处处；取弱连续代表时终点亦然。一维连续性方程化为 $\partial_xm=0$，结合端点无通量得 $m=0$。这条静止路径可行，动能与拥挤费用均为零。目标在左半区比可行终态高一，在右半区低一，故最小值恰为 $\eta/2$。增大 $\eta$ 只会增大偏离目标的代价，不能突破硬容量。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
