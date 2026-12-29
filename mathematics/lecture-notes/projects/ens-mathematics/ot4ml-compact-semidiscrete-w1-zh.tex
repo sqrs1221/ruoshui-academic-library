@@ -1,0 +1,454 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-semidual\endcsname{25}
+\expandafter\def\csname pg-auction\endcsname{25}
+\expandafter\def\csname pg-cells\endcsname{26}
+\expandafter\def\csname pg-quant\endcsname{28}
+\expandafter\def\csname pg-wone\endcsname{29}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 半离散最优传输与 \(W_1\)\par}
+\vspace{5mm}
+{\Large 拍卖、质量分区、量化与最小流\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第六章 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版。
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/semidiscr-w1.tex}{固定章节源码}及
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=25}{原稿第 25–31 页}。
+遵循作者库 MIT 许可，原文附后。编者补证和例题不计作译量。本册不是巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{semidual}{6.1 半对偶问题}\hfill 原稿第 25 页起\par
+\noindent\hyperlink{auction}{6.2 拍卖算法}\hfill 原稿第 25 页起\par
+\noindent\hyperlink{cells}{6.3 半离散传输}\hfill 原稿第 26 页起\par
+\noindent\hyperlink{quant}{6.4 最优量化}\hfill 原稿第 28 页起\par
+\noindent\hyperlink{wone}{6.5 \(W_1\) 范数与最小流}\hfill 原稿第 29 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+第五章的 $c$-变换能在固定一侧势时，直接算出另一侧最优回应。
+这一章把回应代回目标，只留下一个凹优化问题。
+函数不光滑时，超梯度给的是凹函数图像上方的支撑平面，不一定有唯一斜率。
+务必分清两种布点：目标质量可自由变化时，每点送到最近的代表点；
+质量提前规定时，须调权重让各单元接收正确的质量。最后改用距离而非距离平方，
+得到可以在边上计费、在节点上守恒的最小流问题。
+\Sec{semidual}{6.1 半对偶问题}
+\paragraph{定义 6.1：消去一侧的势。}
+设 $X,Y$ 紧、$c$ 连续。完整对偶泛函 $\mathcal D_0(f,g)$ 在可行（即逐点 $f+g\le c$）时等于
+$\int f\,d\alpha+\int g\,d\beta$，其余情形为 $-\infty$。固定 $g$ 后，最大的可行源势为
+$g^{\bar c}(x)=\min_y[c(x,y)-g(y)]$。代回得
+\[
+\mathcal E_0(g)=\int g^{\bar c}\,d\alpha+\int g\,d\beta.
+\]
+其最大值等于全对偶值，且在紧致情形可达。由于最小项是一族仿射函数的下确界，$\mathcal E_0$ 凹；
+$g$ 加常数 $s$ 时，$g^{\bar c}$ 减 $s$，两边缘等质量，故目标不变。
+有限点集上，令 $C_{ij}=c(x_i,y_j)$，则原问题值等于
+\[
+\max_g\mathcal E_0(g),\qquad
+\mathcal E_0(g)=\sum_i a_i\min_j(C_{ij}-g_j)+b^\top g.
+\tag{6.3}
+\]
+\paragraph{命题 6.2：超梯度。}
+各行选一个最小项 $\sigma(i)$，记 $\widehat b_j=\sum_{\sigma(i)=j}a_i$。
+用原来选中的列作为新势 $h$ 下的候选，逐行得
+\[
+\min_j(C_{ij}-h_j)\le \min_j(C_{ij}-g_j)-(h-g)_{\sigma(i)}.
+\]
+加权求和即 $\mathcal E_0(h)\le\mathcal E_0(g)+(b-\widehat b)^\top(h-g)$。
+每行最小项唯一时，一个公共邻域内各行赢家均不变，故可微，梯度为 $b-\widehat b$。
+并列时，这一质量统计必须保证每行只分配一次。
+
+\Sec{auction}{6.2 拍卖算法}
+\paragraph{均匀指派与坐标更新。}
+设 $n\ge2$，两边各 $n$ 点并均匀赋权。记 $u_{ij}=C_{ij}-g_j$、$m_i=\min_k u_{ik}$。
+目标是 $(\sum_i m_i+\sum_j g_j)/n$。被列 $j$ 取到的行组成单元 $L_j=\{i:u_{ij}=m_i\}$。
+无并列时 $\partial_{g_j}\mathcal E_0=(1-|L_j|)/n$，过满单元应降低权重。
+若接触边能组成完美匹配，则互补松弛给出最优性；反之最优指派与最优势只在接触边上配对。
+对 $i\in L_j$，次选余量为 $B_{ij}=\min_{k\ne j}u_{ik}-u_{ij}\ge0$。
+若单元非空，沿 $g_j$ 下降方向最大最优减量是 $\max_{i\in L_j} B_{ij}$。
+\emph{补证：} 降低 $g_j$ 一个量 $t\ge0$ 时，$n$ 倍目标增量为
+$\sum_{i\in L_j}\min(t,B_{ij})-t$；最大临界值之前非减，之后严格递减。
+
+\paragraph{竞价及定义 6.3：近似互补松弛。}
+精确坐标更新可能停在并列处。取未指派行 $i$，选最便宜和次便宜的不同列 $j_0,j_1$。
+规定容差 $\epsilon>0$，把目标 $j_0$ 交给 $i$，其旧主人（若有）变为未指派；同时令
+\[
+g_{j_0}\leftarrow g_{j_0}-(u_{ij_1}-u_{ij_0}+\epsilon).
+\tag{6.9}
+\]
+也就是价格 $p_{j_0}=-g_{j_0}$ 至少增加 $\epsilon$。
+部分指派满足 $\epsilon$-互补松弛，是指其每条边满足 $0\le u_{ij}-m_i\le\epsilon$。
+\emph{补证：} 新赢家的所配费用变为旧次优费用加 $\epsilon$，行最小值正是旧次优费用；
+其他保留指派的行，其所配费用不变，行最小值只能上升，故不变性成立。
+
+\paragraph{命题 6.4：固定容差的终止。}
+令 $R_C=\max_{ij} C_{ij}-\min_{ij} C_{ij}$。从空匹配、零价格开始，至多竞价
+$n(\lfloor R_C/\epsilon\rfloor+1)$ 次。因为目标一旦占用不会再空置，故未完成时总有价格为零的空位；
+对比这个空位，选中的目标在涨价前价格不超过 $R_C$。
+每轮至少涨 $\epsilon$，给出计数及终止。设完成的置换为 $P$、最优平均费用为 $V$，
+把近似互补松弛累加，再用弱对偶，得
+\[
+0\le \langle C,P\rangle/n-V\le\epsilon .
+\]
+整数费用下 $\epsilon<1/n$ 时，未平均的费用差小于一且为整数，因此精确最优。
+每轮扫描一行花 $O(n)$ 时间，数组维护旧主人；总时间 $O(n^2(1+R_C/\epsilon))$，含费用矩阵的存储量 $O(n^2)$。
+
+\paragraph{命题 6.5：逐阶段缩小容差。}
+从 $\max(R_C,\eta)$ 起，容差减半但不低于最终值 $\eta>0$。
+阶段之间保留价格、清空指派。$R_C=0$ 或 $n=1$ 时直接返回，不做对数或次小值计算。
+其余情形阶段数不超过 $1+\lceil\max(0,\log_2(R_C/\eta))\rceil$，
+总时间为 $O(n^3[1+\max(0,\log(R_C/\eta))])$，末阶段保留费用证书。
+
+\textbf{编者补证。} 前一阶段的指派记作 $\tau$、容差 $\lambda$、终了价格 $p^0$；
+新阶段的容差为 $\epsilon$，价格涨幅记为 $d_j=p_j-p^0_j$。
+若新阶段某行 $i'$ 占据 $j$，比较新旧近似互补松弛，可得
+$d_j\le d_{\tau(i')}+\lambda+\epsilon$。
+对未指派行 $i$，从其旧目标 $\tau(i)$ 出发，每遇一件已占目标，就转向其当前主人的旧目标。
+旧匹配为双射、当前为部分单射，而且 $i$ 未指派，故此链不能成环；
+至多 $n-1$ 步到达空置品，其涨幅为零。沿链倒推得到
+$d_{\tau(i)}\le(n-1)(\lambda+\epsilon)$。
+中标的 $j_0$ 在当前最便宜，结合旧条件，\emph{出价前}有 $d_{j_0}\le d_{\tau(i)}+\lambda$。
+每次至少涨 $\epsilon$，故本阶段每件目标至多中标 $n(1+\lambda/\epsilon)$ 次。
+相邻容差之比不超过二，故每个续阶段的运算量为 $O(n^3)$。原稿脱落的热启动论据由此补足；
+出价前的界不能改写成任意时刻、包括最后一跳之后的分量涨幅界。
+\Sec{cells}{6.3 半离散传输}
+\paragraph{定义 6.6：Laguerre 单元与幂图。}
+设离散目标 $\beta=\sum_jb_j\delta_{y_j}$，靶点互异、$b_j>0$，总质量为一。
+在可用对偶达到的条件下，最小费用是
+$\mathcal E(g)=\int\min_j\{c(x,y_j)-g_j\}\,d\alpha+\sum_j b_jg_j$ 的最大值。
+可令 $\sum_jg_j=0$。令
+\[
+L_j(g)=\{x:c(x,y_j)-g_j\le c(x,y_k)-g_k\ \text{对每个 }k\text{ 成立}\}.
+\]
+闭单元覆盖源空间，正质量并列时不能当成互不相交。按最小指标等可测规则选一个赢家，
+得到真正的分割 $A_j\subset L_j$。平方欧氏代价下，去掉公用项 $\|x\|^2$ 后只需比较
+$-2\langle x,y_j\rangle+\|y_j\|^2-g_j$，所得即幂图。同权重时为普通 Voronoi 图。
+
+\paragraph{命题 6.7：一维分割及等质量闭式费用。}
+设 $c(x,y)=|x-y|^2$，源有密度及有限二阶矩，靶点 $y_1<\cdots<y_m$。
+置 $B_j=\sum_{k\le j}b_k$，$Q$ 为源的分位数。
+单调重排把 $(Q(B_{j-1}),Q(B_j)]$ 送往 $y_j$；$B_0=0,B_m=1$ 仅在写端点时用 $\mp\infty$。
+不同靶点的平方费用差是斜率非零的仿射函数，并列只能出现在零质量点。
+任一最优势的单元与上述区间几乎处处相同，因为单调计划须落在该势的接触集上。
+若 $b_j=1/m$，令 $M(r)=\int_0^r Q(s)\,ds$，则
+\[
+\begin{aligned}
+W_2^2(\alpha,\beta)
+ &=\int x^2\,d\alpha+\frac1m\sum_j y_j^2\\
+ &\quad-2\sum_j y_j\bigl[M(j/m)-M((j-1)/m)\bigr].
+\end{aligned}
+\]
+这是在各分位区间展开 $(Q-y_j)^2$、然后用积分分位数计算交叉项的结果。
+
+\paragraph{命题 6.8：单元质量之差是梯度。}
+积分项可拆为 $\sum_j\int_{A_j}(c(x,y_j)-g_j)\,d\alpha$。
+当 $\alpha$ 几乎处处只有一个赢家时，$\partial_j\mathcal E=b_j-\alpha(L_j(g))$。
+\textbf{证明。} 点 $x$ 的唯一赢家记作 $J(x)$，则对充分小的扰动 $h$，该点的赢家不变，
+包络增量恰为 $-h_{J(x)}$。不论有无并列，增量绝对值不超过 $\|h\|_\infty$；
+扣去线性项后除以 $\|h\|_\infty$，由常数 $2$ 支配且几乎处处趋零。
+由支配收敛得所述 Fréchet 导数。
+极大点各单元质量为 $b_j$；反过来，由凹性，质量平衡也足以保证最优。
+此时 $T(x)=y_{J(x)}$ 推出 $\beta$，并在 $g^{\bar c}(x)+g_{J(x)}=c(x,T(x))$ 处接触，故最优。
+原稿悬空的“图像”指这个映射的图像。
+
+\paragraph{随机上升。}
+写 $\mathcal E(g)=\mathbb E[E(g,X)]$，其中 $E(g,x)=g^{\bar c}(x)+b^\top g$、$X\sim\alpha$。
+从 $g^{(0)}=0$ 出发，每步独立抽样 $X_\ell$，可测地选赢家 $J_\ell$，并更新
+$g^{(\ell+1)}=g^{(\ell)}+\tau_\ell (b-e_{J_\ell})$。
+唯一赢家时这是随机梯度；并列时仍是随机超梯度。更新保持分量总和。
+几乎必然收敛的随机逼近常用 $\sum\tau_\ell=\infty$、$\sum\tau_\ell^2<\infty$，
+不应与下面有限步平均的恒定步长混淆。
+
+\paragraph{命题 6.9：平均迭代的期望误差。}
+定 $L\ge1$，设随机超梯度范数不超过 $G$，给定过去的均值是当前超梯度；
+取极大点 $g^\star$，$R=\|g^{(0)}-g^\star\|_2$。$R,G>0$ 时，取恒定步长 $\tau=R/(G\sqrt L)$，
+则 $\bar g_L=L^{-1}\sum_{\ell=0}^{L-1}g^{(\ell)}$ 的期望目标差不超过 $RG/\sqrt L$。
+\textbf{证明。} 展开更新后到 $g^\star$ 的距离平方，以条件均值的超梯度不等式约束交叉项，得到
+\[
+2\tau\,\mathbb E[\mathcal E(g^\star)-\mathcal E(g^{(\ell)})]
+\le\mathbb E\|g^{(\ell)}-g^\star\|^2
+-\mathbb E\|g^{(\ell+1)}-g^\star\|^2+\tau^2G^2.
+\]
+累加、舍去末项，用凹性比较平均迭代与平均目标，得到
+$R^2/(2\tau L)+\tau G^2/2$。若 $R=0$，用零步长留在最优初值；
+若 $G=0$，零超梯度已证初值最优，不作除法。不能将此界直接用于末次迭代。
+\Sec{quant}{6.4 最优量化}
+\paragraph{定义 6.10：以有限个代表点逼近分布。}
+给定 $p\ge1$、$\alpha\in\mathcal P_p(\R^d)$ 和整数 $m\ge1$，令
+\[
+ Q_m(\alpha)=\min_{Y=(y_1,\ldots,y_m),\ b\in\Delta_m}
+      W_p\left(\alpha,\sum_jb_j\delta_{y_j}\right).
+\]
+允许零权和重合，所以至多有 $m$ 个原子。固定 $Y$ 时，带幂费用关于权重 $b$ 凸：
+两份运输计划凸组合的边缘和费用都是同样的凸组合。
+\emph{补证：} 由下文最近点公式可证最小值取得。取极小化序列，依次抽子列，
+使每个码点收敛到有限极限或逃向无穷。若全逃逸，最近点代价逐点趋无穷，
+由 Fatou 引理与有限上界矛盾；否则保留有限极限点，再用 Fatou 即可。
+
+\paragraph{命题 6.11：量化误差的阶。}
+设 $\alpha=\rho\,dx$ 支撑有界且 $\rho\le\rho_+<\infty$，则
+$c m^{-1/d}\le Q_m(\alpha)\le C m^{-1/d}$。
+\textbf{证明。} 用边长 $L$ 的立方体包住支撑，各坐标切成 $k=\lfloor m^{1/d}\rfloor$ 份，
+中心点数不超过 $m$，最大位移不超过 $L\sqrt d/(2k)$，得上界。
+反过来，记 $D_Y(x)=\min_j\|x-y_j\|$，单位球体积为 $\omega_d$。并集体积给出
+$\alpha(D_Y\le t)\le\rho_+m\omega_dt^d$。
+取 $t_0=(2\rho_+m\omega_d)^{-1/d}$，则 $\int D_Y^p\,d\alpha\ge t_0^p/2$。
+对 $Y$ 取下确界并开 $p$ 次方即得下界，说明高维中增加点数并不能同比提升精度。
+
+\paragraph{命题 6.12：自由权重对应 Voronoi 单元。}
+合并重合码点，任意计划从 $x$ 出发的费用均不低于最近点费用。
+按最小指标消歧，设 $V_j$ 为分配给 $y_j$ 的区域，取 $b_j=\alpha(V_j)$ 即达到下界，
+故 $Q_m^p=\min_Y F(Y)$，其中 $F(Y)=\int\min_j\|x-y_j\|^p\,d\alpha$。
+局部最优时，固定当前区域 $V_j$ 去微调 $y_j$，区域费用不可能下降；
+否则重新选最近点只会令总费用进一步下降。
+对欧氏 $p$ 次距离，固定区域后的费用凸，所以局部最小即全局最小；一般距离不可直接这样推断。
+
+\paragraph{Lloyd 流及权重。}
+下文用平方欧氏代价，且在正质量、界面零质量的可微配置上讨论。
+令 $a_j=\alpha(V_j)$，质心 $z_j=a_j^{-1}\int_{V_j}x\,d\alpha$。
+由包络公式，$\nabla_{y_j}F=2a_j(y_j-z_j)$。
+松弛迭代 $y_j\leftarrow y_j+\tau(z_j-y_j)$（$0<\tau\le1$）是
+$\dot y_j=z_j-y_j$ 的显式欧拉步；沿光滑段有
+$\frac{d}{dt}F=-2\sum_j a_j\|z_j-y_j\|^2\le0$。
+若粒子附固定正权 $w_j$、位置互异，则 $\eta_t=\sum_j w_j\delta_{y_j(t)}$ 满足
+$\partial_t\eta_t+\operatorname{div}(v_t\eta_t)=0$，其中 $v_t(y_j)=\dot y_j$。
+逐项对测试函数求导即可看出：若改记由 Voronoi 质量 $a_j(t)$ 加权的分布，
+且质量可微，则连续性方程右端变为 $\sum_j\dot a_j(t)\delta_{y_j(t)}$。
+
+\paragraph{高分辨率近似与超快扩散。}
+等权码点经验分布 $m^{-1}\sum_j\delta_{y_j}$ 记录点数密度，不等于自由权重量化后的源质量投影。
+令 $r=p/d$、$\alpha=\rho\,dx$，经验分布趋于 $\sigma\,dx$，并假定单元渐近局部最优。
+原稿的高分辨率近似为
+\[
+m^{p/d}\int_\Omega\min_j\|x-y_j\|^p\rho\,dx
+\longrightarrow C_{p,d}\mathcal G_\rho(\sigma),\qquad
+\mathcal G_\rho(\sigma)=\int_\Omega \rho\,\sigma^{-r}\,dx .
+\]
+其中 $\int_\Omega\sigma=1$。不能只由经验分布弱收敛推出该近似。
+对光滑正密度，在周期或无通量条件下，变分为 $-r\rho/\sigma^{r+1}$，从而形式上的 $W_2$ 梯度流为
+$\partial_t\sigma=-r\operatorname{div}(\sigma\nabla(\rho/\sigma^{r+1}))$；
+这不构成有限粒子流收敛的证明。
+
+\paragraph{固定等权时的流。}
+令 $\nu_Y=m^{-1}\sum_j\delta_{y_j}$，$F_{\rm eq}=W_2^2(\alpha,\nu_Y)/2$。
+在可微且能用等质量 Laguerre 分区的情形，$\bar x_j=m\int_{L_j}x\,d\alpha$，
+由包络公式 $\nabla_{y_j}F_{\rm eq}=(y_j-\bar x_j)/m$。
+相邻配置最优匹配保持标号时，局部度量是
+$g_Y(U,V)=m^{-1}\sum_j\langle u_j,v_j\rangle$，故度量梯度下降为
+$\dot y_j=\bar x_j-y_j$。其固定等权测度满足无源连续性方程。
+这里用规定质量的 Laguerre 区域，区别于自由权重的 Voronoi 区域。
+
+\paragraph{命题 6.13：实线上的最佳等权点。}
+将 $Q$ 的定义域分成 $I_i=((i-1)/m,i/m]$。一维分位公式给出总平方误差
+$\sum_i\int_{I_i}|Q(u)-y_i|^2\,du$。
+令 $y_i^*=m\int_{I_i}Q$。因 $Q$ 单调，这些平均值有序，符合顺序约束；
+每个平方误差严格凸，故有序最优解唯一，即使 $\alpha$ 有原子也成立。
+若 $Q\in C^1([0,1])$，记 $h=1/m$、$a_i=(i-1)h$。
+一致 Taylor 展开 $Q(a_i+hv)=Q(a_i)+hvQ'(a_i)+o(h)$，
+减掉区间平均后，单区间误差为 $h^3|Q'(a_i)|^2/12+o(h^3)$，余项对 $i$ 一致。
+因此
+\[
+m^2(Q_m^{\rm eq})^2\longrightarrow
+\tfrac1{12}\int_0^1 |Q'(u)|^2\,du .
+\]
+分位数中点是近似而非必然最优。将均值换成 $z_i=Q(a_i+h/2)$，
+由正交分解新增 $h\sum_i|z_i-y_i^*|^2=o(h^2)$，故不改变领先常数。
+
+\paragraph{命题 6.14：随机布点的期望误差。}
+若 $Q\in C^1([0,1])$，对独立同分布样本的等权经验测度 $\widehat\alpha_m$，
+\[
+m\,\mathbb E W_2^2(\alpha,\widehat\alpha_m)
+\longrightarrow\int_0^1 u(1-u)|Q'(u)|^2\,du.
+\]
+\textbf{证明。} 表为 $X_i=Q(U_i)$，其中 $U_i$ 独立均匀。
+由分位公式，平方误差为 $\|Q\circ H_m-Q\|_{L^2}^2$，$H_m$ 为均匀样本的分位函数。
+原稿援引均匀分位过程极限定理与函数型 Delta 方法，得 $\sqrt m(Q\circ H_m-Q)$ 在 $L^2$
+分布收敛到 $Q'$ 乘标准布朗桥（整体符号无关）。
+四阶矩界结合 $\|Q'\|_\infty<\infty$ 保证平方范数一致可积，
+方可取期望。布朗桥的点态方差是 $u(1-u)$，由 Fubini 得式。
+\Sec{wone}{6.5 \texorpdfstring{\(W_1\)}{W1} 范数与最小流}
+\paragraph{定义 6.15 与命题 6.16：距离代价的变换。}
+在非空度量空间 $(X,d)$ 上，实值函数 $f$ 的 Lipschitz 常数是
+$\operatorname{Lip}(f)=\sup_{x\ne y}|f(x)-f(y)|/d(x,y)$；单点空间约定该值为零。
+取 $c(x,y)=d(x,y)$。由反三角不等式，函数族 $d(\,\cdot\,,z)-g(z)$ 的有限下包络是
+$1$-Lipschitz 的（只在 $g$ 有限处取下确界）。
+反过来，若 $f$ 是 $1$-Lipschitz 的，则 $d(x,y)-f(x)\ge -f(y)$，且在 $x=y$ 处取等。
+因此 $f^c=-f$，而 $(-f)^c=f$。故实值变换像恰为所有 $1$-Lipschitz 函数。
+
+\paragraph{Kantorovich--Rubinstein 公式。}
+在紧度量空间，或一般波兰空间上对有有限一阶矩的概率 $\alpha,\beta$，有
+\[
+ W_1(\alpha,\beta)=\max_{\operatorname{Lip}(f)\le1}
+ \int_X f\,d(\alpha-\beta)=:\|\alpha-\beta\|_{W_1}.
+\]
+紧情形可直接将上述变换代入第五章对偶；非紧情形使用距离代价的一阶矩版对偶。
+两边缘质量相等，所以可把 $f$ 在基点归零；此时 $|f(x)|$ 被到基点的距离控制。
+\emph{补证（达到）。} 归零的极大化序列可在可数稠密集上逐点抽出收敛子列，
+再由等 Lipschitz 界延拓为全空间逐点极限。用一阶矩作支配即可交换极限与两边缘积分。
+
+若差测度为 $\sum_{k=1}^N r_k\delta_{z_k}$，其中各点互异、$\sum_k r_k=0$，
+只须最大化 $\sum_k f_k r_k$ 并约束 $|f_k-f_\ell|\le d(z_k,z_\ell)$。
+有限点上的可行值可由 $x\mapsto\min_k(f_k+d(z_k,x))$ 延拓，无须在其余点增设变量。
+一般仍有 $O(N^2)$ 个约束，不能仅靠对偶消除两两比较。
+实线上将点排序后，只保留 $|f_{k+1}-f_k|\le z_{k+1}-z_k$ 即可，
+因为沿排序链相加便得全部约束。
+
+\paragraph{欧氏空间：从 Lipschitz 势到梯度。}
+令 $\alpha,\beta\in\mathcal P_1(\R^d)$，$\xi=\alpha-\beta$。
+Rademacher 定理保证 Lipschitz 函数几乎处处可微；相反，连续的局部 Sobolev 函数若满足
+$\|\nabla f\|_{L^\infty}\le1$，可先作光滑化，再对光滑函数沿线段积分，取极限即得全局 Lipschitz 界。
+归零以后 $|f(x)|\le \|x\|_2$，故
+\[
+ W_1(\alpha,\beta)=
+ \sup\left\{\int f\,d\xi:
+ f\in C(\R^d)\cap W_{\rm loc}^{1,\infty}(\R^d),\
+ f(0)=0,\ \|\nabla f\|_{L^\infty}\le1\right\}.
+\]
+
+\paragraph{定义 6.17、6.18：向量测度的全变差与 Beckmann 问题。}
+对有限向量 Radon 测度 $m$，定义
+\[
+ \|m\|_{\rm TV}=\sup_{\substack{\zeta\in C_c(\R^d;\R^d)\\
+                      \sup_x\|\zeta(x)\|_2\le1}}\int\langle\zeta,dm\rangle,\qquad
+ \langle\operatorname{div}m,\varphi\rangle=-\int\langle\nabla\varphi,dm\rangle .
+\]
+散度的测试函数取 $\varphi\in C_c^1$。Beckmann 问题是在
+$\operatorname{div}m=\alpha-\beta$ 的约束下最小化 $\|m\|_{\rm TV}$。
+按这个符号约定，起点注入为正，终点流出系统为负。
+
+\paragraph{命题 6.19：欧氏 Beckmann 公式。}
+若两边缘有一阶矩，上述最小值取得，且等于 $W_1(\alpha,\beta)$。
+\textbf{证明。} 给定可行流 $m$ 及归零的可行势 $f$，将 $f$ 截断到 $[-K,K]$，
+再以半径 $\delta$ 的标准光滑核卷积，所得 $f_{K,\delta}$ 的上确界范数不超过 $K$、梯度范数不超过一。
+取平滑截断 $\chi_R$，在球 $B_R$ 上等于一、在更大球外为零，且 $0\le\chi_R\le1$、$\|\nabla\chi_R\|_\infty\le C/R$。
+用散度公式测试 $\chi_R f_{K,\delta}$，得到
+\[
+ \left|\int\chi_R f_{K,\delta}\,d\xi\right|
+ \le (1+CK/R)\|m\|_{\rm TV}.
+\]
+先令 $R\to\infty$（有界支配），再令 $\delta\downarrow0$（一致收敛到截断函数），
+最后令 $K\to\infty$（由一阶矩支配），得 $W_1\le\|m\|_{\rm TV}$。
+反过来，取一个最优耦合 $\pi$，沿每条从 $x$ 到 $y$ 的线段输运：
+\[
+ \int\langle\zeta,dm\rangle
+ =\int\!\int_0^1 \langle\zeta((1-t)x+ty),\,y-x\rangle\,dt\,d\pi(x,y).
+\]
+该泛函的范数不超过 $\int\|y-x\|\,d\pi$，由向量形式的 Riesz 表示得到有限测度。
+对 $\varphi$ 沿线段使用微积分基本定理，
+$-\int\!\int_0^1\frac{d}{dt}\varphi((1-t)x+ty)\,dt\,d\pi
+=\int\varphi\,d(\alpha-\beta)$，故该流可行、总变差不超过 $W_1$。
+
+\paragraph{定义 6.20 与命题 6.21：有限图上的最短路与最小流。}
+在连通有限图 $G=(V,E)$ 中，边长 $\ell_e>0$，以最短路径长度 $d_G$ 为度量。
+任取边定向 $e=(i,j)$，置 $(\nabla_G f)_e=f_j-f_i$、$\operatorname{div}_G=-\nabla_G^*$。
+故正流在尾点计正、头点计负。令 $r=a-b$，则
+\[
+\begin{aligned}
+ W_{1,G}(a,b)
+ &=\max_f\left\{\sum_i f_i r_i:\ |f_j-f_i|\le\ell_e,\ e=(i,j)\right\}\\
+ &=\min_m\left\{\sum_e \ell_e|m_e|:\ \operatorname{div}_Gm=r\right\}.
+\end{aligned}
+\]
+\textbf{证明。} 边约束沿路相加再最小化，得到全点对约束；反之 $d_G(i,j)\le\ell_e$，
+故第一个等号是图上的距离对偶。将守恒约束用乘子 $f$ 加入拉格朗日函数，耦合项为
+$\sum_e m_e(\nabla_G f)_e$。对每条边作实数极小化，只有当 $|(\nabla_G f)_e|\le\ell_e$ 时
+下确界为零，否则为负无穷。连通性和 $\sum_i r_i=0$ 保证可沿路径构造可行流，
+而将 $m_e$ 写为两非负变量之差即可用有限维线性规划强对偶。两端均取得最优值。
+\Sec{practice}{编者习题与详解}
+\Prior{例一：涨价界为什么必须写「出价前」}
+取 $C=\left(\begin{smallmatrix}0&0\\0&1\end{smallmatrix}\right)$，等价时优先第一列。
+每阶段清空匹配，按行顺序依次处理；被替代的行进入队尾。
+容差 $1,1/2,1/4$ 三阶段的终了价格依次是多少？
+\textbf{解。} 每阶段先由第一行取第一列，再由第二行顶替，最后第一行取第二列。
+按「次便宜费用减最便宜费用，再加容差」逐次增加中标价格，三组终价分别为
+$(2,3)$、$(9/2,5)$、$(25/4,13/2)$。
+末阶段第一列出价前最大涨幅为 $21/4-9/2=3/4$，而第二次涨价后最终涨幅为 $7/4$，
+超过 $n(\lambda+\epsilon)=3/2$。所以不能把计数所需的出价前界当成最终价格界。
+
+\Prior{例二：给两个靶点配出所需质量}
+源均匀分布在 $[0,1]$，靶点为 $0,1$，其质量为 $p,1-p$，$0<p<1$，用平方代价。
+\textbf{解。} 第一单元满足 $x^2-g_1\le(1-x)^2-g_2$，分界为 $(1+g_1-g_2)/2$。
+要使其质量为 $p$，应取 $g_1-g_2=2p-1$。
+最小费用为 $\int_0^p x^2\,dx+\int_p^1(1-x)^2\,dx=[p^3+(1-p)^3]/3$。
+例如 $p=1/2$ 时为 $1/12$。若只把所有点送到最近的靶点而不调权，
+无论请求的 $p$ 是多少，第一点都会收到 $1/2$。
+
+\Prior{例三：确定性与随机等权布点相差一阶}
+源均匀分布在 $[0,1]$。证明最佳等权误差平方为 $1/(12m^2)$，
+而随机抽取 $m$ 点时，误差平方的期望恰为 $1/(6m)$。
+\textbf{解。} 分位数为恒等函数，最优点为各分位区间中点；每格积分为 $1/(12m^3)$。
+随机情形，第 $i$ 个均匀次序统计量均值 $\mu_i=i/(m+1)$、方差
+$v_i=i(m+1-i)/[(m+1)^2(m+2)]$。把各格的期望误差分解为方差与偏差平方，
+即 $v_i/m+\int_{(i-1)/m}^{i/m}(u-\mu_i)^2\,du$。
+第一项求和为 $1/[6(m+1)]$，第二项求和为 $1/[6m(m+1)]$，相加即所求。
+
+\Prior{例四：最小流的符号和费用证书}
+三点路径 $A\to B\to C$ 的边长为 $2,3$。把单位质量从 $A$ 运往 $C$。
+\textbf{解。} 取两条边的流皆为 $1$，则散度为 $(1,0,-1)$，费用为 $5$。
+取势 $f=(5,3,0)$，两条边 Lipschitz 约束均取等，对偶值 $f_A-f_C=5$。
+上下界相等，最小费用确为 $5$。若反置某一边的定向，该边流量同步改号，费用及结论不变。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}

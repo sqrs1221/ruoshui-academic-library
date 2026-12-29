@@ -268,6 +268,7 @@
 - **现代配套教学讲义续编**：[《Kantorovich 松弛》第三章（PDF）](ot4ml-compact-kantorovich-zh.pdf) · [LaTeX](ot4ml-compact-kantorovich-zh.tex) · [核校记录](ens-r113-ot4ml-kantorovich-audit.md)。完整译校原稿第 9–14 页，另附 3 道解析例题。
 - **现代配套教学讲义续编**：[《Wasserstein 空间》第四章（PDF）](ot4ml-compact-wasserstein-space-zh.pdf) · [LaTeX](ot4ml-compact-wasserstein-space-zh.tex) · [核校记录](ens-r114-ot4ml-wasserstein-audit.md)。完整译校原稿第 15–21 页；覆盖距离、拓扑、分布鲁棒性与测度映射。
 - **现代配套教学讲义续编**：[《最优传输的对偶问题》第五章（PDF）](ot4ml-compact-dual-problem-zh.pdf) · [LaTeX](ot4ml-compact-dual-problem-zh.tex) · [核校记录](ens-r115-ot4ml-dual-audit.md)。完整译校原稿第 22–24 页，补紧致对偶证明细节及 3 道解析例题。
+- **现代配套教学讲义续编**：[《半离散最优传输与 W₁》第六章（PDF）](ot4ml-compact-semidiscrete-w1-zh.pdf) · [LaTeX](ot4ml-compact-semidiscrete-w1-zh.tex) · [核校记录](ens-r116-ot4ml-semidiscrete-audit.md)。完整译校原稿第 25–31 页，补拍卖热启动计数、量化条件及 4 道详解。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 
