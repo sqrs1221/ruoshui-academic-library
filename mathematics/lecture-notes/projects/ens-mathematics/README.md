@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第一百零三轮 · 莫迪《巴黎高师微分学讲义》第七册（完）
+
+- [ENS/EMAN 公有领域底本 Ms 208](https://eman-archives.org/coursENS/items/show/30) 现存正文已译校至末页。本轮核读扫描第 540–655 面（手写第 528–643 页），新增 108 面正文，另有 2 面题页、6 面无正文；七册累计 617 面正文。卷首、卷末材料另列，不计入正文。
+- 覆盖面积和体积、积分号下运算、拉格朗日级数、行星摄动、刚体运动及惯性椭球。附 4 道现代详解。同步更正第六册扉页的覆盖范围。
+- [第七册 PDF（25 页）](mauduit-differential-calculus-ms208-part7.pdf) · [LaTeX](mauduit-differential-calculus-ms208-part7.tex) · [全卷逐面索引](mauduit-ms208-pages.tsv) · [终册核校记录](ens-r103-mauduit-audit.md)。
+
 ### 第一百零二轮 · 莫迪《巴黎高师微分学讲义》第六册
 
 - 续译 [ENS/EMAN 公有领域原稿 Ms 208](https://eman-archives.org/coursENS/items/show/30) 扫描第 446–539 面、手写第 434–527 页。新增 90 面正文，另有 1 面题页与 3 面无正文；累计译注 509 面正文。
