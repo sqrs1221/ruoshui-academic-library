@@ -1,0 +1,480 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-vector\endcsname{81}
+\expandafter\def\csname pg-wow\endcsname{81}
+\expandafter\def\csname pg-gwbase\endcsname{82}
+\expandafter\def\csname pg-gwspace\endcsname{83}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 从随机测度到内在形状比较\par}
+\vspace{5mm}
+{\Large 向量与矩阵值输运、双层 Wasserstein 与 GW 距离\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第十三章第 13.1–13.2 节及第 13.3 节前段 · 中文译校\par}
+\vspace{2mm}
+{\small 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑版。对照
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/beyond-comparing-measures.tex#L3-L347}{固定章节源码}与
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=81}{原稿第 81 页至第 84 页末}。
+遵循作者库 MIT 许可，全文附后。本册不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{vector}{向量值与矩阵值测度}\hfill 原稿第 81 页起\par
+\noindent\hyperlink{wow}{随机测度上的 Wasserstein 距离}\hfill 原稿第 81 页起\par
+\noindent\hyperlink{gwbase}{Gromov--Wasserstein 距离与无穷阶极限}\hfill 原稿第 82 页起\par
+\noindent\hyperlink{gwspace}{度量测度空间、测地线与剖面下界}\hfill 原稿第 83 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+矩阵值输运的正性是二次型非负；随机测度的每个样本本身就是一个分布。
+Gromov--Wasserstein（GW）允许两个分布处于不同的空间：不必先定义两边点之间的距离，而是比较各空间内部的点对距离。
+比较时用同一耦合抽取两次，不能分开优化这两次对应关系。
+\clearpage
+\Sec{vector}{向量值与矩阵值测度}
+
+\noindent\textbf{定义 13.1（正向量值测度）}\quad
+在空间 $X$ 上，一个取值于 $\mathbb R_+^m$ 的正测度就是一个有序组
+$\alpha=(\alpha^1,\ldots,\alpha^m)$，其中每个分量都是有限非负测度。
+将各分量看作不同通道，便可分别追踪各通道的质量，而不把通道编号当作空间坐标。
+
+以下动态公式中，$X$ 可以是 $\mathbb R^d$、平坦环面，或带无通量边界条件的有界凸区域。先讨论端点和中间测度都有密度的情形。
+
+\noindent\textbf{定义 13.2（向量值动态输运）}\quad
+给定非负作用量密度 $\Phi:\mathbb R_+^m\times(\mathbb R^m)^d\to[0,+\infty]$，令
+\begin{equation}
+ \mathcal W_\Phi^2(\alpha_0,\alpha_1)
+ :=\inf_{u,V}\int_0^1\!\int_X\Phi(u_t(x),V_t(x))\,\mathrm dx\,\mathrm dt .
+ \tag{13.1}
+\end{equation}
+这里 $u_i\,\mathrm dx=\alpha_i$（$i=0,1$），连续性方程按通道分别成立：
+\begin{equation}
+ \partial_t u_t+\nabla_x\cdot V_t=0,\qquad
+ (\nabla_x\cdot V_t)^k=\sum_{\ell=1}^d\partial_{x_\ell}V^k_{t,\ell}.
+ \tag{13.2}
+\end{equation}
+因此各通道质量分别守恒。一般的 $\Phi$ 只给出变分代价；例如 $\Phi\equiv0$ 并不能区分可由曲线相连的不同端点。原文所指的线性迁移率模型以正半定矩阵 $\mathsf M(u)$ 加权通量：每个空间方向贡献
+$V_\ell^\top\mathsf M(u)^\dagger V_\ell$，且 $V_\ell$ 必须落在 $\mathsf M(u)$ 的值域内，否则代价为正无穷。这一作用量关于通量为偶函数，具有二次齐次性。这里补明原稿略去的构造：可取 $\mathsf M(u)=\sum_k u^k M_k$，其中每个 $M_k$ 为固定的半正定矩阵。
+令 $C=\max_k\|M_k\|_{\rm op}$。由值域条件，
+\[
+ \|V_\ell\|^2\le C\Big(\sum_k u^k\Big)\, V_\ell^\top\mathsf M(u)^\dagger V_\ell .
+\]
+总通道质量守恒，因而以连续性方程测试端点时，差值由作用量的平方根控制；这给出分离性所需的一致估计。时间反演与按比例拼接的证明和下文矩阵情形相同。采用保留这些性质的下半连续测度延拓，平方根在有限代价部分上给出距离；不同部分之间允许取正无穷。
+
+\noindent\textbf{定义 13.3（正矩阵值测度）}\quad
+记 $\mathbb S^m$ 为实对称矩阵空间，$\mathbb S_+^m$ 为其中的半正定锥。若映射 $\mathcal A$ 把 $X$ 的每个Borel集映为一个半正定矩阵，且对两两不交的可数族满足可列可加性，便称其为正矩阵值测度，记作 $\mathcal A\in\mathcal M_+(X;\mathbb S_+^m)$。这里的正性不是指每个矩阵元都非负，而是指每个二次型 $v^\top\mathcal A(\cdot)v$ 都是非负测度。
+
+\noindent\textbf{定义 13.4（矩阵值动态输运）}\quad
+设 $A_t$ 是半正定矩阵密度，$P_{t,\ell}$ 是第 $\ell$ 个空间方向上的矩阵通量。定义
+\begin{equation}
+ \mathcal W_{\rm mat}^2(\mathcal A_0,\mathcal A_1)
+ :=\inf_{A,P}\int_0^1\!\int_X\sum_{\ell=1}^d
+ \operatorname{tr}(P_{t,\ell}^{\top} A_t^\dagger P_{t,\ell})\,\mathrm dx\,\mathrm dt .
+ \tag{13.3}
+\end{equation}
+端点满足 $A_i\,\mathrm dx=\mathcal A_i$；矩阵元分别满足
+\begin{equation}
+ \partial_t A_t+\nabla_x\cdot P_t=0,\qquad
+ \nabla_x\cdot P_t=\sum_{\ell=1}^d\partial_{x_\ell}P_{t,\ell}.
+ \tag{13.4}
+\end{equation}
+$A^\dagger$ 是 Moore--Penrose 广义逆。在每个方向上均须有
+$\operatorname{Ran}P_{t,\ell}\subseteq\operatorname{Ran}A_t$；若不满足，规定被积函数为正无穷。因而不能只把零特征值替换为零就直接计算代价。
+
+\noindent\textbf{为何取平方根后才是距离（译注）}\quad
+倒放曲线并反转通量不会改变作用量，所以端点可交换。若两段曲线的作用量为 $E_1,E_2$，将它们分别压缩到长度为 $s,1-s$ 的时段，拼接后的作用量为 $E_1/s+E_2/(1-s)$。对 $0<s<1$ 取下确界，结果为 $(\sqrt{E_1}+\sqrt{E_2})^2$。对两段曲线再取下确界，即得三角不等式；零能量的情形由极限给出。
+在有效域内有 $\|P\|_{\rm F}^2\leq\operatorname{tr}(A)\operatorname{tr}(P^\top A^\dagger P)$，这是把 $P$ 写成 $A^{1/2}(A^\dagger)^{1/2}P$ 后所得。将连续性方程对光滑紧支撑函数积分，再用柯西不等式，端点每个矩阵元对测试函数的积分差，至多为梯度上界乘以总迹质量与作用量乘积的平方根。总迹质量固定，故即便下确界不取到，距离为零也推出两端测度相等。无可行曲线时距离为正无穷。
+
+\noindent\textbf{命题 13.5（对角矩阵子问题）}\quad
+在同一固定正交基下，设两端都为对角测度，第 $k$ 个通道的端点是 $\alpha_0^k,\alpha_1^k$，质量同为 $m_k$。若路径上的密度与通量也在此基下保持对角，式（13.3）的受限下确界是
+\[
+ \sum_{k:m_k>0} m_k\, W_2^2\!\left(\alpha_0^k/m_k,\,\alpha_1^k/m_k\right).
+\]
+零质量通道不作贡献。这里 $W_2$ 是以空间距离的平方为代价的标量输运距离。
+
+\noindent\textbf{证明}\quad
+令对角元分别为 $u_t^k,V_{t,\ell}^k$。式（13.4）化为 $m$ 个标量连续性方程，迹的和化为 $\sum_k|V_t^k|^2/u_t^k$。分母为零时，通量也为零则该项为零，否则为正无穷。约束与目标均按通道分离；对 $m_k>0$ 的通道，将密度和通量同时除以 $m_k$，可得单位质量问题，而原作用量是单位质量作用量的 $m_k$ 倍。逐通道使用标量 Benamou--Brenier 公式即得结论。这正是迁移率 $\mathsf M(u)=\operatorname{diag}(u^1,\ldots,u^m)$ 的向量模型。
+
+\noindent\textbf{进一步验算：非对角通量会不会更省？}\quad
+不能因为端点对角便断言任意中间矩阵都对易。不过，对本节特定作用量，删去非对角元也不会增加代价。对每个标准基向量 $e_j$，由值域条件与柯西不等式，
+\[
+ |P_{jj}|^2
+ =|\langle A^{1/2}e_j,(A^\dagger)^{1/2}Pe_j\rangle|^2
+ \leq A_{jj}\, e_j^\top P^\top A^\dagger P e_j .
+\]
+若 $A_{jj}=0$，同时有 $P_{jj}=0$。逐列求和表明，对角投影确能降低或保持作用量；它又是固定线性映射，与式（13.4）的分布导数可交换，而且保持端点。故在上述密度模型中，不加对角限制的下确界也与受限值相同。这个加强结论依赖这里的迹型作用量，并非端点对易本身的推论。
+
+
+\Sec{wow}{随机测度上的 Wasserstein 距离}
+
+通常，最优输运的起点与终点都是一个个点。现在把一整个概率分布看作一个点：先用内层距离衡量两个分布相差多少，再用外层距离衡量两群分布相差多少。除非另作说明，本节取 $1\le p<\infty$，并设 $(X,d)$ 为非空完备可分度量空间。
+
+\paragraph{命题 13.6（以概率测度空间为底空间）}
+记 $\mathcal P_p(X)$ 为具有有限 $p$ 阶矩的 Borel 概率测度全体。赋予它 $W_p$ 距离，所得空间仍然完备可分。若 $X$ 紧，则 $\mathcal P_p(X)=\mathcal P(X)$，且该空间关于 $W_p$ 紧。
+
+\textbf{证明。}从任一 $W_p$-柯西列中选取子列 $(\alpha_k)$，使相邻项距离之和有限。把每对相邻项的最优耦合沿公共边缘粘合，在同一概率空间得到随机变量 $X_k\sim\alpha_k$。令 $D_k=d(X_k,X_{k+1})$，则 $\|D_k\|_p=W_p(\alpha_k,\alpha_{k+1})$。由于 $\sum_k\mathbb E D_k\le\sum_k\|D_k\|_p<\infty$，几乎处处有 $\sum_kD_k<\infty$。底空间完备，故 $X_k$ 几乎处处收敛到某个 $X_\infty$。三角不等式与 Minkowski 不等式给出
+\[
+ \|d(X_k,X_\infty)\|_p\le\sum_{j\ge k}\|D_j\|_p\longrightarrow0.
+\]
+取基点 $x_0$，由 $d(X_\infty,x_0)\le d(X_\infty,X_1)+d(X_1,x_0)$ 知极限的分布也有有限 $p$ 阶矩。配对 $(X_k,X_\infty)$ 给出子列的 $W_p$ 收敛，原列的收敛随即由柯西性得到。
+
+取可数稠密集 $\{s_1,s_2,\ldots\}$，将每点送至前 $n$ 个点中最近的一点，遇并列取最小下标。这是 Borel 映射，移动距离逐点趋零，且不超过 $d(x,s_1)$。由支配收敛定理得到有限支撑逼近；再将有限支撑上的权重逼近为总和为一的有理权重，即得可数稠密子集。若 $X$ 紧，距离有界，弱收敛便足以推出 $W_p$ 收敛；而 $X$ 上所有概率测度一致紧，由 Prokhorov 定理可知结论成立。
+
+\paragraph{随机测度与混合分布}
+内层的点记为 $\alpha,\beta$，它们的概率律记为 $\mathfrak A,\mathfrak B$。例如，先按概率律 $\gamma$ 抽取参数 $\zeta$，再取相应的分布 $\alpha_\zeta$；只要参数映射可测，所得随机分布的概率律就是推前测度
+\begin{equation}
+ \mathfrak A=(\zeta\mapsto\alpha_\zeta)_\#\gamma .\tag{13.5}
+\end{equation}
+可测性本身不保证外层矩有限；还需检验
+$\int W_p(\alpha_\zeta,\delta_{x_0})^p\,d\gamma(\zeta)<\infty$。
+
+\paragraph{定义 13.7（将两层测度混合为一层）}
+给定 $\mathfrak A\in\mathcal P(\mathcal P(X))$，先按 $\mathfrak A$ 抽取 $\alpha$，再按 $\alpha$ 抽取 $x$。最后这个点的概率律称为混合测度，记作 $\bar\alpha_{\mathfrak A}$。对任意有界连续函数 $f$，
+\begin{equation}
+ \int_X f\,d\bar\alpha_{\mathfrak A}
+ =\int_{\mathcal P(X)}\!\left(\int_X f\,d\alpha\right)d\mathfrak A(\alpha).
+ \tag{13.6}
+\end{equation}
+\textbf{编者补证。}对每个 Borel 集 $E$，评价映射 $\alpha\mapsto\alpha(E)$ 可测（先对开集用下半连续性，再用单调类定理）。因此可直接定义 $\bar\alpha_{\mathfrak A}(E)=\int\alpha(E)\,d\mathfrak A$；可列可加性来自单调收敛定理。(13.6) 随即对所有非负 Borel 函数成立。特别地，传往单点的耦合唯一，所以
+\[
+ \int_X d(x,x_0)^p\,d\bar\alpha_{\mathfrak A}(x)
+ =\int_{\mathcal P_p(X)}W_p(\alpha,\delta_{x_0})^p\,d\mathfrak A(\alpha)<\infty
+\]
+只要求 $\mathfrak A\in\mathcal P_p(\mathcal P_p(X))$。这里的“混合”是对测度取线性平均，并不是以距离平方和最小为准则的 Wasserstein 重心。
+
+\paragraph{定义 13.8（两层 Wasserstein 距离）}
+对 $\mathfrak A,\mathfrak B\in\mathcal P_p(\mathcal P_p(X))$，以 $W_p^p$ 为外层单位运输成本，定义
+\begin{equation}
+ \mathbb W_p(\mathfrak A,\mathfrak B)^p
+ =\inf_{\Pi\in\Gamma(\mathfrak A,\mathfrak B)}
+ \int W_p(\alpha,\beta)^p\,d\Pi(\alpha,\beta).
+ \tag{13.7}
+\end{equation}
+其中 $\Gamma$ 表示具有指定两个边缘的耦合集合。此处 $\Pi$ 配对的是两个分布，不是两个样本点。
+
+\paragraph{高斯分量的两层几何}
+设 $X=\mathbb R^d$，取欧氏距离及 $p=2$。混合分布 $\sum_i a_i\mathcal N(m_i,\Sigma_i)$ 与分量律 $\sum_i a_i\delta_{\mathcal N(m_i,\Sigma_i)}$ 所在空间不同。将后者与分量律 $\sum_j b_j\delta_{\mathcal N(n_j,\Lambda_j)}$ 比较，(13.7) 化为离散运输问题，各项成本为
+\[
+ C_{ij}=\|m_i-n_j\|^2+B(\Sigma_i,\Lambda_j)^2,
+ \qquad
+ B(S,L)^2=\operatorname{tr}\!\left(S+L-2(S^{1/2}LS^{1/2})^{1/2}\right).
+\]
+令 $P^\star$ 为权重之间的最优耦合。若各分量的协方差均正定，记 $A_{ij}=\Sigma_i^{-1/2}(\Sigma_i^{1/2}\Lambda_j\Sigma_i^{1/2})^{1/2}\Sigma_i^{-1/2}$。对 $P^\star_{ij}>0$ 的分量对，令 $H_{ij,t}=(1-t)I+tA_{ij}$，$0\le t\le1$；插值分量的均值为 $(1-t)m_i+tn_j$，协方差为 $H_{ij,t}\Sigma_i H_{ij,t}^{\mathsf T}$。依权重 $P^\star_{ij}$ 将这些高斯分量混合，即得时刻 $t$ 的单层分布。它并不因此一定是两个单层混合分布间的最短路径。协方差奇异时，成本公式仍成立，但不得直接套用这里含逆矩阵的传输公式。
+
+\paragraph{命题 13.9（混合不会增加距离）}
+两个随机测度的混合满足
+\[
+ W_p(\bar\alpha_{\mathfrak A},\bar\beta_{\mathfrak B})
+ \le \mathbb W_p(\mathfrak A,\mathfrak B).
+\]
+\textbf{证明。}任取外层耦合 $\Pi$ 与 $\eta>0$。对每对 $(\alpha,\beta)$，须以可测的方式选取一份内层耦合 $\pi_{\alpha,\beta}$，使其成本至多为 $W_p(\alpha,\beta)^p+\eta$。把这些计划按 $\Pi$ 混合，得 $\bar\pi=\int\pi_{\alpha,\beta}\,d\Pi$。分别取两个边缘，由 (13.6) 正好得到 $\bar\alpha_{\mathfrak A}$ 和 $\bar\beta_{\mathfrak B}$。应用 Tonelli 定理，
+\[
+ W_p(\bar\alpha_{\mathfrak A},\bar\beta_{\mathfrak B})^p
+ \le\int d(x,y)^p\,d\bar\pi(x,y)
+ \le\int W_p(\alpha,\beta)^p\,d\Pi(\alpha,\beta)+\eta .
+\]
+先令 $\eta\downarrow0$，再对外层耦合取下确界，最后开 $p$ 次方即可。
+
+\textbf{编者补证：为何能同时选择内层耦合？}
+以 $\mathcal P_p(X)^2$ 为参数空间（取 $W_p$ 拓扑），以 $\mathcal P(X^2)$ 为候选空间（取弱拓扑）。二者都是 Polish 空间。固定两个边缘时，耦合集合弱闭且一致紧，因而弱紧；代价积分由下半连续性达到最小值。考虑三元组 $(\alpha,\beta,\pi)$ 组成的集合，要求 $\pi$ 的两个边缘等于 $\alpha,\beta$，且成本不超过 $W_p(\alpha,\beta)^p$。边缘映射弱连续，代价积分下半连续，右端关于参数连续，故这个集合是闭集；每个参数对应的截面非空、紧。由 Arsenin--Kunugui 可测选择定理可取 Borel 选择。由此得到的其实是精确最优耦合，当然也满足上述带 $\eta$ 的要求。
+
+
+\Sec{gwbase}{Gromov--Wasserstein 距离与无穷阶极限}
+
+\textbf{从比较点的位置，到比较点之间的关系。}
+通常的最优输运要先给出跨空间的代价：将第一组直方图的第 $i$ 个点送至第二组的第 $j$ 个点，需要付出多少？两个空间若没有共同坐标，也没有事先配准，这个问题就未必有自然答案。但只要能分别测量两个空间的内部关系，仍可比较它们的结构。设 $D\in\mathbb R^{n\times n}$、$D'\in\mathbb R^{m\times m}$ 是两组关系矩阵（例如距离矩阵或其逐项幂），$a,b$ 是两组概率权重。用 $U(a,b)$ 表示行和为 $a$、列和为 $b$ 的非负矩阵全体。设 $p\ge1$，$\Delta$ 是实数上的距离，通常取绝对差。定义
+\begin{equation}
+\begin{aligned}
+ E_{D,D'}(P)&=\sum_{i,i'=1}^{n}\sum_{j,j'=1}^{m}
+ \Delta(D_{ii'},D'_{jj'})^p P_{ij}P_{i'j'},\\
+ \mathrm{GW}_p((a,D),(b,D'))^p&=\min_{P\in U(a,b)}E_{D,D'}(P).
+\end{aligned}\tag{13.8}
+\end{equation}
+能量对耦合 $P$ 是二次的，而不是说一定取 $p=2$。两次独立地按同一耦合抽取匹配点对，能量正是两点间关系失真的 $p$ 次方的期望。若两个矩阵都满足距离公理，并取 $\Delta(u,v)=|u-v|$，下文的度量性定理适用：在正质量支撑集上把保测等距的对象视为同一对象后，所得量是距离。任意关系矩阵则没有这一保证。
+
+\noindent\textbf{定义 13.10（度量测度空间）}\quad
+三元组 $\mathsf X=(X,d_X,\alpha)$ 由 Polish 度量空间及其上的 Borel 概率测度组成。记 $\mathsf Y=(Y,d_Y,\beta)$，$\Pi(\alpha,\beta)$ 为以 $\alpha,\beta$ 为边缘的联合概率测度全体。这里的距离与测度都是要比较的数据。
+
+\noindent\textbf{定义 13.11（Gromov--Wasserstein 距离）}\quad
+固定 $1\le p<\infty$。设 $\Delta$ 是 $[0,\infty)$ 上的距离，且 $(r,s)\mapsto\Delta(r,s)$ 关于通常拓扑下半连续。所需的矩条件取决于如何衡量失真，故定义
+\[
+ S_{\Delta,p}(\mathsf X)^p=
+ \int_{X^2}\Delta(d_X(x,x'),0)^p\,\mathrm d\alpha(x)\,\mathrm d\alpha(x'),
+\]
+对 $\mathsf Y$ 同样定义。记 $z=(x,y),\ z'=(x',y')$，并简记 $h(z,z')=\Delta(d_X(x,x'),d_Y(y,y'))$。若两个空间的上述量都有限，定义
+\begin{equation}
+ \mathrm{GW}_p(\mathsf X,\mathsf Y)^p=
+ \min_{\pi\in\Pi(\alpha,\beta)}
+ \int_{(X\times Y)^2} h(z,z')^p\,\mathrm d\pi(z)\,\mathrm d\pi(z').
+ \tag{13.9}
+\end{equation}
+\textbf{为什么可以写最小值？} $\Delta$ 的三角不等式和 Minkowski 不等式给出
+$\|h\|_{L^p(\pi\otimes\pi)}\le S_{\Delta,p}(\mathsf X)+S_{\Delta,p}(\mathsf Y)$。
+边缘固定保证了耦合族一致紧：若两个紧集分别漏掉至多 $\varepsilon/2$ 的边缘质量，它们的乘积便漏掉至多 $\varepsilon$ 的联合质量。投影连续又保证边缘约束在弱极限下保持，因此耦合族弱紧。由 $\pi_k\Rightarrow\pi$ 得 $\pi_k\otimes\pi_k\Rightarrow\pi\otimes\pi$；非负函数 $h^p$ 下半连续，故其积分在弱收敛下下半连续，最小值可取到。
+
+\noindent\textbf{定义 13.12（无穷阶距离）}\quad
+若 $\Delta$ 下半连续，令
+\begin{equation}
+ \mathrm{GW}_\infty(\mathsf X,\mathsf Y)=
+ \inf_{\pi\in\Pi(\alpha,\beta)}\operatorname*{ess\,sup}_{\pi\otimes\pi}h .
+ \tag{13.10}
+\end{equation}
+本质上确界忽略联合抽样下概率为零的例外；没有有界性条件时，定义允许取值 $+\infty$。
+
+\noindent\textbf{命题 13.13（阶数趋于无穷时的极限）}\quad
+若 $X,Y$ 紧，且 $\Delta$ 连续，则
+\begin{equation}
+ \mathrm{GW}_\infty(\mathsf X,\mathsf Y)=
+ \inf_{\pi\in\Pi(\alpha,\beta)}
+ \sup_{z,z'\in\operatorname{supp}\pi} h(z,z').
+ \tag{13.11}
+\end{equation}
+此外，$\mathrm{GW}_p$ 随 $p$ 单调不减，且
+\begin{equation}
+ \lim_{p\to\infty}\mathrm{GW}_p(\mathsf X,\mathsf Y)
+ =\mathrm{GW}_\infty(\mathsf X,\mathsf Y).
+ \tag{13.12}
+\end{equation}
+
+\textbf{证明。} 支撑点的任一开邻域都有正质量；若一对支撑点处 $h>r$，由连续性可取其乘积邻域，使其中处处 $h>r$。该邻域在乘积测度下有正质量，因此本质上确界不小于支撑上确界；反向不等式来自支撑具有全质量。这就证明了式（13.11）。概率空间上的 $L^p$ 范数随 $p$ 不减，取各耦合的下确界仍然不减。由于 $h$ 在紧空间上连续有界，极限 $L$ 存在，且 $L\le\mathrm{GW}_\infty$。
+
+反向不能直接交换极限与最小值。取 $p_k\to\infty$ 及相应的最优耦合 $\pi_k$，由弱紧性取子列使 $\pi_k\Rightarrow\pi_*$。若 $h$ 在 $\operatorname{supp}(\pi_*)^2$ 恒为零，式（13.11）已给出结论。否则，任取其中一对支撑点 $z,z'$ 及 $0<r<h(z,z')$，选开邻域 $U,V$ 使 $h>r$ 于 $U\times V$。弱收敛对开集给出
+$\liminf_k\pi_k(U)\ge\pi_*(U)>0$，$V$ 同理。因此充分大的 $k$ 有 $\pi_k(U)\pi_k(V)\ge c>0$，其中 $c$ 与 $k$ 无关。于是
+\[
+ \mathrm{GW}_{p_k}=\|h\|_{L^{p_k}(\pi_k\otimes\pi_k)}
+ \ge r\,[\pi_k(U)\pi_k(V)]^{1/p_k}\ge r c^{1/p_k}.
+\]
+先令 $k\to\infty$，再令 $r\uparrow h(z,z')$，得 $L\ge h(z,z')$。遍取支撑点对，便有 $L\ge\sup_{\operatorname{supp}(\pi_*)^2}h\ge\mathrm{GW}_\infty$，证毕。
+
+若两个空间都有限，每个耦合由矩阵 $P$ 唯一表示；将式（13.9）的乘积积分展开，即得式（13.8）在距离矩阵情形的表达式。
+
+\noindent\textbf{命题 13.14（与 Wasserstein 距离及刚体配准的比较）}\quad
+设 $\alpha,\beta$ 是同一度量空间 $(X,d)$ 上具有有限 $p$ 阶矩的概率测度，$\Delta(u,v)=|u-v|$，且 $W_p$ 也使用距离 $d$。则
+\begin{equation}
+ \mathrm{GW}_p((X,d,\alpha),(X,d,\beta))\le 2W_p(\alpha,\beta).
+ \tag{13.13}
+\end{equation}
+特别地，在欧氏空间中，以 $\mathsf X_\alpha,\mathsf X_\beta$ 表示配上两种测度的欧氏空间；以 $\mathrm E(d)$ 表示欧氏刚体运动群。则
+\begin{equation}
+ \tfrac12\mathrm{GW}_p(\mathsf X_\alpha,\mathsf X_\beta)
+ \le W_{p,\mathrm E(d)}([\alpha],[\beta])\le W_p(\alpha,\beta).
+ \tag{13.14}
+\end{equation}
+当 $p=2$ 时，中项就是 Wasserstein--Procrustes 距离。若改用 $\Delta(u,v)=|u-v|/2$，新的 GW 值恰好减半，式（13.14）左端便无需再乘 $1/2$。
+
+\textbf{证明。} 从同一耦合中独立抽取 $(x,y)$ 和 $(x',y')$。两次使用三角不等式，得到
+\[
+ |d(x,x')-d(y,y')|\le d(x,y)+d(x',y').
+\]
+取 $L^p$ 范数后，右侧由 Minkowski 不等式控制为 $2\|d(x,y)\|_{L^p(\pi)}$。再对耦合取下确界即得式（13.13）。在欧氏空间内，配准允许选择恒等映射，故其最优代价不超过原来的 $W_p$。另一方面，将两个边缘分别用刚体运动 $g,h$ 推前，只会双射地重新标记耦合，不改变任何内部距离。对配准后的测度运用式（13.13），再对 $g,h$ 取下确界，就得到式（13.14）的左半边。
+
+
+\Sec{gwspace}{度量测度空间、测地线与剖面下界}
+
+记 $\mathsf X=(X,d_X,\alpha)$、$\mathsf Y=(Y,d_Y,\beta)$。本节的测度均为概率测度；$1\le p<\infty$，距离失真取 $|u-v|$，不另乘 $1/2$。为简化记号，以下把相应的距离写作 $G(\mathsf X,\mathsf Y)=\mathrm{GW}_p(\mathsf X,\mathsf Y)$。
+
+\noindent\textbf{定义 13.15（度量测度空间的同构）}\quad
+若两测度的支撑之间存在双射 $\phi:\operatorname{supp}\alpha\to\operatorname{supp}\beta$，既保持测度（$\phi_\#\alpha=\beta$），又对支撑内任意 $x,x'$ 满足
+$d_Y(\phi(x),\phi(x'))=d_X(x,x')$，则称两空间保测等距。支撑以外的部分不参与比较。
+
+\noindent\textbf{定理 13.16（模保测等距的距离）}\quad
+在紧度量测度空间的保测等距类上，$G$ 是距离。
+
+\noindent\textbf{证明。}
+固定边缘测度的耦合集在弱收敛下紧；失真函数连续且有界，耦合弱收敛时，其二重乘积也弱收敛。因此目标泛函连续，最优耦合存在。非负性、对称性直接来自绝对值。保测等距映射 $\phi$ 诱导图耦合 $(\mathrm{id},\phi)_\#\alpha$，其失真为零；取恒等映射即得自距为零。
+
+反过来，设 $G=0$，令 $\pi$ 为最优耦合，$S=\operatorname{supp}\pi$。两对点的距离几乎处处相等；由连续性及 $\operatorname{supp}(\pi\otimes\pi)=S\times S$，等式在整个 $S\times S$ 上成立。赋予 $S$ 距离
+\[
+ d_\pi((x,y),(x',y'))=\tfrac12 d_X(x,x')+\tfrac12 d_Y(y,y').
+\]
+右端两项中的距离相同，所以两个坐标投影都等距，从而单射。第一投影 $P_X$ 将 $\pi$ 推为 $\alpha$，而 $P_X(S)$ 紧且闭。具体地，$x\in\operatorname{supp}\alpha$ 的任一邻域的原像都有正质量，故有 $(x_k,y_k)\in S$ 满足 $x_k\to x$；等距性使 $(y_k)$ 成为柯西列，取极限得 $(x,y)\in S$。反之，每个支撑点的投影都落在边缘测度的支撑内。第二投影同理。于是 $P_Y\circ P_X^{-1}$ 就是所需的保测等距双射。
+
+再取第三个空间 $\mathsf Z$。把 $X,Y$ 间及 $Y,Z$ 间的最优耦合沿公共边缘粘合为三重分布 $\sigma$。其 $X,Z$ 边缘是可行耦合。独立抽取两组三元组，记 $D_X=d_X(x,x')$，$D_Y,D_Z$ 同义，以下范数均在 $\sigma\otimes\sigma$ 下计算。由逐点三角不等式和闵可夫斯基不等式，
+\[
+\begin{aligned}
+G(\mathsf X,\mathsf Z)
+ &\le \|D_X-D_Z\|_p\\
+ &\le \|D_X-D_Y\|_p+\|D_Y-D_Z\|_p\\
+ &=G(\mathsf X,\mathsf Y)+G(\mathsf Y,\mathsf Z).
+\end{aligned}
+\]
+这就证明了三角不等式，也说明更换同一等距类的代表不影响距离。
+
+\noindent\textbf{命题 13.17（扰动边缘测度与经验估计）}\quad
+保持度量不变，将 $\alpha,\beta$ 换成 $\tilde\alpha,\tilde\beta$，得到 $\widetilde{\mathsf X},\widetilde{\mathsf Y}$。则
+\[
+\left|G(\widetilde{\mathsf X},\widetilde{\mathsf Y})-G(\mathsf X,\mathsf Y)\right|
+\le 2W_p^X(\tilde\alpha,\alpha)+2W_p^Y(\tilde\beta,\beta).
+\]
+这里 $W_p^X,W_p^Y$ 各自使用所在空间的距离。证明只需对两组空间应用三角不等式，再交换新旧空间；得到的两个同底空间比较项分别由命题 13.14 的 $2W_p$ 估计控制。
+
+分别从 $\alpha,\beta$ 独立同分布抽取 $n,m$ 个样本，两组样本也相互独立，记经验空间为 $\widehat{\mathsf X}_n,\widehat{\mathsf Y}_m$。若正则紧欧氏支撑的覆盖维数为 $d_X^*,d_Y^*>2p$，并满足经验 Wasserstein 估计所需的覆盖上界（例如尺度 $0<r\le1$ 时各需至多 $C_Xr^{-d_X^*},C_Yr^{-d_Y^*}$ 个半径 $r$ 的球），则
+\[
+\mathbb E\left|G(\widehat{\mathsf X}_n,\widehat{\mathsf Y}_m)-G(\mathsf X,\mathsf Y)\right|
+=O(n^{-1/d_X^*}+m^{-1/d_Y^*}).
+\]
+这是将经验测度代入确定性不等式、取期望并分别使用经验 Wasserstein 上界的结果，不是误差的下界。特别地，若直接用紧欧氏支撑的环境维数 $d>2p$，可应用 \href{https://arxiv.org/abs/1312.2128}{Fournier--Guillin 的矩估计}；用更小的内在维数则仍须核对相应估计的条件。$p=1$、支撑位于单位立方体时，低维及临界维情形应改用原书经验输运速率命题中的相应界，不能直接沿用上述幂次。
+
+\noindent\textbf{命题 13.18（常速测地线）}\quad
+设 $\pi^\star$ 是端点空间 $\mathsf X_0,\mathsf X_1$ 的最优耦合。在 $Z=X_0\times X_1$ 上，对 $z=(x_0,x_1)$、$z'=(x'_0,x'_1)$，定义
+\[
+ d_t(z,z')=(1-t)d_0(x_0,x'_0)+t\,d_1(x_1,x'_1),\qquad 0\le t\le1 .
+\]
+赋予 $Z$ 测度 $\pi^\star$，得到插值空间 $\mathsf X_t$。内部时刻两个系数均为正，$d_t$ 是度量。端点上先将零距离的点等同，再取测度支撑，就分别恢复原端点的保测等距类。对任意 $s,t$ 都有
+\[
+ G(\mathsf X_s,\mathsf X_t)=|t-s|G(\mathsf X_0,\mathsf X_1).
+\]
+
+\noindent\textbf{证明。}
+设端点距离为 $D$。当 $s<t$ 时，用同一个随机点 $z\sim\pi^\star$ 在两时刻的像作耦合；在端点取相应的商映射。再取独立副本 $z'$，可得
+\[
+ d_t(z,z')-d_s(z,z')=(t-s)\bigl[d_1(x_1,x'_1)-d_0(x_0,x'_0)\bigr].
+\]
+取 $L^p$ 范数即得上界 $(t-s)D$，因为 $\pi^\star$ 在端点间最优。特别地，从起点到时刻 $s$ 的距离不超过 $sD$，从 $t$ 到终点不超过 $(1-t)D$。沿这三段应用三角不等式，得到
+$D\le sD+G(\mathsf X_s,\mathsf X_t)+(1-t)D$，故同一上界也是下界。$s=t$ 及次序颠倒的情形由自距为零和对称性得到。
+
+\noindent\textbf{读图说明。}
+原稿随后的文字提到一项可视化计算，但没有在此句指明具体图号。对按确定对应 $i\mapsto\sigma(i)$ 配对的两组样本，以各自的最大平方距离 $M_X,M_Y>0$ 归一化，图中显示的是
+\[
+ r_{ii'}=\left|\frac{d_X(x_i,x_{i'})^2}{M_X}
+       -\frac{d_Y(y_{\sigma(i)},y_{\sigma(i')})^2}{M_Y}\right|.
+\]
+图中颜色反映绝对残差，平方损失的局部贡献则是 $r_{ii'}^2$。此处平方距离只是非相似度，不一定是度量；点的确定对应也不是一般耦合。若某个样本云的直径为零，则不能直接使用上述归一化。
+
+\noindent\textbf{命题 13.19（距离剖面下界）}\quad
+以点 $x$ 为中心观察随机点与它之间的距离，所得分布称为该点的距离剖面（参见 \href{https://link.springer.com/article/10.1007/s10208-011-9093-5}{Mémoli 的原论文}）。令
+\[
+ \alpha_x=(d_X(x,\cdot))_\#\alpha,\qquad
+ \beta_y=(d_Y(y,\cdot))_\#\beta .
+\]
+再让中心依照原测度取样，便得到剖面本身的分布
+$\mathfrak D_X=(x\mapsto\alpha_x)_\#\alpha$、
+$\mathfrak D_Y=(y\mapsto\beta_y)_\#\beta$。它们的底空间是 $\mathbb R_+$ 上具有有限 $p$ 阶矩的概率测度空间，底层距离为 $W_p$。以此为代价再作一次 Wasserstein 比较，记所得距离为 $\mathbb W_p$。则
+\[
+ \mathbb W_p(\mathfrak D_X,\mathfrak D_Y)\le G(\mathsf X,\mathsf Y).
+\]
+
+\noindent\textbf{证明。}
+任固定一个边缘为 $\alpha,\beta$ 的耦合 $\pi$。先将它按 $(x,y)\mapsto(\alpha_x,\beta_y)$ 推前，得到两个剖面分布的耦合；再固定中心 $(x,y)$，将同一 $\pi$ 按 $(x',y')\mapsto(d_X(x,x'),d_Y(y,y'))$ 推前，得到两个具体剖面的耦合。这两次构造分别给出
+\[
+\begin{aligned}
+ \mathbb W_p(\mathfrak D_X,\mathfrak D_Y)^p
+ &\le \int W_p(\alpha_x,\beta_y)^p\,d\pi(x,y),\\
+ W_p(\alpha_x,\beta_y)^p
+ &\le \int |d_X(x,x')-d_Y(y,y')|^p\,d\pi(x',y').
+\end{aligned}
+\]
+将第二式代入第一式，右端成为对两对独立样本的总失真积分。再对 $\pi$ 取下确界、开 $p$ 次方，即得结论。这里剖面映射确实可测：以同一随机点作耦合，由反三角不等式有 $W_p(\alpha_x,\alpha_{x'})\le d_X(x,x')$，故该映射甚至是连续的。
+
+对于欧氏空间中紧支撑的两测度，结合刚体配准上界可得
+\begin{equation}
+\begin{aligned}
+ \mathbb W_p(\mathfrak D_X,\mathfrak D_Y)
+ &\le G(\mathsf X,\mathsf Y)\\
+ &\le 2W_{p,\mathrm E(d)}([\alpha],[\beta])
+ \le 2W_p(\alpha,\beta).
+\end{aligned}\tag{13.15}
+\end{equation}
+左端只用各空间的内部距离，是非凸优化的下界，也可为初始化提供线索；右侧则利用共同欧氏空间，先优化刚体配准，得到可比较的上界。
+
+
+\Sec{practice}{编者习题与详解}
+\Prior{例一：混合边缘相同，分量法则却不同}
+设 $\mu=\tfrac12(\delta_{-1}+\delta_1)$，取
+$\mathfrak A=\delta_\mu$ 与 $\mathfrak B=\tfrac12\delta_{\delta_{-1}}+\tfrac12\delta_{\delta_1}$。
+两者坍缩后都是 $\mu$，底层 Wasserstein 距离为零。外层耦合却必须把 $\mu$ 分别配到两点质量。
+对每一个点质量，唯一的底层耦合搬动一半质量走距离 $2$，其 $p$ 次成本为 $2^{p-1}$。
+故 $\mathbb W_p(\mathfrak A,\mathfrak B)=2^{1-1/p}>0$，坍缩不扩张的不等式可以严格成立。
+
+\Prior{例二：两个等权双点空间的 GW 可以精确计算}
+设两个双点空间的点间距离为 $a,b>0$，度量比较用 $\Delta(u,v)=|u-v|$。
+从任一耦合独立取两对点，令 $I,J$ 分别指示两个出发点和两个到达点是否不同。
+各自的取一概率都是 $1/2$，所以 $\Pr(I=1,J=0)=\Pr(I=0,J=1)=m$。
+于是平均 $p$ 次畸变为
+\[
+ (1/2-m)|a-b|^p+m(a^p+b^p).
+\]
+它随 $m$ 不减，且由一一对应可使 $m=0$。故本册未乘 $1/2$ 的约定下，有限阶距离为
+$2^{-1/p}|a-b|$。无穷阶距离则为 $|a-b|$：一一对应达到该值；只要 $m>0$，本质上确界至少为 $\max(a,b)$。
+两空间的剖面距离也等于 $2^{-1/p}|a-b|$，因而剖面下界在此取等。
+
+\Prior{例三：剖面下界为零并不能证明等距}
+取三棱柱图与完全二部图 $K_{3,3}$，各给六个顶点均匀质量，用最短路长度作距离。
+两图直径都是 $2$，每个顶点有三个距离为 $1$ 的邻居和两个距离为 $2$ 的顶点，
+所以顶点处的剖面都是
+$\tfrac16\delta_0+\tfrac12\delta_1+\tfrac13\delta_2$；外层剖面距离为零。
+然而三棱柱图有三角形，$K_{3,3}$ 没有。等距映射必须保持距离为 $1$ 的邻接关系，
+所以两空间并不等距，GW 距离严格为正。
+
+\Prior{例四：广义逆矩阵的值域限制不能省略}
+取 $A=\operatorname{diag}(1,0)$，并以 $P=\operatorname{diag}(0,1)$ 作通量。
+虽然直接计算 $\operatorname{tr}(P^\top A^\dagger P)=0$，但第二列落在 $A$ 的核中而非值域中，
+因此式（13.3）规定的作用量是 $+\infty$，不是零。若改取 $P=\operatorname{diag}(2,0)$，值域条件成立，作用量为 $4$。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}

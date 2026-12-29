@@ -96,6 +96,7 @@ Gabriel Peyré 教学项目的 Monge、离散和连续 Kantorovich 三套习题�
 第十二章第一节：[《最优输运重心》第 12.1 节（PDF）](ot4ml-compact-ot-barycenters-zh.pdf) · [LaTeX](ot4ml-compact-ot-barycenters-zh.tex) · [核校记录](ens-r124-ot4ml-barycenters-audit.md)。译校原稿第 69 页至第 73 页中第 12.2 节之前，含一维、高斯、熵正则、经验一致性与切片重建；未扩张许可范围。
 第十二章第二至第五节：[《多边缘与结构化最优输运》第 12.2–12.5 节（PDF）](ot4ml-compact-structured-ot-zh.pdf) · [LaTeX](ot4ml-compact-structured-ot-zh.tex) · [核校记录](ens-r125-ot4ml-structured-audit.md)。译校第 73 页末至第 78 页第 12.6 节之前，含多边缘、树宽、低秩、容量、度量学习与逆问题；未扩张许可范围。
 第十二章第六节：[《弱最优输运与鞅耦合》第 12.6 节（PDF）](ot4ml-compact-weak-ot-zh.pdf) · [LaTeX](ot4ml-compact-weak-ot-zh.tex) · [核校记录](ens-r126-ot4ml-weak-audit.md)。译校第 78 页第 12.6 节至第 80 页末；第十二章译齐。含重心弱成本、凸序、鞅耦合与投影唯一性；未扩张许可范围。
+第十三章开篇：[《从随机测度到内在形状比较》第 13.1–13.3 节前段（PDF）](ot4ml-compact-beyond-measures-zh.pdf) · [LaTeX](ot4ml-compact-beyond-measures-zh.tex) · [核校记录](ens-r127-ot4ml-beyond-audit.md)。译校第 81–84 页，完成 §13.1、§13.2 和 §13.3 至 Mémoli 剖面下界；未扩张许可范围。
 
 ## 已核实许可的课程配套计算资料
 
