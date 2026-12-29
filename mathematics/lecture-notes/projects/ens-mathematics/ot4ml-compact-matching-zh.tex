@@ -1,0 +1,238 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}}
+\begin{document}
+\begin{center}
+\vspace*{13mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{13mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{9mm}
+{\Huge\bfseries 点云的最优匹配\par}
+\vspace{6mm}
+{\Large 离散 Monge 问题与熵正则化补证\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著讲义\par}
+\vspace{6mm}
+{\small 紧凑教学版第一章 · 中文译注\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+本册正文译自作者 \href{https://www.gpeyre.com/ot4ml/compact/CourseOT-compact.pdf}{\emph{Optimal Transport for Machine Learners} 紧凑教学版}
+第一章，按作者仓库 \href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/matching.tex}{固定源码} 校译。
+仅收录这一作者自著、与配套软件同库发布的章节，遵循根目录的 MIT 许可，原文附后。
+后两节是编者补证，不是原作者其他题单的译文；本册不计入巴黎高师数学系正式归档。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\bigskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{matching}{点云的最优匹配：第一章全译}\hfill \href{https://www.gpeyre.com/ot4ml/compact/CourseOT-compact.pdf\#page=2}{原稿第 2 页}\par
+\noindent\hyperlink{support}{编者补证：可行的边不一定能运货}\hfill 有效支撑\par
+\noindent\hyperlink{limits}{编者补证：熵正则的两个极限}\hfill 精确算例\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 册末\par
+
+\clearpage
+\Sec{matching}{一、点云的最优匹配}
+\noindent\href{https://www.gpeyre.com/ot4ml/compact/CourseOT-compact.pdf\#page=2}{\small 对照原稿第 2 页}\quad
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/matching.tex}{\small 固定源码}\par
+\Prior{离散点的 Monge 问题：指派}
+\textbf{定义 1.1。}给定 \(n\ge1\)、成本矩阵 \(C\in\R^{n\times n}\)，
+记 \(\operatorname{Perm}(n)\) 为 \(\{1,\ldots,n\}\) 的全体双射。最优指派的值是
+\[
+ \min_{\sigma\in\operatorname{Perm}(n)}
+       \frac1n\sum_{i=1}^{n} C_{i,\sigma(i)} .
+\]
+取得最小值的排列称为最优指派，或最优排列。
+当 \(C_{ij}=c(x_i,y_j)\) 时，排列 \(\sigma\) 给出经验耦合
+\[
+ \pi_\sigma=\frac1n\sum_{i=1}^n\delta_{(x_i,y_{\sigma(i)})}.
+\]
+其两个边缘是 \(\alpha=n^{-1}\sum_i\delta_{x_i}\) 与
+\(\beta=n^{-1}\sum_j\delta_{y_j}\)。
+若源点两两不同，该耦合由映射 \(T_\sigma(x_i)=y_{\sigma(i)}\) 诱导，
+此时最优指派问题恰与这两份经验测度之间的 Monge 问题相同。
+\textbf{编者说明。}若目标点重复，可按重数给相同位置的目标分别编号；每个输运映射送到该位置的源点数必须正好等于其重数，因而仍能还原为一个带编号的排列。源点重合时则不能自动这么说：一个确定性映射不能拆开同一位置的质量。
+
+\Prior{直线上的凸代价}
+\textbf{命题 1.2。}设源点彼此不同，目标点也彼此不同，
+且 \(C_{ij}=h(x_i-y_j)\)，其中 \(h:\R\to\R\) 严格凸。
+唯一最优排列按两个点列的秩配对；也就是说，对任意 \(i\ne i'\)，
+\[
+ (x_i-x_{i'})(y_{\sigma(i)}-y_{\sigma(i')})>0.
+\]
+例如 \(h(s)=|s|^p\) 在 \(p>1\) 时满足条件。
+
+\textbf{证明。}不保序的排列有逆序对：某两个源点 \(x<x'\) 分别匹配到
+\(y'>y\)。取 \(d=y'-y>0\) 及 \(D(s)=[h(s)-h(s-d)]/d\)。
+严格凸性使 \(D\) 严格递增。把这两条边交换，旧成本减去新成本等于
+\[
+ h(x-y')+h(x'-y)-h(x-y)-h(x'-y')
+   =d\{D(x'-y)-D(x-y)\}>0.
+\]
+因此任何最优排列不能有逆序对，只能按秩匹配。
+若 \(h\) 只是凸函数，上式为非负，按秩匹配仍最优，但可能另有不保序的最优排列。
+具体做法是分别按升序得到编号排列 \(\sigma_X,\sigma_Y\)，
+把序位为 \(k\) 的 \(x_{\sigma_X(k)}\) 配给 \(y_{\sigma_Y(k)}\)，
+即取 \(\sigma=\sigma_Y\circ\sigma_X^{-1}\)。
+
+\textbf{编者补证。}
+有限值凸函数在每个紧区间上绝对连续，因而割线差可写为
+\(D(s)=d^{-1}\int_0^d h'_+(s-u)\,du\)；
+右导数非降。严格凸时若不同的两点有同一右导数，
+非降性会使其间斜率恒定，进而推出函数在一段区间上仿射，矛盾。
+所以 \(D\) 严格递增，而证明不需要 \(h\) 处处可微。
+
+\Prior{灰度直方图均衡化}
+记带编号的像素灰度为 \(I_1,\ldots,I_N\)，经验分布为
+\(N^{-1}\sum_\ell \delta_{I_\ell}\)。先稳定排序，再把秩为 \(k\)
+的像素赋为目标分位数 \(F_\beta^{-1}((k-\tfrac12)/N)\)。
+稳定排序在灰度并列时按原有编号确定秩。
+\textbf{编者校注。}这是一条作用于带编号像素的规则，而非只以灰度为输入的函数；
+同灰度像素可被赋予不同值。输出是目标分位数的有限采样，不宣称有限点云精确等于连续目标分布。
+
+\Prior{平面几何与不交叉匹配}
+\textbf{命题 1.3。}在平面上取 \(c(x,y)=\|x-y\|\)。
+最优排列中的两条线段不能真交叉，即它们的相对内部不能在不同的支撑直线上相交。
+
+\textbf{证明。}若两条匹配线段在 \(z\) 真交叉，改为互换它们的目标。
+每条新线段的长度不超过经 \(z\) 的折线路径；而真交叉使这些折线非共线，
+因而至少一条不等式严格。两条折线的长度之和等于原两条线段长度之和，
+故交换降低总成本，与最优性矛盾。共线重叠被排除在定义外，因为交换可以不改变成本。
+
+顶点在凸 \(2n\) 边形上按两种颜色交替排列时，不交叉的异色完美匹配数量为
+\[
+ C_n=\frac{1}{n+1}\binom{2n}{n}\sim\frac{4^n}{\sqrt\pi\,n^{3/2}}.
+\]
+Hungarian 算法在 \(O(n^3)\) 次运算内精确求解指派问题：
+保持对偶势可行，并沿对偶约束取等的边扩充匹配。
+
+\textbf{编者补证。}计数按通常的凸位置理解（所有顶点是极点，且没有三点共线）。
+固定第一顶点，它必须连向偶数编号的顶点 \(2k\)。
+弦两侧分别还剩 \(2k-2\) 与 \(2n-2k\) 个顶点，且两侧独立，
+所以 \(C_0=1\)、\(C_n=\sum_{k=1}^{n}C_{k-1}C_{n-k}\)。
+令 \(C(z)=\sum_{n\ge0}C_nz^n\)，得到 \(C(z)=1+zC(z)^2\)。
+取在 \(z=0\) 常数项为 \(1\) 的解并展开平方根即得闭式，最后用 Stirling 公式得到渐近式。
+
+\Sec{support}{二、编者补证：允许的边不一定能运货}
+\Prior{一个全正边缘的反例}
+令两边边缘都是 \((1/2,1/2)\)，只允许 \((1,1),(1,2),(2,2)\) 三条边。
+列 1 强制 \(P_{11}=1/2\)，行 1 随即强制 \(P_{12}=0\)，故唯一可行计划为对角计划。
+因此即使删除了所有零质量的行、列，仍不能在全部允许边上写出有限势诱导的正指数形式。
+
+\Prior{怎样找出真正的支撑}
+令 \(E_*\) 为能在至少一个可行计划中承载正质量的边集。
+逐边取一个正质量见证，再把有限个见证平均，得到在 \(E_*\) 处处为正的可行计划 \(Q\)。
+所有可行点在 \(E_*\) 外都为零。在约束的仿射空间内，
+每个全正点有一个保持全正的邻域，所以属于可行多面体的相对内部；
+若某个有效坐标为零，沿远离该坐标为正的见证点的方向稍作延长便会变成负数，
+故该点不在相对内部。
+
+若熵最优计划 \(P\) 在某个有效坐标为零，则改取
+\(P_t=(1-t)P+tQ\)。从零变成 \(tQ_e\) 的项贡献主项
+\(\varepsilon t\log t\sum_{e:P_e=0}Q_e\)，
+原来为正的有限多个坐标和线性成本仅改变 \(O(t)\)；
+\(t\downarrow0\) 时主项严格为负且支配 \(O(t)\)，与最优性矛盾。
+因而最优计划恰在 \(E_*\) 上严格为正。
+
+在 \(E_*\) 上令 \(A\) 把矩阵映到行、列和。对任意 \(h\in\ker A\)，
+沿 \(P\pm th\) 都可作小扰动，故一阶梯度正交于 \(\ker A\)，
+也就是落在 \(\operatorname{im} A^\top\)。这给出有限行势、列势 \(f,g\)：
+\[
+ P_{ij}=\exp\bigl((f_i+g_j-C_{ij})/\varepsilon\bigr)
+ \quad\text{仅对 }(i,j)\in E_* .
+\]
+在其他边上 \(P_{ij}=0\)，不能靠有限势的指数等式表示。
+若有效二部图不连通，每个分量都可独立平移自己的行势并反向平移列势。
+这也说明了对偶势为何不一定只有一个全局加常数的自由度。
+
+\Sec{limits}{三、编者补证：熵正则的两个极限}
+考虑均匀的两个二点边缘，令对角成本为零，非对角成本都为 \(\delta\ge0\)。
+可行矩阵写成 \(P(q)=\frac12\begin{pmatrix}1-q&q\\q&1-q\end{pmatrix}\)，
+其中 \(q\in[0,1]\) 是两条非对角边的总质量。
+以独立耦合作 KL 参考，目标为
+\[
+ F(q)=\delta q+\varepsilon\{\log2-H(q)\},\qquad
+ H(q)=-q\log q-(1-q)\log(1-q).
+\]
+因为 \(F'(q)=\delta+\varepsilon\log(q/(1-q))\) 且
+\(F''(q)=\varepsilon/[q(1-q)]>0\)，唯一最优点为
+\[
+ q_*=\frac{e^{-u}}{1+e^{-u}},\qquad u=\delta/\varepsilon .
+\]
+未正则的最小成本是零；最优正则计划的运输成本和目标值分别为
+\[
+ \delta q_*,\qquad
+ F(q_*)=\varepsilon\{\log2-\log(1+e^{-u})\}.
+\]
+将 \(\log(q_*/(1-q_*))=-u\) 代回还得到精确差值
+\(F(q)-F(q_*)=\varepsilon\,\mathrm{KL}(\operatorname{Bern}(q)\mid\operatorname{Bern}(q_*))\)。
+这可用来检查优化器的返回值，不只是比较迭代次数。
+
+\textbf{两个极限不可交换。}
+若先固定 \(\delta>0\) 再让 \(\varepsilon\downarrow0\)，则 \(q_*\to0\)；
+在这个先后次序下再让 \(\delta\downarrow0\)，极限仍是零。
+反过来，先在固定 \(\varepsilon>0\) 下令 \(\delta\downarrow0\)，
+\(q_*\to1/2\)，然后减小 \(\varepsilon\) 也不改变这个极限。
+若沿 \(\delta=\lambda\varepsilon\) 同时趋零，则
+\(q_*=1/(1+e^\lambda)\)，保留对路径参数的依赖。
+
+\textbf{解析例题。}
+取 \(\delta=\varepsilon\log3\)，矩阵应为
+\(\frac18\begin{pmatrix}3&1\\1&3\end{pmatrix}\)，
+运输成本为 \(\varepsilon\log3/4\)，总目标是 \(\varepsilon\log(3/2)\)。
+若改取 \(u=800\)，普通双精度会把 \(e^{-u}\) 舍入到零，
+但 \(\log q_*=-u-\log(1+e^{-u})\) 仍可用 \(\operatorname{log1p}\) 稳定计算。
+因此数值矩阵中见到零，并不说明严格正成本核在数学上失去了正性。
+
+\Needspace{23\baselineskip}
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留作者仓库的版权和许可声明。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+\end{lstlisting}
+\end{document}
