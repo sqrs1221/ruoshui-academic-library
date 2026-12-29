@@ -1,0 +1,375 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-entropy\endcsname{36}
+\expandafter\def\csname pg-scaling\endcsname{36}
+\expandafter\def\csname pg-kl\endcsname{36}
+\expandafter\def\csname pg-general\endcsname{37}
+\expandafter\def\csname pg-dual\endcsname{38}
+\expandafter\def\csname pg-bias\endcsname{40}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 熵正则化与 Sinkhorn 算法\par}
+\vspace{5mm}
+{\Large 交替缩放、对偶势与去偏散度\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第八章 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版，
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/sinkhorn.tex}{固定章节源码}及
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=36}{原稿第 36–41 页}。
+遵循作者库 MIT 许可，原文附后。补证与习题不计作译量。本册不是巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{entropy}{8.1 离散测度的熵正则化}\hfill 原稿第 36 页起\par
+\noindent\hyperlink{scaling}{8.2 Sinkhorn 交替缩放}\hfill 原稿第 36 页起\par
+\noindent\hyperlink{kl}{8.3 相对熵与两个温度极限}\hfill 原稿第 36 页起\par
+\noindent\hyperlink{general}{8.4 一般测度上的表述}\hfill 原稿第 37 页起\par
+\noindent\hyperlink{dual}{8.5 对偶问题与软变换}\hfill 原稿第 38 页起\par
+\noindent\hyperlink{bias}{8.6 Sinkhorn 去偏散度}\hfill 原稿第 40 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+熵正则化在运输费用之外对计划的集中程度计费。它使最优解唯一，
+并将求解转成反复校准行、列边缘。须分清三件事：一个迭代半步只校正一组边缘；
+零权重行列在所有可行解里都为零；改用相对熵后计划不变，但费用会平移。
+本章用 $\varepsilon>0$ 表示温度，所有对数均为自然对数。
+\Sec{entropy}{8.1 离散测度的熵正则化}
+\paragraph{定义 8.1、8.2：熵与正则目标。}
+设 $a,b$ 为概率向量，记 $U(a,b)=\{P\ge0:P\mathbf1=a,\ P^\top\mathbf1=b\}$。
+定义 $H(P)=-\sum_{ij}P_{ij}\log P_{ij}$（$0\log0=0$）。
+对有限实代价 $C$，熵正则输运在 $P\in U(a,b)$ 中最小化
+$F_\varepsilon(P)=\langle C,P\rangle-\varepsilon H(P)$。
+\paragraph{命题 8.3：存在、唯一与正性。}
+可行集含 $ab^\top$ 且紧，目标连续；$r\log r$ 在 $[0,\infty)$ 严格凸，故极小元唯一。
+若 $a_i b_j>0$ 而极小解该项为零，沿 $P_t=(1-t)P+t ab^\top$ 作可行扰动，
+从零变正的项对负熵的右导数为 $-\infty$，原正项及线性代价只贡献有限导数，矛盾。
+因此活跃支撑上的项全正。零边缘确定整行或整列恒零；负熵的 Hessian
+$\operatorname{diag}(1/P_{ij})$ 只在删去这些行列后的正坐标上使用。
+
+\Sec{scaling}{8.2 Sinkhorn 交替缩放}
+\paragraph{命题 8.4：缩放是最优性的充要条件。}
+令 $K_{ij}=e^{-C_{ij}/\varepsilon}$。最优性的充要条件是计划可行且具有以下缩放形式：
+\[
+ P=\operatorname{diag}(u)K\operatorname{diag}(v),\qquad u,v\ge0 .
+\]
+在正边缘支撑，对边缘等式用乘子 $f_i,g_j$，逐项一阶条件为
+$C_{ij}+\varepsilon(1+\log P_{ij})=f_i+g_j$，即得分解。
+反过来，正的缩放矩阵若可行，其目标的梯度是行函数加列函数；
+对任一可行 $Q$，用凸函数的切线下界和边缘条件，得到
+\[
+ F_\varepsilon(Q)-F_\varepsilon(P)\ge\sum_{ij}(f_i+g_j)(Q_{ij}-P_{ij})=0 .
+\]
+恢复删除的行列时把对应因子置零。
+
+两组边缘等价于 $u\odot Kv=a$、$v\odot K^\top u=b$。
+从正 $v^{(0)}$ 出发，先算 $u^{(k+1)}=a/(Kv^{(k)})$，
+再算 $v^{(k+1)}=b/(K^\top u^{(k+1)})$，均为逐项除法。
+两个半步分别校正行、列和，不保证中间计划同时可行。
+在正支撑上因子只差 $(u,v)\mapsto(tu,v/t)$（$t>0$），因为每项 $K_{ij}>0$。
+两边均匀的 $n\times n$ 情形是 $nP$ 双随机，不是 $P$ 双随机。
+若代价允许无穷，零核项需单独检查支撑，不能径用以下正核证明。
+
+\Sec{kl}{8.3 相对熵与两个温度极限}
+\paragraph{定义 8.5 与命题 8.6：矩阵相对熵。}
+对非负同形矩阵 $P,Q$，若 $Q_{ij}=0$ 蕴含 $P_{ij}=0$，定义
+\[
+\mathrm{KL}(P\mid Q)=\sum_{Q_{ij}>0}Q_{ij}\,
+ \phi(P_{ij}/Q_{ij}),\qquad
+ \phi(r)=r\log r-r+1 .
+\]
+否则为 $+\infty$。$\phi(1)=\phi'(1)=0$ 且严格凸，故 KL 非负且仅当 $P=Q$ 时为零，
+不要求矩阵归一。它也可看作负熵的 Bregman 散度，零参考项按上述约定延拓。
+全一参考矩阵 $J$ 满足 $\mathrm{KL}(P\mid J)=-H(P)+nm-1$（$P$ 总质量一）。
+又因 $\log K=-C/\varepsilon$，
+$\varepsilon\mathrm{KL}(P\mid K)=F_\varepsilon(P)+\varepsilon(\sum_{ij}K_{ij}-1)$，
+故最优计划也是对 $K$ 的 KL 投影。
+
+\paragraph{命题 8.7：更换乘积参考。}
+在正边缘上，另一对正概率 $a',b'$ 满足
+\[
+ \mathrm{KL}(P\mid a\otimes b)
+ =\mathrm{KL}(P\mid a'\otimes b')-\mathrm{KL}(a\mid a')-\mathrm{KL}(b\mid b').
+\]
+展开比值的对数，并用行列边缘求和即得。特别地，
+$\mathrm{KL}(P\mid a\otimes b)=-H(P)+H(a)+H(b)$。
+所以用相对熵的目标值比负熵定义多 $\varepsilon[H(a)+H(b)]$，最优计划不变。
+若用倾斜参考 $T=K\odot(a\otimes b)$，相对熵归一的目标为
+$\varepsilon\mathrm{KL}(P\mid T)+\varepsilon(1-\sum_{ij}T_{ij})$。
+乘积参考也明确记录零支撑，推广到一般测度时不依赖环境空间的勒贝格测度。
+
+\paragraph{命题 8.8：低温选最大熵，高温趋独立。}
+对任一无正则最优计划 $P_0$，比较最优性得
+\[
+0\le \langle C,P_\varepsilon-P_0\rangle
+\le \varepsilon\bigl[\mathrm{KL}(P_0\mid a\otimes b)-\mathrm{KL}(P_\varepsilon\mid a\otimes b)\bigr].
+\]
+删去零边缘后 KL 在整个可行集连续。令 $\varepsilon\downarrow0$，
+任一极限点先是运输最优的，再由右端非负知它在最优面上使 KL 最小，即使熵最大。
+严格凸性给出选中解唯一，紧致性遂给出全序列收敛；两种归一的最优值均趋无正则值。
+当 $\varepsilon\to\infty$，与乘积计划比较可得
+$\varepsilon\mathrm{KL}(P_\varepsilon\mid a\otimes b)
+\le\langle C,a\otimes b\rangle-\min_{ij}C_{ij}$。
+由 Pinsker 保证计划趋向乘积；也可用有限维紧致性、连续性与 KL 唯一零点。
+\Sec{general}{8.4 一般测度上的表述}
+\paragraph{定义 8.9、8.10：参考测度与正则化。}
+对有限非负测度 $\pi,\xi$，若 $r=d\pi/d\xi$ 存在，则
+$\mathrm{KL}(\pi\mid\xi)=\int(r\log r-r+1)\,d\xi$；否则取 $+\infty$。
+设 $\alpha,\beta$ 为概率，$\xi=\alpha\otimes\beta$，定义
+\[
+ V_\varepsilon(\alpha,\beta)
+ =\inf_{\pi\in\Pi(\alpha,\beta)}
+   \left[\int c\,d\pi+\varepsilon\mathrm{KL}(\pi\mid\xi)\right].
+\]
+以下主要取紧度量空间及连续代价。若换为另一对概率的乘积参考 $\eta\otimes\zeta$，
+且 $\alpha\ll\eta,\beta\ll\zeta$ 并有有限边缘 KL，目标增加固定量
+$\varepsilon[\mathrm{KL}(\alpha\mid\eta)+\mathrm{KL}(\beta\mid\zeta)]$。
+证明是把新的对数密度比拆成相对于 $\xi$ 的一项及两个边缘项；若计划在 $\xi$ 下奇异，
+由于其边缘已固定，新参考也不会把该计划变为绝对连续。
+
+\paragraph{定义 8.11：互信息。}
+若 $(X,Y)\sim\pi$，两边缘为 $\alpha,\beta$，则其互信息为
+$\mathrm{KL}(\pi\mid\alpha\otimes\beta)$。它非负，且仅在独立时为零。
+正则化相当于在期望代价上加互信息罚项。
+
+\paragraph{积分核的交替归一。}
+令 $k(x,y)=e^{-c(x,y)/\varepsilon}$，它定义一对积分算子：
+\[
+ Kv(x)=\int k(x,y)v(y)\,d\beta(y),\qquad
+ K^*u(y)=\int k(x,y)u(x)\,d\alpha(x).
+\]
+Fubini 得 $\int uKv\,d\alpha=\int vK^*u\,d\beta$。
+最优计划关于 $\xi$ 的密度是 $ukv$（见下节），边缘方程为
+$uKv=1$、$vK^*u=1$，分别对各自边缘几乎处处成立。
+从 $v_0=1$ 出发交替取 $u_{j+1}=1/(Kv_j)$、$v_{j+1}=1/(K^*u_{j+1})$。
+维持行边缘的缩放和维持列边缘的缩放须在不动点才同时成立；
+$(u,v)$ 与 $(tu,v/t)$ 对应同一密度。
+
+\paragraph{命题 8.12：一般测度的两个温度极限。}
+耦合集弱紧、KL 下半连续，且乘积耦合目标有限，故最小值取得。
+当 $\varepsilon\downarrow0$，$V_\varepsilon$ 趋未正则值 $V_0$，最优耦合的弱聚点也最优；
+若未正则解唯一，则全族收敛。对欧氏平方距离、源绝对连续的情形，Brenier 定理给出该极限计划。
+\textbf{补证：} 取最优耦合 $\pi$，以直径不超过 $\delta$ 的有限 Borel 划分分割两个空间。
+对每格 $A_i\times B_j$，保留原质量 $p_{ij}$，格内改用两边缘限制后的归一乘积；
+零质量格略去。这样两边缘保持，密度在有质量的格内为 $p_{ij}/[\alpha(A_i)\beta(B_j)]$，
+故熵为有限和，代价误差由连续模控制。设近似计划为 $\pi^\delta$，由
+$V_0\le V_\varepsilon\le\int c\,d\pi^\delta+\varepsilon\mathrm{KL}(\pi^\delta\mid\xi)$，
+先令温度趋零再细划分，得到值收敛；聚点的结论由代价连续性得到。
+高温时与 $\xi$ 比较，有
+$\varepsilon\mathrm{KL}(\pi_\varepsilon\mid\xi)\le\int c\,d\xi-\min c$。
+Pinsker 给出全变差收敛到 $\xi$，再用
+$\int c\,d\pi_\varepsilon\le V_\varepsilon\le\int c\,d\xi$ 夹逼。
+
+\Sec{dual}{8.5 对偶问题与软变换}
+\paragraph{命题 8.13：离散对偶。}
+令 $q_{ij}=a_i b_j$，并先只取正质量的行列。
+对边缘等式引入乘子 $f_i,g_j$ 后，矩阵目标按格点分离。
+$\phi(r)=r\log r-r+1$ 的共轭是 $e^s-1$，因为 $rs-\phi(r)$ 在 $r=e^s$ 取最大。
+逐格取下确界并利用严格正的可行矩阵 $q$，得到
+\[
+V_\varepsilon=\max_{f,g}\left[
+a^\top f+b^\top g-\varepsilon\sum_{ij}q_{ij}
+ (e^{(f_i+g_j-C_{ij})/\varepsilon}-1)\right].
+\]
+取等时 $P_{ij}=q_{ij}e^{(f_i+g_j-C_{ij})/\varepsilon}$，
+故相对于裸核 $e^{-C_{ij}/\varepsilon}$ 的两因子其实是
+$a_i e^{f_i/\varepsilon}$、$b_j e^{g_j/\varepsilon}$。
+
+\paragraph{定义 8.14：加权软最小值。}
+令 $M_b(h)=-\varepsilon\log\sum_j b_j e^{-h_j/\varepsilon}$。
+固定 $g$ 后，对 $f_i$ 的导数为
+$a_i[1-e^{f_i/\varepsilon}\sum_j b_j e^{(g_j-C_{ij})/\varepsilon}]$。
+正质量处令导数为零便有 $f_i=M_b(C_{i,\cdot}-g)$；另一侧同理给出
+$g_j=M_a(C_{\cdot,j}-f)$。零质量坐标上的此式只是延拓，不是驻点强制的值。
+$M_b(h-t)=M_b(h)-t$，提出 $e^{-m/\varepsilon}$（$m=\min_{b_j>0}h_j$）可看出
+$M_b(h)\to m$，不能把权为零的项当作候选。
+
+\paragraph{命题 8.15 与定义 8.16：连续对偶与软变换。}
+在紧度量空间、连续代价下，连续势对的最大值等于 $V_\varepsilon$，目标为
+\[
+D_\varepsilon(f,g)=\int f\,d\alpha+\int g\,d\beta
+ -\varepsilon\int\bigl[e^{(f(x)+g(y)-c(x,y))/\varepsilon}-1\bigr]\,d\xi(x,y).
+\]
+边缘乘子代入后，关于密度 $r$ 的被积项是 $\varepsilon\phi(r)+(c-f-g)r$。
+逐点求下确界得上述对偶及弱对偶；标量共轭取等要求
+$r=e^{(f+g-c)/\varepsilon}$，在乘积参考下几乎处处成立。
+连续的软变换定义为
+\[
+Sg(x)=-\varepsilon\log\int e^{(g(y)-c(x,y))/\varepsilon}\,d\beta(y),
+\quad
+Tf(y)=-\varepsilon\log\int e^{(f(x)-c(x,y))/\varepsilon}\,d\alpha(x).
+\]
+
+\paragraph{命题 8.17：达到、强对偶和支撑上的唯一性。}
+两次软变换依次精确优化一个块。对极大化序列先令 $f=Sg$，再令 $g=Tf$，
+并作 $(f+\lambda,g-\lambda)$ 归一使 $\int f\,d\alpha=0$。
+比较两点的积分可得 $|Sg(x)-Sg(x')|\le\sup_y|c(x,y)-c(x',y)|$；
+$Tf$ 同理。故两族等度连续，$\|f\|_\infty\le\operatorname{osc}c$，
+并由归一后仍有 $g=Tf$ 得到 $g$ 一致有界。由 Arzelà--Ascoli 得极大值。
+在该点取任意连续方向的导数，例如关于 $f$ 是
+$\int h(x)[1-\int e^{(f(x)+g(y)-c(x,y))/\varepsilon}\,d\beta(y)]\,d\alpha(x)$。
+两方向的导数皆为零，说明指数密度满足边缘，且逐点达到共轭等号，强对偶得证。
+\emph{校注：} 这一路径不用把 $L^1$ 中的严格正密度当作正锥内点。
+若有两对极大势，指数严格凸性说明其 $f+g$ 在乘积参考下几乎处处相同。
+连续性将等式推广至支撑乘积，故各自相差一个符号相反的常数；
+支撑外的连续延拓不受这项唯一性约束。
+
+\paragraph{对偶迭代与凸网络。}
+取 $f_{j+1}=Sg_j$、$g_{j+1}=Tf_{j+1}$，指数化就是上一节的连续缩放；
+不动点同时满足两组边缘方程。
+对 $c(x,y)=-\langle x,y\rangle$，负软势为仿射族的对数指数积分，因而凸；
+零温约束写成 $(-f)(x)+(-g)(y)\ge\langle x,y\rangle$。
+平方代价取 $\|x-y\|^2/2$ 时，凸函数是 $\|x\|^2/2-f(x)$ 与 $\|y\|^2/2-g(y)$。
+可以据此用凸网络参数化，并以样本估计对偶；受限优化值并非自动等于精确最优值。
+
+\paragraph{编者补证：正核的收敛条件。}
+设 $0<k_{\min}\le k\le k_{\max}<\infty$。给定 $g,g'$，以
+$g_t=g'+t(g-g')$ 连结两势。$Sg_t(x)$ 的导数是 $-(g-g')$ 在概率权
+$k(x,y)e^{g_t(y)/\varepsilon}\,d\beta(y)$ 归一后的均值。
+对任意 $x$，该概率至少含有比例 $\kappa=k_{\min}/k_{\max}$ 的公共概率
+$e^{g_t/\varepsilon}\,d\beta/\int e^{g_t/\varepsilon}\,d\beta$。
+比较两个 $x$ 时，共同部分抵消，积分后得到
+$\operatorname{osc}(Sg-Sg')\le(1-\kappa)\operatorname{osc}(g-g')$。
+同理 $T$ 满足相同收缩界，故两步合成在模常数空间的振幅范数下以
+$(1-\kappa)^2$ 收缩。归零在任一基点后，该空间完备；
+Banach 定理给出归一迭代收敛到已存在的最优势类，计划随之收敛。
+有限矩阵删零边缘后同理。这是一个保守的正核界，
+不能移用于存在结构零的核，也不替代后章更精细的收敛分析。
+\Sec{bias}{8.6 Sinkhorn 去偏散度}
+\paragraph{命题 8.18 与引理 8.20：大温度及最优值公式。}
+在紧空间、连续代价下，最优对偶势构成的指数密度是概率密度，
+故对偶中的指数减一项积分为零，$V_\varepsilon=\int f\,d\alpha+\int g\,d\beta$。
+令 $\int g\,d\beta=0$；软变换给出 $\operatorname{osc}g\le\operatorname{osc}c$，
+所以 $g$ 一致有界。先展开指数再展开对数，软变换给出
+$f(x)=\int c(x,y)\,d\beta(y)+O(1/\varepsilon)$，余项关于 $x$ 一致。
+因此
+\[
+V_\varepsilon(\alpha,\beta)=\iint c(x,y)\,d\alpha(x)d\beta(y)+O(1/\varepsilon).
+\]
+未去偏的高温极限就是独立取样的平均代价，即使两端分布完全相同也可不为零。
+
+\paragraph{定义 8.19 与命题 8.21：去偏及两个温度极限。}
+同一空间、对称代价下，定义
+\[
+S_\varepsilon(\alpha,\beta)
+=V_\varepsilon(\alpha,\beta)
+-\tfrac12V_\varepsilon(\alpha,\alpha)-\tfrac12V_\varepsilon(\beta,\beta).
+\]
+若空间紧、$c\ge0$ 连续且 $c(x,x)=0$，当 $\varepsilon\downarrow0$ 时，
+由于对角自耦合费用为零，命题 8.12 的低温极限给出 $S_\varepsilon\to V_0(\alpha,\beta)$。
+高温时对三项分别应用命题 8.18，利用对称性，得到
+\[
+\lim_{\varepsilon\to\infty}S_\varepsilon
+=-\tfrac12\iint c(x,y)\,d(\alpha-\beta)(x)d(\alpha-\beta)(y).
+\]
+不能把这个二次型在任意代价下都解释成距离。
+
+\paragraph{命题 8.22：何时非负、何时分离。}
+固定温度，设最优对偶势存在，且对称核 $k=e^{-c/\varepsilon}$ 半正定。
+在自耦合问题中，借凹性与对称性将最优势对与其互换平均，取 $(h_\alpha,h_\alpha)$。
+令 $d\widetilde\alpha=e^{h_\alpha/\varepsilon}d\alpha$，$\widetilde\beta$ 同理。
+自身边缘方程给出 $d\alpha=(K\widetilde\alpha)d\widetilde\alpha$，
+这里 $K\mu(x)=\int k(x,y)\,d\mu(y)$。故
+$\|\widetilde\alpha\|_k^2=\iint k\,d\widetilde\alpha\,d\widetilde\alpha=1$，
+$\widetilde\beta$ 亦然。把 $(h_\alpha,h_\beta)$ 作为交叉问题的试探势，
+用自问题最优值公式得到
+\[
+ S_\varepsilon/\varepsilon
+ \ge 1-\langle\widetilde\alpha,\widetilde\beta\rangle_k
+ =\tfrac12\|\widetilde\alpha-\widetilde\beta\|_k^2\ge0.
+\]
+若进一步空间紧、$c$ 连续且核通用，零范数给出两有限测度嵌入相等，
+通用性再给出 $\widetilde\alpha=\widetilde\beta$；由重构式得 $\alpha=\beta$。
+反方向由定义立刻得到。半正定本身不能保证分离，更不能推出三角不等式。
+
+\emph{编者补证：} 这里所需的 $V_\varepsilon$ 对两边缘的弱连续性，可从对偶直接验证。
+对收敛的边缘序列用上一节的统一振幅、连续模及归一界，最优势对可抽取一致收敛子列，
+积分目标随之收敛，给出上半连续；固定极限问题的一对最优势作为试探，
+给出下半连续。核通用时，弱收敛遂蕴含去偏散度趋零；
+反之，概率空间弱紧，任一弱聚点由连续性使散度为零，只能是目标测度。
+原稿末尾的空引文不作为此处论据。
+\clearpage
+\Sec{practice}{编者习题与详解}
+\Prior{例一：零权行列与软最小值}
+取 $a=(1,0)$、$b=(0,1)$，代价第一行为 $(0,9)$。求最优计划，并判断该行加权软最小值。
+\textbf{解。} 边缘唯一确定 $P_{12}=1$，其余为零。删去零权行列后只有一格，
+参考 $a\otimes b$ 与计划相同，KL 为零，相对熵正则值为 $9$。
+若固定目标势 $g=0$，软最小值为 $-\varepsilon\log(e^{-9/\varepsilon})=9$。
+第一列虽代价更小，但权重为零，不能进入软最小值的零温极限。
+
+\Prior{例二：对称二点问题的精确解}
+取 $a=b=(1/2,1/2)$，相同点代价零、不同点代价 $d>0$，置 $k=e^{-d/\varepsilon}$。
+\textbf{解。} 核的两行和都是 $1+k$，故最优计划的对角元素各为
+$1/[2(1+k)]$，非对角元素各为 $k/[2(1+k)]$。它满足缩放形式和两边缘条件。
+对乘积参考的正则值为 $\varepsilon\log[2/(1+k)]$：
+代入指数密度，费用中非对角线的 $d$ 与 KL 中的 $\varepsilon\log k$ 恰好抵消。
+低温时该值趋零，高温时趋 $d/2$。这是同一分布与自身的费用仍可正的实例。
+
+\Prior{例三：非负为何不意味着能分辨分布？}
+在至少有两个点的空间取 $c\equiv0$。求任意两概率的去偏散度。
+\textbf{解。} 核 $k\equiv1$ 的有限二次型是 $(\sum_i r_i)^2$，所以半正定。
+每对概率以乘积计划使 KL 恰为零，交叉及两个自身值都为零，故 $S_\varepsilon$ 恒零。
+这说明非负性所需的半正定不等于通用性；仅有前者，不能证明非同一分布的散度严格为正。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}

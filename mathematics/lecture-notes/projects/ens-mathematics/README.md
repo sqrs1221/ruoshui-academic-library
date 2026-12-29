@@ -270,6 +270,7 @@
 - **现代配套教学讲义续编**：[《最优传输的对偶问题》第五章（PDF）](ot4ml-compact-dual-problem-zh.pdf) · [LaTeX](ot4ml-compact-dual-problem-zh.tex) · [核校记录](ens-r115-ot4ml-dual-audit.md)。完整译校原稿第 22–24 页，补紧致对偶证明细节及 3 道解析例题。
 - **现代配套教学讲义续编**：[《半离散最优传输与 W₁》第六章（PDF）](ot4ml-compact-semidiscrete-w1-zh.pdf) · [LaTeX](ot4ml-compact-semidiscrete-w1-zh.tex) · [核校记录](ens-r116-ot4ml-semidiscrete-audit.md)。完整译校原稿第 25–31 页，补拍卖热启动计数、量化条件及 4 道详解。
 - **现代配套教学讲义续编**：[《散度与对偶范数》第七章（PDF）](ot4ml-compact-divergences-dual-norms-zh.pdf) · [LaTeX](ot4ml-compact-divergences-dual-norms-zh.tex) · [核校记录](ens-r117-ot4ml-divergences-audit.md)。完整译校原稿第 32–35 页，补核中心化、奇异质量变分及 3 道详解。
+- **现代配套教学讲义续编**：[《熵正则化与 Sinkhorn 算法》第八章（PDF）](ot4ml-compact-entropic-sinkhorn-zh.pdf) · [LaTeX](ot4ml-compact-entropic-sinkhorn-zh.tex) · [核校记录](ens-r118-ot4ml-sinkhorn-audit.md)。完整译校原稿第 36–41 页，补正核收敛证明、零边缘处约定及 3 道详解。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 
