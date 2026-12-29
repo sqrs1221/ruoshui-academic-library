@@ -1,0 +1,414 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-qbasic\endcsname{91}
+\expandafter\def\csname pg-qcost\endcsname{91}
+\expandafter\def\csname pg-qentropy\endcsname{93}
+\expandafter\def\csname pg-qscaling\endcsname{93}
+\expandafter\def\csname pg-dtw\endcsname{94}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 量子最优输运与动态时间规整\par}
+\vspace{5mm}
+{\Large 从矩阵边缘到序列对齐\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第 13.4--13.5 节 · 中文译校\par}
+\vspace{2mm}
+{\small 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版。
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/beyond-comparing-measures.tex#L996-L1424}{固定章节源码}
+与\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=91}{原稿第 91--95 页}。
+本册是作者授权配套讲义，不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{qbasic}{密度矩阵、偏迹与输运对偶}\hfill 原稿第 91 页起\par
+\noindent\hyperlink{qcost}{反对称代价与经典平方根输运}\hfill 原稿第 91 页起\par
+\noindent\hyperlink{qentropy}{量子熵与精确 Bregman 投影}\hfill 原稿第 93 页起\par
+\noindent\hyperlink{qscaling}{对称缩放与量子 Sinkhorn}\hfill 原稿第 93 页起\par
+\noindent\hyperlink{dtw}{动态时间规整：精确、连续与平滑模型}\hfill 原稿第 94 页起\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+本册有两条线索：第一条将概率分布换成密度矩阵，将边缘约束换成偏迹；
+第二条对齐长短不一的序列，但禁止路径倒退。量子部分先用谱分解理解矩阵函数，
+尤其要记住：两个矩阵不交换时，指数的乘法规则一般不能照搬标量情形。
+时间规整部分先在小网格上走一遍，就容易看清状态、边界和递推各管什么。
+\clearpage
+\Sec{qbasic}{从密度矩阵到输运对偶}
+\textbf{读前准备。}经典输运中的边缘分布记录每一边的质量；在有限维量子模型中，边缘由矩阵表示。关键区别是：要求非负的不是矩阵的每个元素，而是它对所有向量给出的二次型。
+
+\textbf{定义 13.39（厄米矩阵与密度矩阵）。}
+记 $\mathbb H_n$ 为所有 $n$ 阶厄米矩阵组成的实向量空间，即 $A=A^*$，其中星号表示共轭转置。
+写 $A\succeq0$，表示对一切 $z\in\mathbb C^n$ 都有 $z^*Az\ge0$；由谱定理，这等价于全部特征值非负。
+半正定且迹为一的矩阵称为\emph{密度矩阵}。其特征值构成概率向量，但矩阵在给定基底下未必对角。
+若 $A\in\mathbb H_n$、$B\in\mathbb H_m$，则张量积由
+\[
+ (A\otimes B)(x\otimes y)=Ax\otimes By
+\]
+线性延拓而得。在乘积基底 $e_i\otimes f_j$ 下，第 $(i,k)$ 块是 $A_{ik}B$，即
+$(A\otimes B)_{(i,j),(k,\ell)}=A_{ik}B_{j\ell}$。
+
+\textbf{定义 13.40（联合态与偏迹）。}联合态是 $\mathbb C^n\otimes\mathbb C^m$ 上的密度矩阵 $T$。
+若只观测第一边的厄米矩阵 $F$，在联合系统中就使用 $F\otimes I_m$。对第二边作同样的考虑，两边的边缘态由以下等式唯一确定：
+\[
+ \begin{aligned}
+ \operatorname{tr}\bigl(F\,\operatorname{Tr}_B T\bigr)&=\operatorname{tr}\bigl((F\otimes I_m)T\bigr),\\
+ \operatorname{tr}\bigl(G\,\operatorname{Tr}_A T\bigr)&=\operatorname{tr}\bigl((I_n\otimes G)T\bigr).
+ \end{aligned}
+\]
+下标表示\emph{消去}的系统；$\operatorname{Tr}_B T$ 留下的是第一边。在上述基底下，
+\[
+ [\operatorname{Tr}_B T]_{ik}=\sum_{j=1}^{m}T_{(i,j),(k,j)},\qquad
+ [\operatorname{Tr}_A T]_{j\ell}=\sum_{i=1}^{n}T_{(i,j),(i,\ell)}.
+\]
+对任意 $x$，第一式给出的二次型是 $T$ 在各个 $x\otimes f_j$ 上的二次型之和，故非负；
+再沿对角线求和得到 $\sum_{i,j}T_{(i,j),(i,j)}=\operatorname{tr}T=1$。第二边同理。这说明偏迹确实给出密度矩阵，而不是单纯的区块截取。
+
+\textbf{定义 13.41（有限维量子输运）。}
+给定边缘态 $A,B$ 和任意厄米代价矩阵 $C\in\mathbb H_{nm}$，定义
+\[
+ \mathrm{QOT}_C(A,B)=\min\bigl\{\operatorname{tr}(CT):
+       T\succeq0,\ \operatorname{Tr}_B T=A,\ \operatorname{Tr}_A T=B\bigr\}.
+\]
+这里 $T=A\otimes B$ 总是可行；边缘约束已蕴含 $\operatorname{tr}T=1$。可行集是有限维空间中的有界闭集，代价连续，故最小值取得。一般的 $C$ 不保证非负代价，更不自动给出距离。
+
+\textbf{命题 13.42（量子 Kantorovich 对偶）。}
+令 $F\in\mathbb H_n$、$G\in\mathbb H_m$，记 $F\oplus G=F\otimes I_m+I_n\otimes G$。则
+\[
+ \mathrm{QOT}_C(A,B)=
+ \sup_{F\oplus G\preceq C}\{\operatorname{tr}(FA)+\operatorname{tr}(GB)\}.
+\]
+对任意边缘均无对偶间隙；当两边缘都正定时，上确界取得。
+
+\textbf{证明。}将边缘约束分别乘以 $F,G$ 后加入代价，由偏迹的定义，拉格朗日函数化为
+\[
+ \operatorname{tr}(FA)+\operatorname{tr}(GB)+\operatorname{tr}\bigl((C-(F\oplus G))T\bigr),
+\]
+其中括号里的差明确指 $C-(F\oplus G)$。
+当这一差矩阵半正定时，最后一项在 $T\succeq0$ 上的下确界为零；反之，沿负特征方向的秩一投影不断放大 $T$，下确界就是负无穷。
+这给出对偶约束与弱对偶。若 $A,B\succ0$，则 $A\otimes B\succ0$ 是严格可行点，由半定规划的 Slater 定理即得等值及对偶端取到。
+
+若边缘奇异，先令 $P_A,P_B$ 为投影到各自像空间的正交投影。取 $E=(I_n-P_A)\otimes I_m$，有
+$\operatorname{tr}(ET)=\operatorname{tr}((I_n-P_A)A)=0$。又因 $\operatorname{tr}(ET)=\|ET^{1/2}\|_{\rm F}^2$，所以 $ET=0$；第二边同理。于是 $T=PTP$，其中 $P=P_A\otimes P_B$。将 $C$ 压缩到 $P$ 的像空间并限制两个边缘，得到与原问题等值的半定规划；在此空间内两边缘正定，对偶最大值取得。至于\emph{原空间}，选 $F=-tI_n$、$G=0$，只需 $t>\|C\|_{\rm op}$ 就有 $C-(F\oplus G)\succ0$。因此对偶端严格可行，由 Slater 定理另一方向仍得零间隙，却不能据此推出原空间的对偶最优势存在。
+
+\textbf{编者习题：为什么不能把上确界一律写成最大值？}
+令 $A=B=\operatorname{diag}(1,0)$，取标准基中的 $u=e_1\otimes e_1$、$v=e_2\otimes e_2$，代价为 $C=uv^*+vu^*$。求原问题的值，并判断对偶势能否达到该值。
+
+\textbf{解。}支撑约化后只剩一维，唯一联合态为 $uu^*$，代价 $u^*Cu=0$。若存在取到零的对偶势，则松弛矩阵 $S=C-(F\oplus G)\succeq0$ 满足 $u^*Su=0$，从而 $Su=0$。但 $v^*(F\oplus G)u=0$（每一项至少含一对正交因子），而 $v^*Cu=1$，矛盾。确实可以逼近零：任取 $\delta>0$，置 $F=G=\operatorname{diag}(-\delta/2,-1/(2\delta))$。松弛矩阵在 $u,v$ 张成的平面上是
+$\left(\begin{smallmatrix}\delta&1\\1&1/\delta\end{smallmatrix}\right)$，其余两条坐标方向的特征值都是 $(\delta+1/\delta)/2$，故可行。对偶值为 $-\delta$，令 $\delta\downarrow0$ 即得所求上确界。
+
+\Sec{qcost}{反对称提升：量子代价怎样回到经典分布？}
+设两个因子的维数同为 $n$，固定同一组正交归一基，简记 $|ij\rangle=e_i\otimes e_j$。给定实对称代价矩阵 $D$，要求 $D_{ii}=0$，且 $i\ne j$ 时 $D_{ij}>0$。
+
+\textbf{定义 13.43（反对称提升）。}
+对每一无序点对取 $s_{ij}=(|ij\rangle-|ji\rangle)/\sqrt2$，定义
+\[
+ C_D=2\sum_{i<j}D_{ij}s_{ij}s_{ij}^* .
+\]
+把相应量子输运最优值记为 $V_D(A,B)$；当两个边缘分别为 $\operatorname{diag}(a)$、$\operatorname{diag}(b)$ 时，简记为 $V_D^{\rm cl}(a,b)$。在有序基 $|ij\rangle,|ji\rangle$ 上，每个二阶块都是
+$D_{ij}\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$，在 $|ii\rangle$ 上为零。这也给出矩阵元
+\[
+ (C_D)_{ij,kl}=D_{ij}(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}).
+\]
+因此整个 $n^2$ 阶矩阵只有 $2n(n-1)$ 个非零元素。系数 $2$ 使两个不同的基态之间的代价恰为 $D_{ij}$。
+
+\textbf{命题 13.44（对称与分离）。}
+$C_D$ 半正定，核正是对称张量子空间：上式中的 $s_{ij}$ 构成反对称子空间的正交归一基，且每个权重均为正。于是 $V_D\ge0$。交换两个因子会交换两个边缘，却不改变代价，故 $V_D(A,B)=V_D(B,A)$。
+
+若 $A=B=\sum_k\lambda_k u_ku_k^*$，则单位向量 $\psi=\sum_k\sqrt{\lambda_k}\,u_k\otimes u_k$ 关于交换对称。由于 $u_k$ 两两正交，$\psi\psi^*$ 的两个偏迹均为 $A$，其代价为零。反之，若最小值为零，取一个最优联合态 $T$。等式
+$\operatorname{tr}(C_DT)=\|C_D^{1/2}T^{1/2}\|_{\mathrm F}^2=0$
+表明 $T$ 的像包含在对称子空间中。因此交换算子 $S$ 满足 $STS^*=T$，两个偏迹必相等。这里仅证得零值当且仅当 $A=B$；不把三角不等式列入结论。
+
+\textbf{命题 13.45（对角边缘的凸规划）。}
+记 $\Pi(a,b)$ 为行和为 $a$、列和为 $b$ 的非负矩阵全体。对角边缘的最优值为
+\[
+ V_D^{\rm cl}(a,b)=\min_{P\in\Pi(a,b)}\sum_{i<j}D_{ij}
+                      (\sqrt{P_{ij}}-\sqrt{P_{ji}})^2 .
+\]
+证明分两步。首先，取可行联合态的对角元 $P_{ij}=T_{ij,ij}$。偏迹条件保证 $P\in\Pi(a,b)$，而二阶主子式非负给出
+$\operatorname{Re}T_{ij,ji}\le |T_{ij,ji}|\le\sqrt{P_{ij}P_{ji}}$。
+代入代价块就得到上式右端对任一联合态成本的下界。
+
+其次，给定任一可行 $P$，将 $\{|ij\rangle,|ji\rangle\}$ 上的块取为 $vv^*$，其中 $v=(\sqrt{P_{ij}},\sqrt{P_{ji}})^\top$，保留 $|ii\rangle$ 上的 $P_{ii}$，其余位置填零。各块均半正定（两项全零时块秩为零）。由于 $i\ne j$，这类非对角元在两个偏迹中均消失。因此得到的联合态保留所需边缘，并使每个二阶下界同时取等。特别要注意：边缘对角\emph{不等于}可将联合态限制成对角矩阵，因为那会抹去使成本降低的交叉项。
+
+函数 $(u,v)\mapsto u+v-2\sqrt{uv}$ 在非负象限上联合凸，却不是关于 $P$ 的二次函数。引入 $z_{ij}\ge0$，以 $D_{ij}(P_{ij}+P_{ji}-2z_{ij})$ 为成本项，加约束
+\[
+ \bigl\|(2z_{ij},P_{ij}-P_{ji})\bigr\|_2\le P_{ij}+P_{ji}.
+\]
+平方后恰为 $z_{ij}^2\le P_{ij}P_{ji}$。最小时每个 $z_{ij}$ 均达到上界，这就是精确的二阶锥表示。
+
+若第一边缘是纯态 $uu^*$，取垂直于 $u$ 的投影 $E$，则 $\operatorname{tr}[(E\otimes I)T]=0$，由半正定性可知 $T$ 的像包含在 $\operatorname{span}(u)\otimes\mathbb C^n$ 中。若第二边缘也是纯态 $vv^*$，唯一可行耦合便是 $|u\otimes v\rangle\langle u\otimes v|$。代价为
+\[
+ V_D(uu^*,vv^*)=\sum_{i<j}D_{ij}|u_i v_j-u_j v_i|^2 .
+\]
+对两个基态即得 $D_{ij}$（同点为零）；若各异点代价皆为 $1$，复向量的拉格朗日恒等式把上式化为 $1-|u^*v|^2$。
+
+\textbf{定义 13.46（经典平方根输运）。}
+设 $X$ 是波兰空间，$c$ 是非负、对称的可测成本。对 $\pi\in\Pi(\alpha,\beta)$，以 $\pi^\top$ 表示交换两坐标后的测度。取支配二者的有限测度 $\lambda$，记 $r=d\pi/d\lambda$、$s=d\pi^\top/d\lambda$。定义
+\[
+ H_c(\pi)=\tfrac12\int c(x,y)(\sqrt r-\sqrt s)^2\,d\lambda,\qquad
+ V_c^{\rm cl}(\alpha,\beta)=\inf_{\pi\in\Pi(\alpha,\beta)}H_c(\pi).
+\]
+两个密度同时乘以非负常数时，被积函数也乘以同一常数；将任意两种支配测度都改写到二者之和，即见结果与选择无关。两密度处的函数联合凸，而转置是线性的，故 $H_c$ 关于 $\pi$ 凸。它是加权测度 $c\pi,c\pi^\top$ 的平方 Hellinger 散度的一半，这里的散度取 $\int(\sqrt{d\mu/d\lambda}-\sqrt{d\nu/d\lambda})^2\,d\lambda$；不要求归一化。一般可测成本下积分允许取正无穷，不预设下确界一定达到。
+
+\textbf{命题 13.47（与 Wasserstein 距离比较）。}
+若 $(X,d)$ 为紧度量空间，$1\le p<\infty$，则 $V_{d^p}^{\rm cl}(\alpha,\beta)\le W_p(\alpha,\beta)^p$，且该成本对称、非负，只在两边缘相等时为零。实际证明中取 $\lambda=\pi+\pi^\top$。由 $c=d^p$ 的对称性，展开平方得
+\[
+ H_c(\pi)=\int c\,d\pi-\int c\sqrt{rs}\,d\lambda\le\int c\,d\pi .
+\]
+紧性使 $c$ 有界连续，加权后的测度随 $\pi$ 弱连续；平方 Hellinger 散度弱下半连续，故紧耦合集上存在极小点。若极小值为零，则 $r=s$ 在对角线外几乎处处成立；两测度在对角线上也相等，因为转置在此逐点不动。故 $\pi=\pi^\top$，两边缘相同。反过来，相同边缘可取对角耦合；对称性来自转置。
+
+对两列边缘，若某个有限阶 $W_q(\alpha_k,\beta_k)\to0$（$q\ge1$），则紧空间上各有限阶 Wasserstein 距离给出同一弱拓扑，且概率测度空间紧，于是 $W_p\to0$，进而 $V_{d^p}^{\rm cl}\to0$。反向，若后者趋零，从任意子列可再选出弱收敛的最优耦合子列。其极限由下半连续性知成本为零，故两个极限边缘一致；沿这条子列，三角不等式给出 $W_q\to0$。原序列遂对每一有限 $q\ge1$ 都满足同样结论。
+
+特别地，$p=2$ 时上下界为
+\[
+ \tfrac12 W_1(\alpha,\beta)^2\le V_{d^2}^{\rm cl}(\alpha,\beta)
+                      \le W_2(\alpha,\beta)^2 .
+\]
+为证左侧，对任一 $1$-Lipschitz 函数 $f$，反对称化给出
+\[
+ \int f\,d(\alpha-\beta)
+ =\tfrac12\int(f(x)-f(y))(\sqrt r-\sqrt s)(\sqrt r+\sqrt s)\,d\lambda .
+\]
+用柯西不等式，并注意 $(\sqrt r+\sqrt s)^2\le2(r+s)$ 的积分至多为 $4$，左端绝对值便不超过 $\sqrt{2H_{d^2}(\pi)}$。先对 $f$ 取上确界（Kantorovich--Rubinstein 对偶），再对可行 $\pi$ 取下确界即可。
+
+\textbf{编者习题：一个可手算的严格改进。}
+两点间距离为 $1$，取 $a=(3/4,1/4)$、$b=(1/4,3/4)$。设 $t=P_{21}$，由边缘条件知 $P_{12}=t+1/2$，$0\le t\le1/4$。经典线性输运只付异点质量 $2t+1/2$，故 $W_2^2=1/2$。平方根输运付出的却是
+\[
+ (\sqrt{t+1/2}-\sqrt t)^2
+ =\frac{1/4}{(\sqrt{t+1/2}+\sqrt t)^2}.
+\]
+分母严格递增，最优点为 $t=1/4$，故 $V_{d^2}^{\rm cl}=1-\sqrt3/2$。这小于 $1/2$ 而大于 $W_1^2/2=1/8$。该解并非把联合态对角化的结果：最优联合态在 $|12\rangle,|21\rangle$ 之间保留正交叉项 $\sqrt3/4$。
+
+\Sec{qentropy}{熵正则化：从对偶势到精确的边缘投影}
+\textbf{定义 13.48。}
+设 $T\succeq0$。这里采用平移后的负冯诺伊曼熵
+\[
+ H(T)=\operatorname{tr}(T\log T-T).
+\]
+按谱分解计算，并约定 $0\log0=0$。在正定锥内，迹内积下的梯度是 $\log T$；不能把这个有限梯度公式照搬到有核的边界点。对迹为一的态，物理熵为 $-\operatorname{tr}(T\log T)$，因此 $H$ 是物理熵的相反数再减一。
+
+\textbf{命题 13.49。}
+给定正定边缘态 $A,B$、厄米代价 $C$ 及 $\epsilon>0$，在满足
+$\operatorname{Tr}_B T=A$ 和 $\operatorname{Tr}_A T=B$ 的半正定矩阵中，最小化
+$\operatorname{tr}(CT)+\epsilon H(T)$。最优解唯一且正定。对厄米势 $F,G$，记
+$Z=F\otimes I_m+I_n\otimes G$。则原问题的值等于
+\[
+ \max_{F,G}\bigl\{\operatorname{tr}(FA)+\operatorname{tr}(GB)
+              -\epsilon\operatorname{tr}\exp((Z-C)/\epsilon)\bigr\}.
+\]
+在最优势处，吉布斯矩阵 $T_e(F,G)=\exp((Z-C)/\epsilon)$ 恰好满足两个边缘约束。最优态唯一并不意味着势唯一：将 $F$ 增加 $tI_n$，同时将 $G$ 减去 $tI_m$，上式和 $T_e$ 都不变。
+
+\textbf{证明。}
+可行集紧且含正定点 $A\otimes B$；负迹熵严格凸，故最小值达到且解唯一。若最优态有核，沿连向 $A\otimes B$ 的线段进入正定锥，起初为零的特征值按步长的一阶量增长。设步长为 $t$，这些特征值给熵带来负的 $t|\log t|$ 量级变化，其余非零特征值及线性代价的变化至多为 $O(t)$，故边界点不可能最优。
+将两条边缘等式分别乘以 $F,G$ 加入拉格朗日函数，其矩阵自变量部分为
+$\epsilon H(T)-\operatorname{tr}((Z-C)T)$。对任一厄米矩阵 $Y$，有
+\[
+ \sup_{T\succeq0}\{\operatorname{tr}(YT)-\epsilon H(T)\}
+  =\epsilon\operatorname{tr}\exp(Y/\epsilon).
+\]
+事实上，$T=\exp(Y/\epsilon)$ 使该严格凹目标的一阶导数为零，直接代回即得右端。取 $Y=Z-C$，再利用严格可行性，即得无间隙且取到的对偶式。即使矩阵不对易，迹指数仍满足
+$\mathrm d\operatorname{tr}e^S[D]=\operatorname{tr}(e^S D)$（展开幂级数并用迹的循环性）。分别对两个势求变分，便得到 $T_e$ 的两条边缘等式。
+
+\textbf{命题 13.50。}
+设 $K=\exp(-C/\epsilon)$。对 $S\succ0$ 定义
+\[
+ D_H(T\mid S)=\operatorname{tr}(T\log T-T\log S-T+S).
+\]
+由于 $\log K=-C/\epsilon$，原目标正好是 $\epsilon D_H(T\mid K)-\epsilon\operatorname{tr}K$；常数既不是零，也不改变最优态。因此只须把 $K$ 投影到两条边缘约束的交集上，所用的偏差为 $D_H$。
+
+若先只要求 $\operatorname{Tr}_B T=A$，则可行集中有正定点 $A\otimes I_m/m$。同样的边界论证说明，从正定矩阵 $S$ 出发的最佳投影正定。拉格朗日一阶条件给出
+\[
+ \log T=\log S+\Lambda\otimes I_m,\qquad \operatorname{Tr}_B T=A .
+\]
+于是 $S=T_e(F,G)$ 时，精确投影只把第一势换成 $F+\epsilon\Lambda$。另一边同理。交替执行两次这样的投影，正好对应交替最大化对偶目标的两个势块，前提是每个边缘方程都精确求解。\textbf{编者说明：}原稿在列出非对易情形的两个边缘方程后中断。这里不替原稿补写收敛结论；下一种显式迭代作用于另一族矩阵。
+
+\Sec{qscaling}{对称缩放：显式归一化为何不是吉布斯投影}
+令 $U=\exp(F/(2\epsilon))$、$V=\exp(G/(2\epsilon))$。对称缩放取
+\[
+ T_s(F,G)=e^{Z/(2\epsilon)}Ke^{Z/(2\epsilon)}
+         =(U\otimes V)K(U\otimes V).
+\]
+若 $ZC=CZ$，这等于前节的 $T_e$；一般情形则不能拆开矩阵指数。以下更新保证的是 $T_s$ 的相应边缘条件。
+
+固定乘积基，以偏迹定义线性算子及其迹内积伴随：
+\[
+ \mathcal K(X)=\operatorname{Tr}_B[K(I_n\otimes X)],\qquad
+ \mathcal K^*(Y)=\operatorname{Tr}_A[K(Y\otimes I_m)].
+\]
+二者确实互为伴随，因为 $\operatorname{tr}(Y\mathcal K(X))=\operatorname{tr}(K(Y\otimes X))$。按坐标写，
+\[
+ [\mathcal K(X)]_{ik}=\sum_{j,l} K_{(i,j),(k,l)}X_{lj},\qquad
+ [\mathcal K^*(Y)]_{jl}=\sum_{i,k} K_{(i,j),(k,l)}Y_{ki}.
+\]
+$X\succeq0$ 时，对每个向量 $u$ 有 $u^*\mathcal K(X)u=\operatorname{tr}(K(uu^*\otimes X))\ge0$，故 $\mathcal K$ 是正映射。应注意上式指标次序：一些 Choi 矩阵约定会在输入处另加转置，不能在此不加说明地把“正”换成“完全正”。
+
+计算 $T_s$ 的边缘，得到 $U\mathcal K(V^2)U=A$ 和 $V\mathcal K^*(U^2)V=B$。若 $K,U,V,A,B$ 均正定，那么 $R=\mathcal K(V^2)$、$S=\mathcal K^*(U^2)$ 也正定；例如 $u\ne0$ 时上述迹严格大于零。固定 $V$ 或 $U$ 即得到相应更新：
+\[
+ \begin{aligned}
+ U_{\rm new}&=R^{-1/2}(R^{1/2}AR^{1/2})^{1/2}R^{-1/2},\\
+ V_{\rm new}&=S^{-1/2}(S^{1/2}BS^{1/2})^{1/2}S^{-1/2}.
+ \end{aligned}
+\]
+交替更新时第二行的 $S$ 用更新后的 $U$ 计算。公式并非逐元素相除：从 $URU=A$ 出发，两边左、右同乘 $R^{1/2}$，正好得到 $(R^{1/2}UR^{1/2})^2=R^{1/2}AR^{1/2}$，再取唯一正平方根。另一行同理。这是带给定边缘的 Gurvits 算子缩放，并非一般非对易情形下命题 13.50 的精确投影。
+
+\textbf{编者例题：一个可直接比较的非对易例子。}
+取 $m=1$、$n=2$、$\epsilon=1$，置
+\[
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ -C=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+对这组试探势，$T_e$ 与 $T_s$ 的非对角元是否相同？
+\par\textbf{解。} 由 $(Z-C)^2=2I$，幂级数的奇数项给出
+$(T_e)_{12}=\sinh(\sqrt2)/\sqrt2$。另一方面 $(-C)^2=I$；
+以 $e^{Z/2}$ 在两端相乘，非对角元乘子为 $e^{1/2}e^{-1/2}=1$，因此 $(T_s)_{12}=\sinh(1)$。对 $r>0$，函数 $\sinh(r)/r=1+r^2/3!+r^4/5!+\cdots$ 严格递增，两者不同。这里比较的是试探势给出的矩阵，无须假设它们已满足边缘约束。
+
+\Sec{dtw}{动态时间规整：从最优路径到访问概率}
+两段记录即使描述同一个动作，采样点也未必一一对应。动态时间规整（DTW）允许一个采样点与另一侧相邻的多个采样点匹配，但不允许颠倒先后次序。
+
+\textbf{定义 13.51（离散时间规整）。}
+设 $x=(x_1,\ldots,x_n)$、$y=(y_1,\ldots,y_m)$，$n,m\ge1$，特征代价 $C_{ij}=c(x_i,y_j)$ 有限且非负。
+从 $(1,1)$ 出发，每次向右、向下或沿对角线前进一步，直至 $(n,m)$。记所有这样的路径为 $\Omega_{n,m}$；令 $A_\omega$ 为路径 $\omega$ 的访问矩阵，访问过的格为一，其余为零。
+\begin{equation}
+ \mathrm{DTW}_c(x,y)=\min_{\omega\in\Omega_{n,m}}\langle A_\omega,C\rangle,\qquad
+ \langle A_\omega,C\rangle=\sum_{(i,j)\in\omega} C_{ij} .
+ \tag{13.76}
+\end{equation}
+路径可以连续向右或向下走，因此访问矩阵的行和、列和不固定；它不是给定边缘的输运耦合。
+
+\textbf{命题 13.52（最短路径递推）。}
+置 $D_{00}=0$，虚设边界 $D_{i0}=D_{0j}=+\infty$（相应指标为正）。则终点值 $D_{nm}$ 就是 DTW，其中
+\begin{equation}
+ D_{ij}=C_{ij}+\min\{D_{i-1,j},D_{i,j-1},D_{i-1,j-1}\}.
+ \tag{13.77}
+\end{equation}
+事实上，到达一个格子的最后一步只能来自这三个前驱之一；反过来，任选前驱的最优路径，续上当前格子即得可行路径。起点取 $D_{11}=C_{11}$，再按 $i+j$ 归纳即得结论。填表需 $O(nm)$ 时间；保留每格一个最优前驱即可从终点回溯，用 $O(nm)$ 空间。只求数值时，可沿较短维度保存两条滚动数组，空间降为 $O(\min\{n,m\})$。
+
+\textbf{定义 13.53（连续时间规整）。}
+对连续时间轨迹 $x,y$，用两个绝对连续、非减且满射的函数 $\phi,\psi:[0,1]\to[0,1]$ 表示各自的进度。对所有这样的函数对取下确界：
+\begin{equation}
+ \mathrm{CDTW}_c(x,y)=\inf_{\phi,\psi}\int_0^1
+ c\bigl(x(\phi(s)),y(\psi(s))\bigr)\bigl(\dot\phi(s)+\dot\psi(s)\bigr)\,\mathrm ds .
+ \tag{13.78}
+\end{equation}
+\textbf{编者补证。}两条进度都暂停时不产生代价，但不能靠加速穿越高代价区来免单：权重是路径在进度平面内的 $\ell^1$ 弧长元，总质量恒为二。令 $r=(\phi+\psi)/2$；在 $r$ 的水平段，两坐标均恒定。因此可把 $\phi,\psi$ 写成 $\bar\phi(r),\bar\psi(r)$，后两者非减且分别为 $2$-Lipschitz，并满足 $\bar\phi(r)+\bar\psi(r)=2r$。换元后积分就是
+$2\int_0^1 c(x(\bar\phi(r)),y(\bar\psi(r)))\,\mathrm dr$。
+这组归一化路径在一致收敛下闭且等度连续，因而紧。若 $(u,v)\mapsto c(x(u),y(v))$ 连续，归一化目标连续，下确界可取到；不附加这类条件时，保留原文的下确界表述。
+
+\textbf{软最小值与路径分布。}
+当若干路径并列时，硬最小值对代价矩阵一般不可微。取 $\epsilon>0$，令
+\begin{equation}
+ s_\epsilon(r_1,\ldots,r_q)=-\epsilon\log\sum_{k=1}^q e^{-r_k/\epsilon}.
+ \tag{13.79}
+\end{equation}
+保留原有边界，以 $s_\epsilon$ 替代最小值：
+\begin{equation}
+ D^\epsilon_{ij}=C_{ij}+s_\epsilon(D^\epsilon_{i-1,j},D^\epsilon_{i,j-1},D^\epsilon_{i-1,j-1}),
+ \qquad \mathrm{sDTW}_{c,\epsilon}=D^\epsilon_{nm}.
+ \tag{13.80}
+\end{equation}
+记 $\ell_\omega=\langle A_\omega,C\rangle$。递推式取负指数后，同一格三个前驱的配分函数相加，再乘上当前格的权重 $e^{-C_{ij}/\epsilon}$。逐格展开，得到路径自由能
+\begin{equation}
+ \mathrm{sDTW}_{c,\epsilon}=-\epsilon\log Z,\qquad
+ Z=\sum_{\omega\in\Omega_{n,m}}e^{-\ell_\omega/\epsilon}.
+ \tag{13.81}
+\end{equation}
+对路径集上的概率向量 $q$，置 $H(q)=-\sum_\omega q_\omega\log q_\omega$，约定 $0\log0=0$。有
+\begin{align}
+ -\epsilon\log Z &=\min_q\left\{\sum_\omega q_\omega\ell_\omega-\epsilon H(q)\right\}, \tag{13.82}\\
+ p_\omega&=e^{-\ell_\omega/\epsilon}/Z .\tag{13.83}
+\end{align}
+第二式即唯一的最优概率：第一式右侧括号中的量与 $-\epsilon\log Z$ 之差为 $\epsilon\sum_\omega q_\omega\log(q_\omega/p_\omega)\ge0$，且仅当 $q=p$ 时取等。
+
+设 $d=\min_\omega\ell_\omega$，$N=|\Omega_{n,m}|$。配分函数介于 $e^{-d/\epsilon}$ 和 $Ne^{-d/\epsilon}$ 之间，故
+\begin{equation}
+ d-\epsilon\log N\ \le\ \mathrm{sDTW}_{c,\epsilon}\ \le\ d .
+ \tag{13.84}
+\end{equation}
+零温值由 $\epsilon\downarrow0$ 的极限定义，而不是在指数分母中代入零。对有限和逐项求导可得
+\begin{equation}
+ \nabla_C\mathrm{sDTW}_{c,\epsilon}=\sum_\omega p_\omega A_\omega .
+ \tag{13.85}
+\end{equation}
+梯度的每个分量是该格被访问的概率。若硬最优路径唯一，则梯度收敛到该路径的访问矩阵；若有并列，最优路径的指数权重相同，其他路径的相对权重趋于零，因此极限是所有最优访问矩阵的算术平均。
+
+\textbf{消去自匹配偏差。}
+记 $S(x,y)=\mathrm{sDTW}_{c,\epsilon}(x,y)$。仿照 Sinkhorn 散度，扣除两段序列各自的自匹配项，得
+\begin{equation}
+ \overline S(x,y)=S(x,y)-\tfrac12S(x,x)-\tfrac12 S(y,y).
+ \tag{13.86}
+\end{equation}
+此式直接保证 $\overline S(x,x)=0$，不保证对任意非负代价均有 $\overline S(x,y)\ge0$，更不自动给出度量。
+
+\textbf{编者习题一：三个一样好的路径。}
+取两条长度均为二、所有采样值均为零的序列，取平方差代价。三条路径的代价都为零，故硬值为零，软值为 $-\epsilon\log3$。两个端点必经，而另两个格子各只有一条路径经过，故梯度的对角分量均为一，非对角分量均为 $1/3$。软值可为负，并非算法算错；若与自身比较，式（13.86）恰好抵消这一项。
+
+\textbf{编者习题二：仅有非负代价，还差什么？}
+在两个特征 $a,b$ 上令 $c(a,a)=c(b,b)=1$、$c(a,b)=c(b,a)=0$。比较单点序列 $(a)$ 与 $(b)$，每次只有一条可行路径；对任意正温度，交叉软值为零，自软值均为一。因此 $\overline S((a),(b))=-1$。该例满足非负性与对称性，但底层代价不是距离，不能借用距离的额外性质排除此例。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
