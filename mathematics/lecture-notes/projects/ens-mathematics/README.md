@@ -26,6 +26,7 @@
 
 - 基于 [2024 年 12 月 11 日授权原卷](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，逐条对照 35 个原稿编号，补译、显式编号及校勘分开记录。重点补足超积、证明编码、罗瑟论证、勒布定理与集合分离条件，保留既有主题译编。
 - [补译 PDF（10 页）](logic-numbered-supplement.pdf) · [LaTeX](logic-numbered-supplement.tex) · [逐条页码索引](logic-r104-source-map.tsv) · [核校记录](ens-r104-logic-audit.md)。未将补编宣称为整本原稿全文译毕。
+- [数理逻辑校订：从布尔代数到命题紧致性（PDF）](logic-boolean-revision.pdf) · [LaTeX](logic-boolean-revision.tex) · [核校记录](ens-r108-logic-audit.md)。
 
 ### 第一百零三轮 · 莫迪《巴黎高师微分学讲义》第七册（完）
 

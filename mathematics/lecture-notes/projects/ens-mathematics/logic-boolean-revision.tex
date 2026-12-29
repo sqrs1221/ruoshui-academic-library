@@ -1,0 +1,113 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.22\baselineskip}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newcommand{\RawLogic}{https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf}
+\newcommand{\Sect}[2]{\Needspace{8\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}}
+\newcommand{\Stone}{\operatorname{Stone}}
+\newcommand{\Clop}{\operatorname{Clop}}
+\begin{document}
+\begin{center}
+\vspace*{15mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权讲义译注\par}
+\vspace{13mm}
+{\color{structurecolor}\rule{34mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 数理逻辑\par}
+\vspace{5mm}
+{\Large 从布尔代数到命题紧致性\par}
+\vspace{10mm}
+{\large Silvain Rideau-Kikuchi\ 原著讲义译校\par}
+\vspace{6mm}
+{\small 原作日期：2024 年 12 月 11 日\qquad 三千弱水杂谈\par}
+\end{center}
+\vspace{7mm}
+\noindent\textbf{底本与许可。}\href{\RawLogic}{\emph{Logique}} 首页所标许可为
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}。本译校保留该许可。
+既有译编已涵盖这一讲，本册集中校订术语与边界，并补充可独立阅读的证明与习题，不另计新译页。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\bigskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{subalg}{先认清子代数：补运算为什么不可省}\hfill 第一步\par
+\noindent\hyperlink{filters}{滤子、理想与有限—余有限代数}\hfill 第二步\par
+\noindent\hyperlink{duality}{Stone 对偶：有限坐标与开闭集}\hfill 第三步\par
+\noindent\hyperlink{compact}{可数命题紧致性：直接构造一个赋值}\hfill 第四步\par
+\clearpage
+\Sect{subalg}{一、先认清子代数：补运算为什么不可省}
+\noindent\href{\RawLogic\#page=1}{\small 原稿第 1 页}\quad
+\href{\RawLogic\#page=2}{\small 原稿第 2 页}\par
+
+\textbf{读前准备。}布尔代数同时有序关系、交并运算和补运算。有限并包含空并 \(\bot\)，有限交包含空交 \(\top\)。因此「保持所有有限交和有限并」不只是保持两个二元运算，还包括保持这两个常元。
+
+\paragraph{定义 1.6 与备注 1.8 的校订。}
+设 \(A\) 是布尔代数，\(B\subseteq A\)。下面三种条件等价：
+\begin{enumerate}
+ \item \(B\) 继承 \(A\) 的序，含同样的顶、底元，且包含映射把 \(B\) 的有限交、并送成 \(A\) 的有限交、并；在这些运算下 \(B\) 本身是布尔代数。
+ \item \(B\) 含 \(A\) 的顶、底元，并对 \(A\) 的交、并和补封闭。
+ \item \(B\) 是某个布尔代数的单射布尔态射的像。
+\end{enumerate}
+第一条中的每个补元在 \(A\) 中仍满足补元的两个等式，因此必与 \(A\) 中的补元相同。这一步只用了补的唯一性：若 \(b,c\) 都是 \(a\) 的补，则
+\(b=b\land(a\lor c)=b\land c\)，同理 \(c=b\land c\)。
+第二条使一切布尔恒等式逐项继承，于是给出第一条，并可用包含映射得到第三条。
+反过来，布尔态射的像包含顶、底，且保持交、并；它也保持补，因为补元方程在映射下仍成立。单射态射还反映序：若 \(f(a)\le f(b)\)，则
+\(f(a\land b)=f(a)\)，故 \(a\land b=a\)。原稿的漏项只出现在以封闭性为判据的写法里；若已经要求继承同样运算的布尔结构，则不必再把补封闭当成额外公理。
+
+\paragraph{例题 1｜用最小的反例定位缺失条件。}
+为什么「含两个端点且对交、并封闭」不够？若只要求「带继承序且自身是布尔代数」，又有什么问题？
+
+\textbf{解析。}在 \(\mathcal P(\{1,2\})\) 中，
+\(\{\varnothing,\{1\},\{1,2\}\}\) 是三元链，交、并分别取较小与较大者；它少了 \(\{1\}\) 的补集 \(\{2\}\)。两元素布尔代数中，含顶、底的子集只能是全体，所以四元素的幂集代数已给出最小的有限反例。另一方面，\(\{\varnothing,\{1\}\}\) 按自身的序确是两元素布尔代数，但其顶元不是环境代数的顶元，包含映射不保空交，因而也不是子代数。两个反例分别检查了「补」与「空运算」。
+    
+\Sect{filters}{二、滤子、理想与有限—余有限代数}
+\noindent\href{\RawLogic\#page=2}{\small 对照原稿第 2 页的滤子与余有限集}\par
+\paragraph{校注：主滤子的零元边界。}
+对 \(a\ne\bot\)，集合 \(\{b:a\le b\}\) 是真滤子。若 \(a=\bot\)，则它是整个代数，不能叫真滤子；若代数只有一个元素，则不存在真滤子。这个退化约定要与 Stone 对偶配套：容许一元布尔代数时，也要容许空的 Stone 空间，其开闭集代数只有一个元素。
+
+\paragraph{例题 2｜只对加法封闭，为什么仍未必是理想？}
+在 \(R=\mathbf F_2\times\mathbf F_2\) 中取
+\(J=\{(0,0),(1,1)\}\)。是否为环理想？给出理想的格论刻画。
+
+\textbf{解析。} \(J\) 是加法子群，却有
+\((1,0)(1,1)=(1,0)\notin J\)，所以不吸收乘法。布尔环的格序由 \(b\le a\iff ba=b\) 给出；由乘法吸收可得向下封闭，由
+\(a\lor b=a+b+ab\) 可得对有限并封闭。反之，含 \(0\)、向下且对有限并封闭的集合，因 \(ab\le a\) 而吸收乘法，因 \(a+b\le a\lor b\) 而对加法封闭，又因每元都等于其加法逆元而成为加法子群。后一不等式可直接验算：
+\((a+b)(a+b+ab)=a+b\)。这里刻画的是所有理想；要成真理想，还要排除 \(1\)。
+
+\paragraph{例题 3｜为什么只多出一个点？}
+设 \(X\) 无限，\(\mathcal B\) 是 \(X\) 的有限集与余有限集组成的布尔代数，求 \(\Stone(\mathcal B)\) 及其拓扑。
+
+\textbf{解析。}若超滤子包含非空有限集，就由有限并的素性包含其中某个单点 \(\{x\}\)，从而恰是
+\(F_x=\{U\in\mathcal B:x\in U\}\)。若不含任何有限集，它对每个有限集都必须选择其补，故恰是余有限滤子 \(F_\infty\)。对有限 \(U\)，基本开集 \([U]\) 只有对应的点 \(F_x\)；对余有限 \(U\)，\([U]\) 另含 \(F_\infty\)。因而所有 \(F_x\) 都孤立，而 \(F_\infty\) 的邻域恰是含它且至多遗漏有限多个 \(F_x\) 的集合。这就是离散空间 \(X\) 的一点紧化。特别地，任一开覆盖先用含 \(F_\infty\) 的一项覆盖余有限多点，再补有限项。若 \(X\) 有限，则 \(\mathcal B=\mathcal P(X)\)，每个超滤子均由一个单点生成，并无新增点。证明中「只有一个无单点的超滤子」依赖对 \(\mathcal B\) 的限制，不能搬到无限 \(X\) 的整个幂集代数上。
+
+\Sect{duality}{三、Stone 对偶：有限坐标与开闭集}
+\paragraph{编者补证：任意多生成元的边界。}
+令 \(V\) 是任意集合，不再固定为可数无限。每条公式只出现有限多个变元。给定有限 \(S\subseteq V\) 和 \(u:S\to 2\)，定义
+\[
+ m_u=\bigwedge_{s\in S} \ell_{s,u(s)},\qquad
+ \ell_{s,1}=s,\qquad \ell_{s,0}=\neg s .
+\]
+全体 \(m_u\) 的并是 \(\top\)，任意不同二项的交为 \(\bot\)。
+代入任意布尔代数时，有些 \(m_u\) 可以为 \(\bot\)，这不妨碍展开。
+按公式构造归纳可得：当 \(\varphi\) 只含 \(S\) 中的变量时，
+\[
+ \varphi=\bigvee_{\{u:\,\varphi(u)=1\}} m_u
+\]
+作为布尔恒等式成立。归纳中，交与并按互斥项列表运算；取补换成其余项列表；蕴含用 \(\neg\varphi\lor\psi\) 化成前两步。空列表的并为 \(\bot\)；若 \(S=\varnothing\)，唯一的 \(m_u\) 是 \(\top\)。这同时证明语义等价在任意布尔代数中仍等价，因此赋值延拓到公式商的同态确实良定义。语义预序精确写作
+\(\varphi\preceq\psi\iff\{\varphi\}\models\psi\)，
+不要与可有多个前提的关系混同。
+
+把 \(2^V\) 赋予积拓扑，固定有限多个坐标值会得到一个开闭柱集。上式表明每条公式的取真集合是有限个柱集之并。另一方面，设 \(C\subseteq 2^V\) 是开闭集。以包含在 \(C\) 内的柱集覆盖它；由紧致性可取有限子覆盖。将这些柱集涉及的坐标并为一个有限集，便知 \(C\) 只依赖这些坐标。故公式商恰好同构于 \(\Clop(2^V)\)；当 \(V\) 有限时空间是有限离散空间，当 \(V\) 可数无限时才是通常意义下的 Cantor 空间。这里对任意 \(V\) 的紧致性可用 Tychonoff 定理，或用布尔超滤子扩张原理来证明，不能仅调用下面的可数树论证。
+
+\clearpage
+\Sect{compact}{四、可数命题紧致性：直接构造一个赋值}
+\paragraph{编者补证：有限可满足怎样拼成全局可满足。}
+将可数变元列为 \(p_0,p_1,\ldots\)；若变元有限，加无关变元即可。对 \(n\ge0\)，令 \(T_n\) 为前 \(n\) 个变元的二进制部分赋值中，满足所有仅用这些变元的 \(\Psi\) 中公式的那些赋值。即使这一部分公式有无限多个，\(T_n\) 仍非空：若它为空，\(2^n\) 个部分赋值各排除一条公式，只用了有限多条就得到不可满足，违背假设。此处选的是有限多条，不需对每层无限选择。
+
+取贯通各层的分支：一个节点若在任意深层都有后继，它的两个子节点至少有一个也具有这个性质，否则两边可达的深度都有上界。根节点具有此性质，从根起逐次选满足条件的第一个二进制子节点。所得无限二进制序列定义一个赋值。任何 \(\varphi\in\Psi\) 只出现有限多个变元，故在某一层就由当前节点满足；全赋值与节点在这些变元上一致。于是 \(\Psi\) 可满足。这一证明只给可数变元版本；它不假设每个已有部分赋值都能向下延拓。
+
+\paragraph{例题 4｜「每层有解」为什么不能随便挑？}
+令 \(\Psi=\{p_0\to p_1,\ p_2\to\bot\}\)。
+在第一层取 \(p_0=1\)，在第二层独立取 \(p_0=p_1=0\)，两层选择都满足各自的限制，却不相容。若已经取 \(p_0=1\)，正确延拓要求 \(p_1=1\)，到第三层再取 \(p_2=0\)。紧致性给的是一条相容分支，不是任意逐层选点的拼接法。也不能把紧致性读成「每个可满足的无限公式集等价于某个有限子集」：令 \(\Psi=\{p_n:n\in\mathbb N\}\)，任一有限子集都漏掉某个 \(p_k\)，可令该 \(p_k\) 为假而满足有限子集。
+
+\end{document}
