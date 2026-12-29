@@ -1,0 +1,487 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-jko\endcsname{107}
+\expandafter\def\csname pg-convex\endcsname{108}
+\expandafter\def\csname pg-pl\endcsname{110}
+\expandafter\def\csname pg-lsi\endcsname{112}
+\expandafter\def\csname pg-mlp\endcsname{113}
+\expandafter\def\csname pg-res\endcsname{114}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries Wasserstein 梯度流\par}
+\vspace{5mm}
+{\Large 从能量耗散到神经网络的测度描述\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第 15.1--15.5 节 · 中文译校\par}
+\vspace{2mm}
+{\small 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版。对照
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/wasserstein-gradient-flows.tex#L3-L673}{固定章节源码}
+与\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=107}{原稿第 107--114 页}。
+本册是作者授权配套讲义，不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{jko}{JKO 时间离散与一阶变分}\hfill 原稿第 107 页起\par
+\noindent\hyperlink{convex}{位移凸性与 McCann 判据}\hfill 原稿第 108 页起\par
+\noindent\hyperlink{pl}{能量耗散、PL 不等式与收敛}\hfill 原稿第 110 页起\par
+\noindent\hyperlink{lsi}{对数 Sobolev 不等式与熵衰减}\hfill 原稿第 112 页起\par
+\noindent\hyperlink{mlp}{两层网络的测度梯度流}\hfill 原稿第 113 页起\par
+\noindent\hyperlink{res}{条件输运与连续深度 ResNet}\hfill 原稿第 114 页起\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+欧氏梯度流沿负梯度行走；本章让行走的对象变成概率分布，用输运距离计量每一步。
+须区分两类连线：直接混合分布，与把匹配粒子沿直线搬运，不是同一回事。
+读速率时另要分清能量差、路径长度和到极小元的距离，三个量对应的指数常数未必相同。
+\clearpage
+\Sec{jko}{从一步极小化到概率分布的梯度流}
+\paragraph{时间离散化。}
+为什么一个最小化问题会给出运动方程？设 $\mathcal P_2(\mathbb R^d)$ 是有限二阶矩概率测度的集合，$f$ 是其上的能量，$W_2$ 是二次 Wasserstein 距离。给定初态 $\alpha^0$ 和步长 $\tau>0$，每一步在能量下降与搬运代价之间权衡：
+\[
+ \alpha^{j+1}\in\mathop{\rm argmin}_{\mu\in\mathcal P_2(\mathbb R^d)}
+ \left\{f(\mu)+\frac{W_2^2(\alpha^j,\mu)}{2\tau}\right\}.
+\]
+这就是 JKO 极小化运动格式。写出格式不等于已经证明极小点存在或唯一。若这一步有解且旧能量有限，以旧状态为竞争者即得
+$f(\alpha^{j+1})+W_2^2(\alpha^j,\alpha^{j+1})/(2\tau)\le f(\alpha^j)$。
+若只准许单个单位点质量移动，则 $W_2(\delta_x,\delta_y)=|x-y|$。记 $h(x)=f(\delta_x)$，可微情形下新位置满足
+$x_{j+1}+\tau\nabla h(x_{j+1})=x_j$；这是隐式欧拉法，不是用旧位置计算梯度的显式法。一般非凸时驻点未必是极小点。若梯度全局 $L$-Lipschitz 且 $\tau L<1$，则目标强凸，上式唯一可解；当步长趋于零时，两种格式的插值在有界时间区间上一致收敛到 $\dot x=-\nabla h(x)$ 的解。
+
+\paragraph{改变权重与移动位置。}
+对任一容许的混合 $\alpha_s=(1-s)\alpha+s\beta$，若
+\[
+ f(\alpha_s)=f(\alpha)+s\int g_\alpha\,\mathrm d(\beta-\alpha)+o(s)
+ \qquad(s\downarrow0),
+\]
+就称 $g_\alpha$ 为第一变分。由于差测度的总质量为零，给它加上常数并不改变导数。势能 $\int V\,\mathrm d\alpha$ 的第一变分是 $V$；把质量从一地重新分配到另一地，比较的是势能值，而让粒子沿路径移动，用到的是势能的空间梯度。
+
+现在设 $\alpha$ 有光滑正密度，速度场 $v$ 足够正则，紧支撑或满足无通量边界条件；并假定输运链式法则成立、$\nabla g_\alpha\in L^2(\alpha)$。用测试函数 $\phi$ 考察推前测度 $\mu_s=(\mathrm{Id}+sv)_\#\alpha$：其积分的一阶导数为 $\int\nabla\phi\cdot v\,\mathrm d\alpha$，故分布意义下 $\dot\mu_0=-\nabla\cdot(\alpha v)$。链式法则与分部积分给出
+\[
+ \left.\frac{\mathrm d}{\mathrm ds}f(\mu_s)\right|_{s=0}
+ =\int \nabla g_\alpha\cdot v\,\mathrm d\alpha .
+\]
+在以 $\int |v|^2\,\mathrm d\alpha$ 计量速度的切空间中，这表明梯度为 $\nabla g_\alpha$。这里不能仅凭沿混合路径的方向导数，便自动断言沿输运曲线也可使用链式法则。
+
+若 $\mathrm{Id}+\tau v$ 恰是最优输运映射，则距离平方等于 $\tau^2\int |v|^2\,\mathrm d\alpha$；任意输运映射一般只能给出上界。把能量在旧状态展开并保留 $\tau$ 的一次项，得到速度的目标函数
+\[
+ \int \left(\tfrac12|v|^2+\nabla g_\alpha\cdot v\right)\,\mathrm d\alpha
+ =\tfrac12\int|v+\nabla g_\alpha|^2\,\mathrm d\alpha
+ -\tfrac12\int|\nabla g_\alpha|^2\,\mathrm d\alpha .
+\]
+因此形式上的下降速度是 $v=-\nabla g_\alpha$，代入连续性方程便得
+$\partial_t\alpha_t=\nabla\cdot(\alpha_t\nabla g_{\alpha_t})$。这一配方说明负号的来源，却不是离散极小点收敛的证明。
+
+\paragraph{粒子、扩散与漂移。}
+经验测度 $\alpha_X=n^{-1}\sum_i\delta_{x_i}$ 的每个粒子只携带 $1/n$ 的质量。因此只移动第 $i$ 个粒子，对 $F(X)=f(\alpha_X)$ 求导便得
+$\nabla_{x_i}F=n^{-1}\nabla g_{\alpha_X}(x_i)$，粒子方程为 $\dot x_i=-n\nabla_{x_i}F$。势能使各粒子独立满足 $\dot x_i=-\nabla V(x_i)$。此处要求相应能量在经验测度处可作输运微分；不能把点质量直接代入要求密度的熵公式。
+
+对光滑正密度 $\rho$，负熵 $\int\rho\log\rho\,\mathrm dx$ 的第一变分为 $1+\log\rho$，其空间梯度 $\nabla\log\rho$ 称为得分场。由 $\rho\nabla\log\rho=\nabla\rho$，下降流就是热方程 $\partial_t\rho=\Delta\rho$。若固定目标密度 $q=Z^{-1}e^{-V}$，其中 $0<Z<\infty$，则相对熵 $\int\rho\log(\rho/q)\,\mathrm dx$ 的第一变分为 $1+\log(\rho/q)$。下降流成为
+\[
+ \partial_t\rho=\nabla\cdot\bigl(\rho\nabla\log(\rho/q)\bigr)
+ =\Delta\rho+\nabla\cdot(\rho\nabla V).
+\]
+漂移速度是 $-\nabla V$ 而非 $+\nabla V$；在 $\rho=q$ 处相对得分消失，故右端为零。
+
+\paragraph{相互作用的系数。}
+对称可微核 $k$ 给出双重积分能量 $f(\alpha)=\iint k(x,y)\,\mathrm d\alpha(x)\,\mathrm d\alpha(y)$。两个积分位置各贡献一次相同的变分，所以 $g_\alpha(x)=2\int k(x,y)\,\mathrm d\alpha(y)$。可在积分号下求导时，梯度就是把右端的 $k$ 换成 $\nabla_x k$。对正半定核诱导的最大均值差异平方，令 $\eta=\alpha-\beta$，则 $f=\iint k\,\mathrm d\eta\,\mathrm d\eta$。固定 $\beta$ 后，第一变分为 $2\int k(x,y)\,\mathrm d\eta(y)$，故粒子满足
+\[
+ \dot x_i=-\frac2n\sum_j\nabla_xk(x_i,x_j)
+ +2\int\nabla_xk(x_i,y)\,\mathrm d\beta(y).
+\]
+若能量改用差异本身而非平方，仅当差异严格为正时，才可把平方能量的梯度除以差异的两倍。
+
+\paragraph{编者习题：只收缩，不平移。}
+取 $k(x,y)=|x-y|^2/4$，初始粒子任意。证明系统保持质心不变，并由显式解核对耗散率。
+\textbf{解：}写 $m=n^{-1}\sum_jx_j$。因 $\nabla_xk=(x-y)/2$，相互作用能的梯度为 $x-m$，故 $\dot x_i=m-x_i$。求和即得 $\dot m=0$，进而
+$x_i(t)=m(0)+e^{-t}(x_i(0)-m(0))$。展开双重求和，得
+$f=\frac1{2n}\sum_i|x_i-m|^2$；因此 $f(t)=e^{-2t}f(0)$，且
+$f'(t)=-n^{-1}\sum_i|\dot x_i|^2$。所有粒子初始即重合时等式两边均为零。此核用于相互作用能，并未假定它是定义最大均值差异的正半定核。
+
+\Sec{convex}{沿最优输运的凸性}
+\noindent 原稿对应：紧凑版第108至110页。这里的凸性不是把两种分布按比例混合，而是让质量沿最短路线移动，观察沿途的能量。
+
+\paragraph{位移插值。}给定二阶矩有限的概率测度 $\alpha_0,\alpha_1$，取平方成本下的最优耦合 $(X_0,X_1)$。令 $X_t=(1-t)X_0+tX_1$，记其分布为 $\alpha_t$。这就给出了二阶 Wasserstein 空间中的等速测地线。若最优输运由映射 $T$ 实现，则 $\alpha_t$ 是 $\alpha_0$ 在 $(1-t){\rm Id}+tT$ 下的推前。称泛函 $F$ 为 $\lambda$-测地凸的，是指沿任一这样的测地线都有
+\[
+ F(\alpha_t)\le (1-t)F(\alpha_0)+tF(\alpha_1)
+ -\tfrac{\lambda}{2}t(1-t)W_2^2(\alpha_0,\alpha_1).
+\]
+取 $\lambda=0$ 即为通常的测地凸性。
+
+\paragraph{势能与多体能量。}若 $h$ 为凸函数，势能 $\int h\,d\alpha$ 测地凸；若 $h(x)-\lambda|x|^2/2$ 凸，则势能为 $\lambda$-测地凸。事实上，对 $h(X_t)$ 应用凸性不等式并取期望，校正项中的 $\mathbb E|X_1-X_0|^2$ 正是 $W_2^2$。反过来，取端点 $\delta_x,\delta_y$，就恢复了 $h$ 在点 $x,y$ 间的凸性不等式。
+
+更一般地，若 $H$ 在 $(\mathbb R^d)^k$ 上联合凸，则多体能量 $\int H\,d\alpha^{\otimes k}$ 在积分有定义时测地凸。取上述最优耦合的 $k$ 个独立副本，对所组成的两个向量应用联合凸性，再取期望即可。若 $H$ 具有凸性常数 $\lambda$，乘积空间中的平方位移是各分量平方位移之和，故能量的常数是 $k\lambda$。特别地，二体能量 $\frac12\iint H(x,y)\,d\alpha(x)d\alpha(y)$ 的常数是 $\lambda$，而不是 $2\lambda$。
+
+\paragraph{一维距离相互作用。}设 $\varphi$ 在 $[0,\infty)$ 上连续，增长至多为二次，令
+\[
+ I_\varphi(\alpha)=\tfrac12\iint \varphi(|x-y|)\,d\alpha(x)d\alpha(y).
+\]
+则 $I_\varphi$ 在一维空间中测地凸，当且仅当 $\varphi$ 在半轴上凸；这里不要求 $\varphi$ 单调。令 $Q_i$ 为两端分布的广义分位数函数。在一维，单调最优耦合给出 $Q_t=(1-t)Q_0+tQ_1$。对 $r>s$，差 $Q_t(r)-Q_t(s)$ 非负，因而
+\[
+ I_\varphi(\alpha_t)=\int_0^1\int_0^r\varphi(Q_t(r)-Q_t(s))\,ds\,dr .
+\]
+被积函数的自变量关于 $t$ 仿射，充分性随即成立。为证必要性，取 $\alpha_i=(\delta_0+\delta_{a_i})/2$，其中 $a_i\ge0$。记 $a_t=(1-t)a_0+ta_1$，则 $I_\varphi(\alpha_t)=[\varphi(0)+\varphi(a_t)]/4$。消去公共常数即得 $\varphi$ 的凸性。端点 $a_i=0$ 时公式仍然成立。
+
+固定 $\beta$，取核 $k(x,y)=-|x-y|$。平方能量距离为
+\[
+ E_\beta(\alpha)=2\iint |x-y|\,d\alpha(x)d\beta(y)
+ -\iint |x-y|\,d\alpha(x)d\alpha(y)-\iint |x-y|\,d\beta(x)d\beta(y).
+\]
+第一项可写成 $2\int_0^1\int_0^1|Q_t(r)-Q_\beta(s)|\,ds\,dr$，关于 $t$ 凸。第二项在测地线上仿射，这是因为在积分三角形 $r>s$ 上可以直接去掉分位数差的绝对值；末项不随 $t$ 改变。因此 $E_\beta$ 测地凸。这个结论用到一维次序，不能仅凭核的正定性就推广给任意核距离。
+
+\paragraph{内能的 McCann 判据。}设 $g$ 为正常、下半连续的凸函数，$g(0)=0$。令 $g'_\infty=\lim_{u\to\infty}g(u)/u$，并将 $\alpha$ 分解为 $\rho\,dx+\alpha^\perp$。若
+\[
+ \psi(s)=s^d g(s^{-d}) \quad(s>0)
+\]
+凸且非增，则松弛内能 $\int g(\rho)\,dx+g'_\infty\alpha^\perp(\mathbb R^d)$ 在其有效定义域上测地凸。约定 $\infty\cdot0=0$；若 $g'_\infty=+\infty$，有限能量即排除了奇异质量。
+
+先在可作光滑换元的情形说明判据的来源。设 $T$ 为最优梯度映射，$T_t=(1-t){\rm Id}+tT$，$J_t=\det DT_t$。由质量守恒，$\rho_t(T_t)J_t=\rho_0$。在 $\rho_0>0$ 处令 $s_t=(J_t/\rho_0)^{1/d}$。将 $\det^{1/d}$ 在半正定矩阵上的凹性用于 $DT_t$，得
+\[
+ s_t\ge(1-t)\rho_0^{-1/d}+t(\rho_1\circ T)^{-1/d}.
+\]
+换元后，内能等于 $\int \rho_0\,\psi(s_t)\,dx$。先由非增性把右边的线性插值代入 $\psi$，得到上界；再用凸性将上界拆成两端值。最后分别按 $\rho_0\,dx$ 积分，第二端通过 $T$ 换元，即得结论。一般测度的对应步骤使用凸积分的松弛与位移插值的逼近，不能直接对奇异测度套用雅可比公式。
+
+若全空间上 $g^-(u)=\max\{-g(u),0\}\le C u^q$，其中 $d/(d+2)<q<1$，则能量不会取 $-\infty$，且对 $W_2$ 收敛下半连续。为看清指数的来源，Hölder 不等式给出
+\[
+ \int_{|x|>R}\rho^q\,dx
+ \le\left(\int(1+|x|^2)\rho\,dx\right)^q
+ \left(\int_{|x|>R}(1+|x|^2)^{-q/(1-q)}dx\right)^{1-q}.
+\]
+最后一个积分趋于零的条件正是 $2q/(1-q)>d$。故可在有界区域使用凸积分的下半连续性，再令 $R\to\infty$。在有界凸域中无需另加尾部条件。
+
+\paragraph{幂散度与相对熵。}对 $m>0$ 定义
+\[
+ \phi_m(u)=
+ \begin{cases}
+ (u^m-mu+m-1)/(m(m-1)),&m\ne1,\\
+ u\log u-u+1,&m=1 .
+ \end{cases}
+\]
+取 $0\log0=0$。相对于概率测度 $\beta$，将 $\alpha=f\beta+\alpha^\perp_\beta$ 代入散度
+$D_{\phi_m}(\alpha\mid\beta)=\int\phi_m(f)\,d\beta+
+\phi'_{m,\infty}\alpha^\perp_\beta(\mathbb R^d)$。当 $m\ge1$ 时非零奇异质量的代价无限；当 $0<m<1$ 时，每单位奇异质量的代价为 $1/(1-m)$。
+
+若 $\beta$ 为有界凸域上的均匀分布、密度为 $b$，且 $m\ge1-1/d$，则散度测地凸。对 $m\ne1$，扣除仿射项后，McCann 变换为
+$\psi_m(s)=b^{1-m}s^{d(1-m)}/[m(m-1)]$。$m>1$ 时它是正的负幂函数；$0<m<1$ 时分母为负，故其凸性要求 $d(1-m)\le1$。临界指数给出仿射函数，仍符合判据。扣除线性项须把奇异部分的衰退斜率同步调整，这样减去的才是总质量的常数倍。$m=1$ 时可直接使用 $\rho\log\rho$，变换为 $-d\log s$。
+
+若 $\beta=Z^{-1}e^{-V}dx$、$0<Z<\infty$ 且 $V$ 凸，则 $m\ge1$ 时仍测地凸。对于 $m>1$，去掉常数后，散度为
+$\frac{Z^{m-1}}{m(m-1)}\int\rho^m e^{(m-1)V}\,dx$。沿光滑输运换元，积分写为
+\[
+ \int\rho_0(x)^m\exp\{(m-1)[V(T_t(x))-\log J_t(x)]\}\,dx .
+\]
+矩阵正定时，$\log\det$ 凹，故 $-\log J_t$ 凸；$V(T_t)$ 也凸。指数函数凸且递增，而 $m-1>0$，因此积分关于 $t$ 凸。非光滑情形由逼近得到。$m=1$ 时，相对熵等于内能 $\int\rho\log\rho\,dx$ 加势能 $\int V\,d\alpha$ 与常数 $\log Z$。特别地，若 $V$ 具有凸性常数 $\lambda$，则相对熵也具有同一常数。
+
+\paragraph{编者习题：二次势能给出的常数能否改进？}设 $\lambda>0$，参考分布的密度正比于 $\exp(-\lambda|x|^2/2)$。取一具有有限熵的光滑紧支概率密度 $\rho$，将其平移向量 $a\ne0$ 得到另一端分布。求沿测地线的相对熵，并判断凸性常数是否最优。
+
+\emph{解析。}任一耦合的位移期望都是 $a$，故平方成本至少为 $|a|^2$；平移耦合恰好取等。中间分布的密度于是为 $\rho(x-ta)$。平移不改变熵，势能的变化则由恒等式
+\[
+ |x+ta|^2=(1-t)|x|^2+t|x+a|^2-t(1-t)|a|^2
+\]
+精确给出。将此式乘以 $\lambda\rho(x)/2$ 后积分，得到两端相对熵的线性插值减去 $\lambda t(1-t)|a|^2/2$。对任意 $0<t<1$ 等号均成立；若把 $\lambda$ 换成更大的常数，右端将严格减小，故不等式不再成立。
+
+\Sec{pl}{从能量耗散到流线收敛}
+原讲义对应命题 15.11 至 15.16。设 $W_2$ 为二次 Wasserstein 距离。曲线的度量速度 $u(t)=|\dot\alpha_t|$ 是短时距离与时间之比的极限（几乎处处存在）；下降斜率则是泛函在当前分布附近的最陡下降率：
+\[
+ a(\alpha)=\limsup_{\beta\to\alpha,\,\beta\ne\alpha}
+ \frac{(f(\alpha)-f(\beta))_+}{W_2(\alpha,\beta)} .
+\]
+速度描述一条曲线，斜率描述一个泛函，两者不能仅凭记号等同。
+
+\paragraph{有限时段的路程。}
+在欧氏空间，沿 $x'=-\nabla h$ 有 $-(h\circ x)'=\|x'\|^2$。在分布空间，若绝对连续曲线也满足精确耗散式
+$f(\alpha_s)-f(\alpha_t)=\int_s^t u(r)^2\,dr$，则柯西不等式给出
+\[
+ W_2(\alpha_s,\alpha_t)\le L_{s,t}:=\int_s^t u(r)\,dr
+ \le\sqrt{(t-s)\,[f(\alpha_s)-f(\alpha_t)]}.
+\]
+若只知能量降幅不小于平方速度积分的一半，右端须乘 $\sqrt2$。若一段时间内能量不低于 $m$，则可将方括号换为 $f(\alpha_0)-m$，从而得到该时段的二分之一次赫尔德连续性。这还不能推出无穷时段的总路程有限。对光滑流，$u$ 是最小切向速度场的 $L^2(\alpha_t)$ 范数，并非任一满足连续性方程的场都达到该值。
+
+\paragraph{凸情形：用到最小点的距离控制能隙。}
+设 $\alpha^*$ 为最小点。在原讲义的光滑假设下，令 $T$ 为从 $\alpha_t$ 到 $\alpha^*$ 的最优映射，$G$ 为能量的 Wasserstein 梯度，$v=-G$。链式法则给出 $(f\circ\alpha)'=-\int |G|^2\,d\alpha_t$。沿 $T$ 诱导的测地线用凸性取单侧导数，有
+\[
+ f(\alpha_t)-f(\alpha^*)\le\int v(x)\cdot(T(x)-x)\,d\alpha_t(x)
+ =-\frac{d}{dt}\frac{W_2^2(\alpha_t,\alpha^*)}{2}.
+\]
+最后一步用的是距离平方的一阶变分。积分并利用能量单调性，得到
+$t[f(\alpha_t)-f(\alpha^*)]\le W_2^2(\alpha_0,\alpha^*)/2$。
+一般度量情形若已知演化变分不等式，同一积分论证仍成立；仅知道泛函沿测地线凸，不足以宣称某条给定曲线满足该演化不等式。
+
+\paragraph{不假定凸性时的指数率。}
+记 $f_* = \inf f> -\infty$、$E(t)=f(\alpha_t)-f_*$。欧氏空间的 PL 条件为 $\|\nabla h\|^2/2\ge\kappa(h-\inf h)$，它排除了能量高于下确界的驻点。分布空间的相应条件是 $a(\alpha)^2/2\ge\kappa(f(\alpha)-f_*)$，其中 $\kappa>0$。设全时间流局部绝对连续，初始能量有限，能量亦局部绝对连续，且几乎处处有完整等式
+\[
+ -E'=u^2=a(\alpha_t)^2.
+\]
+于是 $E'\le-2\kappa E$，从而 $E(t)\le E(s)e^{-2\kappa(t-s)}$。在 $E>0$ 的区间，利用 $u=a$ 和斜率下界可得
+\[
+ u=\frac{-E'}{a}\le\frac{-E'}{\sqrt{2\kappa E}}
+ =-\sqrt{2/\kappa}\,(\sqrt E)' .
+\]
+积分即有 $L_{s,t}\le\sqrt{2/\kappa}\,[\sqrt{E(s)}-\sqrt{E(t)}]$。若碰到零点，则先取极限到首次零点；之后能量非负且不增，速度几乎处处为零。令终点趋于无穷，尾段长度至多为 $\sqrt{2E(s)/\kappa}$。因空间完备，流收敛到某个 $\alpha_\infty$；若 $f$ 下半连续，则
+$f(\alpha_\infty)\le\liminf f(\alpha_t)=f_*$，才可断定极限达到下确界。此时到极限（因而到最小点集合）的距离至多为
+$\sqrt{2E(0)/\kappa}\,e^{-\kappa t}$。能隙与距离的指数相差一倍。
+
+\paragraph{强凸性是充分条件，并非必要条件。}
+设 $f$ 沿测地线 $\lambda$ 强凸，$\lambda>0$，并有最小点。记能隙 $g$、到该点的距离 $r$；$r=0$ 时无需证明。沿通向最小点的等速测地线前进比例 $s$，能量至少下降 $sg+\lambda s(1-s)r^2/2$。除以 $sr$ 后令 $s\downarrow0$，得 $a\ge g/r+\lambda r/2$。配方即得 $g\le ar-\lambda r^2/2\le a^2/(2\lambda)$。
+
+固定 $\beta$，令 $f=W_2^2(\cdot,\beta)/2$。三角不等式给出 $a\le r=W_2(\alpha,\beta)$；沿最短路走过比例 $s$，下降商为 $r(1-s/2)$，故 $a=r$（$r=0$ 单独成立），PL 等式的常数是 $1$。然而在平面上，取 $\alpha_t$ 为 $\pm(1-t,-t)$ 处各占一半质量的分布，$\beta$ 为 $\pm(1/2,1/2)$ 处的等权分布。两个端点间两种配对代价相同，所选插值是测地线。对任意等权对称双点 $\pm z,\pm w$，平方距离为 $|z|^2+|w|^2-2|z\cdot w|$，代入可得端点能量均为 $1/4$，中点却为 $1/2$。原文并引 Ambrosio、Gigli 和 Savarè 的例 9.1.5，指出即使端点间测地线唯一，也可能不凸。
+
+\paragraph{习题与详解（编者补充）：方差为何恰好取等？}
+设 $m=\int x\,d\alpha$，$V=\int|x-m|^2\,d\alpha$。展开平方可得 $V=\tfrac12\iint|x-y|^2\,d\alpha(x)d\alpha(y)$。搬运粒子 $x\mapsto x+\varepsilon w(x)$ 并同时移动均值，求导得到 $2\int(x-m)\cdot w\,d\alpha$，因此梯度是 $2(x-m)$。还可不借助光滑密度来验算斜率：对最优耦合取中心化，得到 $|\sqrt{V(\alpha)}-\sqrt{V(\beta)}|\le W_2(\alpha,\beta)$，故下降斜率至多 $2\sqrt V$；沿向均值收缩的路径，移动比例 $s$ 的距离正是 $s\sqrt V$（耦合上界与前述下界相合），方差变为 $(1-s)^2V$，下降商趋于 $2\sqrt V$。因此 $a^2/2=2V$，常数是 $2$ 而非 $1$。流的粒子轨迹为 $m+e^{-2t}(x-m)$，其方差为 $e^{-4t}V(0)$。沿任意位移插值，中心化位置对时间呈仿射变化，其平方范数的期望凸；但沿不同点质量之间的平移测地线，方差恒为零，排除了任何正的强凸常数。原讲义随后还将给出唯一最小点与负测地曲率并存的相对熵实例。
+
+\Sec{lsi}{从曲率到熵衰减：最优传输中的函数不等式}
+\noindent\textit{原稿第15.3节，紧凑版第112--113页。}
+
+\paragraph{相对 Fisher 信息与对数 Sobolev 不等式。}
+取具有正密度的参考概率测度 $\beta$。若 $\alpha=h\beta$，定义
+\[
+ I(\alpha\mid\beta)=4\int |\nabla\sqrt h|^2\,d\beta,\qquad
+ H(\alpha\mid\beta)=\int h\log h\,d\beta .
+\]
+约定 $0\log0=0$；平方根没有弱梯度或能量不有限时，令 $I=+\infty$；不绝对连续时两者均取 $+\infty$。平方根写法允许 $h$ 取零。光滑且严格正时，链式法则给出 $I=\int|\nabla\log h|^2\,d\alpha$。称 $\beta$ 满足常数为 $\lambda>0$ 的对数 Sobolev 不等式，是指对每个概率测度都有 $H\le I/(2\lambda)$。在光滑情形，熵的 Wasserstein 梯度为 $\nabla\log h$，其范数为 $\sqrt I$；于是上述不等式给出斜率下界 $\sqrt I\ge\sqrt{2\lambda H}$。这里的指数是 $1/2$，平衡态为 $\beta$，最小熵为零。
+
+\paragraph{曲率何以推出不等式。}
+令 $d\beta=Z^{-1}e^{-V}dx$，其中 $V$ 光滑。若在整个欧氏空间有 $\nabla^2V\succeq\lambda\mathrm{Id}$，$\lambda>0$，则相对熵沿二阶 Wasserstein 测地线是 $\lambda$ 强凸的。对光滑正密度，向 $\beta$ 作最优传输，设其距离为 $r$。沿这条测地线在起点取支撑不等式，再以柯西不等式估计一阶项，得到
+\[
+ H(\alpha\mid\beta)\le r\sqrt{I(\alpha\mid\beta)}-\tfrac{\lambda}{2}r^2
+ \le \frac{I(\alpha\mid\beta)}{2\lambda}.
+\]
+第二步只是在 $r$ 上配方，并未假定传输取等。一般有限能量情形，可在加权一阶 Sobolev 空间中用紧支撑光滑函数逼近 $\sqrt h$，平方并归一化；必要时混入少量参考密度使其严格正。混合后的 Fisher 信息不超过混合前信息的相应加权和（柯西不等式），再用熵的下半连续性取极限。
+
+\paragraph{沿扩散流的两个衰减率。}
+记 $\alpha_t=\rho_t dx$，其熵梯度流为
+$\partial_t\rho_t=\Delta\rho_t+\nabla\!\cdot(\rho_t\nabla V)$。
+在光滑且分部积分合法时，将方程写成
+$\partial_t\rho_t=\nabla\!\cdot(\rho_t\nabla\log h_t)$，其中 $h_t=d\alpha_t/d\beta$；质量守恒消去熵变分中的常数项。因此 $H'(t)=-I(t)\le-2\lambda H(t)$，对有限初始熵的梯度流由耗散恒等式同样得到
+\[
+ H(t)\le e^{-2\lambda t}H(0).
+\]
+若初态和平衡态都有有限二阶矩，流的度量速度为 $\sqrt{I(t)}$。在 $H(t)>0$ 时，
+$-(\sqrt H)'= I/(2\sqrt H)\ge\sqrt{\lambda/2}\,\sqrt I$；
+故从 $t$ 起的剩余路长不超过 $\sqrt{2H(t)/\lambda}$。流在完备的二阶 Wasserstein 空间中有极限，熵下半连续且只在 $\beta$ 处为零，故极限就是 $\beta$。于是
+\[
+ W_2(\alpha_t,\beta)\le\sqrt{2H(0)/\lambda}\,e^{-\lambda t}.
+\]
+若提前达到零熵，流此后停在平衡态，无须除以零。
+
+\paragraph{有界扰动：归一化常数如何消失。}
+设 $\beta_0$ 已满足常数 $\lambda$ 的对数 Sobolev 不等式，令
+$d\beta=e^{-U}d\beta_0/Z$，$Z=\int e^{-U}d\beta_0$，其中 $U$ 有界可测。对非负可积函数 $u$，记其在概率律 $\eta$ 下的均值为 $\bar u>0$。直接对 $a$ 求极小值得
+\[
+ \operatorname{Ent}_\eta(u)=\int u\log(u/\bar u)\,d\eta
+ =\inf_{a>0}\int [u\log(u/a)-u+a],d\eta .
+\]
+被积式非负，最优点 $a=\bar u$。若密度比的本质上下界为 $M,m$，则上式给出
+$\operatorname{Ent}_\beta(u)\le M\operatorname{Ent}_{\beta_0}(u)$；
+同时 $\int|\nabla g|^2d\beta_0\le m^{-1}\int|\nabla g|^2d\beta$。分别对各自参考测度使用密度 $g^2/\int g^2d\eta$，可知函数形式为
+$\operatorname{Ent}_\eta(g^2)\le(2/\lambda)\int|\nabla g|^2d\eta$。
+令 $u=g^2$ 并合并两次比较，右侧系数变为 $2M/(\lambda m)$。由截断可推广到有限能量函数。因为
+$M/m=e^{\operatorname*{ess\,sup} U-\operatorname*{ess\,inf}U}$，归一化常数恰好相消。故新常数至少为 $\lambda e^{-\operatorname{osc}U}$，不要求 $U$ 可微，也不声称这个下界最优。
+
+\paragraph{反例：梯度支配不等于测地凸性。}
+在标准高斯势上加入 $U(x)=2\cos x$。其振幅之差为 $4$，故扰动律仍满足常数至少为 $e^{-4}$ 的对数 Sobolev 不等式。沿平移测地线 $\alpha_t=N(t,1)$，微分熵保持不变；高斯特征函数给出 $\int\cos x\,d\alpha_t=e^{-1/2}\cos t$。因此相对熵为
+$C+t^2/2+2e^{-1/2}\cos t$，在 $t=0$ 处二阶导数为 $1-2e^{-1/2}<0$。沿自身梯度流指数衰减，并不意味着沿任意测地线都凸。
+
+\paragraph{编者习题与解析：两个衰减指数能否改进？}
+以 $\beta=N(0,1/\lambda)$ 为参考律，从 $N(b,1/\lambda)$ 出发，取 $b\ne0$。由于势为 $\lambda x^2/2$，把平移高斯密度代入扩散方程得到均值满足 $b_t'=-\lambda b_t$，方差保持 $1/\lambda$。故 $b_t=be^{-\lambda t}$。密度比的对数为 $\lambda b_tx-\lambda b_t^2/2$，在 $\alpha_t$ 下取均值得 $H(t)=\lambda b_t^2/2$，求导后平方取均值得 $I(t)=\lambda^2 b_t^2$。平移耦合的距离为 $|b_t|$，而任何耦合的均方位移至少为均值差的平方，故 $W_2=|b_t|$。熵界与距离界在每个时刻都取等；仅凭同一曲率常数，不能统一改善这两个指数。
+
+\Sec{mlp}{两层神经网络：粒子训练与全局最优性}
+\noindent 原讲义第15.4节，原书第113至114页。
+
+\paragraph{把一个神经元看成一个粒子。}
+记参数为 $x=(u,v)\in\mathbb R^d\times\mathbb R^{d'}$。对输入 $z$，内层权重 $u$ 产生标量响应，外层权重 $v$ 决定该响应在各输出分量中的系数：
+\[
+ \psi(x,z)=v\,\sigma(\langle u,z\rangle),\qquad
+ G_\alpha(z)=\int\psi(x,z)\,d\alpha(x).
+\]
+若 $\alpha=\alpha_X=n^{-1}\sum_{i=1}^n\delta_{x_i}$，则 $G_\alpha$ 就是宽度为 $n$ 的网络，其输出是各粒子响应的平均。记样本与标签的联合分布为 $\zeta$，总体风险为
+$f(\alpha)=\int\ell(G_\alpha(z),y)\,d\zeta(z,y)$，并令 $F(X)=f(\alpha_X)$。
+粒子速度满足 $\dot x_i=-n\nabla_{x_i}F(X)$：粒子度量中的速度平方为 $n^{-1}\sum_i|\dot x_i|^2$，所以取梯度时出现因子 $n$；这等同于把通常的欧氏梯度流加速 $n$ 倍，也是连续测度方程的一种粒子离散。
+
+\paragraph{一阶变分从何而来？}
+沿 $\alpha_s=(1-s)\alpha+s\beta$ 有 $G_{\alpha_s}=G_\alpha+s(G_\beta-G_\alpha)$。在损失对第一变量可微且允许交换积分与微分的条件下，把此式代入链式法则，得
+\[
+ \left.\frac{d}{ds}f(\alpha_s)\right|_{s=0}
+ =\int h_\alpha\,d(\beta-\alpha),\qquad
+ h_\alpha(x)=\int\langle b(z,y),\psi(x,z)\rangle\,d\zeta,\quad
+ b(z,y)=\nabla_1\ell(G_\alpha(z),y).
+\]
+一阶变分允许加上与 $x$ 无关的常数。若特征对参数可微，则
+\[
+ \nabla h_\alpha(x)=\int D_x\psi(x,z)^\top b(z,y)\,d\zeta .
+\]
+按参数 $x=(u,v)$ 展开，分别得到
+\[
+ \nabla_u h_\alpha=\int\langle b,v\rangle\sigma'(\langle u,z\rangle)z\,d\zeta,\qquad
+ \nabla_v h_\alpha=\int b\,\sigma(\langle u,z\rangle)\,d\zeta .
+\]
+粒子沿上述梯度的负方向运动。
+
+取 $\ell(s,y)=\tfrac12|s-y|^2$。展开平方并交换积分次序，得到
+\[
+ \begin{aligned}
+ k(x,x')&=\int\langle\psi(x,z),\psi(x',z)\rangle\,d\zeta,&
+ g(x)&=-\int\langle y,\psi(x,z)\rangle\,d\zeta,\\
+ f(\alpha)&=\tfrac12\iint k(x,x')\,d\alpha(x)\,d\alpha(x')
+       +\int g\,d\alpha+\tfrac12\int|y|^2\,d\zeta .
+ \end{aligned}
+\]
+由于核 $k$ 对称，二次项求变分时，两份相同的交叉项抵消系数 $1/2$，于是
+\[
+ \begin{aligned}
+ h_\alpha(x)&=\int k(x,x')\,d\alpha(x')+g(x),\\
+ \nabla h_\alpha(x)&=\int\nabla_x k(x,x')\,d\alpha(x')+\nabla g(x).
+ \end{aligned}
+\]
+
+\paragraph{测度的仿射凸性。}
+此处的凸性指沿混合路径 $(1-s)\alpha+s\beta$ 的凸性，并非沿瓦瑟斯坦测地线的凸性。平方损失所诱导的核正半定：对积分存在的符号测度 $\nu$，
+$\iint k\,d\nu\,d\nu=\int|\int\psi(x,z)\,d\nu(x)|^2\,d\zeta\ge0$。
+一般地，设 $\Omega$ 是连通开集，$\mathcal P_2(\Omega)$ 表示具有有限二阶矩的概率测度。设能量由仿射凸的二次项、线性势能和常数组成。若梯度流 $\alpha_t$ 关于瓦瑟斯坦距离局部二阶绝对连续，满足能量耗散不等式，初始能量有限，沿轨道能量有下界，且 $\alpha_t$ 按 $W_2$ 收敛到 $\alpha_\infty=\rho_\infty\,dx$，其中 $\rho_\infty>0$ 几乎处处成立，还须作如下正则性假设：$h_{\alpha_\infty}$ 连续可微；沿通往任一有限能量竞争者的混合路径，一阶变分公式与凸次梯度不等式成立；并且斜率平方
+$I(\alpha)=\int|\nabla h_\alpha|^2\,d\alpha$ 对每一趋于无穷的时间序列满足
+$I(\alpha_\infty)\le\liminf_n I(\alpha_{t_n})$。此时 $\alpha_\infty$ 是全局极小点。
+
+事实上，能量耗散及能量下界给出 $\int_0^\infty I(\alpha_t)\,dt<\infty$。
+故可取 $t_n\to\infty$ 使 $I(\alpha_{t_n})\to0$，下半连续性遂给出 $I(\alpha_\infty)=0$。
+若连续梯度在一点非零，就在某个开球上模长有正下界，而该球有正的极限质量，矛盾。因此梯度处处为零；由连通性，变分为常数。在所有概率测度之间，常数的变分积分为零，故凸次梯度不等式给出
+$f(\beta)\ge f(\alpha_\infty)$。无限能量竞争者显然不能改进。
+真正用到的是每个非空开球带有正质量；密度几乎处处严格为正是充分条件，而非逻辑上必要的条件。
+
+\paragraph{二次齐次特征：一个条件性的全局判据。}
+设 $\psi(\lambda x,z)=\lambda^2\psi(x,z)$（$\lambda>0$），且
+$f(\alpha)=J(G_\alpha)$，其中 $J$ 对预测函数凸且可微。取变分代表
+$h_\alpha(x)=DJ(G_\alpha)[\psi(x,\cdot)]$；方括号是导数作用于方向的对偶配对，在具有里斯代表的 $L^2$ 空间才可改写为内积。这个特定代表继承二次齐次性，故 $h_\alpha(0)=0$。
+若 $\nabla h_\alpha$ 在支撑上为零，并且每条自原点发出的射线都在正半径处与支撑相交，则对任一单位向量 $\omega$，取相交半径 $r>0$，有
+\[
+ 0=\nabla h_\alpha(r\omega)\cdot\omega
+   =\left.\frac{d}{ds}\bigl(s^2h_\alpha(\omega)\bigr)\right|_{s=r}
+   =2r h_\alpha(\omega).
+\]
+因此变分在每条射线上恒为零。由 $J$ 的凸性，
+$f(\beta)-f(\alpha)\ge\int h_\alpha\,d(\beta-\alpha)=0$。
+换言之，若真有更优竞争者，就必有一个非零方向的变分为负，这与该方向的径向驻定性矛盾。
+这是给定平稳测度的判据，不是说任意初始化或有限宽网络必会收敛到全局解。原讲义提及的 Chizat--Bach 工作另用初始化、支撑传播及相应正则性等假设处理演化中的方向，不能仅凭齐次性跳过这些条件。
+
+\paragraph{编者例题：一个不动却并非最优的粒子。}
+取单个样本 $z=y=1$，标量激活 $\sigma(t)=t$，于是 $\psi((u,v),1)=uv$。记 $m=\int uv\,d\alpha$，
+则 $f=\tfrac12(m-1)^2$，$h_\alpha=(m-1)uv$，参数梯度为 $(m-1)(v,u)$。
+若 $\alpha=\delta_{(0,0)}$，支撑点的速度为零，风险却是 $1/2$；
+改取 $\beta=\delta_{(1,1)}$，风险降为零。沿混合路径直接计算，
+$f((1-s)\alpha+s\beta)=(1-s)^2/2$，初始右导数为 $-1$。两种计算并不冲突：搬动原点粒子的无穷小位移，与直接在另一点增加质量，不是同一个变化。这个例子恰好缺少上述射线交点条件。
+
+\Sec{res}{无限残差网络：逐层搬运，而不搬运深度}
+\paragraph{有限网络已经带有测度结构。}
+设网络共有 $L$ 层，步长 $h=1/L$，第 $r$ 层有 $n_r$ 个神经元，参数为 $\theta_{r,i}$。把该层的参数视为等权经验分布，便得到
+\[
+ \alpha_r=\frac1{n_r}\sum_{i=1}^{n_r}\delta_{\theta_{r,i}},\qquad
+ G_{\alpha_r}(u)=\int\psi(\theta,u)\,d\alpha_r(\theta).
+\]
+以输入 $z_0=z$ 为起点，第 $r$ 层的输出为 $z_{r+1}=z_r+hG_{\alpha_r}(z_r)$，其中 $0\le r<L$。若输入和标签的联合分布为 $\zeta$，则总体风险为
+$f_{L,n}=\int\ell(z_L(z),y)\,d\zeta(z,y)$。记 $s_r=r/L$，整个网络的参数分布就是
+$L^{-1}\sum_r\delta_{s_r}\otimes\alpha_r$。这里的条件分布保留了神经元属于哪一层的信息。
+\paragraph{先分清宽度与深度。}
+固定层数，把每一层的经验分布替换为任意有限二阶矩概率测度 $\alpha_r$，就得到有限深度的平均场模型；递推和风险公式不变，只是自变量变成了一组测度。进一步把深度连续化，取可测的条件分布族 $s\mapsto\alpha_s$，令
+$\alpha(ds,d\theta)=ds\,\alpha_s(d\theta)$，并要求总体二阶矩有限。深度的边缘分布是 $[0,1]$ 上的均匀分布，给定深度时的参数分布则可以随 $s$ 变化。在此模型中，
+\[
+ \frac{dz_s}{ds}=G_{\alpha_s}(z_s),\quad z_0=z,\qquad
+ f(\alpha)=\int\ell(z_1(z),y)\,d\zeta(z,y).
+\]
+这是两种连续化所对应的模型，不表示对任意增长的宽度和深度都已证明轨道收敛。特别是，深度方向若仅可测，在网格点取值未必给出一致近似。
+\paragraph{逐层的距离与训练方程。}
+两个模型只在相同深度比较，距离的平方为
+$W_{2,\lambda}^2(\alpha,\beta)=\int_0^1 W_2^2(\alpha_s,\beta_s)\,ds$；不能把这一层的参数运送到另一层以降低代价。允许的扰动 $\xi_s$ 在几乎每层都满足 $\xi_s(\Theta)=0$，并须沿可行方向取导数。一阶变分 $H_s(\theta)$ 由
+$Df(\alpha)[\xi]=\int_0^1\int H_s\,d\xi_s\,ds$ 确定；给 $H_s$ 加一个只依赖于 $s$ 的常数不影响此式。令 $t$ 表示训练时间，以区别于网络深度 $s$。在参数空间为欧氏空间且所需导数存在时，形式梯度流为
+\[
+ \partial_t\alpha_{t,s}+\operatorname{div}_{\theta}(\alpha_{t,s}v_{t,s})=0,
+ \qquad v_{t,s}=-\nabla_\theta H_{t,s}.
+\]
+速度可以随层而异，但深度边缘不变。对足够光滑且边界项消失的解，将连续性方程代入链式法则，得到风险的时间导数为
+$-\int_0^1\int\|\nabla_\theta H_{t,s}\|^2\,d\alpha_{t,s}\,ds$。
+风险不增既不等于存在全局解，也不保证达到全局最优。
+\paragraph{编者补证：怎样从前向方程得到变分？}
+设可交换微分与积分，线性化方程适定。固定一对输入和标签，写 $A_s=D_zG_{\alpha_s}(z_s)$，
+$b_s=\int\psi(\theta,z_s)\,d\xi_s(\theta)$。状态扰动满足 $u'_s=A_su_s+b_s$、$u_0=0$。由终点反向求解
+$p'_s=-A_s^{\mathsf T}p_s$、$p_1=\nabla_1\ell(z_1,y)$。两项相消，故 $(p_s^{\mathsf T}u_s)'=p_s^{\mathsf T}b_s$；积分并对数据取平均，得到
+\[
+ H_s(\theta)=\int p_s(z,y)^{\mathsf T}\psi(\theta,z_s(z))\,d\zeta(z,y).
+\]
+伴随方程中的负号来自消去状态扰动，参数速度中的负号则来自选择下降方向。
+\paragraph{粒子版本与层内匹配。}
+在同一网格上，平方距离是 $L^{-1}\sum_r W_2^2(\alpha_r,\beta_r)$。两网络逐层等宽时，每层可独立优化神经元的配对。若固定标签，则所得代价只是上界；带标签参数空间的乘积度量为
+\[
+ \|\dot\theta\|^2=\frac1L\sum_{r=0}^{L-1}\frac1{n_r}
+ \sum_{i=1}^{n_r}\|\dot\theta_{r,i}\|^2 .
+\]
+例如，某层的两个神经元交换标签，经验分布并未改变，逐层最优搬运代价为零，固定标签的代价却未必为零。
+\paragraph{编者习题：一维网络的精确核验。}
+取单个样本 $(z,y)=(0,1)$，令 $\psi(\theta,u)=\theta$、$\ell(u,1)=(u-1)^2/2$。设初始层均值为 $m_0(s)$。记 $M_t$ 为所有层均值的深度平均，则前向方程给出 $z_1=M_t$；伴随量在每个深度均等于 $M_t-1$。于是 $H_{t,s}(\theta)=(M_t-1)\theta$，每层的所有粒子均以速度 $1-M_t$ 平移。取平均有 $M'_t=1-M_t$，因而
+\[
+ M_t=1+(M_0-1)e^{-t},\qquad
+ f(\alpha_t)=\tfrac12(M_0-1)^2 e^{-2t}.
+\]
+各层均值之差保持不变，不同层无须趋向同一分布。风险在此例中趋于零，是显式求解的结果，并非对一般残差网络的结论。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
