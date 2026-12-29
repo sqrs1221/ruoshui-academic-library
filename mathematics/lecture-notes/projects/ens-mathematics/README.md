@@ -10,6 +10,12 @@
 
 ## 当前进度
 
+### 第一百零二轮 · 莫迪《巴黎高师微分学讲义》第六册
+
+- 续译 [ENS/EMAN 公有领域原稿 Ms 208](https://eman-archives.org/coursENS/items/show/30) 扫描第 446–539 面、手写第 434–527 页。新增 90 面正文，另有 1 面题页与 3 面无正文；累计译注 509 面正文。
+- 内容包括摆线与空间曲线、全微分与约束极值、积分降阶、反常积分与柯西主值。附 4 道详解；下一段从扫描第 540 面开始。
+- [第六册 PDF（23 页）](mauduit-differential-calculus-ms208-part6.pdf) · [LaTeX](mauduit-differential-calculus-ms208-part6.tex) · [累计逐面索引](mauduit-ms208-pages.tsv) · [核校记录](ens-r102-mauduit-audit.md)。
+
 ### 第一百零一轮 · 莫迪《巴黎高师微分学讲义》第五册
 
 - 依据 [ENS/EMAN 公有领域手稿 Ms 208](https://eman-archives.org/coursENS/items/show/30)，核读扫描第 353–445 面，正文新增 84 面，另有题页、题签和无正文面 9 面。累计译注 419 面，核至手写第 433 页；跳号和疑似重号以扫描序号核对。
