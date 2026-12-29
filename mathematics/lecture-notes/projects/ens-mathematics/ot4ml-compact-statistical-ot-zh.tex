@@ -1,0 +1,396 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-clt\endcsname{47}
+\expandafter\def\csname pg-samples\endcsname{48}
+\expandafter\def\csname pg-maps\endcsname{50}
+\expandafter\def\csname pg-bias\endcsname{52}
+\expandafter\def\csname pg-sketch\endcsname{53}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 统计最优传输\par}
+\vspace{5mm}
+{\Large 样本复杂度、偏差与低秩计算\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第十章 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑版，
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/statistical-ot.tex}{固定章节源码}及
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=47}{原稿第 47–55 页}。
+遵循作者库 MIT 许可，全文附后。补证与练习不计作译量。本册不是巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{clt}{10.1 大数律与中心极限}\hfill 原稿第 47 页起\par
+\noindent\hyperlink{samples}{10.2 样本复杂度}\hfill 原稿第 48 页起\par
+\noindent\hyperlink{maps}{10.2 续：熵正则、传输映射与切片}\hfill 原稿第 50 页起\par
+\noindent\hyperlink{bias}{10.3 偏差与方差}\hfill 原稿第 52 页起\par
+\noindent\hyperlink{sketch}{10.4 Sinkhorn 的低秩近似}\hfill 原稿第 53 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+估计整项分布、估计两个分布间的距离、估计传输映射，是三件不同的事。
+固定正温度的统计速率也不等于温度趋零时的速率；计算近似再引入一层误差。
+本章每处界都保留其度量对象与假设。
+\Sec{clt}{10.1 大数律与中心极限}
+\paragraph{命题 10.1：经验测度的大数律。}
+设 $(X,d)$ 为完备可分度量空间，$p\ge1$，$X_i$ 独立同分布于 $\alpha\in\mathcal P_p(X)$，
+$\widehat\alpha_n=n^{-1}\sum_i\delta_{X_i}$。
+对可数判定弱收敛的测试函数及 $d(o,X_i)^p$ 分别用强大数律，
+得到几乎必然的弱收敛与 $p$ 阶矩收敛，故 $W_p(\widehat\alpha_n,\alpha)\to0$。
+经 $\delta_o$ 使用三角不等式，
+$W_p^p\le2^{p-1}(A_n+M)$，其中 $A_n=n^{-1}\sum_i d(o,X_i)^p$、$M=\mathbb E d(o,X_1)^p$。
+取凸超线性函数使单步矩的函数值可积，再用 Jensen 得 $\{A_n\}$ 一致可积，
+所以 $\mathbb EW_p^p\to0$。
+
+\paragraph{命题 10.2：Wasserstein-1 中的 Berry--Esseen 界。}
+若实变量 $X_i$ 独立同分布、均值零、方差一，且 $\mathbb E|X_1|^3<\infty$，
+则 $S_n=n^{-1/2}\sum_iX_i$ 的分布与标准正态 $G$ 的 $W_1$ 距离
+不超过 $C\mathbb E|X_1|^3/\sqrt n$。
+对 $1$-Lipschitz 测试 $h$，Stein 方程 $f'-xf=h-\mathbb Eh(G)$ 的解满足
+$\operatorname{Lip}(f')\le C$。令 $S_i^-=S_n-X_i/\sqrt n$。
+因 $X_i$ 独立于 $S_i^-$，展开 $f(S_i^-+X_i/\sqrt n)$，
+常数项均值为零，线性项用方差一得到 $n^{-1}\sum_i\mathbb E f'(S_i^-)$；
+二阶余项控制在 $C\mathbb E|X_1|^3/\sqrt n$。
+用 $f'$ 的 Lipschitz 性把 $S_i^-$ 换成 $S_n$，另增至多 $C\mathbb E|X_1|/\sqrt n$；
+后者不大于同阶三阶矩界。对 $h$ 取上确界即得。
+
+\paragraph{命题 10.3、10.4：对称格点与连续分布的领先项。}
+设总体对称、中心化、方差一。对有限支撑格点分布，最大格距为 $h$，
+则 $\sqrt n\,W_1(\mathcal L(S_n),\mathcal L(G))\to h/4$。
+对具有密度且各阶矩有限的分布，令 $\kappa_4=\mathbb EX_1^4-3$，则
+\[
+ W_1(\mathcal L(S_n),\mathcal L(G))
+ =\frac{|\kappa_4|}{24n}\int_{\R}|x^3-3x|\,\varphi(x)\,dx+o(n^{-1}),
+\]
+其中 $\varphi$ 是标准正态密度。原稿这里使用带 $L^1$ 余项的 Edgeworth 展开，
+两处引文在固定版本中脱落；以下核对从展开到结论的推导，不将余项定理算作独立证明。
+在格点 $a+h\mathbb Z$，领先项为
+$h n^{-1/2}\psi((\sqrt n x-na)/h)\varphi(x)$，$\psi(u)=1/2-\{u\}$。
+用一维恒等式 $W_1=\int |F_n-\Phi|$，余项的 $L^1$ 误差可直接剥离。
+周期平均 $\int_0^1|\psi|=1/4$；先对紧支撑阶梯函数逐周期积分，再一致控制 $L^1$ 逼近误差。
+连续情形对称性消掉第三累积量，领先项为
+$-\kappa_4(x^3-3x)\varphi(x)/(24n)$。
+在 $0,\pm\sqrt3$ 分段，用 $[(1-x^2)\varphi]'=(x^3-3x)\varphi$，
+得到绝对值积分 $2\varphi(0)+8\varphi(\sqrt3)$。
+所以 Rademacher 的领先项为 $1/(2\sqrt n)$，而 $\mathrm{Unif}[-\sqrt3,\sqrt3]$ 为
+$(1+4e^{-3/2})/(10\sqrt{2\pi}\,n)$。若 $\kappa_4=0$，只得到 $o(n^{-1})$。
+\Sec{samples}{10.2 样本复杂度}
+\paragraph{命题 10.5、10.6：经验分布的输运矩与多尺度上界。}
+对固定紧支撑 $\mathcal X\subset\R^d$，$\|W_p(\widehat\alpha_n,\alpha)\|_{L^p}$ 一致地不超过
+\[
+C_{\mathcal X,p,d}
+\begin{cases}
+ n^{-1/(2p)},&d<2p,\\
+ n^{-1/(2p)}[\log(1+n)]^{1/p},&d=2p,\\
+ n^{-1/d},&d>2p .
+\end{cases}
+\]
+两样本距离的误差由反三角不等式和 Minkowski 不等式控制在两组速率之和。
+常数包含支撑的尺度，$d$ 是此处所用的覆盖维数，而非自动取得最小内在维数。
+\textbf{证明。} 先缩放到单位立方体。设 $\mathcal Q_j$ 为边长 $2^{-j}$ 的分割，
+取 $J$ 层。由细到粗，在同一格内匹配两侧尚未配对的质量，至多用该格直径搬运；
+根格剩余总量相同，最终全配。若第 $j$ 层匹配质量为 $M_j$，
+则 $M_J\le1$ 且 $M_j\le\sum_{Q\in\mathcal Q_{j+1}}|\alpha(Q)-\beta(Q)|$（$j<J$），
+因为每个子格只余一侧质量。由此
+$W_1\le\sqrt d[2^{-J}+\sum_{j<J}2^{-j}\sum_{Q\in\mathcal Q_{j+1}}|\alpha(Q)-\beta(Q)|]$。
+同一耦合对距离 $p$ 次方的贡献按 $2^{-jp}$ 缩放。
+经验格质量有二项分布，由方差与 Cauchy--Schwarz 得
+\[
+ \mathbb EW_p^p\lesssim 2^{-Jp}+n^{-1/2}\sum_{j<J}2^{j(d/2-p)} .
+\]
+$d\le2p$ 时选 $2^J\asymp n^{1/(2p)}$，临界时相同尺度的贡献累加为对数；
+$d>2p$ 时取 $2^J\asymp n^{1/d}$。最后开 $p$ 次方。这个上界并不声称每个分布在临界维数都达到对数项。
+
+\paragraph{命题 10.7：有界密度类的极小极大下界。}
+$d\ge3$ 时，在单位立方体上密度介于 $1/2$ 与 $3/2$ 的概率类中，
+基于 $n$ 个样本估计\emph{整项分布}的最坏期望 $W_1$ 风险至少为 $c_dn^{-1/d}$。
+\textbf{证明。} 选均值为零的光滑紧支撑扰动 $\psi$，$|\psi|\le1$，
+以及紧支撑 Lipschitz 函数 $\varphi$ 使 $\int\varphi\psi>0$。
+分成 $h^{-d}$ 个边长 $h$ 的格子，各格加上或减去同一缩放扰动 $\eta\psi$，$\eta\le1/2$。
+对两组符号，用同号缩放的 $h\varphi$ 作测试，格界为零保证全局 Lipschitz 界。
+得到 $W_1$ 至少为一个正常数乘 $\eta h^{d+1}$，再乘汉明距离。
+单坐标翻转的单样本 KL 不超过 $8\eta^2 h^d\int\psi^2$，
+取 $h^{-1}=\lceil n^{1/d}\rceil$，则样本积 KL 有界且可藉小 $\eta$ 使总变差小于一。
+把估计投向最近顶点至多损失因子二；在均匀顶点先验下，每一坐标的两点判别错误概率有共同正下界。
+对坐标求和得到 $\eta h^{d+1}h^{-d}\asymp n^{-1/d}$。
+这不是任意估计两分布间距离标量时的下界。
+
+\paragraph{命题 10.8：频域平滑的代入估计。}
+$d\ge3,s>0$，设两概率密度在单位体积平坦环面上，$H^s$ 范数有界。
+取偶的光滑频域截断 $\chi$，在单位球内为一，半径二外为零，
+以乘子 $\chi(hk)$ 平滑经验测度为 $\widetilde\alpha_{n,h}$。
+平滑后质量仍为一、但可能有负值；以下用零质量差的 KR 对偶范数。
+\[
+ \mathbb E\|\widetilde\alpha_{n,h}-\alpha\|_{\rm KR}
+ \lesssim h^{s+1}+n^{-1/2}h^{1-d/2}.
+\]
+单位体积上的 Lipschitz 测试有梯度 $L^2$ 范数至多一，故 KR 受 $\dot H^{-1}$ 控制。
+由 $|1-\chi(hk)|\le(h|k|)^{s+1}$，偏差的负阶范数至多 $Ch^{s+1}$。
+经验 Fourier 系数的方差不超过 $1/n$，故波动的平方范数期望
+不超过 $Cn^{-1}\sum_{0<|k|\le2/h}|k|^{-2}\le Cn^{-1}h^{2-d}$。
+开方并平衡得 $h\asymp n^{-1/(d+2s)}$；合并两样本后标量绝对误差的期望
+为 $O(n^{-(s+1)/(d+2s)}+m^{-(s+1)/(d+2s)})$。
+
+\paragraph{命题 10.9：MMD 的参数速率。}
+设正定核 $k$ 的对角不超过 $\kappa^2$。经验 MMD 的平均绝对误差不超过
+$\kappa(n^{-1/2}+m^{-1/2})$。核均值是 Hilbert 空间中的样本平均，
+平方展开的异样本中心化交叉项为零，故其平方误差期望至多 $\kappa^2/n$。
+反三角不等式与开方得到所述界；此处估计的是 MMD 本身。
+\Sec{maps}{10.2 续：熵正则、传输映射与切片}
+\paragraph{命题 10.10：固定温度的 Sinkhorn 散度。}
+取半平方代价 $c(x,y)=\|x-y\|^2/2$。两边缘 $\mu=\alpha,\beta$ 有共同次高斯尺度 $\sigma$，即
+\[
+\int e^{\|x\|^2/(2d\sigma^2)}\,d\mu(x)\le2.
+\]
+若样本量分别为 $n,m$，原稿给出的期望绝对误差界为
+\[
+ C_d\varepsilon\left[1+(\sigma/\sqrt\varepsilon)^{q_d}\right]
+            (n^{-1/2}+m^{-1/2}),\qquad q_d=\lceil5d/2\rceil+6 .
+\]
+\textbf{证明路线。} 对称的可分代价项在去偏式中抵消，可换用 $-\langle x,y\rangle$。
+两边分别用真测度和经验测度的最优势作试探，得到价值差的上下界。
+固定第二边缘时，通过软变换延拓的第一势使按第二边缘积分的指数项逐点等于一，
+相消后，价值差受换入和换出两类势的经验积分误差控制。
+单位温度的这一步调用
+\href{https://arxiv.org/abs/1905.11882}{Mena--Niles-Weed 的次高斯势估计与经验过程界}：
+随机的共同次高斯尺度有任意固定阶矩控制；
+取 $s_0=\lceil d/2\rceil+1$，归一化势落入多项式增长的 $C^{s_0}$ 类，
+其经验 $L^2$ 对数覆盖数关于精度 $\delta$ 的指数为 $d/s_0$。
+因 $d/(2s_0)<1$，Dudley 熵积分有限，结合对称化得到参数速率和尺度因子。
+缩放 $x\mapsto x/\sqrt\varepsilon$ 不改 KL，把半平方费用除以 $\varepsilon$，故恢复上式，
+不能擅自再对 $q_d/2$ 取整。
+逐一替换两边缘得到不等样本量的界；去偏自项也逐边替换，
+其另一边缘由同一随机尺度控制，\emph{并不}假定两份经验测度独立。
+这里固定温度；$\varepsilon\downarrow0$ 时常数可能变大。
+
+\paragraph{命题 10.11：经验重心映射的一致性。}
+正则化经验计划的权重可写为
+$\omega_j(x)\propto b_j\exp[(g_j-c(x,Y_j))/\varepsilon]$，按 $j$ 归一。
+对软变换 $u(x)$ 求导得 $x-\nabla u(x)=\sum_j\omega_j(x)Y_j$，
+也等于凸势 $\|x\|^2/2-u(x)$ 的梯度。在样本点 $X_i$，$\omega_j=P_{ij}/a_i$。
+若样本坐标重合，定义无正则或正则的重心投影时必须先聚合计划：
+对 $I_x=\{i:X_i=x\}$，取
+$\bar T(x)=n|I_x|^{-1}\sum_{i\in I_x,j}P_{ij}Y_j$，避免同一点出现多个值。
+
+设样本均落在紧集 $\Omega$，经验边缘各自 $W_2$ 收敛到 $\alpha,\beta$，
+源 $\alpha$ 绝对连续；令 $T$ 为有限连续凸 Brenier 势在 $\Omega$ 上的有界 Borel 次梯度选择。
+若 $\varepsilon\ge0$、$\varepsilon\to0$ 且 $\varepsilon\log\min(n,m)\to0$，
+则 $\int\|\bar T-T\|^2\,d\widehat\alpha_n\to0$。若目标也绝对连续，反向同理。
+\textbf{证明。} 以经验无正则最优计划为试探。把其矩阵看成均匀索引的联合分布，互信息
+不超过 $\log\min(n,m)$；聚合坐标不会增加互信息。
+于是正则计划的运输成本趋总体最优，紧性和 Brenier 唯一性使聚合计划弱趋 $(\mathrm{Id},T)_\#\alpha$。
+Jensen 将重心误差平方控制在 $\iint\|y-T(x)\|^2\,d\pi_{n,m}$。
+在凸势的可微点，其次梯度是单值；闭图和紧致范围中的有界性使有界选择在该点连续。
+因源绝对连续，极限计划不见被积函数的间断点；用 Portmanteau 定理得积分趋零。
+这是经验源测度下的误差，不是自动得到总体 $L^2(\alpha)$ 速率。
+
+\paragraph{命题 10.12：总体平方风险的有限样本界。}
+引用 \href{https://arxiv.org/abs/2109.12004}{Pooladian--Niles-Weed 的二样本定理}。
+在共同紧支撑、两密度有上界、目标密度有正下界、Brenier 势二阶可微且
+$\mu I\preceq\nabla^2\phi\preceq LI$、其共轭为 $C^{s+1}$（$s>1$），
+以及位移插值沿程 Fisher 信息 $\mathcal I=\int_0^1\!\int|\nabla\log\rho_t|^2\rho_t\,dx\,dt$ 有限的条件下，
+置 $\bar s=\min(s,3)$、$\varepsilon\asymp n^{-1/(d+\bar s+1)}$。
+则每端 $n$ 样本的重心估计的总体 $L^2(\alpha)$ \emph{平方}风险至多为
+$C(1+\mathcal I)n^{-(\bar s+1)/(2(d+\bar s+1))}\log n$（渐近 $n\ge2$）。
+该式来自固定温度随机项 $\varepsilon^{-d/2}n^{-1/2}\log n$
+与偏差项 $\varepsilon^{(\bar s+1)/2}+\varepsilon^2\mathcal I$ 的权衡，
+不把平方风险写成范数速率，也不把所引定理算作独立证明。
+
+\paragraph{定理 10.13：切片 Wasserstein 的维数无关平均误差。}
+$\mathrm{SW}_p^p$ 是各方向一维投影的 $W_p^p$ 对球面概率的平均。
+若两边缘支撑在半径 $R$ 的球中，每个方向的分布函数取值于 $[-R,R]$ 上。
+点态经验 CDF 的方差是 $F_\theta(t)(1-F_\theta(t))/n\le1/(4n)$。
+一维 CDF 恒等式、开方和在长度 $2R$ 的区间积分给出边缘误差至多 $R/\sqrt n$。
+对方向平均，结合另一边缘与反三角不等式，得 $\mathrm{SW}_1$ 的经验值误差期望
+不超过 $R(n^{-1/2}+m^{-1/2})$。这不含随机有限方向积分带来的额外误差。
+\Sec{bias}{10.3 偏差与方差}
+\paragraph{三个误差项。}
+写 $\widehat T_\varepsilon$ 为经验 KL 正则值、$T_\varepsilon$ 为总体正则值、
+$T_0$ 为总体无正则值，则
+$\widehat T_\varepsilon-T_0=(T_\varepsilon-T_0)+(\mathbb E\widehat T_\varepsilon-T_\varepsilon)+
+(\widehat T_\varepsilon-\mathbb E\widehat T_\varepsilon)$。
+依次是正则化偏差、统计偏差、中心化随机波动。用去偏量逐项替换也有同样恒等式；
+去掉自身成本不等于所有统计偏差都消失。
+
+\paragraph{命题 10.14：固定有限支撑上的中心极限定理。}
+设两边分别有 $N,M$ 个固定支撑点，权 $a_i,b_j>0$，有限成本，两端各独立抽 $n$ 次。
+取最优势 $f,g$，零温时另假设在加减共同常数外唯一。
+记 $v=\operatorname{Var}_a(f)+\operatorname{Var}_b(g)$。
+则 $\sqrt n(\widehat T_\varepsilon-T_\varepsilon)\Rightarrow N(0,v)$，
+$\sqrt n(\mathbb E\widehat T_\varepsilon-T_\varepsilon)\to0$，且
+$n\operatorname{Var}(\widehat T_\varepsilon)\to v$。固定 $\varepsilon>0$ 时统计偏差还是 $O(n^{-1})$。
+\textbf{证明。} 频率的联合中心极限给出独立正态极限 $G_a,G_b$，
+协方差分别为 $\operatorname{diag}(a)-aa^\top$ 和 $\operatorname{diag}(b)-bb^\top$。
+最优值在正质量点的切向导数为 $f^\top da+g^\top db$，规范常数不起作用。
+由 Delta 方法得到极限 $f^\top G_a+g^\top G_b$，方差为 $v$，允许 $v=0$。
+为控制矩，令 $R=\max C-\min C$。硬或软变换所得势振幅不超过 $R$，
+对零和方向减去势的中点，再沿边缘线段积分，得值差最多
+$R(\|\Delta a\|_1+\|\Delta b\|_1)/2$。边界由连续性延拓。
+固定维数中中心化频率乘 $\sqrt n$ 的四阶矩一致有界，故平方一致可积，
+可取均值、方差的极限。正温时真边缘邻域的二阶导数有界，Taylor 线性项期望零，
+平方余项期望为 $O(n^{-1})$；离开该邻域的事件用指数尾界和整体 Lipschitz 界控制。
+
+\paragraph{固定支撑并非不断加密的连续模型。}
+任何原子漏采的总概率不超过 $Ne^{-na_{\min}}+Me^{-nb_{\min}}$。
+均匀权下，例如 $n\ge N[\log N+\log(2/\delta)]$ 及目标端对应条件，
+就能保证总漏采率不超过 $\delta$；这是一条充分条件，并合上界本身不证明必要性。
+在点距为一的二点空间，令 $\alpha_t=((1+t)/2,(1-t)/2)$，$\beta_t$ 交换两项，$|t|\le1$。
+需要跨点搬运的质量恰为 $|t|$，故 $W_p^p=|t|$、$W_p=|t|^{1/p}$。
+原点只有相应的右导数：前者为一，后者在 $p=1$ 时为一、$p>1$ 时为 $+\infty$。
+\Sec{sketch}{10.4 Sinkhorn 的低秩近似}
+\paragraph{命题 10.15：矩形随机特征的逐项误差。}
+若 $k(x,y)=\int\langle\phi(x,z),\phi(y,z)\rangle\,d\xi(z)$，
+对源、目标使用同一组独立样本 $z_\ell$，以 $r^{-1/2}\phi(x_i,z_\ell)$
+拼成特征矩阵 $\Phi_X$，同样得到 $\Phi_Y$。则 $\widetilde K=\Phi_X\Phi_Y^\top$，
+秩不超过 $R=r\dim\phi$。半正定是对称 Gram 矩阵的二次型性质，不保证各项为正；
+矩形交叉块本身不谈半正定。
+若单次特征内积绝对值不超过 $M$ 且 $K_{\min}>0$，
+逐项用 Hoeffding 再求并，得到相对误差超过 $s\le1/2$ 的概率不超过
+$2nm\exp[-rK_{\min}^2s^2/(2M^2)]$。
+余下事件上 $\widetilde K$ 严格为正，因 $|\log(1+t)|\le2|t|$（$|t|\le1/2$），
+费用逐项差最多 $e=2\varepsilon s$。
+概率计划质量为一，互代最优解得到最优值差至多 $e$；
+近似费用下的精确最优计划，在\emph{原}目标中的次优差至多 $2e$。
+因子化矩阵向量积耗时 $O((n+m)R)$，不等于整个求解只需这么多时间。
+
+\paragraph{命题 10.16：高斯 Nyström--Sinkhorn 的范围。}
+同一组 $N$ 个支撑点在 $B(0,D)$ 内，$D>1$、$N\ge2$、两边权重为正。
+取平方代价与 $\varepsilon\in[1/N,1]$，目标精度 $\tau$、失败概率 $\delta$ 均在 $(0,1)$。
+用地标 $I$ 构造 $V=K_{:,I}$、$A=K_{I,I}$、$\widetilde K=VA^\dagger V^\top$。
+普通 Nyström 只保证半正定；为保证逐项正，原算法自适应选点到绝对误差不超过
+$\rho=(\zeta/2)e^{-4D^2/\varepsilon}$，其中
+\[
+\zeta=\min\left(1,\frac{\tau/\varepsilon}{
+50[4D^2/\varepsilon+\log(N\varepsilon/\tau)]}\right).
+\]
+因 $K_{\min}\ge e^{-4D^2/\varepsilon}$，这才给出对数误差至多 $\zeta$。
+\href{https://arxiv.org/abs/1812.05189}{所引 Nyström--Sinkhorn 算法定理}还使用缩放和舍入，
+返回双边缘可行的隐式耦合，原目标次优差及费用估计误差均不超过 $\tau$。
+按原定理换算熵归一的边缘常数后仍保有误差界。
+以至少 $1-\delta$ 的概率，选中秩满足
+\[
+R\lesssim_d[1+D^2/\varepsilon+\log(N(1+D^2)/\tau)]^d\log(N/\delta).
+\]
+总运算量为 $\widetilde O(NR(R+D^4/(\varepsilon\tau)))$、隐式存储 $O(N(R+d))$。
+构建因子耗时 $O(NR^2)$，每次乘法 $O(NR)$；若展开矩阵，输出本身占 $N^2$ 项。
+这不是秩、温度和精度都不受限时的严格线性总耗时。
+
+\paragraph{定义 10.17 与命题 10.18：完全正性与非负特征。}
+双非负矩阵同时半正定且逐项非负；完全正矩阵须可写成 $BB^\top$ 且 $B\ge0$。
+核的相应定义要求每个有限 Gram 矩阵符合条件。
+在可分度量空间上，有限值连续半正定核完全正，当且仅当它能表示为非负标量特征的内积期望。
+正向从非负特征到完全正性用完全正锥的闭凸性。
+反向取稠密序列 $(x_i)$ 与正权 $\omega_i$，使 $S=\sum_i\omega_i k(x_i,x_i)<\infty$。
+若 $S=0$，核恒零。否则对前 $r$ 点的非负因子列 $b_\ell$，令
+$t_\ell=\sum_{i\le r}\omega_i b_{\ell i}^2$，$S_r=\sum_\ell t_\ell$。
+用质量 $t_\ell/S_r$ 置于坐标 $\sqrt{S_r/t_\ell}\,b_\ell$，并以零补足其余坐标；
+可在紧乘积 $\prod_i[0,\sqrt{S/\omega_i}]$ 上取弱极限，
+坐标二阶矩保留为 $k(x_i,x_j)$。再由
+$\|\phi_x-\phi_y\|_2^2=k(x,x)+k(y,y)-2k(x,y)$
+连续延拓到全空间；$L^2$ 非负锥闭，延拓仍非负。
+矩形核对应取源、目标并集的 Gram 矩阵再抽取交叉块。
+
+\paragraph{命题 10.19：完全正性的封闭运算。}
+有限值的非负线性组合、点乘、非负混合都保持完全正。
+线性组合可拼接缩放后的非负列；点乘可把两组非负因子列两两逐项相乘；
+混合则用闭凸锥对积分的稳定性。非负函数的自相关因此也完全正。
+
+\paragraph{命题 10.20：广义高斯正特征的均值与方差。}
+令 $0<p\le2$、$a=p/2$，取 $\mathbb Ee^{-tS_a}=e^{-t^a}$ 的正稳定变量，
+$\Lambda=\varepsilon^{-1/a}S_a$，独立取 $Z\sim N(0,I)$。
+对 $u=x-x_0$ 定义 $h_x=\exp(\sqrt{2\Lambda}\langle Z,u\rangle-2\Lambda\|u\|^2)$。
+由高斯指数矩，$\mathbb E_Z[h_xh_y\mid\Lambda]=e^{-\Lambda\|x-y\|^2}$；
+再用拉普拉斯变换，得 $\mathbb E h_xh_y=e^{-\|x-y\|^p/\varepsilon}$。
+所以独立抽样的均值是无偏正核近似；$p=2$ 时 $\Lambda=1/\varepsilon$。
+但设 $v=y-x_0$，计算二阶矩得
+$\mathbb E_Z[(h_xh_y)^2\mid\Lambda]=e^{8\Lambda\langle u,v\rangle}$。
+$x=y\ne x_0$ 时 $p<2$ 给出无穷二阶矩；$p=2$ 虽有限也随距离迅速增大。
+不能把无偏、逐项正当成有界变量的浓缩保证。
+
+$0<p<1$ 时这里是凹幂输运成本，不是通常的 $p$ 阶 Wasserstein 距离。
+缩放后仍可存两个因子 $\operatorname{diag}(u)\Phi_X$ 和 $\operatorname{diag}(v)\Phi_Y$。
+同样的乘法结合律可用于线性注意力：先累加 $\sum_j\phi(k_j)v_j^\top$ 与 $\sum_j\phi(k_j)$，
+再对每个查询与 $\phi(q_i)$ 收缩并相除；分母须为正。注意力只做行归一，
+不等于满足双边缘约束的 Sinkhorn 计划。
+\Sec{practice}{编者习题与详解}
+\Prior{例一：距离与带幂费用在零点的区别}
+两点相距 $D>0$。若两边第一点质量差为 $t$，求 $W_p^p$ 与 $W_p$。
+\textbf{解。} 共同质量在原地匹配，剩下的 $|t|$ 必须跨点；故
+$W_p^p=D^p|t|$、$W_p=D|t|^{1/p}$。由此既能看出为什么经验误差界要保留支撑尺度，
+也能看出 $p>1$ 时原点附近的 $W_p$ 不能简单作线性近似。
+
+\Prior{例二：平滑带宽如何由两项误差决定？}
+$d=4$、$s=2$ 时，若上界是 $C(h^{s+1}+n^{-1/2}h^{1-d/2})$，选出两项同阶的 $h$。
+\textbf{解。} 令 $h^3=n^{-1/2}h^{-1}$，得 $h=n^{-1/8}$，
+两项各为 $n^{-3/8}$。这是上界的平衡尺度，不是对任意单个分布的精确渐近常数。
+
+\Prior{例三：核草图的值误差与计划误差为何不同？}
+若原费用与近似费用逐项最多差 $e$，证明在固定概率边缘下，最优值差至多 $e$，
+而用近似最优计划求原目标的损失至多 $2e$。
+\textbf{解。} 对同一可行计划，两目标只在代价项不同，且总质量一，故差至多 $e$。
+把原最优计划放入近似问题、再反向代入，得到值差界。
+若取近似最优计划评原目标，先从原目标换到近似目标，耗去一个 $e$；
+再从近似最优值换回原最优值，又耗去一个 $e$。不能把两步当成一步。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}

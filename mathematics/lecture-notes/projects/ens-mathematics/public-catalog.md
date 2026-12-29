@@ -89,6 +89,7 @@ Gabriel Peyré 教学项目的 Monge、离散和连续 Kantorovich 三套习题�
 第七章续编：[《散度与对偶范数》第七章（PDF）](ot4ml-compact-divergences-dual-norms-zh.pdf) · [LaTeX](ot4ml-compact-divergences-dual-norms-zh.tex) · [核校记录](ens-r117-ot4ml-divergences-audit.md)。新增原 PDF 第 32–35 页，累计原稿第 2–35 页；许可范围未扩张。
 第八章续编：[《熵正则化与 Sinkhorn 算法》第八章（PDF）](ot4ml-compact-entropic-sinkhorn-zh.pdf) · [LaTeX](ot4ml-compact-entropic-sinkhorn-zh.tex) · [核校记录](ens-r118-ot4ml-sinkhorn-audit.md)。新增原 PDF 第 36–41 页，累计原稿第 2–41 页；许可范围未扩张。
 第九章续编：[《Sinkhorn 算法的收敛》第九章（PDF）](ot4ml-compact-sinkhorn-convergence-zh.pdf) · [LaTeX](ot4ml-compact-sinkhorn-convergence-zh.tex) · [核校记录](ens-r119-ot4ml-convergence-audit.md)。新增原 PDF 第 42–46 页，累计原稿第 2–46 页；许可范围未扩张。
+第十章续编：[《统计最优传输》第十章（PDF）](ot4ml-compact-statistical-ot-zh.pdf) · [LaTeX](ot4ml-compact-statistical-ot-zh.tex) · [核校记录](ens-r120-ot4ml-statistical-audit.md)。新增原 PDF 第 47–55 页，累计原稿第 2–55 页；许可范围未扩张。
 
 ## 已核实许可的课程配套计算资料
 
