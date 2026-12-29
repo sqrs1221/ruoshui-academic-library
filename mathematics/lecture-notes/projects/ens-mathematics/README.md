@@ -280,6 +280,7 @@
 - **现代配套教学讲义续编**：[《多边缘与结构化最优输运》第 12.2–12.5 节（PDF）](ot4ml-compact-structured-ot-zh.pdf) · [LaTeX](ot4ml-compact-structured-ot-zh.tex) · [核校记录](ens-r125-ot4ml-structured-audit.md)。译校第 73 页末至第 78 页第 12.6 节之前，含多边缘、树宽、低秩、容量、度量学习与逆问题；未扩张许可范围。
 - **现代配套教学讲义续编**：[《弱最优输运与鞅耦合》第 12.6 节（PDF）](ot4ml-compact-weak-ot-zh.pdf) · [LaTeX](ot4ml-compact-weak-ot-zh.tex) · [核校记录](ens-r126-ot4ml-weak-audit.md)。译校第 78 页第 12.6 节至第 80 页末；第十二章译齐。含重心弱成本、凸序、鞅耦合与投影唯一性；未扩张许可范围。
 - **现代配套教学讲义续编**：[《从随机测度到内在形状比较》第 13.1–13.3 节前段（PDF）](ot4ml-compact-beyond-measures-zh.pdf) · [LaTeX](ot4ml-compact-beyond-measures-zh.tex) · [核校记录](ens-r127-ot4ml-beyond-audit.md)。译校第 81–84 页，完成 §13.1、§13.2 和 §13.3 至 Mémoli 剖面下界；未扩张许可范围。
+- **现代配套教学讲义续编**：[《Gromov–Wasserstein 的最优性与计算》（PDF）](ot4ml-compact-gw-optimality-zh.pdf) · [LaTeX](ot4ml-compact-gw-optimality-zh.tex) · [核校记录](ens-r128-ot4ml-gw-audit.md)。译校原稿第 85–91 页、至 §13.4 之前；§13.3 译齐。涵盖冻结代价、高斯与 Monge 模型、熵正则、融合 GW 和对应失真；未扩张许可范围。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 

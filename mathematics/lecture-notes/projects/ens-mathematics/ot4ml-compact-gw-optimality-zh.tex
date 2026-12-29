@@ -1,0 +1,414 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-station\endcsname{85}
+\expandafter\def\csname pg-cost\endcsname{86}
+\expandafter\def\csname pg-gaussiangw\endcsname{87}
+\expandafter\def\csname pg-mongegw\endcsname{88}
+\expandafter\def\csname pg-entropicgw\endcsname{88}
+\expandafter\def\csname pg-fusedgw\endcsname{90}
+\expandafter\def\csname pg-hausdorff\endcsname{90}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries Gromov--Wasserstein 的最优性与计算\par}
+\vspace{5mm}
+{\Large 冻结代价、高斯模型、熵正则与形状匹配\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第 13.3 节后段 · 中文译校\par}
+\vspace{2mm}
+{\small 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版；
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/beyond-comparing-measures.tex#L348-L995}{固定章节源码}及
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=85}{原稿第 85--91 页}（止于量子输运之前）。
+本册译自作者授权配套讲义，不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{station}{冻结代价：驻点、凹性与最优替换}\hfill 原稿第 85 页起\par
+\noindent\hyperlink{cost}{把耦合能量化为代价学习}\hfill 原稿第 86 页起\par
+\noindent\hyperlink{gaussiangw}{高斯边缘：精确解与非高斯耦合}\hfill 原稿第 87 页起\par
+\noindent\hyperlink{mongegw}{Gromov–Monge 映射}\hfill 原稿第 88 页起\par
+\noindent\hyperlink{entropicgw}{熵正则与双凸松弛}\hfill 原稿第 88 页起\par
+\noindent\hyperlink{fusedgw}{融合 GW：结构与特征}\hfill 原稿第 90 页起\par
+\noindent\hyperlink{hausdorff}{无穷阶 GW 与 Gromov–Hausdorff 距离}\hfill 原稿第 90 页起\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+耦合就是固定边缘的联合分布，边缘相同并不意味着耦合相同。
+经典输运只抽取一对匹配点；GW 取同一耦合的两份独立样本，比较两侧各自的点对关系。
+本册的核心是分清三件事：冻结代价的驻点是否真的最优，求解域是否允许非高斯耦合，以及有固定权重的比较何时才等同于只比较空间形状。
+\clearpage
+\Sec{station}{把耦合冻结：驻点、凹性与最优替换}
+设两边的概率测度为 $\alpha,\beta$，记 $K=\Pi(\alpha,\beta)$ 为所有具有这两个边缘的联合分布。普通最优输运先给定代价，再选择耦合；GW 的代价却同时用到了两对匹配点。若先固定其中一对的分布，就得到一个普通输运问题。它什么时候能反映原问题的最优性？
+
+\paragraph{一阶条件。}
+写 $Z=X\times Y$，$z=(x,y)$，并令
+\[
+ L(z,z')=\Delta\bigl(d_X(x,x'),d_Y(y,y')\bigr)^p,\qquad
+ B(\xi,\eta)=\iint L(z,z')\,d\xi(z)\,d\eta(z').
+\]
+对所用积分绝对收敛的有限符号测度，$B$ 是对称双线性型。设 $Q(\xi)=B(\xi,\xi)$，则 GW 的能量是 $Q(\pi)$。在 $\pi\in K$ 处定义冻结代价 $c_\pi(z)=2\int L(z,z')\,d\pi(z')$。任取 $\widehat\pi\in K$，令 $h=\widehat\pi-\pi$。由双线性性直接展开得
+\begin{equation}
+ Q(\pi+th)=Q(\pi)+t\int c_\pi\,dh+t^2Q(h).
+\end{equation}
+这里没有略去高阶项。系数 $2$ 来自两个相等的交叉项。
+
+称 $\pi$ 为\textbf{一阶驻点}，如果对每个 $\widehat\pi\in K$ 都有 $\int c_\pi\,d(\widehat\pi-\pi)\geq 0$。移项可见，这恰好等价于：在代价固定为 $c_\pi$ 的普通输运问题中，$\pi$ 本身就是最优耦合。若 $\pi$ 是弱收敛拓扑下的局部极小点，则对 $0\leq t\leq1$，$\pi+th$ 可行，且当 $t\downarrow0$ 时弱收敛到 $\pi$。因此能量沿此线段的右导数非负，得到上述驻点条件。反向推论一般不成立。
+
+\paragraph{为什么会出现凹性？}
+以下取紧度量空间，损失取 $L=(d_X-d_Y)^2$。可行方向的两个边缘均为零，即 $h(A\times Y)=h(X\times B)=0$ 对所有可测集 $A,B$ 成立。在 $n\times m$ 的离散模型中，这就是说矩阵的各行、各列之和均为零；左上角的 $(n-1)(m-1)$ 项确定其余各项，故这也是方向空间的维数。
+
+假设两个距离核同为条件正定核，或同为条件负定核。这里的“条件”指仅在系数和为零时检验二次型；“正定”允许取零。选择同一个符号 $s\in\{1,-1\}$，使 $s d_X$ 和 $s d_Y$ 都条件正定。由于 $h$ 的两个边缘均为零，损失展开后的两个平方项不贡献积分，故
+\[
+ Q(h)=-2\iint d_X(x,x')d_Y(y,y')\,dh(x,y)\,dh(x',y').
+\]
+为判断右侧符号，任选基点 $o\in X$，令
+\[
+ k_X(x,x')=s\bigl[d_X(x,x')-d_X(x,o)-d_X(o,x')+d_X(o,o)\bigr],
+\]
+并在 $Y$ 上作同样的中心化。给任意有限系数列在基点补上其总和的相反数，就得到零和系数列；将条件正定不等式展开，恰得 $k_X$ 正半定。对 $k_Y$ 亦然。把上式中的距离乘积改写为 $k_X k_Y$，积分值不变：例如含有 $d_X(x,o)d_Y(y,y')$ 的项与 $x'$ 无关，先对 $(x',y')$ 积分即得零；其余附加项同样至少少一个坐标，而 $s^2=1$。
+
+令 $k_X(x,x')=\langle\Phi_X(x),\Phi_X(x')\rangle$，对 $Y$ 同样表示。相应特征映射连续且有界：两个特征向量之差的范数平方可直接由核的三个函数值写出，且定义域紧。于是
+\begin{equation}
+ Q(h)=-2\left\|\int \Phi_X(x)\otimes\Phi_Y(y)\,dh(x,y)\right\|^2\leq0 .
+\end{equation}
+因此 $Q$ 限制在每条可行线段上都是凹函数。所谓条件凹性，指的是固定边缘的这个结论，而不是对一切符号测度均有 $Q\leq0$。
+
+\paragraph{为什么可以选取稀疏解？}
+紧度量空间上的 $K$ 是可度量的紧凸集，$L$ 有界连续，因此 $Q$ 弱连续并取得最小值。取一组最优解中的一个 $\pi_*$。由 Choquet 表示定理，存在集中在 $K$ 的极点上的概率测度 $\nu$，其重心正是 $\pi_*$。由于 $Q$ 凹，
+\[
+ Q(\pi_*)\geq\int_K Q(\eta)\,d\nu(\eta)\geq Q(\pi_*).
+\]
+两端相同，所以 $\nu$ 几乎处处取到最小值，特别地，至少有一个极点最优。这不是说每个最优解都是极点。
+
+离散情形下，边缘约束的秩为 $n+m-1$（行和的总和等于列和的总和，这是唯一的线性依赖）。若一个极点有更多正分量，就存在非零的零边缘矩阵 $H$，只支撑在这些正分量上。沿 $\pm H$ 充分小地扰动后仍然可行，原耦合便是两个不同可行耦合的中点，矛盾。故可以选到至多有 $n+m-1$ 个正分量的最优耦合。若 $n=m$ 且两边均匀，耦合乘以 $n$ 就是双随机矩阵；由 Birkhoff 定理，其极点是置换矩阵，因此可取某个置换矩阵的 $1/n$ 倍作为最优解。
+
+\paragraph{冻结代价给出的全局上界。}
+只要 $Q$ 在 $K$ 上凹，二次展开的末项对可行弦方向就是非正的。取 $t=1$ 得
+\begin{equation}
+ Q(\widehat\pi)\leq Q(\pi)+\int c_\pi\,d(\widehat\pi-\pi)
+ =2B(\pi,\widehat\pi)-Q(\pi).
+\end{equation}
+设 $\pi^+$ 使冻结代价最小，则右侧不超过 $Q(\pi)$，故更新一次不会提高真实能量。若 $\pi$ 已是局部极小点，它也使冻结代价最小，两解的线性代价相等。取 $h=\pi^+-\pi$，沿线段的能量差遂只剩 $t^2 Q(h)$；局部极小性要求此差在充分小的正 $t$ 处非负，凹性却要求其非正，只能有 $Q(h)=0$。因此不只终点，整条线段都具有相同能量。特别地，若出发点全局最优，则\emph{任一}冻结最优解也全局最优。此结论不能把出发点的局部极小假设减弱为驻点。
+
+\paragraph{编者习题：冻结代价能否识别最坏的配对？}
+两边都是等质量的两点空间，异点距离取 $1$。给联合分布的两个对角位置各分配 $u/2$，两个非对角位置各分配 $(1-u)/2$，其中 $0\leq u\leq1$。求驻点与全局最小值，并判断从中点冻结更新是否必然降低能量。
+
+\textbf{解。} 独立抽取两对匹配点。记一次匹配的类型为“同号”（对角）或“异号”（非对角）。两边的距离不一致，当且仅当两次匹配的类型不同；此时平方损失恰为 $1$。故 $Q(u)=2u(1-u)$。端点 $u=0,1$ 对应两种保距置换，均以零损失达到全局最小值。在端点，朝可行方向的一阶导数非负，故它们也是驻点。内点的驻点只有 $u=1/2$，此处能量为 $1/2$，反而是严格最大值。因为在中点沿每个可行方向的一阶导数都为零，所有可行耦合均使其冻结代价最小。若更新到端点，能量降为零；若仍选中点，则完全不降。这既说明驻点不能替代局部极小点，也说明更新保证的是“不增”而非“严格下降”。
+
+\Sec{cost}{把耦合能量化为代价学习}
+
+为什么一个比较两对点的二次问题，有时可以归结为只比较一对点的线性输运？关键是允许代价本身也参与优化。以下用 \(K=\Pi(\alpha,\beta)\) 表示具有给定边缘分布的耦合集，并记
+\[
+ T_c=\min_{\pi\in K}\int c(x,y)\,\mathrm d\pi(x,y).
+\]
+在紧度量空间和连续代价下，最小值存在。
+
+\paragraph{凹能量的代价表示（原命题 13.25）。}
+设 \(Z=X\times Y\) 紧，\(Q:K\to\mathbb R\cup\{-\infty\}\) 是正常的上半连续凹函数，即不恒为负无穷。把 \(-Q\) 延拓为有限有符号测度空间上的正常凸函数 \(F\)，要求它关于由连续函数检验的弱星拓扑下半连续。这样的延拓一定存在：在 \(K\) 外赋值 \(+\infty\) 即可，因为 \(K\) 是闭凸集。记 \(\langle c,\xi\rangle=\int c\,\mathrm d\xi\)，置
+\[
+ F^*(h)=\sup_{\xi}\bigl\{\langle h,\xi\rangle-F(\xi)\bigr\},
+ \qquad R(c)=F^*(-c).
+\]
+则有
+\begin{equation}
+ \inf_{\pi\in K}Q(\pi)=\inf_{c\in C(Z)}\{T_c+R(c)\}.
+\end{equation}
+事实上，双共轭定理给出 \(F(\pi)=\sup_h\{\langle h,\pi\rangle-F^*(h)\}\)。
+两边取负，再令 \(c=-h\)，就得到 \(Q(\pi)=\inf_c\{\langle c,\pi\rangle+F^*(-c)\}\)。
+对 \(\pi\) 也取下确界后，两个下确界可以交换，无须极小极大定理。延拓不同，罚项也可能不同，但上式左边始终不变；抽象表示不保证存在取到下确界的连续代价。
+
+\paragraph{平方罚项从何而来？}
+假设已把能量写成 \(C+\langle c_0,\pi\rangle-2\|m_\pi\|_H^2\) 的形式，其中 \(H\) 是再生核希尔伯特空间，特征均值 \(m_\pi=\int\Phi(z)\,\mathrm d\pi(z)\) 满足
+\(\int h\,\mathrm d\pi=\langle h,m_\pi\rangle_H\)。对 \(c=c_0+h\) 配方，得到
+\[
+ \int h\,\mathrm d\pi+\tfrac18\|h\|_H^2
+ =\tfrac18\|h+4m_\pi\|_H^2-2\|m_\pi\|_H^2 .
+\]
+于是原能量等于 \(C+\inf_{c\in c_0+H}\{\langle c,\pi\rangle+\|c-c_0\|_H^2/8\}\)。
+在这种表示中，可把仿射族以外的罚项取为 \(+\infty\)。给代价加上 \(a(x)+b(y)\) 只会让积分增加一个由边缘分布决定的常数；比较耦合时，应把该常数与真正可学习的部分分开。
+
+\paragraph{欧氏空间中的两种代价族（原命题 13.26）。}
+令 \(X\subset\mathbb R^{d_x}\)、\(Y\subset\mathbb R^{d_y}\) 均紧。
+采用平方损失，不在 GW 值前另乘系数。若 \((x,y),(x',y')\) 是按 \(\pi\) 独立抽出的两对点，令
+\[
+ S=\mathbb E[yx^\top],\qquad
+ \langle M,S\rangle_{\mathrm F}=\operatorname{tr}(M^\top S).
+\]
+待学习矩阵 \(M\) 与 \(S\) 都有 \(d_y\) 行、\(d_x\) 列。逐坐标展开并利用两次抽样的独立性，有
+\(\mathbb E[\langle x,x'\rangle\langle y,y'\rangle]=\sum_{i,j}(\mathbb E[y_i x_j])^2=\|S\|_{\mathrm F}^2\)。
+这里并未假定同一对中的 \(x,y\) 独立。
+
+若相异度为负内积，即 \(d_X(x,x')=-\langle x,x'\rangle\)，\(Y\) 上同理，则平方损失的期望为 \(C_1-2\|S\|_{\mathrm F}^2\)，其中
+\(C_1=\mathbb E\langle x,x'\rangle^2+\mathbb E\langle y,y'\rangle^2\)。
+由于
+\[
+ \tfrac12\|M\|_{\mathrm F}^2-2\langle M,S\rangle_{\mathrm F}
+ =\tfrac12\|M-2S\|_{\mathrm F}^2-2\|S\|_{\mathrm F}^2 ,
+\]
+固定耦合时取 \(M=2S\)。再对耦合取最小值，得到
+\begin{equation}
+ \mathrm{GW}^2=C_1+\inf_M\{T_{c_M}+\tfrac12\|M\|_{\mathrm F}^2\},
+ \qquad c_M(x,y)=-2\langle Mx,y\rangle .
+\end{equation}
+此处的 GW 指相异度之间的比较；负内积通常不是距离，也不能随意将两边分别平移。
+
+若相异度为平方距离，则可分别平移两个点云，使 \(\mathbb Ex=\mathbb Ey=0\)，而不改变任何点对的距离。记 \(A=\|x\|^2\)、\(B=\|y\|^2\)，并用 \(A',B'\) 表示第二次抽样所得的量。把
+\((A+A'-2\langle x,x'\rangle)(B+B'-2\langle y,y'\rangle)\) 展开：只含一个内积的各项因零均值而消失；四项长度乘积合计为 \(2\mathbb E[AB]+2\mathbb E[A]\mathbb E[B]\)。于是平方损失为
+\[
+ Q(\pi)=C_2-4\mathbb E[AB]-8\|S\|_{\mathrm F}^2,\quad
+ C_2=\mathbb E\|x-x'\|^4+\mathbb E\|y-y'\|^4
+       -4\mathbb E[A]\mathbb E[B].
+\]
+这一次应对 \(\tfrac12\|M\|_{\mathrm F}^2-4\langle M,S\rangle_{\mathrm F}\) 配方，所得极小点为 \(M=4S\)。因此
+\begin{equation}
+ \begin{aligned}
+ \mathrm{GW}^2&=C_2+\inf_M\{T_{c_M}+\tfrac12\|M\|_{\mathrm F}^2\},\\
+ c_M(x,y)&=-4\|x\|^2\|y\|^2-4\langle Mx,y\rangle .
+ \end{aligned}
+\end{equation}
+\textbf{编者提示。}紧支撑保证上述各积分有限。单看这些展开式，负内积情形只需边缘有有限二阶矩；平方距离情形，有限四阶矩是足够条件。不能把两种模型的常数或最优矩阵系数混用。
+
+\paragraph{习题与解析（编者补充）：一个点云，两种代价。}
+令 \(x,y\) 均匀分布在 \(\{-1,1\}\)，给定 \(r=\mathbb E[xy]\)。求两种相异度下的固定耦合能量，并解释为何相同边缘并不保证每个耦合的能量都为零。
+
+\textbf{解。}两个对角格的概率均为 \((1+r)/4\)，两个非对角格均为 \((1-r)/4\)，故可行范围恰为 \([-1,1]\)。负内积情形有 \(C_1=2\)、\(S=r\)，能量为 \(2(1-r^2)\)。平方距离情形有 \(A=B=1\)；独立抽取两次，同一边缘的点有一半概率不同，因此 \(\mathbb E|x-x'|^4=8\)，得 \(C_2=8+8-4=12\)，能量为 \(8(1-r^2)\)。两个端点分别对应恒等和反号配对，都保持点对的相异度。反之，独立耦合 \(r=0\) 虽然边缘相同，能量却分别为 \(2\) 与 \(8\)；只有再对耦合优化，才得到零。
+
+\Sec{gaussiangw}{高斯边缘：何时只需考虑联合高斯分布？}
+设两个边缘分别为 $\mathcal N(m_x,A)$ 和 $\mathcal N(m_y,B)$，所在空间的维数为 $d_x,d_y$。把协方差矩阵的特征值分别从大到小记作 $\lambda_i,\eta_i$；较短的一列用零补齐到 $D=\max(d_x,d_y)$。以下约定 $p=2$、差异取绝对值，$\mathrm{GW}^2$ 表示平方失真的下确界，不带额外的 $1/2$ 因子。把边缘固定为高斯分布，不等于把两个变量的\emph{联合分布}固定为高斯分布。
+
+\textbf{命题 13.27（两种不同的最优性）。}
+若比较的是两个空间中的负内积，则无论均值如何，总存在联合高斯的最优耦合。当两个均值均为零时，其值为
+\[
+  \mathrm{GW}^2=\sum_{i=1}^D(\lambda_i-\eta_i)^2 .
+\]
+若比较的是欧氏距离的平方，则下式只断言在\emph{联合高斯耦合类内}取到的最小值：
+\[
+ (\mathrm{GW}^{\mathrm{Gau}})^2
+ =4\Bigl(\sum_{i=1}^D(\lambda_i-\eta_i)\Bigr)^2
+     +8\sum_{i=1}^D(\lambda_i-\eta_i)^2 .
+\]
+
+\textbf{证明。} 令 $K=\mathbb E[(Y-m_y)(X-m_x)^\top]$。一方面，任何耦合均满足
+$\left(\begin{smallmatrix} A&K^\top\\ K&B\end{smallmatrix}\right)\succeq0$；
+另一方面，以此矩阵为协方差构造的高斯向量具有所需的两个边缘，即使矩阵奇异也成立。内积失真只通过 $S=\mathbb E[YX^\top]=K+m_y m_x^\top$ 依赖耦合；换成上述联合高斯向量不改变目标值。可行 $K$ 构成闭有界集，故连续目标达到极值。
+
+分块半正定等价于 $K=B^{1/2}R A^{1/2}$，其中 $\|R\|_{\rm op}\le1$。解释如下：分块二次型非负给出
+$|v^\top Ku|^2\le(u^\top Au)(v^\top Bv)$；
+故双线性型在两个平方根的像空间上诱导出一个压缩算子，在正交补上取零即可。反向由柯西不等式直接得到。在两组特征基下，$\|K\|_{\rm F}^2=\sum_{i,j}\lambda_i\eta_j |R_{ji}|^2$。每行、每列的平方和至多为一；将非负权重矩阵补成双随机矩阵（先以零补齐维数，再配对行、列余量），再用排列分解与重排不等式，便得上界 $\sum_i\lambda_i\eta_i$。对齐主轴即可取等。零均值时内积失真为
+$\operatorname{tr}(A^2)+\operatorname{tr}(B^2)-2\|K\|_{\rm F}^2$，第一式成立。
+
+平方距离不受平移影响。取 $(X,Y)$ 的独立副本 $(X',Y')$，记 $U=X-X',V=Y-Y'$。在联合高斯条件下，高斯四阶矩公式给出
+$\operatorname{Cov}(\|U\|^2,\|V\|^2)=8\|K\|_{\rm F}^2$；
+另有 $\operatorname{Var}(\|U\|^2)=8\operatorname{tr}(A^2)$，对 $V$ 同理。把 $\mathbb E(\|U\|^2-\|V\|^2)^2$ 拆成方差与均值差的平方，再代入上面的最大值，得到第二式。若 $d_x\ge d_y$ 且 $A$ 正定，在源主轴坐标系中将第 $j$ 个中心化坐标乘以 $\pm\sqrt{\eta_j/\lambda_j}$（$j\le d_y$），舍去其余坐标，再转到目标主轴并加回 $m_y$，就是一个达到该值的仿射映射。
+
+\textbf{命题 13.28（高斯耦合并不总是最优）。}
+比较 $\mathcal N(0,1)$ 与 $\mathcal N(0,I_n)$ 的平方距离。对所有充分大的 $n$，无约束最优值严格小于联合高斯类内的最优值。原因在于四阶混合矩不由协方差唯一确定。
+
+\textbf{证明。} 展开平方可知，只须最大化
+$G=\mathbb E[X^2\|Y\|^2]+2\|\mathbb E[YX]\|^2$。
+对联合高斯耦合记 $k=\mathbb E[YX]$，则 $\|k\|^2\le1$ 且
+$\mathbb E[X^2\|Y\|^2]=n+2\|k\|^2$，故 $G\le n+4$。
+另取 $Y\sim\mathcal N(0,I_n)$，$H=\|Y\|^2$，以 $F_j$ 表示自由度为 $j$ 的卡方分布函数。此时 $U=F_n(H)$ 均匀分布于 $(0,1)$。
+令 $X=\varepsilon\sqrt{F_1^{-1}(U)}$，其中独立符号 $\varepsilon$ 以相同概率取 $\pm1$。于是 $X$ 为标准正态，$\mathbb E[YX]=0$，且
+\[
+  G=\int_0^1 F_1^{-1}(u)F_n^{-1}(u)\,du .
+\]
+由中心极限定理，$(H-n)/\sqrt{2n}$ 依分布趋于标准正态，且二阶矩恒为一。因此收敛亦在 $W_2$ 中成立，即标准化分位数在 $L^2(0,1)$ 中趋于 $\Phi^{-1}$。与平方可积的 $F_1^{-1}$ 作内积，得
+$G=n+\sqrt{2n}\,(c+o(1))$，其中
+$c=\int_0^1 F_1^{-1}(u)\Phi^{-1}(u)\,du>0$。
+事实上，令 $U'$ 为 $U$ 的独立副本，两个严格递增分位数的协方差，等于各自在 $U,U'$ 处取值之差的乘积期望的一半，严格为正；又因标准正态均值为零，它正是 $c$。故新耦合最终胜过所有联合高斯耦合。这里没有给出维数阈值，也没有断言新耦合本身最优。
+
+\textbf{编者例题：相同边缘，目标为何相差这么多？}
+设 $A=\operatorname{diag}(4,1)$，$B=(1)$，均值为零。内积问题的最优平方失真是 $(4-1)^2+(1-0)^2=10$。平方距离问题若限于联合高斯，则值为 $4(5-1)^2+8\cdot10=144$。取 $Y=X_1/2$，可得 $\|K\|_{\rm F}^2=4$，确实同时实现上述两个值。第二个数只是无约束问题的上界；不能因仿射映射达到它，就把它当成无约束下界。
+
+\Sec{mongegw}{把耦合限制为映射：方向、极限与秩}
+\textbf{定义 13.29。} 设 $\alpha,\beta$ 为概率测度。设 $T$ 为满足 $T_\#\alpha=\beta$ 的可测映射。记其点对失真为
+\[
+ D_T(x,x')=\Delta\bigl(d_X(x,x'),d_Y(Tx,Tx')\bigr).
+\]
+有向的 Gromov--Monge 值为
+\[
+  \mathrm{GW}^{\rm M}_p(X,Y)=
+  \inf_{T_\#\alpha=\beta}\|D_T\|_{L^p(\alpha\otimes\alpha)}
+  \qquad(1\le p\le\infty).
+\]
+当 $p=\infty$ 时取本质上确界；若不存在可行映射，则值为 $+\infty$。在概率空间中，$L^p$ 范数随 $p$ 不减，故有向值也不减。每个可行映射都给出图耦合 $(\mathrm{Id},T)_\#\alpha$，故 $\mathrm{GW}_p\le\mathrm{GW}^{\rm M}_p$，包括 $p=\infty$ 的情形。
+
+\textbf{命题 13.30（有限等势、等权情形）。}
+若两边各有 $n$ 个等权点，则可行映射恰为排列。将点编号后，
+\[
+ \mathrm{GW}^{\rm M}_p=\min_{\sigma\in\mathfrak S_n}
+ \left(n^{-2}\sum_{i,i'}D_\sigma(x_i,x_{i'})^p\right)^{1/p}.
+\]
+当 $p\to\infty$ 时，对于每个排列，括号所定义的范数趋于最大项；排列只有有限个，故极限可与最小值交换，结果为 $\mathrm{GW}^{\rm M}_\infty$。
+进一步，每个可行耦合矩阵乘以 $n$ 都成为双随机矩阵。它是排列矩阵的凸组合，故其支撑至少包含一个完整排列的图。限制到该图不会增大成对失真的最大值，因此 $\mathrm{GW}^{\rm M}_\infty\le\mathrm{GW}_\infty$；反向不等式已证，故两者相等。这一论证对最大值有效，不意味着有限 $p$ 时任一可行耦合都能以同样方式改善。
+
+\textbf{命题 13.31（负内积模型的最优映射）。}
+设两个支撑分别是 $\mathbb R^{d_x},\mathbb R^{d_y}$ 的紧子集，$d_x\ge d_y$，且源测度关于 $d_x$ 维勒贝格测度绝对连续。则负内积模型至少有一个图耦合最优解。若最优学习矩阵 $M$ 满行秩，则固定此矩阵后，最优耦合唯一，并由 $T(x)=\nabla\phi(Mx)$ 给出，其中 $\nabla\phi$ 是从 $M_\#\alpha$ 到 $\beta$ 的二次代价 Brenier 映射。
+
+\textbf{证明与秩条件说明。} 学习矩阵的二次罚项控制其范数，耦合集紧，故联合问题有最优对。固定其中的矩阵 $M$，余下代价为 $-2\langle Mx,y\rangle$。满行秩时 $M_\#\alpha$ 绝对连续（取线性坐标后沿纤维积分即可）。加上只依赖边缘的平方范数项，代价变为 $\|Mx-y\|^2$。Brenier 定理使 $y$ 在几乎处处的 $z=Mx$ 处唯一确定，故原变量下也只能有上述图耦合。此处的唯一性仅针对固定 $M$，不是说所有最优矩阵给出同一个 GW 耦合。
+
+若 $\operatorname{rank}M=r<d_y$，目标点沿 $(\operatorname{im}M)^\perp$ 的分量不影响线性代价。正交投影 $P$ 到 $\operatorname{im}M$ 后，先把 $Mx$ 输运到 $Py$：当 $r>0$，投影问题在 $r$ 维像空间内仍可用 Brenier 定理；$r=0$ 时此步为空。在每条源纤维上，绝对连续性的分解给出关于纤维勒贝格测度绝对连续的条件分布，因为 $d_x-r>0$。这一步可具体实现：在源纤维的正交坐标中取第一坐标，其条件分布函数连续，因而把该坐标代入条件分布函数可得到条件均匀变量。把目标空间作 Borel 编码到 $[0,1]$，用目标条件分布的广义逆将均匀变量送到目标纤维，再解码。条件核对参数可测；广义逆可通过有理阈值表示，因此所得映射可测。其投影遵循上一步的最优映射，提升后不改变代价。这里使用的是线性代价的映射存在结果；缺秩时 $\nabla_x c_M=-2M^\top y$ 不再区分全部目标点，不能据此声称唯一。相关原始研究见 \href{https://arxiv.org/abs/2210.11945}{Dumont、Lacombe 与 Vialard}。
+
+\textbf{编者例题：为什么一定要注明方向？}
+令 $X$ 是单点，$Y$ 由距离为一的两个等权点组成，取 $\Delta(a,b)=|a-b|$。从 $X$ 出发的确定映射不能把一个原子分成两个，故 $\mathrm{GW}^{\rm M}_p(X,Y)=+\infty$。反向的常值映射却可行；两次独立抽样取到不同点的概率为 $1/2$，所以反向值为 $2^{-1/p}$（有限 $p$），无穷阶为一。此例也说明，不能把等势等权空间的排列结论搬到不同点数的空间。
+
+\Sec{entropicgw}{熵正则化：把一个二次问题拆成两个输运问题}
+设 $X,Y$ 为紧度量空间，$U=\Pi(\alpha,\beta)$ 为两边缘给定的概率耦合集，$L(z,z')$ 为连续对称失真核，其中 $z=(x,y)$。记
+\[
+ B(\pi,\xi)=\iint L(z,z')\,d\pi(z)\,d\xi(z'),\qquad Q(\pi)=B(\pi,\pi).
+\]
+同一双线性式也可作用在有限符号测度上。取 $m=\alpha\otimes\beta$。当 $\epsilon>0$ 时，令 $R(\pi)=\epsilon\operatorname{KL}(\pi\mid m)$：若 $d\pi=f\,dm$，则相对熵为 $\int f\log f\,dm$，否则为正无穷。当 $\epsilon=0$ 时，直接定义 $R\equiv0$，不对奇异耦合计算零乘无穷。
+
+\textbf{定义 13.32。}
+令 $F(\pi)=Q(\pi)+R(\pi)$；引入第二个耦合，定义
+\[
+ G(\pi,\xi)=B(\pi,\xi)+\tfrac12 R(\pi)+\tfrac12 R(\xi).
+\]
+记 $v=\min_U F$、$w=\min_{U^2}G$，分别为原书两种正则化 GW 值的 $p$ 次方。紧性、连续核与熵的弱下半连续性保证极小值取得；取乘积耦合即可得到有限上界。在对角线上 $G(\pi,\pi)=F(\pi)$，故 $w\le v$。双凸仅指固定一块时对另一块凸，并不表示联合凸。
+
+冻结 $\xi$，令 $c_\xi(z)=2\int L(z,z')\,d\xi(z')$。于是 $2B(\pi,\xi)=\int c_\xi\,d\pi$，而最优对中的 $\pi$ 必须最小化 $\int c_\xi\,d\pi+R(\pi)$。交换两块同理。交替法先以旧 $\xi$ 更新 $\pi$，再以新 $\pi$ 更新 $\xi$；把这些更新交错排列，就只需反复求解同种冻结代价问题。每次精确更新均不增加双块目标，但不能据此断定到达全局最优。离散无正则情形，每一步都是线性规划；两端各有 $n$ 个等权点时，从一个全局最优对出发，先后将两块换为其冻结问题的极点解，两次均保持全局最优值。因此至少存在一个由两个除以 $n$ 的置换矩阵组成的全局最优对。
+
+\textbf{命题 13.33（松弛何时精确）。}
+若 $Q$ 在 $U$ 上凹，即每个可行差 $h=\pi-\xi$ 均满足 $Q(h)\le0$，则对所有 $\epsilon\ge0$ 都有 $w=v$。证明的关键不是对熵取导，而是极化恒等式
+\[
+ G(\pi,\xi)=\tfrac12 F(\pi)+\tfrac12 F(\xi)-\tfrac12 Q(\pi-\xi).
+\]
+右端不小于 $v$，因此必有等号。每个全局最优对都满足 $F(\pi)=F(\xi)=v$ 且 $Q(\pi-\xi)=0$。若所有非零可行差上的不等式都严格，则两块相同。即使没有严格负性，只要 $\epsilon>0$，也有 $\pi=\xi$：两者熵均有限；若不同，二次项在连线上为仿射函数，而严格凸的相对熵在中点小于端点均值，与 $v$ 最小矛盾。此论证只排除单个最优对内部的差异，不断言所有全局解唯一。
+
+\textbf{命题 13.34（离散平方损失的快速收缩）。}
+设 $D,E$ 是两个对称距离矩阵，边缘向量为 $a,b$，耦合矩阵为 $P$。把四指标核与 $P$ 求和，得到二指标代价
+\[
+ C(P)_{ij}=\sum_{k,l}\Delta(D_{ik},E_{jl})^pP_{kl}.
+\]
+取香农熵 $H(P)=-\sum_{ij}P_{ij}\log P_{ij}$，约定 $0\log0=0$。由固定边缘得到
+$\operatorname{KL}(P\mid a\otimes b)=H(a)+H(b)-H(P)$。
+于是双块目标除去常数 $\epsilon[H(a)+H(b)]$ 后，为
+$\langle C(P),S\rangle-\epsilon[H(P)+H(S)]/2$；取 $S=P$ 即回到单块目标。双线性项前没有额外的 $1/2$。
+一般核直接计算全部元素需 $O(n^2m^2)$ 次运算；平方损失 $(D_{ik}-E_{jl})^2$ 则给出
+\[
+ C(P)=(D^{\odot2}a)\mathbf1_m^{\mathsf T}
+       +\mathbf1_n(E^{\odot2}b)^{\mathsf T}-2DPE^{\mathsf T}.
+\]
+这里 $\odot2$ 表示逐项平方。展开平方，前两项分别按行或列求和消去一个指标，交叉项即矩阵乘积。时间降至 $O(n^2m+nm^2)$，且无需存放四指标核。原始二次型在整个矩阵空间的梯度为 $2C(P)$，因对称核产生两个相等的一阶项。\textbf{编者注：}带固定 $a,b$ 的简式只在可行集上等于原收缩；不可先将边缘替成常量，再把所得表达式当作原函数在整个空间的延拓求导。
+
+\Sec{fusedgw}{融合输运：同时比较特征与内部距离}
+一个样本既可带有可与另一组样本直接比较的特征，也可由它与同组其他点的距离来描述。前者给出跨空间代价 $c$，例如共同特征空间内两特征映射的距离的 $p$ 次方；后者给出内部失真核 $L$。
+
+\textbf{定义 13.35。} 设两边为波兰度量空间上的概率测度，$p\ge1$，$\Delta$ 为下半连续的距离，
+$L((x,y),(x',y'))=\Delta(d_X(x,x'),d_Y(y,y'))^p$。假设两空间的失真矩均有限，即 $\iint\Delta(d_X(x,x'),0)^p\,d\alpha(x)\,d\alpha(x')<\infty$，对 $Y$ 亦然。若 $c\ge0$ 下半连续且 $\int c\,d(\alpha\otimes\beta)<\infty$，则对 $0\le\lambda\le1$ 定义
+\[
+ \operatorname{FGW}_{\lambda,p}^{\,p}
+   =\min_{\pi\in U}\left\{(1-\lambda)\int c\,d\pi+\lambda Q(\pi)\right\}.
+\]
+取 $\lambda=1$ 时直接略去特征项，即使某个候选耦合的特征积分发散，也不受影响；取 $\lambda=0$ 时，得到普通输运。耦合集弱紧；若 $\pi_k$ 弱收敛于 $\pi$，则 $\pi_k\otimes\pi_k$ 弱收敛于 $\pi\otimes\pi$。由非负下半连续性，目标在极限点的值不大于序列值的下极限。失真距离的三角不等式和矩条件保证乘积耦合的两项均有限，故最小值取得。对一般跨空间代价，本定义给出一个最优值，不额外宣称它是距离。
+
+在离散情形，特征项写为 $\langle M,P\rangle$，其中 $M_{ij}=c(x_i,y_j)$。若加上熵正则项 $R(\pi)$，只线性化非熵部分，冻结 $\xi$ 所得代价为
+\[
+ c_{\xi,\lambda}(z)=(1-\lambda)c(z)+2\lambda\int L(z,z')\,d\xi(z').
+\]
+相应的对称双块提升为
+\[
+ \tfrac{1-\lambda}{2}\int c\,d(\pi+\xi)
+ +\lambda B(\pi,\xi)+\tfrac12 R(\pi)+\tfrac12 R(\xi).
+\]
+固定 $\xi$，将目标乘二并删去与 $\pi$ 无关的项，便只需最小化 $\int c_{\xi,\lambda}\,d\pi+R(\pi)$。式中的 $2$ 来自二次结构项，不应加在本来就是线性的特征项上。
+
+\Sec{hausdorff}{抹去权重后：从最坏失真到豪斯多夫距离}
+\textbf{定义 13.36、13.37。} 同一度量空间 $Z$ 中两个非空紧集的豪斯多夫距离为
+\[
+ d_{\mathrm H}^Z(A,B)=\max\{\sup_{a\in A}d_Z(a,B),\ \sup_{b\in B}d_Z(b,A)\}.
+\]
+若 $X,Y$ 为非空紧度量空间，可先把它们等距嵌入同一空间，再取像集之间的豪斯多夫距离。让公共空间及两种等距嵌入遍历所有选择，所得下确界称作格罗莫夫--豪斯多夫距离 $d_{\mathrm{GH}}(X,Y)$。它在紧度量空间的等距类上是真正的距离。
+
+称 $R\subset X\times Y$ 为一个\textbf{对应}，若两坐标投影均满射。令
+\[
+ \operatorname{dis}R=\sup_{(x,y),(x',y')\in R}
+      |d_X(x,x')-d_Y(y,y')|.
+\]
+经典对应公式为 $2d_{\mathrm{GH}}(X,Y)=\inf_R\operatorname{dis}R$。
+\textbf{编者补证：}若公共空间内的豪斯多夫距离小于 $r$，把相距不超过 $r$ 的跨空间点配对，即得失真至多 $2r$ 的对应。反向，若 $2r>\operatorname{dis}R$，在不交并上保留两个原距离，并规定
+\[
+ d(x,y)=\inf_{(u,v)\in R}\{d_X(x,u)+r+d_Y(v,y)\}.
+\]
+两个跨空间步不会缩短任一侧的原距离，因为 $d_X(u,u')\le d_Y(v,v')+2r$，反向也成立。其余三角不等式直接来自原距离；又因 $r>0$，异侧距离非零。这就构成公共度量，且对应内各对点的距离至多 $r$。令 $r$ 降至失真的一半即得反向不等式。
+
+\textbf{命题 13.38（固定权重与自由权重）。}
+此处须取通常的失真距离 $\Delta(s,t)=|s-t|$。对满支撑的边缘测度 $\alpha,\beta$，记 $\mathcal G_\infty(\alpha,\beta)$ 为本节所谈的\emph{格罗莫夫}--瓦瑟斯坦无穷阶值（不是普通输运的 $W_\infty$）。则
+\[
+ 2d_{\mathrm{GH}}(X,Y)\le \mathcal G_\infty(\alpha,\beta),\qquad
+ 2d_{\mathrm{GH}}(X,Y)=\inf_{\substack{\operatorname{supp}\alpha=X\\\operatorname{supp}\beta=Y}}\mathcal G_\infty(\alpha,\beta).
+\]
+为证第一式，取任意耦合 $\pi$。其支撑是紧集，坐标投影因紧而闭，并分别等于两个边缘支撑，故构成对应。连续失真在该支撑的平方上的最大值就是 $\pi\otimes\pi$ 下的本质上确界：最大点的每个邻域都有正质量。再由对应公式取下确界即可。反向，取任意近乎最优的对应，取闭包不改变其失真。在闭包内取稠密序列 $z_k$，令 $\pi=\sum_{k\ge1}2^{-k}\delta_{z_k}$，则其支撑恰为此闭包。取 $\pi$ 的两边缘，就得满支撑权重，且无穷阶值至多为原对应的失真。这证明了第二式。有限阶 GW 固定权重并取平均，无穷阶只看耦合支撑上的最坏失真；只有再允许自由选权重，才还原经典对应公式。
+
+\textbf{编者校注。} 若沿用一般 $\Delta$ 而不作上述限定，命题不成立。例如一个直径为 $1$ 的两点空间与单点空间有 $2d_{\mathrm{GH}}=1$；取 $\Delta(s,t)=|s-t|/2$ 时，无穷阶值只有 $1/2$。
+
+\textbf{习题（编者补充）。} 两个空间各有两个点，两点之间距离均为 $1$。左端权重为 $(1/2,1/2)$，右端为 $(1/3,2/3)$。求通常失真下的 $2d_{\mathrm{GH}}$ 和无穷阶 GW 值。
+\par\textbf{解。} 忽略权重，任一双射都是等距映射，故 $2d_{\mathrm{GH}}=0$。若某耦合的最坏失真小于 $1$，失真只能为 $0$，因为所有距离均为 $0$ 或 $1$。这要求每个左端点至多匹配一个右端点，反向亦然；两边满支撑迫使这些匹配构成双射。但双射会把左端均匀权重推为均匀权重，与右端权重矛盾。故任一耦合的最坏失真都为 $1$。本例说明，即使几何完全相同，固定权重时不等式也可能严格。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
