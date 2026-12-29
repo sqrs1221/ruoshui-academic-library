@@ -1,0 +1,344 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-breg\endcsname{42}
+\expandafter\def\csname pg-order\endcsname{43}
+\expandafter\def\csname pg-rate\endcsname{44}
+\expandafter\def\csname pg-hilbert\endcsname{44}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries Sinkhorn 算法的收敛\par}
+\vspace{5mm}
+{\Large 投影几何、对偶误差与射影残差\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第九章 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版，
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/sinkhorn-advanced.tex}{固定章节源码}及
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=42}{原稿第 42–46 页}。
+遵循作者库 MIT 许可，原文附后。补证与习题不计作译量。本册不是巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{breg}{9.1 Bregman 投影视角}\hfill 原稿第 42 页起\par
+\noindent\hyperlink{order}{9.2 保序与单调收敛}\hfill 原稿第 43 页起\par
+\noindent\hyperlink{rate}{9.3 对偶目标的次线性误差界}\hfill 原稿第 44 页起\par
+\noindent\hyperlink{hilbert}{9.4 Hilbert 射影度量中的线性速率}\hfill 原稿第 44 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+上一章把迭代写成轮流校正行、列边缘。本章从四个角度回答收敛：
+投影说明极限是什么，保序说明特定初值如何单调逼近，对偶误差界估计目标值，
+射影度量进一步控制缩放因子的比例和后验残差。
+刚校正的边缘天然满足约束，若拿它作为停止依据，会在第一次更新后就误判收敛。
+\Sec{breg}{9.1 Bregman 投影视角}
+\paragraph{定义 9.1、9.2：散度与投影。}
+设 $\Phi$ 是正常、下半连续的 Legendre 凸函数，$\Omega=\operatorname{dom}\Phi$，内部非空。
+对 $X\in\Omega$、$Y\in\operatorname{int}\Omega$，定义
+\[
+D_\Phi(X\mid Y)=\Phi(X)-\Phi(Y)-\langle\nabla\Phi(Y),X-Y\rangle .
+\]
+内积为对应矩阵项乘积之和。将该散度在 $X\in C\cap\Omega$ 上的极小元集合称为
+$Y$ 到 $C$ 的 Bregman 投影；未取到下确界时投影集合为空。散度的两个位置一般不能交换。
+
+\paragraph{命题 9.3：成本线性项可以移入参考。}
+设 $\varepsilon>0$，若内点 $Y_C$ 满足
+$\nabla\Phi(Y_C)=\nabla\Phi(Y)-C/\varepsilon$，则
+$\langle C,X\rangle+\varepsilon D_\Phi(X\mid Y)$ 与
+$\varepsilon D_\Phi(X\mid Y_C)$ 仅差与 $X$ 无关的常数，直接展开即可。
+梯度值必须在梯度的像内。取 $\Phi(X)=\sum X_{ij}\log X_{ij}$、$Q=a\otimes b$，
+删去零边缘且成本有限后，$Y_C=Q\odot e^{-C/\varepsilon}$。
+本节称此倾斜矩阵为 $K$；它与裸核相差正对角因子。
+相对熵归一的目标等于 $\varepsilon\,\mathrm{KL}(X\mid K)+\varepsilon(1-\sum K_{ij})$。
+
+\paragraph{命题 9.4：循环投影何时给出交集投影。}
+设 $C_1,C_2$ 闭凸，交集含有效域内点；从内点 $Z_0$ 出发交替投影，
+并假定所有半步有定义且留在有效域内部的一个紧集。
+则半步序列收敛到共同可行点；若两集合还为仿射集，该点就是 $Z_0$ 到交集的投影。
+\textbf{证明。} 一步 $Z\to Z^+$，用三点恒等式把
+$D_\Phi(U\mid Z)-D_\Phi(U\mid Z^+)-D_\Phi(Z^+\mid Z)$ 化为
+$\langle\nabla\Phi(Z^+)-\nabla\Phi(Z),U-Z^+\rangle$，由最优性非负。
+取共同可行点 $U$，逐步求和知相邻半步的散度之和有限。
+由紧性、内点连续性和严格凸性，相邻半步之差趋零；闭性使任一聚点落在两集合中。
+再取这样的聚点作 $U$，则 $D_\Phi(U\mid Z_r)$ 单调下降且一条子列趋零，
+所以全列趋零，仍由紧性与严格凸性得 $Z_r\to U$。
+仿射时正反两个方向都能在内点局部扰动，三点式取等。
+分别对 $U$ 和另一共同可行点 $V$ 求和、相减、取极限，得到
+$D_\Phi(V\mid Z_0)=D_\Phi(V\mid U)+D_\Phi(U\mid Z_0)$，
+故 $U$ 最优。一般凸集只能沿用可行极限结论，不能借同一论证断言它是交集投影。
+
+\paragraph{命题 9.5：KL 投影恰是行、列缩放。}
+行和为 $r_i>0$ 时，以 $a_i/r_i$ 缩放该行；若 $r_i=a_i=0$，保持零行；
+若 $r_i=0<a_i$，该投影无有限散度解。列投影同理。
+\textbf{证明。} 对参考行 $q$、质量 $Q>0$，候选行 $p$、质量 $m>0$，
+令 $w=q/Q,\ v=p/m$，则
+\[
+\mathrm{KL}(p\mid q)=m\,\mathrm{KL}(v\mid w)+m\log(m/Q)-m+Q .
+\]
+第一项在 $v=w$ 唯一为零。$m=0$ 时只能取零行；$Q=0<m$ 时必须在参考零位增加质量，KL 无穷。
+在零点上使用的是相对熵的边界延拓，不是在零处求负熵梯度。
+
+令 $v^0>0$，奇半步 $P^{(2\ell+1)}$ 用 $u^{\ell+1}=a/(Kv^\ell)$，
+保留 $v^\ell$，具有正确的行边缘；偶半步 $P^{(2\ell+2)}$ 再令
+$v^{\ell+1}=b/(K^\top u^{\ell+1})$，具有正确的列边缘。
+实现时只存缩放向量，并计算核的矩阵向量积；有可分离、低秩或几何结构时可利用该结构。
+稀疏核同样能计算个别相容的半步，但这不自动保证联合可行。
+
+\emph{编者补证：} 在稠密正核、正边缘时，以共同可行点 $U=ab^\top>0$ 作基准。
+$\mathrm{KL}(U\mid Z_r)$ 单调不增，而每个标量项 $u\log(u/z)-u+z$ 非负，
+在 $z\downarrow0$ 或 $z\to\infty$ 时趋于无穷，故所有坐标都留在正域内同一个紧区间。
+这核实了命题 9.4 的假设。起点取倾斜参考 $K$ 时，其交集投影正是正则化最优矩阵。
+若从任意正列因子初始化，可把它吸收到参考中；对应 KL 只相差由固定列边缘决定的常数。
+
+\paragraph{改用二次散度。}
+$\Phi(X)=\|X\|_F^2/2$ 的有效域为整个矩阵空间，须显式加非负约束。
+逐行欧氏投影为 $(Y_{ij}-\tau_i)_+$，阈值使行和为 $a_i$；零目标质量时行唯一而阈值未必唯一。
+以 $Q=ab^\top$ 为参考，二次 Bregman 惩罚是 $\frac12\sum(P_{ij}-Q_{ij})^2$；
+二次 $\phi$-散度在正参考上是 $\frac12\sum(P_{ij}-Q_{ij})^2/Q_{ij}$，不能混用。
+\Sec{order}{9.2 保序与单调收敛}
+\paragraph{定义 9.6、9.7 与命题 9.8：振幅不扩张。}
+有界函数 $h$ 的振幅半范数为 $\operatorname{osc}h=\sup h-\inf h$，
+不要与测度的全变差混淆。若映射 $T$ 保序且 $T(g+s)=Tg+s$（$s$ 为常数），
+称其为保序平移等变映射。令 $a=\inf(f-g),b=\sup(f-g)$。
+由 $g+a\le f\le g+b$，可知 $a\le Tf-Tg\le b$，从而 $T$ 不放大振幅。
+
+\paragraph{命题 9.9：一轮软变换保序。}
+单边软变换 $Sg=-\varepsilon\log\int e^{(g-c)/\varepsilon}\,d\beta$
+反序，且 $S(g+s)=Sg-s$。另一侧同理。一次完整循环 $A$ 由两个这样的映射复合，
+故保序且平移等变，并不放大振幅。单边变换本身还对一致范数不扩张：
+若 $\|g-h\|_\infty\le r$，用 $g-r\le h\le g+r$ 并反序即可。
+
+\paragraph{命题 9.10：Fortet 的单调初值论证。}
+假设存在连续不动点 $f^\star$，且初值 $f^0\le Af^0$。
+取常数 $s$ 使 $f^0\le f^\star+s$，右端仍是不动点；递推得
+$f^0\le f^1\le\cdots\le f^\star+s$。逐点极限存在。
+连续代价控制软变换的连续模：对同一个输入比较两点积分，被积函数比在
+$[e^{-d/\varepsilon},e^{d/\varepsilon}]$ 中，$d$ 取代价相差的上界。
+由紧致性，第一轮以后各势等度连续且一致有界，故每条子列都有一致收敛子列，
+其极限只能是逐点极限，因而全列一致收敛。借一致范数不扩张在循环式中取极限，得到不动点。
+上解初值时把不等号反向即可。不动点模常数唯一只确定极限类；
+本定理不把任意初值当作上下解，也没有宣称严格收缩。
+
+\Sec{rate}{9.3 对偶目标的次线性误差界}
+\paragraph{命题 9.11：离散对偶目标误差。}
+设 $a,b$ 为严格正的概率，$0\le C_{ij}\le M=\max C_{ij}$，$\varepsilon>0$。
+从 $g^0=0$ 出发，完整一轮先校正行、再校正列。记轮末对偶值为 $D_\ell$，
+最优值为 $L_\varepsilon$，则
+$0\le\Delta_\ell=L_\varepsilon-D_\ell\le 2M^2/(\varepsilon\ell)$，$\ell\ge1$。
+若 $M=0$，第一轮即得 $a\otimes b$；以下设 $M>0$。
+
+\textbf{证明。} 任两行配分和之比介于 $e^{-M/\varepsilon}$ 与 $e^{M/\varepsilon}$，
+故 $\operatorname{osc} f^\ell\le M$。最优势也满足同一界。
+轮末列边缘已为 $b$，行边缘记作 $r^\ell$，行残差 $d_\ell=\|a-r^\ell\|_1$。
+对偶梯度为 $(a-r^\ell,0)$，故凹性给出
+$\Delta_\ell\le\langle f^\star-f^\ell,a-r^\ell\rangle$。
+因为第二个向量分量和为零，势差可先减去极值的中点，故 $\Delta_\ell\le M d_\ell$。
+
+下一轮的行势增量是 $\varepsilon\log(a/r^\ell)$。校准前后总质量均为一，
+所以指数罚项相消，行校正的增益正是
+$\varepsilon\,\mathrm{KL}(a\mid r^\ell)$。列校正不会降低目标。
+由 Pinsker，
+\[
+ \Delta_\ell-\Delta_{\ell+1}\ge\frac{\varepsilon}{2}d_\ell^2
+ \ge \frac{\varepsilon}{2M^2}\Delta_\ell^2 .
+\]
+初值常数也要检查。置 $x=M/\varepsilon$，首次行校正矩阵 $\widehat P$
+满足 $\widehat P_{ij}/(a_i b_j)\in[e^{-x},e^x]$，它的列和 $\widehat s_j/b_j$ 亦如此。
+校准列后，$r_i^1/a_i$ 是 $b_j/\widehat s_j$ 的加权平均，仍在这个区间，
+故 $d_1\le\min(2,e^x-1)\le2\min(1,x)$。于是 $\Delta_1\le2M^2/\varepsilon$。
+若误差已为零，后续也为零；否则对递推取倒数并求和，得所述速率。
+
+\paragraph{推论 9.12：用正则对偶值逼近原费用。}
+若 $nm>1$，对目标精度 $\delta>0$，取
+$\varepsilon=\delta/\log(nm)$，且完整循环次数至少为
+$\max(1,\lceil2M^2\log(nm)/\delta^2\rceil)$，则 $|D_\ell-L_0|\le\delta$。
+任取原问题的一个最优计划 $P^0$，两值差介于零和
+$\varepsilon\mathrm{KL}(P^0\mid a\otimes b)\le\varepsilon\log(nm)$。
+又 $D_\ell-L_0=(L_\varepsilon-L_0)-\Delta_\ell$，是两个非负误差之差，
+绝对值不超过二者最大值。稠密方阵每轮 $O(n^2)$，故含至少一轮的总运算量为
+$O(n^2[1+M^2\log n/\delta^2])$。该界估计的是标量成本，
+不能把轮末矩阵当作双边缘可行的计划，也不是势以同样速度收敛的证明。
+\Sec{hilbert}{9.4 Hilbert 射影度量中的线性速率}
+\paragraph{定义 9.13、命题 9.14：正向量的射影距离。}
+对正向量定义 $d_H(u,u')=\operatorname{osc}(\log u-\log u')$，其中
+$\operatorname{osc}h=\max h-\min h$。乘正数只给对数加常数。
+因此在正射线空间上，对数把该距离等距化为 $\R^n/\operatorname{span}\mathbf1$ 的振幅范数；
+由有限维范数空间的完备性，该射影空间完备。
+
+\paragraph{定理 9.15：Birkhoff 收缩。}
+对逐项严格为正的矩阵 $K$，令
+\[
+\eta(K)=\max_{i,j,k,l}\frac{K_{ik}K_{jl}}{K_{jk}K_{il}},
+\qquad \lambda(K)=\frac{\sqrt{\eta(K)}-1}{\sqrt{\eta(K)}+1}<1 .
+\]
+则 $d_H(Kv,Kv')\le\lambda(K)d_H(v,v')$。
+\textbf{证明。} 写 $F(z)=\log(Ke^z)$，导数作用为 $DF(z)h=M(z)h$，
+其中 $M(z)_{ik}=K_{ik}e^{z_k}/(Ke^z)_i$，每行均为概率。
+对两概率行 $p,q$，零和性给出
+$|(p-q)^\top h|\le\tfrac12\|p-q\|_1\operatorname{osc}h$：
+先减去 $h$ 的最小值，再把振幅归一为一。
+记两行的比值 $r_k=p_k/q_k$，令 $a=\min r_k,\ b=\max r_k$。
+有 $\sum q_kr_k=1$ 及 $b/a\le\eta(K)$。若两行不同，则 $a<1<b$。
+用 $(r-1)_+$ 在 $[a,b]$ 上的割线作上界，再以 $q$ 加权，得
+\[
+\tfrac12\|p-q\|_1\le\frac{(1-a)(b-1)}{b-a}
+\le \tanh\!\left(\frac{\log(b/a)}{4}\right)\le\lambda(K).
+\]
+为证中间一步，令 $a=e^{-u}$、$b=e^v$，则
+\[
+ \frac{(1-a)(b-1)}{b-a}
+ =\frac{2\sinh(u/2)\sinh(v/2)}{\sinh((u+v)/2)}
+ \le\tanh((u+v)/4).
+\]
+不等号来自 $\sinh(u/2)\sinh(v/2)\le\sinh^2((u+v)/4)$。
+因此导数的振幅算子范数至多为 $\lambda(K)$；沿 $z'$ 到 $z$ 积分便得所证不等式。
+
+当 $K$ 是方阵时，射影收缩给出唯一正不动射线，即 Perron 特征向量所在射线；
+对任意正初值，幂迭代到该射线的距离至多按 $\lambda(K)^\ell$ 衰减。
+列随机的正方阵把概率单纯形送入内部，且像集 $K^\ell\Delta_3$ 逐轮嵌套。
+原稿给出三组便于比较的矩阵。令 $J_3=\mathbf1\mathbf1^\top/3$，取
+\[
+A=\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix},
+\quad K_{\rho,\delta}=\rho I+(1-\rho)J_3+\delta A .
+\]
+前两组为 $K_{.90,0}$、$K_{.90,.014}$，第三组为
+$\begin{pmatrix}.950&.018&.032\\.042&.880&.078\\.008&.102&.890\end{pmatrix}$。
+三种图形可以分别观察各向同性收缩、带旋转的收缩和方向不同的收缩。
+
+\paragraph{定理 9.16：Sinkhorn 的先验速率。}
+记 $R(v)=a/(Kv)$、$C_{\rm col}(u)=b/(K^\top u)$，
+都以逐项运算理解。乘固定正向量与取倒数均为 $d_H$ 等距，故两半步各是
+$\lambda=\lambda(K)=\lambda(K^\top)$-Lipschitz，完整循环的因子为 $\lambda^2$。
+以第 $2\ell$ 个半步表示完成第 $\ell$ 次列校正的计划
+$P^{(2\ell)}=\operatorname{diag}(u^\ell)K\operatorname{diag}(v^\ell)$，
+$P^{(2\ell+1)}$ 则使用 $(u^{\ell+1},v^\ell)$。于是
+\[
+\begin{aligned}
+d_H(v^\ell,v^\star)&\le\lambda^{2\ell}d_H(v^0,v^\star),\\
+d_H(u^{\ell+1},u^\star)&\le\lambda^{2\ell+1}d_H(v^0,v^\star).
+\end{aligned}
+\]
+正因子的射线收敛，按一致的归一选代表元后可得原计划逐项收敛。
+
+\paragraph{后验界：从实际边缘残差估计射影误差。}
+若 $F$ 的收缩因子为 $q<1$，则
+$d(x,x^\star)\le d(x,Fx)/(1-q)$，因为把 $Fx$ 插入三角不等式后可移项。
+对完整循环分别应用此式，并将逐项缩放写成相邻射线的比值，得到
+\[
+\begin{aligned}
+ d_H(u^\ell,u^\star)&\le
+ \frac{d_H(P^{(2\ell)}\mathbf1,a)}{1-\lambda^2},\\
+ d_H(v^\ell,v^\star)&\le
+ \frac{d_H((P^{(2\ell+1)})^\top\mathbf1,b)}{1-\lambda^2}.
+\end{aligned}
+\]
+前式使用完成列校正后的\emph{行}边缘，后式使用完成行校正后的\emph{列}边缘；
+若误用刚校正的边缘，就会错误地得到零残差。
+因两个计划的总质量都为一，$\log(P^{(2\ell)}_{ij}/P^\star_{ij})$
+的最小值不大于零且最大值不小于零。它是两个对数因子误差之和，
+故无穷范数不超过 $d_H(u^\ell,u^\star)+d_H(v^\ell,v^\star)$。
+
+\paragraph{非线性像集与势的温度因子。}
+映射 $R\circ C_{\rm col}$ 正齐次，在三点单纯形上可将像除以分量和归一。
+若 $K,a,b>0$，第一轮的像是严格正的紧集，之后的像集嵌套，其 Hilbert 直径至多按
+$\lambda^{2(\ell-1)}$ 乘第一像的直径收缩（$\ell\ge1$）。
+KL 归一的势满足 $f^\ell=\varepsilon\log(u^\ell/a)$、
+$g^\ell=\varepsilon\log(v^\ell/b)$，因此势的振幅误差为相应射影误差乘 $\varepsilon$。
+回到对数计划密度时则要\emph{除以} $\varepsilon$：
+\[
+\|\log(P^{(2\ell)}/P^\star)\|_\infty
+\le\frac{\operatorname{osc}(f^\ell-f^\star)+\operatorname{osc}(g^\ell-g^\star)}{\varepsilon}.
+\]
+于是势的后验界分别等于上列两条边缘界再乘 $\varepsilon$。
+若 $K_{ij}=e^{-C_{ij}/\varepsilon}$、$R_C=\max C-\min C$，则 $\log\eta\le2R_C/\varepsilon$，
+故 $\lambda\le\tanh(R_C/(2\varepsilon))$。低温下该最坏情形界可非常接近一，
+文中的线性速率是固定温度结论，不是对所有温度一致快速。
+\clearpage
+\Sec{practice}{编者习题与详解}
+\Prior{例一：每一步可缩放，联合约束却不可行}
+取 $K=I_2$，$a=(1/3,2/3)$、$b=(2/3,1/3)$，用相对熵作交替投影。
+\textbf{解。} 参考核零位上的正质量会使 KL 无穷，故每个有限散度方案必须是对角阵。
+第一次行投影得 $\operatorname{diag}(a)$，列投影把对角改为 $b$，再投行回到 $a$。
+因为对角矩阵的两边缘必相同，联合约束在该支撑上不可行。
+所以正边缘与各半步有解不能代替联合支撑检查。
+
+\Prior{例二：刚校正的边缘不能用于停止}
+取 $K=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$，
+$a=b=(1/2,1/2)$，从 $v^0=(1,1)$ 开始计算一个完整循环。
+\textbf{解。} $u^1=(1/4,1/6)$，行校正后的列和为 $(5/12,7/12)$，
+故 $v^1=(6/5,6/7)$。列边缘现为 $b$，但行边缘为 $(18/35,17/35)$；
+其 $\ell^1$ 残差为 $1/35$，射影残差为 $\log(18/17)$。
+这里 $\eta(K)=2$，用定理 9.16 的分母 $1-\lambda^2$ 即可给出行因子的后验误差上界。
+若测试已等于 $b$ 的列边缘，反而会误判。
+
+\Prior{例三：把指数移到可表示的范围}
+计算 $Sg=-\varepsilon\log\sum_jb_j e^{(g_j-C_j)/\varepsilon}$ 时，
+若所有指数都很小，直接算可能把正核误当成有结构零的核。
+\textbf{解。} 先删去 $b_j=0$，在其余指标上令
+$q_j=\log b_j+(g_j-C_j)/\varepsilon$，$q_\star=\max_j q_j$。
+改写为 $Sg=-\varepsilon[q_\star+\log\sum_j e^{q_j-q_\star}]$。
+移位后的最大指数为一。例如 $(q_1,q_2)=(-1000,-1001)$，
+直接用常见双精度计算两项指数可能都变成零，改写后对数是
+$-1000+\log(1+e^{-1})$。这修复数值下溢，但不改变理论收缩因子。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
