@@ -10,6 +10,11 @@
 
 ## 当前进度
 
+### 第一百零五轮 · Rideau-Kikuchi《赋值域模型论》编号条目补译
+
+- 对照 [2024 年 9 月 17 日 CC BY-SA 4.0 原卷](https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf)，补译与核校 41 个原稿编号，附前置知识、证明与 3 道解析。明确保留相对球完备及高层 RV 加法检查的证明边界，不改称原稿全文已译。
+- [补译 PDF（12 页）](valued-numbered-supplement.pdf) · [LaTeX](valued-numbered-supplement.tex) · [逐条页码索引](valued-r105-source-map.tsv) · [核校记录](ens-r105-valued-audit.md)。
+
 ### 第一百零四轮 · Rideau-Kikuchi《数理逻辑》编号条目补译
 
 - 基于 [2024 年 12 月 11 日授权原卷](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，逐条对照 35 个原稿编号，补译、显式编号及校勘分开记录。重点补足超积、证明编码、罗瑟论证、勒布定理与集合分离条件，保留既有主题译编。
