@@ -1,0 +1,772 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}}
+\expandafter\def\csname src-M1\endcsname{exo-monge/exo-monge.pdf\#page=1}
+\expandafter\def\csname src-M2\endcsname{exo-monge/exo-monge.pdf\#page=1}
+\expandafter\def\csname src-M3\endcsname{exo-monge/exo-monge.pdf\#page=2}
+\expandafter\def\csname src-M4\endcsname{exo-monge/exo-monge.pdf\#page=3}
+\expandafter\def\csname src-M5\endcsname{exo-monge/exo-monge.pdf\#page=4}
+\expandafter\def\csname src-M6\endcsname{exo-monge/exo-monge.pdf\#page=4}
+\expandafter\def\csname src-M7\endcsname{exo-monge/exo-monge.pdf\#page=5}
+\expandafter\def\csname src-M8\endcsname{exo-monge/exo-monge.pdf\#page=6}
+\expandafter\def\csname src-M9\endcsname{exo-monge/exo-monge.pdf\#page=7}
+\expandafter\def\csname src-M10\endcsname{exo-monge/exo-monge.pdf\#page=8}
+\expandafter\def\csname src-M11\endcsname{exo-monge/exo-monge.pdf\#page=9}
+\expandafter\def\csname src-M12\endcsname{exo-monge/exo-monge.pdf\#page=10}
+\expandafter\def\csname src-M13\endcsname{exo-monge/exo-monge.pdf\#page=12}
+\expandafter\def\csname src-D1\endcsname{exo-kanto-discr/exo-kanto-discr.pdf\#page=1}
+\expandafter\def\csname src-D2\endcsname{exo-kanto-discr/exo-kanto-discr.pdf\#page=1}
+\expandafter\def\csname src-D3\endcsname{exo-kanto-discr/exo-kanto-discr.pdf\#page=2}
+\expandafter\def\csname src-D4\endcsname{exo-kanto-discr/exo-kanto-discr.pdf\#page=3}
+\expandafter\def\csname src-D5\endcsname{exo-kanto-discr/exo-kanto-discr.pdf\#page=5}
+\expandafter\def\csname src-C1\endcsname{exo-kanto-cont/exo-kanto-cont.pdf\#page=1}
+\expandafter\def\csname src-C2\endcsname{exo-kanto-cont/exo-kanto-cont.pdf\#page=2}
+\expandafter\def\csname src-C3\endcsname{exo-kanto-cont/exo-kanto-cont.pdf\#page=3}
+\expandafter\def\csname src-C4\endcsname{exo-kanto-cont/exo-kanto-cont.pdf\#page=5}
+\expandafter\def\csname src-C5\endcsname{exo-kanto-cont/exo-kanto-cont.pdf\#page=6}
+\expandafter\def\csname src-C6\endcsname{exo-kanto-cont/exo-kanto-cont.pdf\#page=8}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权课程配套资料\par}
+\vspace{13mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{9mm}
+{\Huge\bfseries 最优传输习题精编\par}
+\vspace{5mm}
+{\Large Monge 问题与 Kantorovich 耦合\par}
+\vspace{9mm}
+{\large Gabriel Peyré\quad 原著\par}
+\vspace{6mm}
+{\small 中文译注 · 题目、提示与详解\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自作者教学项目 \href{https://www.gpeyre.com/ot4ml/}{\emph{Optimal Transport for Machine Learners}}
+的三套独立习题。所译材料来自作者源码库的 \href{https://github.com/gpeyre/ot4ml/tree/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}{固定版本}，
+属其中未单列第三方来源的配套文档，沿用仓库的 MIT 许可，原许可全文附后。
+本册不是课本译本，不计作巴黎高师数学系正式归档讲义；原作者与学校未为中文译注背书。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\bigskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{prepare}{读前准备：推前测度、耦合与成本}\hfill 先读\par
+\noindent\hyperlink{monge}{第一组　Monge 传输}\hfill M1–M13\par
+\noindent\hyperlink{discrete}{第二组　离散 Kantorovich 耦合}\hfill D1–D5\par
+\noindent\hyperlink{continuous}{第三组　连续 Kantorovich 耦合}\hfill C1–C6\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 册末\par
+\clearpage
+\Sec{prepare}{读前准备：推前测度、耦合与成本}
+\Prior{一个点只走一条路，还是可以分流？}
+设可测映射 \(T:X\to Y\)。\(T_\#\alpha\) 是推前测度，
+即 \(T_\#\alpha(B)=\alpha(T^{-1}(B))\)。Monge 问题找满足
+\(T_\#\alpha=\beta\) 的映射。Kantorovich 问题找联合测度
+\(\pi\in\Pi(\alpha,\beta)\)，其两个边缘分别为 \(\alpha,\beta\)。
+图像计划 \((\operatorname{Id},T)_\#\alpha\) 是一种耦合，
+但一般耦合允许把一个源点所负载的质量分到不同目的地。总质量不同则没有耦合；总质量同为 \(m>0\) 时，独立耦合为 \(\alpha\otimes\beta/m\)，不是未经归一化的乘积。
+
+\Prior{为什么二次代价在直线上偏好有序配对？}
+当 \(x<x'\)、\(y<y'\)，交叉配对的总花费减去有序配对的总花费等于
+\[
+ (x-y')^2+(x'-y)^2-(x-y)^2-(x'-y')^2
+    =2(x'-x)(y'-y)>0.
+\]
+离散计划若两条交叉边都承载正质量，可以同步抽出较小的那份质量，交换目的地并严格降低成本。因此，当支持点严格递增时，
+有序计划由累积质量区间的交长唯一确定。等号在同位置或交换质量为零时出现，
+这两种情形都不能用「严格变优」排除方案。
+
+\Prior{分位数可以给出计划，不一定给出映射。}
+分位数用广义反函数 \(F^{-1}(u)=\inf\{x:F(x)\ge u\}\)，只需取 \(0<u<1\)。
+公共均匀变量 \(U\) 给出耦合
+\((F_\alpha^{-1}(U),F_\beta^{-1}(U))\)。若源分布无原子，
+\(F_\alpha(X)\) 在 \(X\sim\alpha\) 时均匀，便可写成映射
+\(T=F_\beta^{-1}\circ F_\alpha\)。若源分布有原子，
+\(F_\alpha(X)\) 一般不均匀，图像传输甚至可能不可行。
+例如，质量为一的点质量不可能经确定映射变成区间上的均匀测度。
+
+\Prior{注意两种成本约定。}
+若 \(\alpha,\beta\) 是概率测度并有有限二阶矩，
+\(\mathcal W_2^2(\alpha,\beta)\) 是平方距离成本的最优期望；
+\(\mathcal W_2\) 才是其平方根。本册单独标明那些使用非单位总质量
+或一般成本 \(c\) 的题目，不把它们的数值直接记为概率测度间的 \(\mathcal W_2^2\)。
+\clearpage
+\Sec{monge}{第一组　Monge 传输}
+\Ex{M1}{离散指派：找出全部最优解}
+\textbf{题目。}对三名供给者和三名需求者，成本矩阵为
+\[
+ C=\begin{pmatrix}2&1&3\\3&2&2\\4&3&1\end{pmatrix}.
+\]
+每行每列各选一个元素，使总成本最小。找出全部最优指派。
+
+\textbf{提示。}按排列 $\sigma$ 从第 $i$ 行选取第 $\sigma(i)$ 列，列出六种排列。
+
+\textbf{详解。}用三位数字依次记录三行选择的列。逐一相加得
+\[
+\begin{array}{c|rrrrrr}
+ \sigma&123&132&213&231&312&321\\\hline
+ \sum_i C_{i,\sigma(i)}&5&7&5&7&9&9
+\end{array}
+\]
+例如 $213$ 的成本为 $1+3+1=5$，与 $123$ 的成本 $2+2+1=5$ 相同。六种已穷尽，故仅这两种指派最优。
+
+\Ex{M2}{两点对两点：哪种配对成本更低？}
+\textbf{题目。}固定 $x_1,y_1,y_2\in\R^d$，且 $y_1\ne y_2$，让第二个源点 $z\in\R^d$ 变化。成本为 $\|x-y\|^2$。比较顺配（$x_1\mapsto y_1,\ z\mapsto y_2$）与交叉配对（$x_1\mapsto y_2,\ z\mapsto y_1$）。证明顺配不比交叉配对贵的 $z$ 构成一个闭半空间，写出与 $y_1-y_2$ 垂直的分界超平面方程，并判定两侧的最优配对。
+
+\textbf{提示。}展开两种总成本之差，源点与目标点各自的模平方项都会抵消。
+
+\textbf{详解。}顺配总成本减交叉配对总成本为
+\[
+ \|x_1-y_1\|^2+\|z-y_2\|^2-\|x_1-y_2\|^2-\|z-y_1\|^2
+ =2\ip{z-x_1}{y_1-y_2}.
+\]
+因此分界为 $\ip{z-x_1}{y_1-y_2}=0$，经过 $x_1$，法向量为 $y_1-y_2$。内积为负时仅顺配最优，为正时仅交叉配对最优，为零时两者并列最优。若去掉 $y_1\ne y_2$ 的条件，两种成本处处相等，不再有真正的分界超平面。此处比较的是带编号的两种指派；若两个源点重合，不应把它读成一个确定性映射能把同一点送到两个不同点。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.75cm]
+\draw[dashed] (0,-1.25)--(0,1.25) node[above] {并列最优};
+\draw[->] (0,0)--(1.8,0) node[below] {$y_1-y_2$};
+\fill (0,0) circle (2pt) node[below left] {$x_1$};
+\node at (-1.75,.65) {顺配最优};
+\node at (1.75,.65) {交叉配对最优};
+\end{tikzpicture}
+\end{center}
+
+
+\Ex{M3}{连续分布和离散分布之间的输运}
+\textbf{题目。}
+\begin{enumerate}
+\item 在实直线上，设 $\alpha=\sum_{i=1}^N a_i\delta_{x_i}$ 是有限支集概率测度，$\beta$ 是绝对连续概率测度。证明不存在可测映射 $T$ 使 $T_{\push}\alpha=\beta$。
+\item 反过来，设 $\alpha$ 绝对连续，$\beta=\sum_{j=1}^M b_j\delta_{y_j}$，且 $\sum_j b_j=1$。构造满足 $T_{\push}\alpha=\beta$ 的映射；若目标有至少两个不同的正质量原子，说明这样的映射不止一个（按 $\alpha$ 几乎处处相等识别）。
+\item 设 $\alpha=\Unif_{[0,1]}$，$\beta$ 如上，且 $b_j>0$、$y_1<\cdots<y_M$。给定 $p\ge1$，求成本 $|x-y|^p$ 的一个最优 Monge 映射。
+\item 在第3问中再设 $M=n$、$b_j=1/n$、$y_j=(j-\tfrac12)/n$。计算 $\Wtwo^2(\alpha,\beta)$。
+\end{enumerate}
+
+\textbf{提示。}第1问注意映射不能拆分一个原子的质量；第2问把源空间按指定质量分区；第3问按目标位置递增顺序分配各段；第4问把每段平移到其中点后积分。
+
+\textbf{详解。}
+\begin{enumerate}
+\item 对任意可测 $T$，有 $T_{\push}\alpha=\sum_i a_i\delta_{T(x_i)}$。它集中在有限集上，而绝对连续的 $\beta$ 给任何有限集的质量均为零。
+\item 令 $F$ 为 $\alpha$ 的分布函数。它连续，故当 $X\sim\alpha$ 时 $F(X)$ 服从 $[0,1]$ 上的均匀分布；证明可取 $U$ 均匀，用广义逆 $Q$ 得 $Q(U)\sim\alpha$，再由 $F$ 的连续性得到 $F(Q(u))=u$（$0<u<1$）。将 $[0,1]$ 分成长度各为 $b_j$ 的区间 $I_j$，若 $F(x)\in I_j$，便令 $T(x)=y_j$。对应原像的概率正是 $b_j$，所以推前正确。若 $y_i,y_j$ 不同且权重均正，可从 $I_i,I_j$ 各选一小段等长正测度区间，对调其标签而不改变每种目标质量；让小段长度在正区间内变化便得到无穷多个本质不同的映射。若只有一个目标原子，则只能是几乎处处常值映射。
+\item 设 $s_0=0$、$s_j=\sum_{k=1}^jb_k$。取 $T(x)=y_j$（$s_{j-1}<x\le s_j$），并在零点任选一个值。每段长度正好为 $b_j$。以下补证该映射也达到所有耦合的下界。令
+\[
+ h_j(x)=|x-y_{j+1}|^p-|x-y_j|^p\qquad(1\le j<M).
+\]
+凸函数 $|t|^p$ 的定长增量随 $t$ 不减，因此 $h_j$ 随 $x$ 不增。任一耦合 $(X,Y)$ 的成本可写成
+\[
+ \mathbb E|X-y_1|^p+\sum_{j=1}^{M-1}\mathbb E\big[h_j(X)\mathbf1_{\{Y>y_j\}}\big].
+\]
+每个事件 $\{Y>y_j\}$ 的概率为 $1-s_j$。令 $B=\{X>s_j\}$，用
+$(h_j(X)-h_j(s_j))(\mathbf1_{\{Y>y_j\}}-\mathbf1_B)\ge0$，取期望可见各项在取 $B$ 时最小。上述分段映射同时达到这些下界，因而最优。$p=1$ 时递减可以不严格，不能据此推出唯一性。
+\item 每个区间长度 $1/n$，其中点为 $y_j$。将积分变量平移到这个中点，单段的平方成本为
+\[
+ \int_{-1/(2n)}^{1/(2n)}u^2\,du=\frac{1}{12n^3}.
+\]
+相同的 $n$ 段相加，得 $\Wtwo^2(\alpha,\beta)=1/(12n^2)$。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=4.4cm,y=.85cm]
+\draw (0,1)--(1,1);
+\foreach \u in {0,.28,.65,1} \draw (\u,.92)--(\u,1.08);
+\node[above] at (0,1) {$0$};
+\node[above] at (.28,1) {$s_1$};
+\node[above] at (.65,1) {$s_2$};
+\node[above] at (1,1) {$1$};
+\foreach \u/\v/\j in {.14/.10/1,.465/.50/2,.825/.90/3} {
+ \draw[->] (\u,.9)--(\v,.1);
+ \fill (\v,0) circle (2pt) node[below] {$y_{\j}$};
+}
+\node[right] at (1.10,.95) {源区间};
+\node[right] at (1.10,.05) {目标原子};
+\end{tikzpicture}
+
+示意：三个目标原子时，各段长度即对应的目标质量。
+\end{center}
+
+\Ex{M4}{两个区间上的均匀分布}
+\textbf{题目。}设 $\alpha=\Unif_{[a,b]}$、$\beta=\Unif_{[c,d]}$，其中 $a<b$、$c<d$。采用平方距离为成本：（i）求最优 Monge 映射；（ii）将 $\Wtwo^2(\alpha,\beta)$ 写成闭式。
+
+\textbf{提示。}先让映射前后的累积概率相等，再把分位函数写成均值与中心化项之和。
+
+\textbf{详解。}
+（i）一维凸距离成本的递增重排是最优的。令 $(T(x)-c)/(d-c)=(x-a)/(b-a)$，得到
+\[
+ T(x)=c+\frac{d-c}{b-a}(x-a)\qquad(a\le x\le b).
+\]
+由于它严格递增且按相同比例缩放区间，推前的确是目标均匀分布。
+（ii）记两分布的均值分别为 $m_\alpha=(a+b)/2$、$m_\beta=(c+d)/2$，区间长度分别为 $\ell_\alpha=b-a$、$\ell_\beta=d-c$。等分位点之差为
+$(m_\alpha-m_\beta)+(\ell_\alpha-\ell_\beta)(t-\tfrac12)$。在 $0\le t\le1$ 上将其平方积分：交叉项因 $\int_0^1(t-\tfrac12)\,dt=0$ 消失，且 $\int_0^1(t-\tfrac12)^2\,dt=1/12$，所以
+\[
+ \Wtwo^2(\alpha,\beta)=(m_\alpha-m_\beta)^2+
+ \frac{(\ell_\alpha-\ell_\beta)^2}{12}.
+\]
+
+\Ex{M5}{绝对距离成本下的多个最优映射}
+\textbf{题目。}设 $\alpha=\Unif_{[0,2]}$、$\beta=\Unif_{[1,3]}$，成本为 $|x-y|$。（i）证明 $T_1(x)=x+1$ 最优，并求 $\Wone(\alpha,\beta)$；（ii）证明
+\[
+ T_2(x)=
+ \begin{cases}
+ x+2,&0\le x\le1,\\
+ x,&1<x\le2
+ \end{cases}
+\]
+也最优。
+
+\textbf{提示。}所有耦合的代价至少为两分布均值之差。检查两个映射是否推前正确，并能否实现这个下界。
+
+\textbf{详解。}
+（i）对任一耦合 $(X,Y)$，有 $\mathbb E|Y-X|\ge\mathbb E(Y-X)=2-1=1$。等号成立当且仅当 $Y\ge X$ 几乎处处，因为 $|Y-X|-(Y-X)=2(X-Y)_+$。平移 $T_1$ 将源密度送到目标密度，且处处满足等号条件，所以 $\Wone(\alpha,\beta)=1$。
+（ii）$T_2$ 把 $[0,1]$ 平移到 $[2,3]$，把 $(1,2]$ 留在原处；两段密度均为 $1/2$，在端点 $2$ 的拼接不影响测度，因此推前仍为 $\beta$。它也满足 $T_2(x)\ge x$，代价为 $2\cdot\frac12+0\cdot\frac12=1$。两映射在正质量集合上不同，所以最优映射并不唯一。
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.72cm]
+\foreach \h in {0,5} {
+ \begin{scope}[xshift=\h cm]
+  \draw[->] (0,0)--(2.45,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,3.5) node[above] {$T(x)$};
+  \draw[dashed,gray] (0,0)--(2.15,2.15);
+  \foreach \x in {1,2} \node[below] at (\x,0) {$\x$};
+  \foreach \y in {1,2,3} \node[left] at (0,\y) {$\y$};
+ \end{scope}
+}
+\draw[thick] (0,1)--(2,3) node[right] {$T_1$};
+\draw[thick] (5,2)--(6,3) node[right] {$T_2$};
+\draw[thick] (6,1)--(7,2);
+\fill (6,3) circle (2pt);
+\draw[fill=white] (6,1) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+
+\Ex{M6}{仿射像之间的二次最优输运}
+\textbf{题目。}
+（1）设 $\mu\in\mathcal P_2(\R)$，$\nu=(x\mapsto ax+b)_{\push}\mu$，且 $a>0$。求二次代价下的最优映射，并用 $\mu$ 的均值 $m$ 和方差 $\sigma^2$ 表示 $\Wtwo$。
+（2）设 $\mu\in\mathcal P_2(\R^d)$ 绝对连续，$\nu=(x\mapsto Ax+b)_{\push}\mu$。给出一个保证 $Ax+b$ 为 Brenier 映射的简单矩阵条件，并用均值 $m$ 和协方差矩阵 $\Sigma$ 表示 $\Wtwo$。
+
+\textbf{提示。} 一维仿射映射的斜率为正时，保持原有的大小顺序；高维中，对称半正定矩阵可写进凸二次势函数。计算代价时，先减去均值。
+
+\textbf{详解。}
+（1）$T(x)=ax+b$ 单调递增并把 $\mu$ 推到 $\nu$，因此其对应耦合就是分位数耦合，即使 $\mu$ 有原子也成立：若 $Q_\mu$ 是广义分位函数，则 $Q_\nu(r)=aQ_\mu(r)+b$（$0<r<1$）。令 $X\sim\mu$，则
+\[
+ \Wtwo^2(\mu,\nu)
+ =\mathbb E[((1-a)X-b)^2]
+ =(1-a)^2\sigma^2+\big((1-a)m-b\big)^2 .
+\]
+第二个等号把 $X$ 写成 $(X-m)+m$，利用 $\mathbb E(X-m)=0$ 消去交叉项。所求距离是右端的非负平方根。
+
+（2）一个充分条件是 $A$ 对称半正定，因为此时 $\varphi(x)=\tfrac12x^\top Ax+b^\top x$ 凸且 $\nabla\varphi(x)=Ax+b$。该映射已按定义把 $\mu$ 推到 $\nu$，故由 Brenier 定理为几乎处处唯一的最优映射。取 $M=I-A$，位移写成 $M(X-m)+(Mm-b)$，交叉项仍为零；又
+$\mathbb E\|M(X-m)\|^2=\operatorname{tr}(M\Sigma M^\top)$。因此
+\[
+ \Wtwo^2(\mu,\nu)=\operatorname{tr}\big((I-A)\Sigma(I-A)^\top\big)
+                  +\|(I-A)m-b\|^2 .
+\]
+开平方即得距离。该条件允许 $A$ 奇异，题目不要求目标分布绝对连续。
+
+\Ex{M7}{分段常密度之间的最优映射}
+\textbf{题目。} 设 $\alpha,\beta$ 在 $[0,1]$ 外的密度均为零，在 $[0,1]$ 内分别为
+\[
+ \rho_\alpha(x)=
+ \begin{cases}2/3,&0\le x<1/2,\\4/3,&1/2\le x\le1,\end{cases}
+ \qquad
+ \rho_\beta(x)=
+ \begin{cases}4/3,&0\le x<1/2,\\2/3,&1/2\le x\le1.\end{cases}
+\]
+构造并画出二次代价下的最优 Monge 映射，计算 $\Wtwo^2(\alpha,\beta)$。
+
+\textbf{提示。} 求两个累积分布函数。目标分段点的累计质量为 $2/3$，找出源分布何处达到该质量，再分三段求代价。
+
+\textbf{详解。} 两密度各积分为 $1$。在 $[0,1]$ 上，$C_\alpha$ 的两段依次为 $2x/3$ 与 $(4x-1)/3$；$C_\beta$ 的两段依次为 $4x/3$ 与 $(2x+1)/3$，在区间外均作通常的 $0,1$ 延拓。$C_\alpha(1/2)=1/3$，而满足 $C_\alpha(x)=C_\beta(1/2)=2/3$ 的点为 $x=3/4$。反解 $C_\beta$ 得目标分位数：当 $r\le 2/3$ 时为 $3r/4$，当 $r\ge2/3$ 时为 $(3r-1)/2$。依次代入得到单调最优映射
+\[
+ T(x)=
+ \begin{cases}
+ x/2,&0\le x\le1/2,\\
+ x-1/4,&1/2<x\le3/4,\\
+ 2x-1,&3/4<x\le1.
+ \end{cases}
+\]
+据此依次连接 $(0,0),(1/2,1/4),(3/4,1/2),(1,1)$ 即得所求图像；三段斜率分别为 $1/2,1,2$。
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=4cm,font=\small]
+\draw[exo axis] (0,0)--(1.14,0) node[right] {$x$};
+\draw[exo axis] (0,0)--(0,1.13) node[above] {$T(x)$};
+\draw[exo guide] (0,0)--(1,1);
+\draw[exo map] (0,0)--(.5,.25)--(.75,.5)--(1,1);
+\foreach \x/\y in {0/0,.5/.25,.75/.5,1/1}
+  \fill[mapcolor] (\x,\y) circle (1.6pt);
+\node[below left] at (0,0) {$0$};
+\node[below right] at (.5,.25) {\scriptsize$(1/2,1/4)$};
+\node[right] at (.75,.5) {\scriptsize$(3/4,1/2)$};
+\node[right] at (1,1) {\scriptsize$(1,1)$};
+\end{tikzpicture}
+\end{center}
+最优代价是
+\[
+ \begin{aligned}
+ \Wtwo^2(\alpha,\beta)
+ &=\frac{2}{3}\int_0^{1/2}\frac{x^2}{4}\,dx
+   +\frac{4}{3}\int_{1/2}^{3/4}\frac1{16}\,dx
+   +\frac{4}{3}\int_{3/4}^1(1-x)^2\,dx\\
+ &=\frac1{144}+\frac1{48}+\frac1{144}=\frac5{144}.
+ \end{aligned}
+\]
+
+\Ex{M8}{二次 Wasserstein 距离的平移分解}
+\textbf{题目。} 设 $\alpha,\beta\in\mathcal P_2(\R^d)$，且 $\alpha$ 有 Lebesgue 密度。令 $T_u(x)=x+u$，全题使用
+\[
+ \Wtwo^2(\alpha,\beta)=\inf_{S_{\push}\alpha=\beta}\int\|x-S(x)\|^2\,d\alpha(x).
+\]
+（1）证明存在唯一的 $a,b$，使 $\alpha_0=(T_{-a})_{\push}\alpha$、$\beta_0=(T_{-b})_{\push}\beta$ 的均值均为零，且 $\alpha=(T_a)_{\push}\alpha_0$、$\beta=(T_b)_{\push}\beta_0$。
+（2）证明 $\Wtwo^2(\alpha,\beta)=\|a-b\|^2+\Wtwo^2(\alpha_0,\beta_0)$。
+（3）若 $T_0$ 是从 $\alpha_0$ 到 $\beta_0$ 的 Brenier 映射，证明 $T(x)=T_0(x-a)+b$ 是从 $\alpha$ 到 $\beta$ 的 Brenier 映射。
+
+\textbf{提示。} 平移后的均值等于原均值加平移向量。平移给出两组可行映射之间的一一对应，利用两端的零均值消去代价的交叉项。
+
+\textbf{详解。}
+（1）二阶矩有限蕴含一阶矩有限。取 $a=\int x\,d\alpha(x)$、$b=\int y\,d\beta(y)$；平移后首项的均值为 $\int (x-a)\,d\alpha(x)=0$，第二项同理。若另一个 $\widetilde a$ 也使均值为零，便有 $a-\widetilde a=0$；$b$ 的唯一性同理。反向平移即恢复原测度。
+
+（2）若 $(S_0)_{\push}\alpha_0=\beta_0$，则 $S(x)=S_0(x-a)+b$ 满足 $S_{\push}\alpha=\beta$；反过来取 $S_0(z)=S(z+a)-b$。换元 $x=z+a$，代价等于 $\int\|z-S_0(z)+(a-b)\|^2\,d\alpha_0(z)$。其中
+\[
+ \int (z-S_0(z))\,d\alpha_0(z)
+ =\int z\,d\alpha_0(z)-\int y\,d\beta_0(y)=0 .
+\]
+故每对对应映射的代价相差 $\|a-b\|^2$。两边取下确界即得分解式，无须事先假设下确界取到。
+
+（3）按上述对应，$T$ 可行且代价等于 $\Wtwo^2(\alpha_0,\beta_0)+\|a-b\|^2$，故最优。平移保留绝对连续性，Brenier 定理给出几乎处处的唯一性。也可直接平移势函数：若 $T_0=\nabla\varphi_0$，则 $\varphi(x)=\varphi_0(x-a)+b^\top x$ 仍凸，且其梯度就是 $T$。
+
+\Ex{M9}{代价的可分项与正比例变换}
+\textbf{题目。} 固定 $\alpha,\beta\in\mathcal P_2(\R^d)$，只考虑满足 $T_{\push}\alpha=\beta$ 的 Monge 映射。
+（1）设 $c$ 为可测实值代价，对所有可行映射，其积分在扩展实数意义下有定义（例如 $c\ge0$）。给定 $u\in L^1(\alpha)$、$v\in L^1(\beta)$，证明 $c$ 与 $\widetilde c(x,y)=c(x,y)+u(x)+v(y)$ 的极小映射集合相同。
+（2）证明若 $\lambda>0$，则 $c$ 与 $\lambda c$ 有相同的极小映射集合。
+（3）证明二次代价 $\|x-y\|^2$ 与 $-x^\top y$ 有相同的极小映射集合。
+
+\textbf{提示。} 把 $\int v(T(x))\,d\alpha(x)$ 改写成对目标测度的积分；展开距离平方，注意内积项前的系数。
+
+\textbf{详解。}
+（1）对任何可行映射，由推前关系有
+\[
+ \int \widetilde c(x,T(x))\,d\alpha(x)
+ =\int c(x,T(x))\,d\alpha(x)+\int u\,d\alpha+\int v\,d\beta .
+\]
+新增两项之和是一个有限常数，与 $T$ 无关。因此所有可行映射的代价次序不变。
+（2）积分按正系数 $\lambda$ 缩放，仍保序。两问都不需要预设存在极小映射；若没有极小映射，两边都没有。
+（3）由
+$\|x-y\|^2=\|x\|^2+\|y\|^2-2x^\top y$，
+前两项的积分仅依赖边缘分布且有限；内积项可积，因为 $2|x^\top y|\le\|x\|^2+\|y\|^2$。先去掉可分项，再去掉正因子 $2$，所得极小映射集合不变。若 $V_{\rm lin}$ 是 $-x^\top y$ 的最优值，则二次代价的最优值为
+\[
+ \int\|x\|^2\,d\alpha(x)+\int\|y\|^2\,d\beta(y)+2V_{\rm lin}.
+\]
+因此“极小映射相同”绝不意味着“最优值相同”。
+
+\Ex{M10}{分位数耦合的显式计算}
+\textbf{题目。} 设 $\alpha=\Unif[0,1]$，$\beta$ 支撑在 $[0,1]$ 上，密度为 $\rho_\beta(y)=2y$。
+（1）求分布函数 $C_\alpha,C_\beta$ 及其分位数函数；
+（2）利用一维单调输运，求二次代价下的最优映射 $T=C_\beta^{-1}\circ C_\alpha$；
+（3）分别用映射积分 $\int_0^1|x-T(x)|^2\,dx$ 和分位数积分
+$\int_0^1|C_\alpha^{-1}(r)-C_\beta^{-1}(r)|^2\,dr$ 计算 $\Wtwo^2(\alpha,\beta)$。
+
+\textbf{提示。} 先在 $[0,y]$ 上积分 $2y$ 所代表的密度，再反解分位数。先算源分布函数，再代入目标分位数；最后展开平方逐项积分。
+
+\textbf{详解。} （1）在 $[0,1]$ 上，$C_\alpha(x)=x$，$C_\beta(y)=y^2$；区间左侧二者都是 $0$，右侧都是 $1$。故在 $0<r<1$ 上，
+$C_\alpha^{-1}(r)=r$，$C_\beta^{-1}(r)=\sqrt r$，向两端连续延拓分别取 $0,1$。
+（2）源分布函数在支撑区间上恒等，故 $T(x)=\sqrt{x}$；事实上，若 $X\sim\alpha$，则
+$\mathbb P(\sqrt X\le y)=\mathbb P(X\le y^2)=y^2$（$0\le y\le1$），确实给出目标分布。
+（3）映射公式给出
+\[
+ \Wtwo^2(\alpha,\beta)=\int_0^1(x^2-2x^{3/2}+x)\,dx
+   =\frac13-\frac45+\frac12=\frac1{30}.
+\]
+分位数公式则给出 $\int_0^1(r-\sqrt r)^2\,dr$，与上式同值。两式的被积函数相同，是因为源分位数为恒等函数。
+
+\Ex{M11}{分布函数如何把概率质量推到单位区间}
+\textbf{题目。} 设 $\alpha$ 是 $\R$ 上的概率测度，$F(x)=C_\alpha(x)=\alpha((-\infty,x])$。
+（1）若 $\alpha$ 无原子（等价于 $F$ 连续），证明 $F_{\push}\alpha=\Unif[0,1]$，并指出哪里用到连续性。无原子未必意味着存在密度。
+（2）若按递增次序列出的原子为 $x_1<x_2<\cdots$，且 $\alpha=\sum_i p_i\delta_{x_i}$、$\sum_i p_i=1$，求 $X\sim\alpha$ 时 $F(X)$ 的分布，证明 $\mathbb P(F(X)\le t)\le t$（$0\le t\le1$），并说明在跳跃后的累计值处取等。
+
+\textbf{提示。} 第一问可把均匀随机变量代入广义逆，再代回 $F$；第二问在 $x_i$ 处用累计质量 $s_i=\sum_{j\le i}p_j$，只累加满足 $s_i\le t$ 的项。
+
+\textbf{详解。} （1）记 $Q(u)=\inf\{x:F(x)\ge u\}$，$0<u<1$。利用分布函数的右连续性，
+$Q(u)\le x$ 当且仅当 $u\le F(x)$；故 $U\sim\Unif(0,1)$ 时 $Q(U)$ 服从 $\alpha$。
+连续性用在 $F(Q(u))=u$：右连续性保证 $F(Q(u))\ge u$；若严格大于，左连续性会使某个更小的 $x$ 仍满足 $F(x)\ge u$，与下确界矛盾。平台不影响论证。因此 $F(Q(U))=U$，得到所求推前测度。端点 $0,1$ 不必为分位数选取有限值。
+\par （2）设各 $p_i>0$（零质量项可删去），并置 $s_0=0$。由于 $F(x_i)=s_i$，
+\[
+ F_{\push}\alpha=\sum_i p_i\delta_{s_i},\qquad
+ H(t):=\mathbb P(F(X)\le t)=\sum_{s_i\le t}p_i\le t .
+\]
+有限初段的质量就是它的末项累计值；无限时取极限。$t=s_i$ 及 $t=0,1$ 时取等。该分布离散，与原子位置无关，其分布函数总不超过均匀分布的分布函数。
+\par 原稿进一步比较两个分布。每个区间 $[s_{i-1},s_i)$ 上 $H(t)=s_{i-1}$，故 Kolmogorov--Smirnov 距离为 $\sup_i p_i$。从均匀分布到该离散分布的一维单调映射将 $(s_{i-1},s_i]$ 送到 $s_i$，故
+\[
+ \Wone(F_{\push}\alpha,\Unif[0,1])
+   =\sum_i\int_{s_{i-1}}^{s_i}(s_i-r)\,dr
+   =\frac12\sum_i p_i^2 .
+\]
+例如，$n\ge2$ 时在 $x_i=(i-1)/(n-1)$ 各放质量 $1/n$，推前分布就在格点 $i/n$ 各放质量 $1/n$。两种距离分别为 $1/n$ 和 $1/(2n)$；这些纯原子分布弱收敛到连续均匀分布。
+\par\emph{范围说明。} 第二问沿用原题的递增可枚举假设，不声称任意可数原子集都能这样排序。
+
+\Ex{M12}{均匀分布在平方映射下的推前}
+\textbf{题目。} 设 $\alpha=\Unif[-1,1]$，$T(x)=x^2$。（1）求 $\beta=T_{\push}\alpha$ 关于 Lebesgue 测度的密度；（2）核对密度的积分为 $1$；（3）画出密度的图形，并说明它在 $0$ 和 $1$ 附近的行为。
+
+\textbf{提示。} 可以先求 $\mathbb P(X^2\le y)$ 再微分，也可以叠加 $\pm\sqrt y$ 两个分支的贡献。归一化用原函数 $\sqrt y$；可积的奇性不等于原子。
+
+\textbf{详解。} （1）$X\sim\alpha$ 时，其密度在 $[-1,1]$ 上为 $1/2$。对 $0<y<1$，两个逆像是 $\pm\sqrt y$，且各处 $|T'(x)|=2\sqrt y$。每一分支的密度贡献为 $1/(4\sqrt y)$，相加给出 $\rho_\beta(y)=1/(2\sqrt y)$，在 $[0,1]$ 外为 $0$。也可直接算得 $C_\beta(y)=\mathbb P(-\sqrt y\le X\le\sqrt y)=\sqrt y$（$0\le y\le1$）。
+（2）$\int_0^1(2\sqrt y)^{-1}\,dy=[\sqrt y]_0^1=1$。
+（3）图像在 $(0,1)$ 上是一条严格递减的曲线，从 $0$ 的右侧趋于 $+\infty$，在 $1$ 的左端极限为 $1/2$；区间外为零。靠近原点时，两条分支都把一段较长的输入压缩到较短的输出区间，但 $\beta(\{0\})=\alpha(\{0\})=0$，没有原子。密度在两个端点如何赋值不改变分布。
+
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=.85cm, font=\small]
+  \draw[exo axis] (-.10,0)--(1.18,0) node[right] {$y$};
+  \draw[exo axis] (0,-.20)--(0,3.65) node[above] {$\rho_\beta(y)$};
+  \draw[exo guide] (0,.5) node[left] {$\tfrac12$} --(1,.5)--(1,0) node[below] {$1$};
+  \draw[targetcolor,thick] (-.09,0)--(0,0);
+  \draw[exo target,domain=.16:1,smooth,variable=\t]
+     plot ({\t*\t},{.5/\t});
+  \draw[exo target,-{Stealth}] (.0256,3.125)--(.020,3.52);
+  \draw[exo target] (1,0)--(1.12,0);
+  \node[targetcolor,right] at (.16,1.82) {$1/(2\sqrt y)$};
+\end{tikzpicture}
+\end{center}
+
+\Ex{M13}{旋转不变分布之间的径向输运}
+\textbf{题目。} 设 $\alpha,\beta\in\mathcal P_2(\R^d)$ 对所有正交变换不变，且 $\alpha$ 绝对连续。记
+$F_\mu(r)=\mu(\{x:\|x\|\le r\})$（$r\ge0$），并在 $0<u<1$ 上取其广义逆。
+（1）证明二次代价的唯一最优映射满足 $Q\circ T\circ Q^{-1}=T$（对每个正交 $Q$，$\alpha$-几乎处处），并可选取径向代表
+$T(x)=t(\|x\|)x/\|x\|$，其中 $x\ne0$，$t$ 在有关半径上非负且非减。
+（2）证明 $t(r)=F_\beta^{-1}(F_\alpha(r))$ 对几乎所有源半径成立；若目标在某个球面上集中了正质量，是否仍有 $F_\beta(t(r))=F_\alpha(r)$？
+（3）若源与目标分别为正半径 $R_\alpha,R_\beta$ 的球内均匀分布，求映射和平方代价（球心均为原点）。
+
+\textbf{提示。} 先对每个固定正交变换用唯一性。为避免对不可数多个变换合并零测集，直接用
+$\|x-y\|\ge|\|x\|-\|y\||$ 构造径向最优映射。把一维单调重排用于半径；目标分布函数可能有跳跃。均匀球的径向分布函数为 $(r/R_\alpha)^d$（$0\le r\le R_\alpha$）。
+
+\textbf{详解。} （1）正交共轭保持边际及代价，因此 $Q\circ T\circ Q^{-1}$ 仍最优，由 Brenier 唯一性，对每个固定 $Q$ 都与 $T$ 几乎处处相同。令 $R=\|X\|$（$X\sim\alpha$）。源半径没有原子，因为每个球面（包括原点）都具有零 Lebesgue 测度。旋转不变性给出 $X=RU$，其中 $U$ 独立于 $R$ 且在单位球面上均匀；例如可先用一个独立的 Haar 随机正交矩阵旋转 $X$ 来验证这一联合分布。在 $d=1$ 时，球面为 $\{-1,1\}$。取 $t=F_\beta^{-1}\circ F_\alpha$。由概率积分变换，$F_\alpha(R)$ 均匀，故 $t(R)$ 服从目标半径分布。由旋转不变性，独立的均匀方向与该半径合成 $t(R)U$，其分布为 $\beta$，目标原点处的质量也包括在内。
+任意耦合 $\pi$ 的二次代价满足
+\[
+ \int\|x-y\|^2\,d\pi
+ \ \ge\ \int|\|x\|-\|y\||^2\,d\pi
+ \ \ge\ \int |r-t(r)|^2\,d(\|\cdot\|_{\push}\alpha)(r).
+\]
+构造的映射使两式均取等：它沿射线不改变方向，并对半径按一维最优方式重排。故它是唯一最优映射的径向代表；$x=0$ 处可任意定值。
+
+（2）上述构造即给出分位数公式。取 $u=F_\alpha(r)\in(0,1)$，则
+\[
+ F_\beta(t(r)^-)\le u\le F_\beta(t(r)).
+\]
+目标分布函数在 $t(r)$ 处连续时，右侧取等；在跳跃区间的内部则严格不等，在该跳跃区间的上端仍可取等。例如目标在单位球面上均匀，便有 $t(r)=1$，$F_\beta(t(r))=1$，而 $F_\alpha(R)$ 几乎处处小于 $1$。一般成立的是半径测度的推前等式，而不是逐点的分布函数等式。
+（3）配对两球的径向分位数，得 $T(x)=(R_\beta/R_\alpha)x$。用径向密度 $d\,r^{d-1}/R_\alpha^d$积分，可得
+$\mathbb E\|X\|^2=dR_\alpha^2/(d+2)$。因此
+\[
+ \Wtwo^2(\alpha,\beta)
+ =\frac{d}{d+2}(R_\alpha-R_\beta)^2 .
+\]
+亦可由正比例伸缩是凸二次函数的梯度，直接辨认其最优性。
+
+\clearpage
+\Sec{discrete}{第二组　离散 Kantorovich 耦合}
+\Ex{D1}{求直线上的单调耦合}
+\label{ex:discrete13}
+\textbf{题目。}设 \(x_1<x_2<x_3,\ y_1<y_2<y_3\)。考虑总质量均为 \(3\) 的两个有限测度，权重分别为 \(a=(1.1,0.8,1.1)\)、\(b=(1,1,1)\)。在二次代价 \(c(x,y)=|x-y|^2\) 下，求最优耦合矩阵 \(P\in\R_+^{3\times3}\)。
+
+\textbf{提示。}记累积质量为 \(A_i,B_j\)，且 \(A_0=B_0=0\)。源质量区间 \((A_{i-1},A_i]\) 与目标质量区间 \((B_{j-1},B_j]\) 的重叠长度，就是单调方案的第 \(i,j\) 项。
+
+\textbf{详解。}若 \(x<x'\)、\(y<y'\)，则把等量质量从交叉配对 \((x,y'),(x',y)\) 改为顺序配对 \((x,y),(x',y')\)，每单位交换质量可减小代价 \(2(x'-x)(y'-y)>0\)。所以最优方案不能有交叉的正项。对于编号最小的一对剩余源点与目标点，必须配给两者剩余质量的较小值：否则该源点还要把质量送往更右的目标，同时该目标又要接收更右源点的质量，恰构成交叉。重复这一操作，即得从左到右填充的唯一非交叉方案；最优解必存在，因为可行矩阵集合非空紧致而代价连续线性。这里 \(A=(1.1,1.9,3)\)、\(B=(1,2,3)\)，故
+\[
+ P=\begin{pmatrix}1&0.1&0\\0&0.8&0\\0&0.1&1\end{pmatrix}.
+\]
+各行之和为 \(1.1,0.8,1.1\)，各列之和均为 \(1\)。这里没有把总质量归一化。
+
+\Ex{D2}{直线上的含参数方案}
+\label{ex:param}
+\textbf{题目。}以下两问均假定源、目标支撑点分别严格递增，代价为 \(|x-y|^2\)。两边质量相同但未归一化；将两边权重及方案矩阵同时除以总质量，便得到概率测度与相应方案。
+\begin{enumerate}
+\item 对 \(a=(1+\varepsilon,1-\varepsilon)\)、\(b=(1,1)\)，设 \(|\varepsilon|\le1\)，按 \(\varepsilon\) 的符号求 \(P\in\R_+^{2\times2}\)。
+\item 对 \(a=(1+\varepsilon,1+\eta,1-\varepsilon-\eta)\)、\(b=(1,1,1)\)，在三个源权重均非负的条件下，分别求（i）\(\varepsilon>0,\eta>0\) 及（ii）\(\varepsilon<0,\eta>0\) 时的单调最优方案 \(P\in\R_+^{3\times3}\)。
+\end{enumerate}
+
+\textbf{提示。}（1）先用第一行填第一列，不足的部分由第二行补齐，勿遗漏 \(\varepsilon=0\)。（2）比较第二个源累积质量 \(2+\varepsilon+\eta\) 与 \(2\)，以确定（ii）的分界。
+
+\textbf{详解。}（1）若 \(\varepsilon=0\)，则 \(P=I_2\)。若 \(\varepsilon>0\)，第一行填满第一列并把余量 \(\varepsilon\) 送至第二列；若 \(\varepsilon<0\)，第一行只能给第一列送 \(1+\varepsilon\)，第二行须补上 \(-\varepsilon\)。故
+\[
+ P=\begin{cases}
+ \begin{pmatrix}1&\varepsilon\\0&1-\varepsilon\end{pmatrix},&\varepsilon>0,\\[3pt]
+ \begin{pmatrix}1+\varepsilon&0\\-\varepsilon&1\end{pmatrix},&\varepsilon<0.
+ \end{cases}
+\]
+
+（2）（i）由可行性有 \(\varepsilon+\eta\le1\)。第一行填满第一列后把 \(\varepsilon\) 送往第二列；第二行用 \(1-\varepsilon\) 补齐第二列，把余量 \(\varepsilon+\eta\) 送往第三列；第三行补齐第三列，故
+\[
+ P=\begin{pmatrix}1&\varepsilon&0\\0&1-\varepsilon&\varepsilon+\eta\\0&0&1-\varepsilon-\eta\end{pmatrix}.
+\]
+（ii）置 \(\delta=-\varepsilon\)，可行条件为 \(0<\delta\le1,\ 0<\eta\le1+\delta\)。第一行将 \(1-\delta\) 全送往第一列，第二行再补 \(\delta\)，还剩 \(1+\eta-\delta\)。若 \(\eta\ge\delta\)，第二行能填满第二列，余下 \(\eta-\delta\) 送往第三列；若 \(\eta<\delta\)，第二行余量不足以填满第二列，第三行须先补 \(\delta-\eta\)，然后独自填满第三列。因此两种方案分别为
+\[
+ \begin{pmatrix}1+\varepsilon&0&0\\-\varepsilon&1&\eta+\varepsilon\\0&0&1-\eta-\varepsilon\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1+\varepsilon&0&0\\-\varepsilon&1+\eta+\varepsilon&0\\0&-(\varepsilon+\eta)&1\end{pmatrix}.
+\]
+逐行相加得到给定的 \(a\)，逐列相加均为 \(1\)。分界 \(\eta=\delta\) 时两式一致；可行性的等号允许零行，并不改变填充论证。\textbf{校注：}原稿在（ii）的提示性括注只列 \(\eta\le1-\varepsilon\)，这里把同时在题设中的 \(\varepsilon\ge-1\) 明写出来。
+
+\Ex{D3}{几种基本耦合}
+\label{ex:simple-couplings}
+\textbf{题目。}（a）求 \(\delta_x\) 与 \(\delta_y\) 的所有耦合。（b）求 \(\delta_x\) 与 \(\tfrac12(\delta_y+\delta_z)\) 的所有耦合，其中 \(y\ne z\)。（c）若两个有限正测度 \(\alpha,\beta\) 总质量不同，耦合集合 \(\Pi(\alpha,\beta)\) 是什么？
+
+\textbf{提示。}（a）两个坐标都几乎处处固定。（b）首坐标固定，次边缘决定两个质量份额。（c）耦合的总质量等于任一边缘的总质量。
+
+\textbf{详解。}（a）第一边缘迫使质量集中在 \(\{x\}\times Y\)，第二边缘又迫使质量集中在 \(X\times\{y\}\)，故唯一解为 \(\delta_{(x,y)}\)。（b）同理，质量只能落在 \((x,y)\)、\((x,z)\)，由第二边缘可知两处的质量各为 \(1/2\)，唯一解为 \(\tfrac12\delta_{(x,y)}+\tfrac12\delta_{(x,z)}\)。（c）若耦合 \(\pi\) 存在，则 \(\alpha(X)=\pi(X\times Y)=\beta(Y)\)，与假设矛盾，故 \(\Pi(\alpha,\beta)=\varnothing\)。这里默认单点集合可测；原稿（a）的乘积记号按两边所在空间统一为 \(X\times Y\)。
+
+\Ex{D4}{由离散最优耦合构造插值}
+\label{ex:discrete-interp}
+\textbf{题目。}设 \(\R^d\) 上有概率测度
+\(\alpha_0=\sum_{i=1}^n a_i\delta_{x_i}\)、\(\alpha_1=\sum_{j=1}^m b_j\delta_{y_j}\)，所有权重为正；\(x_i\) 两两不同，\(y_j\) 两两不同。设二次代价下的一个最优耦合为 \(\pi=\sum_{i,j}P_{ij}\delta_{(x_i,y_j)}\)，其中 \(P\) 非负，行、列和分别为 \(a,b\)。令 \(I_t(x,y)=(1-t)x+ty\)、\(\alpha_t=(I_t)_{\push}\pi\)，其中 \(t\in[0,1]\)。
+\begin{enumerate}
+\item[(a)] 核验两端点的推前测度。
+\item[(b)] 证明 \(\alpha_t\) 离散，用 \(P\) 的正项数给出原子数上界，并推出上界 \(nm\)。附问：为何可以选取正项数至多 \(n+m-1\) 的最优耦合？
+\item[(c)] 用 \(P\) 显式写出 \(\alpha_t\)。
+\item[(d)] 证明在 \(0<t<1\) 时，最优方案中两个不同的正项给出两个不同的位置。在 \(n=m\) 时刻画每时刻恰有 \(n\) 个原子的最优方案，并举例。
+\end{enumerate}
+
+\textbf{提示。}（a）令 \(t=0,1\)。（b）逐原子推前；附问考察运输多面体的顶点。（c）逐项求 \((i,j)\) 的像。（d）等量交换两条已占用边上的质量，检查两个端点差的内积；再数非空行与非空列。
+
+\textbf{详解。}（a）\(I_0,I_1\) 分别是第一、第二投影，所以两端恰为 \(\alpha_0,\alpha_1\)。（b）、（c）逐项推前得
+\[
+ \alpha_t=\sum_{i=1}^{n}\sum_{j=1}^{m}P_{ij}\,\delta_{(1-t)x_i+ty_j}.
+\]
+也就是说，若 \((X,Y)\) 的联合律为 \(\pi\)，它就是 \((1-t)X+tY\) 的律。同一位置上的权重相加，因此原子数至多为 \(P\) 的正项数，后者不超过 \(nm\)。附问取线性目标在非空紧致运输多面体上的一个最优顶点。若顶点正项超过 \(n+m-1\)，因边缘等式至多有 \(n+m-1\) 条线性独立约束，存在只支撑在这些正项上、行列和均零的非零扰动；正负方向均能走足够小的一步，违背顶点性质。
+
+（d）若 \(P_{ij},P_{kl}>0\) 且两行、两列均不同，可从这两项各取小量 \(\theta>0\) 移至交叉配对位置。最优性及平方展开给出
+\(\langle x_i-x_k,y_j-y_l\rangle\ge0\)；同行或同列时这个内积为零，无须交换。令 \(u=x_i-x_k,\ v=y_j-y_l\)，插值位置间的距离平方至少为 \((1-t)^2|u|^2+t^2|v|^2>0\)，因为不同边不可能同时满足 \(u=v=0\)。所以在内部时刻，正项数恰等于原子数。
+
+当 \(n=m\)，各行列均须含正项。恰有 \(n\) 个正项等价于每行每列各有一个，即存在排列 \(\sigma\)，使 \(P_{i,\sigma(i)}=a_i=b_{\sigma(i)}\)。凡是这种形式的\emph{最优}方案都在所有时刻恰给出 \(n\) 个原子；不能仅由排列与权重匹配断言最优。若两边都是等权测度，Birkhoff 定理保证至少有一个排列最优解；例如在直线上支撑点按升序排列时，取 \(\sigma(i)=i\)。
+
+\Ex{D5}{何时存在有限代价的耦合？}
+\label{ex:finite-feasibility-compact}
+\textbf{题目。}设 \(n\ge1\)，\(\alpha=n^{-1}\sum_{i=1}^n\delta_{x_i}\)、\(\beta=n^{-1}\sum_{j=1}^n\delta_{y_j}\)。代价 \(C_{ij}\in\R\cup\{+\infty\}\)，无穷代价表示禁止在标签对 \((i,j)\) 上传递质量。所谓有限代价的耦合，是指所有禁用位置分配的质量均为零。
+\begin{enumerate}
+\item[(i)] 在 \(2\times2\) 情形，按无穷项的位置给出可行的充要条件；可行时写出一个行和、列和均为 \(1/2\) 的方案。
+\item[(ii)] 记 \(E=\{(i,j):C_{ij}<+\infty\}\)。证明有限代价耦合存在，当且仅当存在排列 \(\sigma\) 使所有 \((i,\sigma(i))\) 属于 \(E\)。
+\end{enumerate}
+
+\textbf{提示。}（i）只有两个排列支撑。（ii）把耦合矩阵乘 \(n\) 后分解成排列矩阵的凸组合；禁用位置上的非负项不能相互抵消。
+
+\textbf{详解。}（i）两种支撑分别是主对角线、反对角线；两条对角线至少有一条全部有限，当且仅当可行。若两条均被阻断，两处阻断位置必共一行或一列，因而出现全禁行或全禁列，无法满足正边缘质量。若至少一条可用，取相应的
+\[
+ \begin{pmatrix}1/2&0\\0&1/2\end{pmatrix}
+ \quad\text{或}\quad
+ \begin{pmatrix}0&1/2\\1/2&0\end{pmatrix}.
+\]
+（ii）排列存在时，将 \(1/n\) 置于每个选中位置，其余置零，即为所求。反过来，设 \(P\) 可行，则 \(Q=nP\) 双随机。由 Birkhoff--von Neumann 定理，
+\(Q=\sum_k\lambda_k\Pi_{\sigma_k}\)，其中 \(\lambda_k>0,\ \sum_k\lambda_k=1\)，而 \(\Pi_{\sigma_k}\) 为排列矩阵。每一禁用位置上的 \(Q\) 元素为零，因此所有参与的排列矩阵在该位置也为零。任取一个出现的排列，便满足条件。
+
+\textbf{校注。}代价矩阵按标签定义。若支撑点有重复，仍可在编号的 \(n\) 个等权原子之间讨论上述矩阵；若代价本来是位置对的函数，重复坐标对应的代价值必须相容。否则，未附标签的位置耦合并不能确定题设所说的禁用矩阵条目。
+
+\clearpage
+\Sec{continuous}{第三组　连续 Kantorovich 耦合}
+\Ex{C1}{三个基本情形下的耦合}
+\textbf{题目。}（a）设 $\alpha,\beta$ 是两个总质量不同的有限正测度。求其耦合集 $\Pi(\alpha,\beta)$。（b）求下列两对测度的全部耦合：（i）$\delta_x$ 与 $\Unif[0,1]$；（ii）$\tfrac12(\delta_x+\delta_y)$ 与 $\Unif[0,1]$，其中 $x\ne y$。
+
+\textbf{提示。}（a）比较耦合及其两个边缘的总质量。（b-i）第一坐标固定。（b-ii）给定第二坐标 $t$，将第一坐标取 $x$ 的条件概率记为 $q(t)$，再用第一边缘约束。
+
+\textbf{详解。}（a）设两边缘分别定义在 $X,Y$ 上。任一耦合 $\pi$ 必满足 $\alpha(X)=\pi(X\times Y)=\beta(Y)$，故总质量不等时耦合集为空。
+
+（b-i）第一坐标几乎必然等于 $x$；第二坐标的分布已指定，唯一耦合是 $\delta_x\otimes\Unif[0,1]$。
+
+（b-ii）记 $\lambda$ 为 $[0,1]$ 上的勒贝格测度。将 $\pi$ 限制到第一坐标分别为 $x,y$ 的两条纤维并投影到第二坐标，得到两个非负测度，其和为 $\lambda$，故各自均有密度，且密度之和几乎处处为 $1$。因此全部耦合恰为
+\[
+ \pi_q(du,dt)=[q(t)\delta_x(du)+(1-q(t))\delta_y(du)]\,dt,
+ \qquad 0\le q\le1,\quad\int_0^1q(t)\,dt=\tfrac12 .
+\]
+这里 $q$ 可测，且相差零测集的函数给出同一耦合；积分条件正对应第一边缘在 $x$ 处的质量。也可按第一坐标写为 $\tfrac12\delta_x\otimes\mu_x+\tfrac12\delta_y\otimes\mu_y$，其中 $\mu_x,\mu_y$ 为概率测度，满足 $(\mu_x+\mu_y)/2=\lambda$。两种写法通过 $\mu_x=2q\,dt,\ \mu_y=2(1-q)\,dt$ 对应。
+
+若 $A\subset[0,1]$ 可测且 $\lambda(A)=1/2$，取 $q=\mathbf1_A$，得到在 $A,A^c$ 上分别将第一坐标定为 $x,y$ 的耦合；对应条件律为 $\Unif(A),\Unif(A^c)$，均按限制后的勒贝格测度归一化。它是极点：若 $\mathbf1_A$ 是两个可行函数的非平凡凸组合，则两函数在 $A$ 上都必须为 $1$，在 $A^c$ 上都必须为 $0$，均按几乎处处理解。
+
+\Ex{C2}{一维零均值高斯分布的耦合}
+\textbf{题目。}设 $\alpha=\mathcal N(0,\sigma_\alpha^2)$、$\beta=\mathcal N(0,\sigma_\beta^2)$，其中 $\sigma_\alpha,\sigma_\beta\ge0$。考虑联合高斯耦合 $\pi=\mathcal N(0,\Sigma)$，其中
+\[
+ \Sigma=\begin{pmatrix}\sigma_\alpha^2&c\\c&\sigma_\beta^2\end{pmatrix}\succeq0.
+\]
+（a）用 $c$ 表示二次输运代价 $\mathbb E[(X-Y)^2]$。（b）求 $c$ 的可行范围。（c）在高斯耦合类中求 Kantorovich 最优值。（d）逐情形求 $\Sigma$ 的秩和 $\pi$ 的支撑，并将最优高斯耦合与 Brenier 定理比较。
+
+\textbf{提示。}（a）展开平方。（b）检查对角元和行列式。（c）最大化协方差，并用柯西–施瓦茨不等式比较非高斯耦合。（d）中心高斯分布的支撑是协方差矩阵的像空间。
+
+\textbf{详解。}（a）二次代价等于 $\sigma_\alpha^2+\sigma_\beta^2-2c$，因为 $c=\mathbb E[XY]$。（b）两个对角元已非负，故只须 $\det\Sigma=\sigma_\alpha^2\sigma_\beta^2-c^2\ge0$，等价于 $|c|\le\sigma_\alpha\sigma_\beta$。
+
+（c）代价随 $c$ 递减，最优选择为 $c^*=\sigma_\alpha\sigma_\beta$。任意耦合都由柯西–施瓦茨不等式满足同一协方差上界，故高斯最优解也是全局最优解：
+\[
+ \Wtwo^2(\alpha,\beta)=(\sigma_\alpha-\sigma_\beta)^2 .
+\]
+若 $\sigma_\alpha>0$，在 $c=c^*$ 时，$\mathbb E[(Y-\sigma_\beta X/\sigma_\alpha)^2]=0$，故最优图映射为 $x\mapsto \sigma_\beta x/\sigma_\alpha$；若 $\sigma_\alpha=0$，只能取 $c=0$，代价为 $\sigma_\beta^2$。
+
+（d）两标准差均为正时，若 $|c|<\sigma_\alpha\sigma_\beta$，秩为 $2$，有非退化密度，支撑为 $\R^2$。若 $c=\pm\sigma_\alpha\sigma_\beta$，秩为 $1$，支撑分别是 $y=\pm(\sigma_\beta/\sigma_\alpha)x$。若仅 $\sigma_\alpha=0$，则秩为 $1$，支撑为竖直轴；若仅 $\sigma_\beta=0$，则秩为 $1$，支撑为水平轴。两者皆零时秩为 $0$，支撑仅为原点。
+
+当 $\sigma_\alpha>0$ 时，源测度绝对连续，Brenier 定理保证最优耦合由凸函数的梯度给出，此处为凸函数 $\phi(x)=\sigma_\beta x^2/(2\sigma_\alpha)$ 的梯度。该映射为非减（编者注：当 $\sigma_\beta=0$ 时是常值，不一定严格递增）。若 $\sigma_\alpha=0<\sigma_\beta$，确定性映射只能把源原子送到一个点，不可能生成目标高斯分布；若两个标准差均为零，最优耦合则仍可由映射给出。
+
+\Ex{C3}{均匀分布与两个原子之间的最优输运}
+\textbf{题目。}设 $x\ne y$，$\alpha=\Unif[0,1]$、$\beta=\tfrac12\delta_x+\tfrac12\delta_y$，代价 $c(u,v)=|u-v|^2$。对 $|u-v|^p$（$p\ge1$），单调重排也最优，但 $p=1$ 时可能不唯一。（a）求将 $\alpha$ 推送到 $\beta$ 的二次代价最优 Monge 映射。（b）是否存在反向推送 $\beta$ 到 $\alpha$ 的 Monge 映射？（c）给出从 $\alpha$ 到 $\beta$ 的一个最优 Kantorovich 耦合。
+
+\textbf{提示。}（a）将两个目标原子排序，配对相同分位数。（b）通过映射，两个原子最多产生两个原子。（c）用（a）的图耦合；反向最优耦合可由交换两个坐标得到。
+
+\textbf{详解。}（a）不妨设 $x<y$。$\alpha$ 的分布函数在 $[0,1]$ 上是恒等函数；$\beta$ 的分位数在 $(0,1/2]$ 上取 $x$，在 $(1/2,1]$ 上取 $y$。所以候选映射为 $T(t)=x$（$0\le t\le1/2$），$T(t)=y$（$1/2<t\le1$）。端点取值不影响推送。
+
+（b）任意反向映射 $S$ 的推送为 $\tfrac12\delta_{S(x)}+\tfrac12\delta_{S(y)}$，至多有两个原子，不可能等于无原子的 $\alpha$。
+
+（c）令 $\lambda$ 为 $[0,1]$ 上的勒贝格测度。候选计划为
+\[
+ \pi^\star=(\mathrm{id},T)_\push\alpha
+ =\lambda|_{[0,1/2]}\otimes\delta_x
+  +\lambda|_{(1/2,1]}\otimes\delta_y .
+\]
+等价地，在矩形 $A\times B$ 上它取值为
+$\lambda(A\cap[0,1/2])\mathbf1_B(x)+
+\lambda(A\cap(1/2,1])\mathbf1_B(y)$。这立即验证了两个边缘。编者补证：任意计划可由送往 $x$ 的条件概率 $q(t)$ 表示，其中 $\int_0^1q(t)\,dt=1/2$。相对全部送往 $y$ 的基准积分，它对代价的贡献是 $\int_0^1 q(t)D(t)\,dt$，其中
+\[
+ D(t)=(t-x)^2-(t-y)^2=2(y-x)t+x^2-y^2 .
+\]
+$D$ 严格递增。令 $q^\star=\mathbf1_{[0,1/2]}$，由于 $q,q^\star$ 等积分，代价差即
+$\int_0^1(q-q^\star)(D(t)-D(1/2))\,dt$。被积函数在两个半区间上均非负，且积分取零只可能有 $q=q^\star$ 几乎处处。因此 $\pi^\star$ 在全部计划中唯一最优，也就证明了（a）的映射在零测集意义下唯一。二次代价为
+\[
+ \Wtwo^2(\alpha,\beta)=\int_0^{1/2}(t-x)^2\,dt+\int_{1/2}^1(t-y)^2\,dt .
+\]
+对于 $p=1$，例如 $1<x<y$ 时 $|t-x|-|t-y|=x-y$ 恒定，任意可行分配都有相同代价。由于代价对称，$\pi^\star$ 交换两个坐标即得反向最优计划，尽管（b）说明它不能由反向映射诱导。
+
+\Ex{C4}{星形代价的度量性质与运输值}
+\textbf{题目。}
+设 $(\mathsf X,\mathcal B)$ 为标准博雷尔空间（因而乘积空间的对角线可测），$m:\mathsf X\to(0,\infty)$ 为可测函数。定义 $c(x,x)=0$，当 $x\ne y$ 时定义 $c(x,y)=m(x)+m(y)$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明 $d(x,y)=c(x,y)$ 是 $\mathsf X$ 上的度量。
+\item 对满足 $\int m\,d\alpha+\int m\,d\beta<\infty$ 的概率测度 $\alpha,\beta$，求 $W_c(\alpha,\beta)=\inf_{\pi\in\Pi(\alpha,\beta)}\int c\,d\pi$ 的闭式表达式。
+\item 用最大共同子测度 $\mu=\alpha\wedge\beta$ 写出一个显式最优计划。
+\end{enumerate}
+\textbf{提示。}（a）先排除点重合的情形。（b）问能在对角线上零成本保留多少质量。（c）归一化剩余测度的乘积，另行处理剩余总质量为零的情形。
+
+\textbf{详解。}
+\begin{enumerate}[label=(\alph*)]
+\item 非负性、对称性由定义可见；由于 $m$ 严格为正，只有相同点之间的距离为零。三点互异时，$d(x,y)+d(y,z)-d(x,z)=2m(y)>0$；有点重合时，三角不等式是等式或由非负性得到。
+\item 取 $\lambda=\alpha+\beta$，记 $f=d\alpha/d\lambda$、$g=d\beta/d\lambda$。则 $d\mu=\min(f,g)d\lambda$；剩余测度 $\alpha'=\alpha-\mu$、$\beta'=\beta-\mu$ 分别集中在 $f>g$ 与 $g>f$ 上。因此 $|\alpha-\beta|=\alpha'+\beta'$（这里是变差测度，不取总变差距离的半数约定）。在任一计划 $\pi$ 中，其对角线部分的共同边缘 $\nu$ 同时由 $\alpha,\beta$ 支配，故 $\nu\le\mu$。于是
+\[
+ \int c\,d\pi=\int m\,d(\alpha-\nu)+\int m\,d(\beta-\nu)
+ \ge \int m\,d|\alpha-\beta|.
+\]
+令所有共同质量 $\mu$ 留在对角线上，剩余质量任意耦合。因剩余边缘互相奇异，剩余耦合不给对角线质量，故达到下界，得到
+$W_c(\alpha,\beta)=\int m\,d|\alpha-\beta|$。
+对偶核验：令 $h=d(\alpha-\beta)/d|\alpha-\beta|$，取处处满足 $|h|\le1$ 的可测代表。$\varphi=mh,\ \psi=-mh$ 在对角线上和为零，在外部和不超过 $m(x)+m(y)$，对偶积分正好等于该值。
+\item 令 $r=1-\mu(\mathsf X)$ 与 $D(x)=(x,x)$。若 $r>0$，取
+\[
+ \pi^\star=D_{\push}\mu+\frac{\alpha'\otimes\beta'}{r};
+\]
+若 $r=0$，只取 $D_{\push}\mu$。乘积项的边缘正是 $\alpha',\beta'$，因此此计划具有所需边缘，并由（b）达到最优值。乘积项也可换成任一剩余耦合。
+\end{enumerate}
+
+\Ex{C5}{多维中心高斯分布的二次最优运输}
+\textbf{题目。}
+设 $\alpha=\mathcal N(0,\Sigma_\alpha)$、$\beta=\mathcal N(0,\Sigma_\beta)$，其中两个协方差矩阵均为 $d$ 阶实对称正定矩阵。任一高斯耦合的分块协方差为
+$\Sigma=\begin{pmatrix}\Sigma_\alpha& K\\K^\top&\Sigma_\beta\end{pmatrix}\succeq0$。
+\begin{enumerate}[label=(\alph*)]
+\item 用 $K$ 表示二次运输代价 $\mathbb E\|X-Y\|^2$。
+\item 推导 $\Sigma\succeq0$ 对 $K$ 的约束，给出其等价形式。
+\item 在高斯耦合中最小化代价，求解 Kantorovich 问题。
+\item 分别在（i）约束严格成立和（ii）取（c）的最优解时，求 $\Sigma$ 的秩与耦合的支撑，并与 Brenier 定理比较。
+\end{enumerate}
+\textbf{提示。}（a）展开平方范数再取迹。（b）用 $\Sigma_\alpha$ 的 Schur 补。（c）将互协方差白化，注意奇异向量的左右顺序。（d）看 Schur 补以及最优线性映射的图像。
+
+\textbf{详解。}
+\begin{enumerate}[label=(\alph*)]
+\item 因 $K=\mathbb E[XY^\top]$，有
+$\mathbb E\|X-Y\|^2=\operatorname{tr}\Sigma_\alpha+\operatorname{tr}\Sigma_\beta-2\operatorname{tr}K$。
+\item 取 Schur 补，$\Sigma\succeq0$ 等价于
+$\Sigma_\beta-K^\top\Sigma_\alpha^{-1}K\succeq0$；也等价于
+$\Sigma_\alpha-K\Sigma_\beta^{-1}K^\top\succeq0$。
+令 $M=\Sigma_\alpha^{-1/2}K\Sigma_\beta^{-1/2}$，前一不等式经合同变换成为 $I-M^\top M\succeq0$，即 $\|M\|_{\mathrm{op}}\le1$。因此可行矩阵正是 $K=\Sigma_\alpha^{1/2}M\Sigma_\beta^{1/2}$，其中 $M$ 为压缩矩阵。
+\item 令 $S=\Sigma_\beta^{1/2}\Sigma_\alpha^{1/2}=UDV^\top$ 为奇异值分解，则
+$\operatorname{tr}K=\operatorname{tr}(MS)=\operatorname{tr}(DV^\top MU)$。
+$V^\top MU$ 的对角元均不超过 $1$，故最大值为 $\operatorname{tr}D$，由 $M=VU^\top$ 取得。注意原稿计算迹时混写了两个 Gram 矩阵：$S^\top S=\Sigma_\alpha^{1/2}\Sigma_\beta\Sigma_\alpha^{1/2}$，而 $SS^\top=\Sigma_\beta^{1/2}\Sigma_\alpha\Sigma_\beta^{1/2}$。二者的正平方根同迹，但矩阵不必相等。记 $B=(S^\top S)^{1/2}$，令 $A=\Sigma_\alpha^{-1/2}B\Sigma_\alpha^{-1/2}$。则 $A$ 对称正定，$A\Sigma_\alpha A=\Sigma_\beta$。因此 $Y=AX$ 确实推送 $\alpha$ 到 $\beta$，且
+$K^*=\Sigma_\alpha A=\Sigma_\alpha^{1/2}B\Sigma_\alpha^{-1/2}$，
+$\operatorname{tr}K^*=\operatorname{tr}B=\operatorname{tr}D$。任意耦合的协方差都是半正定的，故同一下界不仅对高斯类成立，而且给出全局最优值：
+\[
+ \Wtwo^2(\alpha,\beta)
+ =\operatorname{tr}\Sigma_\alpha+\operatorname{tr}\Sigma_\beta
+ -2\operatorname{tr}B .
+\]
+\item （i）严格可行即 $\|M\|_{\mathrm{op}}<1$，此时 Schur 补正定，分块矩阵秩为 $2d$，高斯耦合在 $\R^{2d}$ 上有处处为正的光滑密度。（ii）最优计划的 Schur 补为零，秩为 $d$。因 $Y=AX$ 且 $X$ 的支撑为 $\R^d$，计划的支撑恰为 $\{(x,Ax):x\in\R^d\}$。源分布对 $d$ 维勒贝格测度绝对连续，满足 Brenier 定理的假设；映射 $x\mapsto Ax$ 正是凸函数 $x\mapsto \tfrac12x^\top Ax$ 的梯度，与 Brenier 映射一致。
+\end{enumerate}
+
+\Ex{C6}{平面上线段分流：最优计划不能由映射诱导}
+\textbf{题目。}
+设 $S_0=\{(0,s):0\le s\le1\}$，$S_\pm=\{(\pm1,t):0\le t\le1\}$。取 $\alpha=\Unif(S_0)$、$\beta=\tfrac12\Unif(S_-)+\tfrac12\Unif(S_+)$，每个均匀测度按所在的线段长度归一化。代价为 $c(x,y)=\|x-y\|^2$。
+\begin{enumerate}[label=(\alph*)]
+\item 证明任意耦合的代价不少于 $1$。
+\item 对 $X=(0,s)\sim\alpha$，令 $Y$ 条件于 $X$ 以等概率取 $(-1,s)$、$(1,s)$。验证所得 $\pi^\star$ 是一个耦合，计算代价并给出 Kantorovich 最小值。
+\item 若可测映射 $T:S_0\to S_-\cup S_+$ 满足 $T_{\push}\alpha=\beta$，证明其代价严格大于 $1$，因而 Monge 映射不能达到 Kantorovich 最小值。
+\item 描述 $\pi^\star$ 的支撑，说明它不能包含在任何单值映射的图像中，并解释这为何不与 Brenier 定理冲突。
+\end{enumerate}
+\textbf{提示。}（a）水平位移的平方恒为 $1$。（b）核实每个目标分支得到半份勒贝格测度。（c）总成本为 $1$ 会强制高度不变，随后考察某个分支的指示函数。（d）区别相对于线段长度的绝对连续与相对于平面面积的绝对连续。
+
+\textbf{详解。}
+\begin{enumerate}[label=(\alph*)]
+\item 写 $x=(0,s)$、$y=(\xi,t)$，其中 $\xi=\pm1$。逐点有 $\|x-y\|^2=1+(t-s)^2$，积分即得下界。
+\item 对任意博雷尔集 $J\subseteq[0,1]$，右分支的高度落在 $J$ 内的质量为 $\int_J\tfrac12\,ds=|J|/2$，左分支相同。第一边缘按构造就是 $\alpha$。因此 $\pi^\star\in\Pi(\alpha,\beta)$；沿此计划高差处处为零，故代价与 Kantorovich 最小值均为 $1$。
+\item 写 $T(0,s)=(\xi(s),u(s))$，令 $A_-=\{s:\xi(s)=-1\}$。左分支高度的边缘测度必须为 $\tfrac12\,dt$。若代价值等于 $1$，则由（a）有 $u(s)=s$ 几乎处处，左分支的高度测度因而为 $\mathbf 1_{A_-}(t)\,dt$。这会迫使 $\mathbf 1_{A_-}=1/2$ 几乎处处，不可能。故每个可行映射的代价都严格大于 $1$。
+\item 支撑恰为 $\{((0,s),(-1,s)):0\le s\le1\}$ 与 $\{((0,s),(1,s)):0\le s\le1\}$ 的并。每个源点在支撑中对应两个不同目标，即使忽略计划的零测集，条件分布仍以等份分到两支。Brenier 定理要求源测度对环境空间 $\R^2$ 的勒贝格测度绝对连续；这里整条源线段的面积为零，故该定理的假设未满足。
+\end{enumerate}
+补充：把高度区间等分成 $n$ 段，每段的前半送往左侧，后半送往右侧。在各半段上以斜率 $2$ 将高度仿射铺满该段，端点任取不影响测度。两支各收到半份高度密度，且竖直位移绝对值不超过 $1/(2n)$。这些映射代价至多为 $1+1/(4n^2)$，所以 Monge 问题的下确界也是 $1$，但没有达到下确界的映射。
+
+\Prior{编者精算：连续耦合 C6 的图像近似}
+把区间等分成 \(n\) 个长度 \(h=1/n\) 的小段。在一段内以 \(u\in[0,h]\) 表示局部坐标。
+该题最后的近似映射在前半段取新高度 \(2u\)，后半段取新高度 \(2u-h\)；
+于是两段的竖直位移分别是 \(u\) 和 \(u-h\)。
+把题末给出的上界积分成精确值，得到
+\[
+ 1+n\left(\int_0^{h/2}u^2\,du
+   +\int_{h/2}^h(u-h)^2\,du\right)=1+\frac{1}{12n^2}.
+\]
+这比用最大位移所得的 \(1+1/(4n^2)\) 更精确。
+每个有限 \(n\) 的代价仍严格大于 \(1\)，而极限为 \(1\)；
+这正说明「下确界相同」并不等于「都有最小化映射」。
+
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下原样保留作者仓库的版权和许可声明。中文译注及勘误在各题相应位置标明。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}

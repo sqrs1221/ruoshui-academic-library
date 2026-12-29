@@ -1,0 +1,25 @@
+译题编号	原稿组	原题号	原 PDF 题首页	源 LaTeX 标签	原 PDF 链接
+M1	monge	1	1	ex:assignment	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=1
+M2	monge	2	1	ex:two-points	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=1
+M3	monge	3	2	ex:disc-cont	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=2
+M4	monge	4	3	exo:intervals	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=3
+M5	monge	5	4	exo:wone	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=4
+M6	monge	6	4	ex:affine	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=4
+M7	monge	7	5	ex:piecewise	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=5
+M8	monge	8	6	exo:translation	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=6
+M9	monge	9	7	ex:add-separable	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=7
+M10	monge	10	8	ex:quantile	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=8
+M11	monge	11	9	ex:PIT	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=9
+M12	monge	12	10	ex:square	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=10
+M13	monge	13	12	ex:radial	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-monge/exo-monge.pdf#page=12
+D1	kanto-discr	1	1	ex:discrete13	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-discr/exo-kanto-discr.pdf#page=1
+D2	kanto-discr	2	1	ex:param	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-discr/exo-kanto-discr.pdf#page=1
+D3	kanto-discr	3	2	ex:simple-couplings	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-discr/exo-kanto-discr.pdf#page=2
+D4	kanto-discr	4	3	ex:discrete-interp	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-discr/exo-kanto-discr.pdf#page=3
+D5	kanto-discr	5	5	ex:finite-feasibility-compact	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-discr/exo-kanto-discr.pdf#page=5
+C1	kanto-cont	1	1	ex:simple-couplings	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-cont/exo-kanto-cont.pdf#page=1
+C2	kanto-cont	2	2	ex:gauss1d	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-cont/exo-kanto-cont.pdf#page=2
+C3	kanto-cont	3	3	ex:uniform-to-two-atoms	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-cont/exo-kanto-cont.pdf#page=3
+C4	kanto-cont	4	5	ex:bottleneck_positive	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-cont/exo-kanto-cont.pdf#page=5
+C5	kanto-cont	5	6	ex:gaussRd	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-cont/exo-kanto-cont.pdf#page=6
+C6	kanto-cont	6	8	ex:split-segment	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-kanto-cont/exo-kanto-cont.pdf#page=8

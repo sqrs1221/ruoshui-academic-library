@@ -261,6 +261,7 @@
 - 本轮索引新增 74 帧，其中 48 帧未取得经完整解码核验的原尺寸文件，仅用馆方预览或媒体编号定位，原尺寸 SHA-256 留空，不以预览校验值充作原图。
 - 第 69 叶为拉梅组分隔页，下一批从该组开始。
 - **现代配套**：Gabriel Peyré 的 OT4ML 第 2 本笔记（点云和直方图部分），原笔记许可 MIT，与 ENS 课程有关但并非合著课本。含正性与唯一性补证及双重验算的精确算例。[PDF（5 页）](ot4ml-sinkhorn-zh.pdf) · [TeX](ot4ml-sinkhorn-zh.tex) · [中文笔记本](ot4ml-sinkhorn-zh.ipynb) · [许可](ot4ml-MIT-LICENSE.txt) · [运行记录](ot4ml-sinkhorn-check.md)。
+- **现代课程配套习题**：[最优传输习题精编：Monge 与 Kantorovich（PDF）](ot4ml-monge-kantorovich-exercises-zh.pdf) · [LaTeX](ot4ml-monge-kantorovich-exercises-zh.tex) · [原题索引](ot4ml-exercises-source-map.tsv) · [核校记录](ens-r109-ot4ml-exercises-audit.md)。原作者仓库 MIT 许可；三套共 24 题，与八个计算笔记分别登记。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 
