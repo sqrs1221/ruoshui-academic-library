@@ -91,6 +91,7 @@ Gabriel Peyré 教学项目的 Monge、离散和连续 Kantorovich 三套习题�
 第九章续编：[《Sinkhorn 算法的收敛》第九章（PDF）](ot4ml-compact-sinkhorn-convergence-zh.pdf) · [LaTeX](ot4ml-compact-sinkhorn-convergence-zh.tex) · [核校记录](ens-r119-ot4ml-convergence-audit.md)。新增原 PDF 第 42–46 页，累计原稿第 2–46 页；许可范围未扩张。
 第十章续编：[《统计最优传输》第十章（PDF）](ot4ml-compact-statistical-ot-zh.pdf) · [LaTeX](ot4ml-compact-statistical-ot-zh.tex) · [核校记录](ens-r120-ot4ml-statistical-audit.md)。新增原 PDF 第 47–55 页，累计原稿第 2–55 页；许可范围未扩张。
 第十一章第一节：[《非平衡最优传输》第 11.1 节（PDF）](ot4ml-compact-unbalanced-ot-zh.pdf) · [LaTeX](ot4ml-compact-unbalanced-ot-zh.tex) · [核校记录](ens-r121-ot4ml-unbalanced-audit.md)。连续译校至第 61 页中第 11.2 节之前；后续各节不计入本轮。
+第十一章第二节：[《切片 Wasserstein 距离》第 11.2 节（PDF）](ot4ml-compact-sliced-wasserstein-zh.pdf) · [LaTeX](ot4ml-compact-sliced-wasserstein-zh.tex) · [核校记录](ens-r122-ot4ml-sliced-audit.md)。译校原稿第 61 页至第 64 页中第 11.3 节之前，含方向平均、子空间切片与 Min-SW；未扩张许可范围。
 
 ## 已核实许可的课程配套计算资料
 

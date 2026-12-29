@@ -1,0 +1,9 @@
+# 第 122 轮核校记录：切片 Wasserstein 距离
+
+- **版本及许可。** Gabriel Peyré《Optimal Transport for Machine Learners》紧凑教学版，固定提交 [65faa673](https://github.com/gpeyre/ot4ml/tree/65faa673d3b2b2b276502f18bd7233d7e64e3454)。逐件核对 [教学版说明](https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/README.md)、[源文件 594–1063 行](https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/generalized-wasserstein.tex#L594-L1063)、[该提交的 MIT 许可](https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/LICENSE)与原 PDF；许可与仓内留档逐字节相同。原章节 SHA-256：`13c03a29bd22bba7604048c37ca811adc32bf375e23732f167499ed16213254b`；原 PDF SHA-256：`09e2d4f1d8e161407305f2277ae6a043234a9b8031cdd86384f2e7868ac50be6`。联用的参考论文仅链接，不纳入译本，不把作者自布讲义统计成巴黎高师数学系正式档案。
+- **新增范围。** 连续覆盖原稿第 61 页 §11.2 至第 64 页 §11.3 标题前，包含定义和命题 11.19–11.28。新增读前准备和 3 道独立编者例题，未计作原稿译量。后续 §11.3 及以后不在本轮。
+- **数学核校。** 区分投影出的可行耦合与投影后再优化；结合径向矩和特征函数证明同拓扑。紧支撑下的反向估计注明 [Bonnotte 引理 5.1.4](https://ricerca.sns.it/retrieve/e3aacdfe-ad90-4c98-e053-3705fe0acb7e/Bonnotte-Nicolas-PhD-2013-Scienze.pdf#page=135) 与 [Carlier–Figalli–Mérigot–Wang 定理](https://arxiv.org/abs/2510.16465)，一般阶数的推论有完整推导；并未把两份外部证明计作本轮重证。
+- **实质勘误。** 原稿声称充分小的非零 Brenier 扰动总使内蕴长度严格小于缩放后的 Wasserstein 距离。非零平移反例给出切片距离、内蕴长度与 W₂/√d 同时取等；因此一般只保留非严格上界。
+- **Min-SW 补证。** 补足投影最优耦合的可行提升、变化方向下图闭性与两层最小值取得；说明投影并列处不能任意固定一种排序。分开证明二维三角反例与每个 d≥2 中的拓扑反例；高斯正定结论使用 Brenier 矩阵特征向量，不假定协方差可交换。
+- **可复算。** 运行 [核校脚本](ens-r122-ot4ml-sliced-check.py)：复算 3 组各 24 个指派，覆盖 10 条临界直线及并列；三段平方代价为 51/16、51/16、63/4。另核对 136 组维数在 p=2、4 的精确矩关系，96 对不交换的高斯协方差及其切片界、特征方向条件；另验证平移和秩一退化例。数值验算仅用于交叉核对，不替代正文证明。
+- **编译与排版。** 使用仓内 ElegantBook 4.7，XeLaTeX 连续实编两遍，末轮无警告、缺字或越界盒。逐页查看 8 页成稿，核对 8 个目录跳转与书签、原稿页码和公式编号，复查跨页及标点。成稿 PDF SHA-256：`cbfb73a78cfe1f6bc1687a723ccbc80741e27455e7419514ebee6c5e5153193a`。
