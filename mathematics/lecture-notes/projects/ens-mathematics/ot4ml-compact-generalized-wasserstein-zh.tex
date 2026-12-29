@@ -1,0 +1,394 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-quotient\endcsname{64}
+\expandafter\def\csname pg-lot\endcsname{65}
+\expandafter\def\csname pg-spectral\endcsname{66}
+\expandafter\def\csname pg-conditional\endcsname{67}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 广义 Wasserstein 距离\par}
+\vspace{5mm}
+{\Large 刚体配准、线性坐标、谱鲁棒性与条件输运\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第十一章第 11.3–11.6 节 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑版。对照
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/generalized-wasserstein.tex#L1064-L1371}{固定章节源码}和
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=64}{原稿第 64 页中第 11.3 节至第 68 页}。
+遵循作者库 MIT 许可，全文附后。本册不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{quotient}{商空间与刚体配准}\hfill 原稿第 64 页末起\par
+\noindent\hyperlink{lot}{向量分位数与线性最优输运}\hfill 原稿第 65 页起\par
+\noindent\hyperlink{spectral}{谱距离与鲁棒投影}\hfill 原稿第 66 页起\par
+\noindent\hyperlink{conditional}{条件 Wasserstein 距离}\hfill 原稿第 67 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\bigskip
+\noindent\textbf{读前准备（编者补充）。}
+四种推广保留的结构不同：商距离忽略刚体姿态；线性最优输运固定一个参考分布，拿最优映射作坐标；谱距离改变对位移方向的权重；条件距离则禁止在不同条件之间搬运质量。
+阅读时先分清哪些变量可重新优化，哪些变量必须固定。
+\clearpage
+\Sec{quotient}{商空间与刚体配准}
+\paragraph{定义 11.29：把同一轨道看成一个点。}
+设群 $G$ 在度量空间 $(X,d)$ 上按等距变换作用，并保持有限 $p$ 阶矩（$1\le p<\infty$）。
+记 $[\alpha]=\{g_\#\alpha:g\in G\}$，定义
+\[
+ W_{p,G}([\alpha],[\beta])=\inf_{g,h\in G}W_p(g_\#\alpha,h_\#\beta)
+ =\inf_{g\in G}W_p(\alpha,g_\#\beta).
+\]
+同时对耦合两坐标作用同一个群元素，不改变成本；用逆元反推即得 $W_p$ 不变。
+因而第一式可将相对作用写成 $g^{-1}h$，且结果与轨道代表元无关。
+
+\paragraph{命题 11.30：何时得到真正的距离？}
+在原测度空间上，上式是伪距离。非负性显然；交换两测度并以逆元代替作用元，得对称性。对任意 $g,h$，
+\[
+ W_p(\alpha,(gh)_\#\eta)\le W_p(\alpha,g_\#\beta)+W_p(\beta,h_\#\eta).
+\]
+右边分别取下确界，得到三角不等式。若任意两轨道间的下确界都能取到，零距离意味着两测度同轨，因而在轨道空间上确为距离。
+紧群连续作用即如此。取基点 $o$，紧性给出 $C=\sup_{g\in G}d(go,o)<\infty$。
+同一个 $x$ 耦合两次作用，且 $d(gx,hx)\le 2d(x,o)+2C$；
+由连续性和可积支配，$g\mapsto g_\#\beta$ 在 $W_p$ 下连续（也可先在紧集上一致控制）。目标因而在紧群上取到最小值。
+一般情形可进一步把零距离的轨道合并，得到度量空间。
+
+\paragraph{定义 11.31：Wasserstein--Procrustes 配准。}
+对 $\alpha,\beta\in\mathcal P_2(\mathbb R^d)$，令 $\Pi(\alpha,\beta)$ 为所有耦合，定义
+\[
+ \operatorname{WP}_2(\alpha,\beta)^2
+ =\inf_{\substack{R\in\mathrm O(d),\ t\in\mathbb R^d\\\pi\in\Pi(\alpha,\beta)}}
+ \int\|Rx+t-y\|^2\,d\pi(x,y).
+\]
+只允许保向刚体运动时，将 $\mathrm O(d)$ 换成 $\mathrm{SO}(d)$。
+它在同一环境空间中旋转、反射和平移点云；后文的 Gromov--Wasserstein 则比较度量测度空间的内部结构。
+\textbf{补充。} 即使平移群非紧，二次配准中也可先消去平移：对任何耦合，最优平移为 $\bar y-R\bar x$；
+其余问题是两中心化测度在紧正交群上的商空间问题，故取到最小值。
+
+对离散分布 $\alpha=\sum_i a_i\delta_{x_i}$、$\beta=\sum_j b_j\delta_{y_j}$，记 $\Pi(a,b)$ 为边缘和分别为 $a,b$ 的非负矩阵集，
+$F(P,R,t)=\sum_{i,j}P_{ij}\|Rx_i+t-y_j\|^2$。交替法先按当前位姿匹配，再固定匹配重配准：
+\begin{align}
+ P^{(\ell)}&\in\arg\min_{P\in\Pi(a,b)}F(P,R^{(\ell)},t^{(\ell)}),\tag{11.42}\\
+ (R^{(\ell+1)},t^{(\ell+1)})&\in\arg\min_{R\in\mathrm O(d),\,t\in\mathbb R^d}F(P^{(\ell)},R,t).\tag{11.43}
+\end{align}
+每步精确求解只保证代价不增，不保证求得全局最佳配准。
+
+\paragraph{命题 11.32：固定耦合后的刚体更新。}
+令 $\bar x=\sum_i a_i x_i$、$\bar y=\sum_j b_j y_j$，写 $X_i=x_i-\bar x$、$Y_j=y_j-\bar y$。
+中心化后的加权和为零，故
+\[
+ F(P,R,t)=\|R\bar x+t-\bar y\|^2+\sum_{i,j}P_{ij}\|RX_i-Y_j\|^2 .
+\]
+最优平移为 $t^\star=\bar y-R^\star\bar x$。中心化后只需最大化 $\operatorname{tr}(R^\top M)$，交叉矩阵为
+\[
+ M=\sum_{i,j}P_{ij}Y_j X_i^\top .
+\]
+这里目标向量在左。作奇异值分解 $M=U\Sigma V^\top$，将奇异值按从大到小排列。记最小值为 $s_d$。
+令 $Q=U^\top R V$，则 $\sum_i s_i Q_{ii}\le\sum_i s_i$，在 $R^\star=UV^\top$ 处取等。
+秩不足时，零奇异值子空间的正交补全可不唯一。
+
+若要求保向，设 $\delta=\det(UV^\top)$，便须 $\det Q=\delta$。
+当 $\delta=-1$ 时，实正交矩阵 $Q$ 至少有一个特征值 $-1$，故 $\operatorname{tr}Q\le d-2$，进而
+\[
+ \sum_i s_i(1-Q_{ii})\ge s_d(d-\operatorname{tr}Q)\ge 2s_d .
+\]
+因此在最小奇异值对应方向校正符号。取
+$D=\operatorname{diag}(1,\ldots,1,\delta)$，则 $R^\star=UDV^\top$ 在两种情形下均达界。
+若 $s_d=0$，保向限制不增加最小成本；若 $s_d>0$ 且 $\delta=-1$，比允许反射时多 $4s_d$。
+
+
+\Sec{lot}{向量分位数与线性最优输运}
+\paragraph{从同一个参考分布出发。}
+设 $\gamma\in\mathcal P_2(\mathbb R^d)$ 对 Lebesgue 测度绝对连续。
+对每个目标分布 $\alpha\in\mathcal P_2(\mathbb R^d)$，在所有把 $\gamma$ 推到 $\alpha$ 的映射中，求使 $\int\|x-T(x)\|^2\,d\gamma(x)$ 最小者。由 Brenier 定理，最优映射在 $\gamma$ 几乎处处意义下唯一，且可写为某个凸函数的梯度 $T_\alpha=\nabla\phi_\alpha$。称它为 $\alpha$ 相对于 $\gamma$ 的\textbf{向量分位数}。这里的“分位数”不是逐坐标分别取分位数：整个联合分布必须由同一映射推出。
+
+\paragraph{定义 11.33：用位移表示分布。}
+记 $\mathrm{Id}(x)=x$，$H=L^2(\gamma;\mathbb R^d)$。把每个目标编码为从参考点出发的位移场，便可在同一个希尔伯特空间里比较它们：
+\[
+ \alpha\longmapsto \xi_\alpha=T_\alpha-\mathrm{Id}\in H,\qquad
+ \mathrm{LOT}_\gamma(\alpha,\beta)=\|T_\alpha-T_\beta\|_H .
+ \tag{11.44}
+\]
+“线性”是说可以对这些坐标取线性组合，并非断言每个输运映射本身都是线性函数。
+
+\paragraph{命题 11.34：映射的像是闭凸锥。}
+写 $K=\{T_\alpha:\alpha\in\mathcal P_2(\mathbb R^d)\}$。
+对 $a,b\ge0$，映射 $aT_\alpha+bT_\beta$ 仍为凸势的梯度（零系数项略去），并属于 $H$。将它作用于 $\gamma$，所得目标 $\eta$ 仍有有限二阶矩。凸梯度的图循环单调，故此映射对二次代价最优；唯一性给出 $aT_\alpha+bT_\beta=T_\eta$。零映射对应 $\delta_0$。这证明了凸锥性，也说明逆映射就是 $T\mapsto T_\#\gamma$。
+
+再设 $T_n=T_{\alpha_n}\to T$ 于 $H$，且 $\alpha=T_\#\gamma$。用同一参考点配对得到
+$W_2(\alpha_n,\alpha)\le\|T_n-T\|_H\to0$。
+取等式 $\|\mathrm{Id}-T_n\|_H=W_2(\gamma,\alpha_n)$ 两边的极限，右边由三角不等式趋于 $W_2(\gamma,\alpha)$，所以 $(\mathrm{Id},T)_\#\gamma$ 最优，$T=T_\alpha$。这就证明了闭性。
+\textbf{注意：}位移场的像是 $K-\mathrm{Id}$，仍闭且凸，并不因此仍是锥。
+
+\paragraph{插值和重心。}
+当一个目标就是 $\gamma$ 时，$\mathrm{LOT}_\gamma(\gamma,\alpha)=W_2(\gamma,\alpha)$。一般情况下，$(T_\alpha,T_\beta)_\#\gamma$ 是可行耦合，却未必最优：这说明 LOT 是在共同参考分布处对真实几何的近似。
+由于 $K$ 是希尔伯特空间的凸子集，$\mathrm{LOT}_\gamma$ 下唯一的匀速测地线是
+\[
+ \alpha_t=((1-t)T_{\alpha_0}+tT_{\alpha_1})_\#\gamma,\qquad 0\le t\le1 .
+\]
+对有限族及非负权重 $\sum_s\lambda_s=1$，置 $\bar T=\sum_s\lambda_s T_{\alpha_s}$。对任意 $T\in K$，
+\[
+ \sum_s\lambda_s\|T-T_{\alpha_s}\|_H^2
+   =\|T-\bar T\|_H^2+\sum_s\lambda_s\|\bar T-T_{\alpha_s}\|_H^2 .
+\]
+故唯一 LOT 重心为 $\bar T_\#\gamma$；可数族同理，须假设 $\sum_s\lambda_s\|T_{\alpha_s}\|_H^2<\infty$。预先算好各映射后，改变权重不必重新求解所有输运问题。一维时 $T_\alpha=Q_\alpha\circ F_\gamma$，其中 $Q_\alpha$ 是广义分位数，$F_\gamma$ 是连续分布函数；共用 $F_\gamma(X)$ 恰得一维最优耦合，故此时 LOT 距离及其重心与 $W_2$ 的相应对象完全一致。
+
+\paragraph{命题 11.35：定量稳定性。}
+设 $X,Y\subset\mathbb R^d$ 紧且凸，参考概率分布支撑在 $X$ 中并有有界密度 $\rho_\gamma$，两目标支撑在 $Y$ 中。则存在只依赖 $d,X,Y,\|\rho_\gamma\|_\infty$ 的常数 $C$，使
+\[
+ W_2(\alpha,\beta)\le \mathrm{LOT}_\gamma(\alpha,\beta),\qquad
+ \mathrm{LOT}_\gamma(\alpha,\beta)^4\le C\,W_1(\alpha,\beta).
+\]
+第一式只需用共同参考点产生的可行耦合估计代价，无需紧支撑。第二式则是\href{https://hal.science/hal-05616391}{Mérigot 的稳定性定理}；另可参见\href{https://arxiv.org/html/2609.35574v1}{《最优输运计划的定量稳定性、强制性与唯一性》定理 4.6}，取其中的 $q=2,\ \theta=1$。后者的质量上界来自 $\gamma(B_r(x))\le\|\rho_\gamma\|_\infty |B_1|r^d$。原稿采用的证明路线，是以 $W_1$ 控制 Kantorovich 泛函的对称差额，再用该差额控制映射差的四次方；这里援引深定理，不将这段思路视为完整证明。
+当 $d\ge2$ 时，在上述一般类别上不能统一改进 $1/4$ 指数；这并不排除正则目标附近有更好的估计，也不表示在 $W_2$ 下全局 Lipschitz。一维可进一步得到
+$\mathrm{LOT}_\gamma^2=W_2^2\le\operatorname{diam}(Y)W_1$，因为同一分位数匹配同时最小化一次与二次代价，且每段运输长度至多为 $\operatorname{diam}(Y)$。
+
+\paragraph{从映射样本提取主成分。}
+对训练分布 $\alpha_1,\ldots,\alpha_N$，令 $\xi_i=T_{\alpha_i}-\mathrm{Id}$，
+$\bar\xi=N^{-1}\sum_i\xi_i$，$z_i=\xi_i-\bar\xi$。其协方差算子与归一化 Gram 矩阵为
+\[
+ \mathcal C h=N^{-1}\sum_i\langle z_i,h\rangle_H z_i,\qquad
+ G_{ij}=N^{-1}\langle z_i,z_j\rangle_H .
+\]
+\textbf{译者补足。} 原稿直接使用 $G$，这里写明其归一化。若 $Gv_k=\lambda_k v_k$，$\lambda_k>0$，$\|v_k\|_2=1$，取
+\[
+ e_k=\frac1{\sqrt{N\lambda_k}}\sum_i(v_k)_i z_i .
+\]
+展开内积，得 $\|e_k\|_H^2=v_k^\top Gv_k/\lambda_k=1$；
+把 $e_k$ 代入 $\mathcal C$ 再用 $Gv_k=\lambda_kv_k$，即得 $\mathcal C e_k=\lambda_k e_k$。零特征值不能代入此公式。样本得分为 $a_{i,k}=\langle z_i,e_k\rangle_H$。截取前 $m$ 个模态，既可使用样本得分重建，也可指定系数 $a$ 合成分布：
+\[
+ T_a=\mathrm{Id}+\bar\xi+\sum_{k=1}^m a_ke_k,\qquad \alpha_a=(T_a)_\#\gamma .
+\]
+推前始终有意义，但若 $T_a\notin K$，它便不是该目标的 Brenier 映射：将 $\alpha_a$ 再编码，未必能取回原系数。
+
+
+\Sec{spectral}{谱距离与鲁棒投影}
+\paragraph{定义 11.36、11.37：位移向哪个方向集中？}
+设 $\mathbb S_+^d$ 是实对称半正定矩阵锥，$M\preceq N$ 表示 $N-M$ 半正定。
+单调谱规范 $\gamma:\mathbb S_+^d\to[0,\infty)$ 是凸的、正一次齐次的，且仅在零矩阵取零。它在正交共轭下不变，并满足 $M\preceq N\Rightarrow\gamma(M)\le\gamma(N)$。
+把矩阵的特征值按 $\lambda_1\ge\cdots\ge\lambda_d\ge0$ 排列。Schatten 规范是
+\[
+ \gamma_q(M)=\left(\sum_{i=1}^d\lambda_i(M)^q\right)^{1/q}
+ \quad(1\le q<\infty),\qquad
+ \gamma_\infty(M)=\lambda_1(M).
+\]
+它是矩阵范数在正锥上的限制；由特征值的极小极大原理，$M\preceq N$ 时$M$ 的各个有序特征值都不超过 $N$ 的相应特征值。因此它满足上述全部条件。$q=1,2,\infty$ 分别给出迹、Frobenius 范数和谱范数。
+
+\paragraph{定义 11.38：从耦合的位移矩阵定义距离。}
+令 $\alpha,\beta\in\mathcal P_2(\mathbb R^d)$，耦合 $\pi$ 的位移二阶矩矩阵为
+$M_\pi=\int(x-y)(x-y)^\top\,d\pi$。这里没有减去位移均值，因而一般不是协方差矩阵。记所有耦合的集合为 $\Pi(\alpha,\beta)$，定义
+\[
+ W_\gamma(\alpha,\beta)^2=\inf_{\pi\in\Pi(\alpha,\beta)}\gamma(M_\pi).
+ \tag{11.45}
+\]
+取迹得到 $W_2$；取最大特征值，则固定计划所付的代价为所有单位方向中最大的投影位移均方。对 $A\succeq0$，记 $L=A^{1/2}$。相应的二次输运代价为
+\[
+ W_{2,A}^2=\inf_{\pi\in\Pi(\alpha,\beta)}\int (x-y)^\top A(x-y)\,d\pi
+          =W_2(L_\#\alpha,L_\#\beta)^2 .
+ \tag{11.46}
+\]
+最后一个等式在 $A$ 奇异时也成立。任一原耦合都可经 $(L,L)$ 推前；反之，给定两个像分布的耦合，先按此耦合抽取像点，再分别按两个像点对应的原条件分布独立抽样，就提升为原耦合，且代价不变。因此 $W_{2,A}$ 是伪距离，可能看不见核方向的位移。
+
+\paragraph{极集及命题 11.39：先选计划还是先选方向？}
+定义
+\[
+ \mathcal B_\gamma=\{A\succeq0:\operatorname{tr}(AM)\le\gamma(M)
+                      \text{ 对一切 }M\succeq0\}.
+ \tag{11.47}
+\]
+若 $\gamma=\gamma_q$，该集合是 $\{A\succeq0:\|A\|_{S_{q^*}}\le1\}$，其中 $1/q+1/q^*=1$（含两端点）。事实上，Schatten 对偶给出上界，取与 $A$ 同特征基的非负对角矩阵即可达到对偶上界。
+所以迹规范的极集为 $0\preceq A\preceq I$，正锥内的 Frobenius 单位球等于自己的极集，最大特征值的极集为 $\{A\succeq0:\operatorname{tr}A\le1\}$。
+
+原命题先设两测度紧支撑、$\gamma$ 在正锥上闭且有限，则有鲁棒表示
+\[
+ W_\gamma^2=\sup_{A\in\mathcal B_\gamma} W_{2,A}^2.
+\]
+\textbf{极表示的补证。}在全体实对称矩阵上定义
+$g(H)=\inf\{\gamma(N):N\succeq0,\ N\succeq H\}$。
+$g$ 有限且次线性；若 $H\succeq0$，由单调性 $g(H)=\gamma(H)$。对固定 $M\succeq0$，次线性函数的支撑定理给出线性泛函 $\operatorname{tr}(A\,\cdot)\le g$，并在 $M$ 处取等。因 $g(-vv^\top)=0$，有 $v^\top Av\ge0$，所以 $A\in\mathcal B_\gamma$。这就证明了
+$\gamma(M)=\max_{A\in\mathcal B_\gamma}\operatorname{tr}(AM)$。
+极集是闭凸集；测试 $M=vv^\top$（$\|v\|=1$），得到 $A\preceq\gamma(I)I$，故极集紧。
+
+\Needspace{7\baselineskip}\textbf{极小极大交换。}耦合集凸且弱紧，$\operatorname{tr}(AM_\pi)$ 分别对 $A,\pi$ 仿射连续。紧支撑下连续性直接来自有界连续被积函数。故 Sion 极小极大定理给出
+\[
+ \inf_{\pi}\sup_{A\in\mathcal B_\gamma}\operatorname{tr}(AM_\pi)
+ =\sup_{A\in\mathcal B_\gamma}\inf_{\pi}\operatorname{tr}(AM_\pi)
+ =\sup_{A\in\mathcal B_\gamma} W_{2,A}^2 .
+\]
+开方后是伪距离族的上确界，从而对称且满足三角不等式；单靠双边常数比较不能证明三角不等式。
+
+若 $aI\in\mathcal B_\gamma$ 且每个极集元素均满足 $A\preceq bI$，其中 $0<a\le b<\infty$，则
+\[
+ \sqrt a\,W_2\le W_\gamma\le\sqrt b\,W_2 .
+\]
+通过极表示和秩一测试，上述算子条件等价于 $a\operatorname{tr} M\le\gamma(M)\le b\operatorname{tr}M$；因此 $W_\gamma$ 能分离两测度。原稿指出有限维中范数的限制自动有此比较。
+\textbf{编者补充。}事实上，对本节的正交不变单调谱规范，这两个常数可以直接取出：在 $M$ 的特征基内平均全部坐标置换，由凸性得
+$\gamma(M)\ge\gamma(I)\operatorname{tr}(M)/d$；又因 $M\preceq(\operatorname{tr}M)I$，上界可取 $b=\gamma(I)$。
+原结论也适用于非紧支撑的 $\mathcal P_2$。理由是固定边缘给出紧性，并保证 $M_\pi$ 关于耦合弱收敛连续：对角边缘矩固定，交叉项中 $\|x\|\|y\|\mathbf1_{\{\|x\|>R\}}$ 的积分，由 Cauchy--Schwarz 不等式，至多是 $\alpha$ 的二阶尾矩与 $\beta$ 的二阶矩之积的平方根；交换 $x,y$ 同理。这些尾项一致趋零，有界连续截断即可恢复前述极小极大论证。
+
+\paragraph{定义 11.40、命题 11.41：两个不能随意对换的优化。}
+记 $\mathcal P_k=\{P=P^\top=P^2:\operatorname{tr}P=k\}$。投影鲁棒距离先选 $k$ 维子空间，再在其中重新匹配；子空间鲁棒距离则要求同一个原空间计划经得起所有子空间的检验：
+\[
+ \begin{aligned}
+ \mathrm{PRW}_{2,k}
+ &=\sup_{U^\top U=I_k}W_2((U^\top)_\#\alpha,(U^\top)_\#\beta)
+   =\sup_{P\in\mathcal P_k}W_{2,P},\\
+ \mathrm{SRW}_{2,k}^2
+ &=\inf_{\pi\in\Pi(\alpha,\beta)}\sup_{P\in\mathcal P_k}\operatorname{tr}(PM_\pi).
+ \end{aligned}
+\]
+令 $\gamma_{[k]}(M)=\sum_{i=1}^k\lambda_i(M)$（Ky Fan 规范；方括号用来区别 Schatten 的阶数）。在 $M$ 的特征基中，$0\preceq A\preceq I$ 的对角元在 $[0,1]$ 内；若其和至多为 $k$，则 $\sum_i A_{ii}\lambda_i$ 至多等于前 $k$ 大特征值之和。取最大的 $k$ 个特征方向所张成子空间的正交投影即取等。于是
+\[
+ \gamma_{[k]}(M)=\max_{P\in\mathcal P_k}\operatorname{tr}(PM)
+ =\max_{\substack{0\preceq A\preceq I\\\operatorname{tr}A\le k}}\operatorname{tr}(AM).
+\]
+由 $\sup_P\inf_\pi\le\inf_\pi\sup_P$ 及
+$(k/d)\operatorname{tr}M\le\gamma_{[k]}(M)\le\operatorname{tr}M$，得到
+\[
+ \max\!\left\{\mathrm{PRW}_{2,k},\sqrt{k/d}\,W_2\right\}
+ \le\mathrm{SRW}_{2,k}=W_{\gamma_{[k]}}\le W_2 .
+\]
+$k=d$ 时三个距离均为 $W_2$。$k=1$ 时 $\gamma_{[1]}$ 恰为最大特征值；其动态形式见原稿定义 14.17。注意秩固定的投影集合在 $0<k<d$ 时不凸，不能把上面的弱极小极大不等式直接改为等式。
+
+
+\Needspace{15\baselineskip}\Sec{conditional}{条件 Wasserstein 距离}
+\paragraph{定义 11.42：条件相同才允许搬运。}
+设 $(S,\lambda)$ 为标准 Borel 概率空间；$s\in S$ 表示条件，例如同一时刻、同一组别。
+设 $(\Omega,d)$ 是完备可分度量空间，$1\le p<\infty$。记
+$\mathcal P_{p,\lambda}(S\times\Omega)$ 为第一边缘等于 $\lambda$ 的联合分布，且其条件分布满足
+\[
+ \alpha(ds,dx)=\lambda(ds)\alpha_s(dx),\qquad
+ \int_S\int_\Omega d(x,x_0)^p\,d\alpha_s(x)\,d\lambda(s)<\infty .
+\]
+基点 $x_0\in\Omega$ 可任取：更换基点后，由三角不等式及
+$(a+b)^p\le2^{p-1}(a^p+b^p)$，有限性不变。条件分布是可测概率核，只在 $\lambda$ 的零测集以外唯一。
+
+给定 $\alpha,\beta\in\mathcal P_{p,\lambda}$，条件耦合形如
+$\Pi(ds,dx,dy)=\lambda(ds)\pi_s(dx,dy)$，其中对几乎处处的 $s$，
+$\pi_s$ 的边缘恰为 $\alpha_s,\beta_s$。所有这样的耦合记作 $\Gamma_\lambda(\alpha,\beta)$。
+若成本 $c_s(x,y)\in[0,\infty]$ 对三变量联合 Borel 可测，且固定 $s$ 后关于 $(x,y)$ 下半连续，则
+\begin{equation}
+\begin{aligned}
+ \mathcal L_c^\lambda(\alpha,\beta)
+ &=\inf_{\Pi\in\Gamma_\lambda(\alpha,\beta)}
+   \int c_s(x,y)\,d\Pi(s,x,y)\\
+ &=\int_S\left[\inf_{\pi\in\Gamma(\alpha_s,\beta_s)}
+                \int_{\Omega^2} c_s(x,y)\,d\pi(x,y)\right]d\lambda(s).
+\end{aligned}\tag{11.48}
+\end{equation}
+\textbf{编者补证：为什么可以先逐组优化？}
+任一可行核逐组的代价不低于该组最优值，故左边不小于右边。反向不等式需要可测选择，而不只是逐点宣称最优计划存在。固定边缘的耦合集在弱拓扑下非空且紧，成本积分下半连续。因此逐组最小值可达。更具体地，条件边缘是 Borel 核，取边缘的映射连续，所以可行集的图是 Borel 集；$(s,\pi)\mapsto\int c_s\,d\pi$ 也 Borel 可测。给定实数 $a$，再限制积分不超过 $a$，各截面仍然紧。由标准 Borel 空间的紧截面投影与选择定理，最优值可测，且最优计划可取为可测核。将这个核对 $\lambda$ 积分即得等式；一般非负成本的结果允许为 $+\infty$。
+
+\paragraph{定义 11.43：何时得到距离？}
+取与 $s$ 无关的成本 $c_p(x,y)=d(x,y)^p$，且在平均之后开 $p$ 次方：
+\[
+ W_{p,\lambda}(\alpha,\beta)
+ =\bigl(\mathcal L_{c_p}^\lambda(\alpha,\beta)\bigr)^{1/p}
+ =\left[\int_S W_p(\alpha_s,\beta_s)^p\,d\lambda(s)\right]^{1/p}.
+ \tag{11.49}
+\]
+一般成本的最优值 $\mathcal L_c^\lambda$ 未必对称，更不能一概称作距离。式（11.49）中的有限性可由各组到 $\delta_{x_0}$ 的距离和整体矩条件推出。
+
+\paragraph{命题 11.44：度量性、完备性与可分性。}
+非负性和对称性逐组成立。距离为零意味着几乎每个 $s$ 都满足 $\alpha_s=\beta_s$，还原联合分布便有 $\alpha=\beta$。对第三个联合分布 $\gamma$，先在每个组内使用 $W_p$ 的三角不等式，再取 $L^p(\lambda)$ 范数，应用 Minkowski 不等式，即得条件距离的三角不等式。
+
+将联合分布与条件核 $s\mapsto\alpha_s$ 的几乎处处等价类一一对应，式（11.49）就是取值于 $(\mathcal P_p(\Omega),W_p)$ 的 $L^p$ 映射距离。为说明完备性，从任意 Cauchy 列中抽取相邻项距离之和有限的子列。由 Minkowski 不等式，逐点相邻距离之和属于 $L^p(\lambda)$，故子列几乎处处为 Cauchy 列；值空间完备，遂有可测极限。尾项距离之和的 $L^p$ 范数趋零，故子列以及原列都收敛于它。又因为 $S$ 是标准 Borel 空间，其 $\sigma$ 代数可数生成；取值空间亦可分。用可数稠密集中的点作函数值，用可数生成代数中的集合来逼近各原像，即得到在 $L^p$ 度量下稠密的可数简单函数族。因此整个条件度量空间完备可分。
+
+\Needspace{9\baselineskip}\paragraph{命题 11.45：逐组测地线可以拼成整体测地线。}
+再假设 $(\Omega,d)$ 为测地空间，即任意两点可用常速最短路连接。对给定端点 $\alpha_0,\alpha_1$，几乎每个 $s$ 都可连接其条件分布；选取随 $s$ 可测的常速 $W_p$ 测地线 $t\mapsto\alpha_{t,s}$，令
+$\alpha_t(ds,dx)=\lambda(ds)\alpha_{t,s}(dx)$。逐组的端点矩和端点距离给出中间时刻的有限 $p$ 阶矩。对 $0\le r\le t\le1$，逐组取 $p$ 次方并积分，
+\[
+ W_{p,\lambda}(\alpha_r,\alpha_t)
+ =(t-r)\left[\int_S W_p(\alpha_{0,s},\alpha_{1,s})^p\,d\lambda(s)\right]^{1/p}
+ =(t-r)W_{p,\lambda}(\alpha_0,\alpha_1).
+\]
+所以曲线恒速且实现端点距离。在欧氏空间，只须取可测最优核 $\pi_s$，将 $(x,y)$ 送到 $(1-t)x+ty$，便得 $\alpha_{t,s}$。一般测地空间可用最优动力学计划：先依最优端点耦合选取点对，再沿连接两点的常速测地线输运。不同选法可能给出不同测地线。
+
+\textbf{编者说明：可测选择的范围。}并非任意逐组挑选都可测。以 $\mathcal P_p(\Omega)$ 为值空间的连续路径空间是 Polish 空间；用端点条件和所有有理时刻对的常速等式描述测地线，得到 Borel 图。每组截面非空，普遍可测选择定理给出选择；在 $\lambda$ 的完备化中使用它，再取几乎处处相等的 Borel 版本即可。这样并不要求每一对端点间的测地线唯一，也没有把无穷维路径空间的截面误认作紧集。
+
+
+\Sec{practice}{编者习题与详解}
+\Prior{例一：不同轨道也可能相距为零}
+让 $\mathbb Q$ 按有理数平移作用在实直线上。$\delta_0$ 与 $\delta_{\sqrt2}$ 不同轨，但
+$\inf_{q\in\mathbb Q}W_p(\delta_q,\delta_{\sqrt2})=\inf_{q\in\mathbb Q}|q-\sqrt2|=0$，
+因为有理数稠密。失败原因是轨道不闭，并不是说非紧群必然无法给出距离。
+
+\Prior{例二：保向限制到底多花多少代价}
+取四个等权点 $(\pm2,0),(0,\pm1)$，固定按行号匹配到各自关于横轴的反射像。
+两组均值都是零，$M=\operatorname{diag}(2,-1/2)$。允许反射时成本为零；
+只允许旋转，则成本增加 $4s_2=2$。这个数值针对固定耦合，不是允许重新匹配后的成本。
+
+\Prior{例三：谱距离的下界可以取等}
+令 $\alpha=\delta_0$，$\beta$ 在 $\pm e_j$（$j=1,\ldots,d$）上等权。耦合唯一，故 $M_\pi=I_d/d$。
+于是 $W_2=1$，$\mathrm{PRW}_{2,k}=\mathrm{SRW}_{2,k}=\sqrt{k/d}$。
+对任意 $k$ 维投影，二阶代价均为 $\operatorname{tr}(P)/d=k/d$，换方向不改变结果。
+
+\Prior{例四：混合后相同，不代表条件分布相同}
+取两个等权条件。在第一个条件中，$\alpha_s=\delta_0,\beta_s=\delta_2$；在第二个条件中交换两点。
+两者在输运空间上的混合边缘相同，故不看条件时距离为零。但逐条件的距离都为 $2$，所以任意 $p$ 的条件距离均为 $2$。
+逐条件直线插值在时刻 $r,t$ 的距离均为 $2|t-r|$，正是条件空间中的匀速测地线。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
