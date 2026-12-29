@@ -266,6 +266,7 @@
 - **现代配套教学讲义**：[点云的最优匹配：紧凑教学版第一章（PDF）](ot4ml-compact-matching-zh.pdf) · [LaTeX](ot4ml-compact-matching-zh.tex) · [核校记录](ens-r111-ot4ml-matching-audit.md)。原稿第 2 页全译，另附有效支撑与正则化极限补证。
 - **现代配套教学讲义续编**：[《测度之间的 Monge 问题》第二章（PDF）](ot4ml-compact-monge-measures-zh.pdf) · [LaTeX](ot4ml-compact-monge-measures-zh.tex) · [核校记录](ens-r112-ot4ml-monge-audit.md)。完整译校原稿第 3–8 页，另有 3 道编者例题。
 - **现代配套教学讲义续编**：[《Kantorovich 松弛》第三章（PDF）](ot4ml-compact-kantorovich-zh.pdf) · [LaTeX](ot4ml-compact-kantorovich-zh.tex) · [核校记录](ens-r113-ot4ml-kantorovich-audit.md)。完整译校原稿第 9–14 页，另附 3 道解析例题。
+- **现代配套教学讲义续编**：[《Wasserstein 空间》第四章（PDF）](ot4ml-compact-wasserstein-space-zh.pdf) · [LaTeX](ot4ml-compact-wasserstein-space-zh.tex) · [核校记录](ens-r114-ot4ml-wasserstein-audit.md)。完整译校原稿第 15–21 页；覆盖距离、拓扑、分布鲁棒性与测度映射。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 
