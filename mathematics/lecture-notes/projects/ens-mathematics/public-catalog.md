@@ -94,6 +94,7 @@ Gabriel Peyré 教学项目的 Monge、离散和连续 Kantorovich 三套习题�
 第十一章第二节：[《切片 Wasserstein 距离》第 11.2 节（PDF）](ot4ml-compact-sliced-wasserstein-zh.pdf) · [LaTeX](ot4ml-compact-sliced-wasserstein-zh.tex) · [核校记录](ens-r122-ot4ml-sliced-audit.md)。译校原稿第 61 页至第 64 页中第 11.3 节之前，含方向平均、子空间切片与 Min-SW；未扩张许可范围。
 第十一章第三至第六节：[《广义 Wasserstein 距离》第 11.3–11.6 节（PDF）](ot4ml-compact-generalized-wasserstein-zh.pdf) · [LaTeX](ot4ml-compact-generalized-wasserstein-zh.tex) · [核校记录](ens-r123-ot4ml-generalized-audit.md)。完成原稿第 64 页末至第 68 页，至此第十一章译齐；含商空间、线性最优输运、谱鲁棒性和条件距离。未扩张许可范围。
 第十二章第一节：[《最优输运重心》第 12.1 节（PDF）](ot4ml-compact-ot-barycenters-zh.pdf) · [LaTeX](ot4ml-compact-ot-barycenters-zh.tex) · [核校记录](ens-r124-ot4ml-barycenters-audit.md)。译校原稿第 69 页至第 73 页中第 12.2 节之前，含一维、高斯、熵正则、经验一致性与切片重建；未扩张许可范围。
+第十二章第二至第五节：[《多边缘与结构化最优输运》第 12.2–12.5 节（PDF）](ot4ml-compact-structured-ot-zh.pdf) · [LaTeX](ot4ml-compact-structured-ot-zh.tex) · [核校记录](ens-r125-ot4ml-structured-audit.md)。译校第 73 页末至第 78 页第 12.6 节之前，含多边缘、树宽、低秩、容量、度量学习与逆问题；未扩张许可范围。
 
 ## 已核实许可的课程配套计算资料
 

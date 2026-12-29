@@ -1,0 +1,440 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-multi\endcsname{73}
+\expandafter\def\csname pg-graph\endcsname{75}
+\expandafter\def\csname pg-rank\endcsname{76}
+\expandafter\def\csname pg-inverse\endcsname{76}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 多边缘与结构化最优输运\par}
+\vspace{5mm}
+{\Large 多元耦合、树宽、低秩结构与逆问题\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第十二章第 12.2–12.5 节 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑版。对照
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/generalized-ot-problems.tex#L516-L910}{固定章节源码}与
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=73}{原稿第 73 页末至第 78 页第 12.6 节之前}。
+遵循作者库 MIT 许可，全文附后。本册不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{multi}{多边缘输运与重心}\hfill 原稿第 73 页末起\par
+\noindent\hyperlink{graph}{熵正则、树宽与交汇树}\hfill 原稿第 75 页起\par
+\noindent\hyperlink{rank}{低秩分解与容量约束}\hfill 原稿第 76 页起\par
+\noindent\hyperlink{inverse}{度量学习与逆最优输运}\hfill 原稿第 76 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+耦合固定的是各坐标的边缘，而非坐标之间的相关性。多边缘输运需要同时选择一份联合分布；把各对边缘分别匹配，一般不能拼成同一个最优联合计划。
+低秩与容量是两种不同限制：前者约束计划如何分解，后者限制每条边最多搬多少质量。逆输运则反过来，从已观察到的配对推断可能的代价。
+\clearpage
+\Sec{multi}{多边缘输运与重心}
+
+\paragraph{定义 12.12：让多个边缘同时相容。}
+给定 $S\ge2$ 个概率分布 $\alpha_s$，记 $\Pi(\alpha_1,\ldots,\alpha_S)$ 为所有第 $s$ 个坐标服从 $\alpha_s$ 的联合分布。对于有下界的可测成本 $c$，多边缘最优输运值定义为
+\[
+  \inf_{\pi\in\Pi(\alpha_1,\ldots,\alpha_S)}\int c(x_1,\ldots,x_S)\,d\pi .
+\tag{12.31}
+\]
+独立乘积分布保证可行集非空，但这并不意味着成本有限，也不意味着下确界一定能取到。
+
+\paragraph{定义 12.13：分裂集上的扭转。}
+固定 $x_1$。若有函数 $u_s:X_s\to\mathbb R\cup\{-\infty\}$（$2\le s\le S$），使 $\sum_{s=2}^S u_s(x_s)\le c(x_1,x_2,\ldots,x_S)$ 处处成立，且在集合 $M\subset\prod_{s=2}^S X_s$ 上取等，就称 $M$ 为该点的分裂集。设 $c$ 对第一变量可微。若对每一个这样的 $M$，映射
+\[
+(x_2,\ldots,x_S)\longmapsto \nabla_{x_1}c(x_1,x_2,\ldots,x_S)
+\]
+在 $M$ 上都是单射，就称成本在分裂集上满足扭转条件。要求单射的范围是接触集的切片，不是整个乘积空间。
+
+\paragraph{命题 12.14：Monge 图结构。} 在欧氏区域中，设 $c$ 连续且对第一变量可微，满足上述扭转条件。设最优值有限、原问题有解、对偶达到同一值；第一边缘绝对连续，最优对偶势 $\varphi_1$ 在第一边缘几乎处处可微。则最优计划唯一，且可写成
+\[
+ \pi^\star=(\mathrm{Id},T_2,\ldots,T_S)_\#\alpha_1,
+ \qquad (T_s)_\#\alpha_1=\alpha_s .
+\]
+这里 $T_\#\mu$ 表示把服从 $\mu$ 的随机点经 $T$ 映射后得到的分布。
+
+\emph{证明。} 对偶约束给出非负差 $c-\sum_s\varphi_s$；其关于最优计划的积分为零，故几乎处处取等。以第一坐标为条件分解联合分布。对几乎每个 $x_1$，条件分布集中在取等集合的切片上；令 $u_2=\varphi_2+\varphi_1(x_1)$，其余 $u_s=\varphi_s$，便验证这确是分裂集。在切片中任取一点，固定其余坐标，则 $z\mapsto c(z,x_2,\ldots,x_S)-\sum_{s=2}^S\varphi_s(x_s)$ 从上方接触 $\varphi_1(z)$。在内点可微处，两者梯度必相同。于是整个切片的成本梯度都等于同一个 $\nabla\varphi_1(x_1)$；单射性迫使切片至多含一点。条件分布质量为一，故它是一个点质量，其位置给出几乎处处确定的可测映射。若有两组最优计划，二者的平均仍最优，条件分布也必须是点质量，而两个点质量的平均只有在两点重合时才是点质量。因此两组计划相同。参见 \href{https://epubs.siam.org/doi/abs/10.1137/130930443}{Kim 与 Pass 的原论文}。
+
+\paragraph{库仑排斥与共同运动。}
+在三维空间中，$N$ 个电子的排斥成本为
+\[
+ c_{\rm C}(x_1,\ldots,x_N)=\sum_{i<j}\frac1{\|x_i-x_j\|},
+ \qquad
+ \nabla_{x_1}c_{\rm C}=-\sum_{j=2}^N\frac{x_1-x_j}{\|x_1-x_j\|^3}.
+\]
+梯度公式只用于无碰撞构型；碰撞时成本取 $+\infty$。对于两个电子，梯度的方向决定 $x_2-x_1$ 的方向，模长决定距离的倒数平方，所以可恢复 $x_2$。对于三个及以上电子，合梯度一般不足以确定其余全部位置；这并不等于已证明在分裂集上必不单射，只说明不能照搬两体论证。
+
+电子密度 $\rho\ge0$ 的积分是 $N$。取概率测度 $d\alpha=\rho\,dx/N$，严格关联电子模型的相互作用能就是成本 $c_{\rm C}$ 在 $\Pi(\alpha,\ldots,\alpha)$ 上的最小化值（取下确界）。\paragraph{命题 12.15：循环共同运动计划。} 确定性的共同运动假设要求所有 $T_i$ 均保持 $\alpha$。特别地，若 $T_\#\alpha=\alpha$，且 $T^N=\mathrm{Id}$ 几乎处处，则
+\[
+ \pi_T=(\mathrm{Id},T,\ldots,T^{N-1})_\#\alpha
+\]
+的每个边缘都是 $\alpha$，因为 $T$ 的每次迭代仍保测度。对全部 $N!$ 个坐标置换后的计划取平均，就得到对称可行计划 $\bar\pi_T$。坐标置换不改变库仑成本，故
+\[
+ \int c_{\rm C}\,d\bar\pi_T=\int c_{\rm C}\,d\pi_T
+ =\int\sum_{0\le i<j<N}\frac{d\alpha(x)}{\|T^i(x)-T^j(x)\|}.
+\]
+这是可行性与成本恒等式，不是最优性定理。即使 $T^N=\mathrm{Id}$，也未排除轨道提前闭合、粒子重合及成本无穷大的情形。
+
+\paragraph{命题 12.16：由多边缘计划求二次重心。}
+设 $\beta_s$ 为二阶矩有限的概率测度，$\lambda_s\ge0$ 且 $\sum_s\lambda_s=1$。定义 $B=\sum_s\lambda_s y_s$。对任意 $z$，配方得到
+\[
+ \sum_s\lambda_s\|z-y_s\|^2
+ =\|z-B\|^2+\underbrace{\sum_s\lambda_s\|B-y_s\|^2}_{c_{\rm bar}(y_1,\ldots,y_S)} .
+\]
+因此最优中心恰为 $B$。以 $c_{\rm bar}$ 为成本，任一最优多边缘计划 $\pi^\star$ 都给出一个 Wasserstein 重心 $B_\#\pi^\star$；反过来，每一个使 $\sum_s\lambda_s W_2^2(\alpha,\beta_s)$ 最小的 $\alpha$ 都可如此表示。
+
+\emph{证明。} 对任意候选 $\alpha$，取 $\alpha$ 到各 $\beta_s$ 的最优二边缘耦合。按共同的第一坐标 $X$ 取条件分布，再在给定 $X$ 时独立抽取各 $Y_s$，即可拼成同一联合分布。对配方公式取期望，左边为候选目标值，右边至少是多边缘最优值。反向从最优多边缘计划出发，取 $X=B(Y_1,\ldots,Y_S)$；各 $(X,Y_s)$ 都是可行耦合，立即得到反向不等式。若原先的 $\alpha$ 已是重心，则拼接后的不等式必须全部取等：$\mathbb E\|X-B\|^2=0$，而 $(Y_1,\ldots,Y_S)$ 的计划也必最优。所求表示随之成立。
+
+\paragraph{推论 12.17：离散重心的稀疏界。}
+若第 $s$ 个边缘有 $n_s$ 个支撑点，则至少存在一个最优重心，其支撑落在各边缘各取一点所成的加权平均上，原子数至多 $\sum_s n_s-S+1$。事实上，可行计划是各向边缘和给定的非负张量。设取边缘和的矩阵为 $A$。一个分块向量 $u$ 满足 $A^\mathsf T u=0$，等价于对每一组下标都有 $\sum_s u_{s,i_s}=0$。只改变一项下标，可知每一块均为常数；块常数之和为零，所以左零空间维数为 $S-1$。于是 $\operatorname{rank}A=\sum_s n_s-S+1$。最优面上可取极点；若其正坐标对应的列线性相关，沿相关方向作正负小扰动均保持非负和边缘约束，与极点性矛盾。因此正坐标数不超过矩阵的秩。推到 $B$ 下，不同张量坐标还可能合并为同一个原子。这个界保证存在稀疏解，不断言每个最优计划都稀疏。
+
+
+
+\Sec{graph}{熵正则、树宽与交汇树}
+\paragraph{多边缘问题的熵正则化。}
+令 $\mu=\alpha_1\otimes\cdots\otimes\alpha_S$，$\varepsilon>0$。与两边缘情形相同，以独立乘积测度为参照，可考虑
+\[
+ \inf_{\pi\in\Pi(\alpha_1,\ldots,\alpha_S)}
+ \left\{\int c\,\mathrm d\pi+\varepsilon\,\mathrm{KL}(\pi\mid\mu)\right\}.
+\]
+若熵对偶问题在势函数 $(f_s)_{s=1}^S$ 处取得最优值，则最优耦合具有广义吉布斯形式
+\[
+ \frac{\mathrm d\pi^\star}{\mathrm d\mu}(x_1,\ldots,x_S)
+ =\exp\!\left[\frac{\sum_{s=1}^S f_s(x_s)-c(x_1,\ldots,x_S)}{\varepsilon}\right].
+\]
+\paragraph{稀疏相互作用与树宽。}
+若代价按图的边分解，未必需要存储整个耦合张量。设 $G=(V,E)$ 为有限无向图，$V=\{1,\ldots,S\}$，并设
+\begin{equation}
+ c(x_1,\ldots,x_S)=\sum_{\{r,s\}\in E}c_{r,s}(x_r,x_s).
+ \tag{12.32}
+\end{equation}
+每条无向边只计一次；求和时按该边约定的变量次序读取代价。
+
+\noindent\textbf{定义 12.18（树分解与树宽）。}
+图 $G$ 的一个树分解由两部分组成：一棵树 $\mathcal T=(Q,F)$，以及与各结点 $q$ 对应的顶点集 $B_q\subseteq V$（称为袋）。二者须满足：
+\begin{enumerate}
+\item 每个顶点至少属于一个袋，即 $\bigcup_{q\in Q}B_q=V$；
+\item 每条边的两个端点至少同时属于一个袋；
+\item 对每个固定顶点 $s$，所有含 $s$ 的袋在树上连成一棵子树。
+\end{enumerate}
+第三条是连通性条件：若两个袋都含 $s$，其间路径上的每个袋也都含 $s$。分解的宽度是最大袋的大小减一。最小的分解宽度称为图的树宽，记作 $\operatorname{tw}(G)$。
+
+\Needspace{7\baselineskip}\paragraph{在 Sinkhorn 迭代中沿树求和。}
+离散情形下，以 $a_s$ 表示第 $s$ 个给定边缘，$u_s$ 表示当前缩放向量。定义边核与一元因子
+\[
+ K^{r,s}_{i_ri_s}=\exp(-C^{r,s}_{i_ri_s}/\varepsilon),
+ \qquad h_s(i_s)=a_s(i_s)u_s(i_s).
+\]
+由式（12.32），当前迭代张量可隐式写成
+\begin{equation}
+ P_{i_1,\ldots,i_S}=\prod_{s\in V}h_s(i_s)
+                 \prod_{\{r,s\}\in E}K^{r,s}_{i_ri_s}.
+ \tag{12.33}
+\end{equation}
+这里的 $P$ 在迭代中不一定满足全部边缘约束。先设 $G$ 本身就是一棵树，记 $N_G(r)$ 为顶点 $r$ 的相邻顶点集。沿边 $r\to s$ 传递的消息为
+\begin{equation}
+ m_{r\to s}(i_s)=\sum_{i_r=1}^{n_r}K^{r,s}_{i_ri_s}h_r(i_r)
+       \prod_{q\in N_G(r)\setminus\{s\}}m_{q\to r}(i_r).
+ \tag{12.34}
+\end{equation}
+逆向使用同一条边时，交换核的两个指标，而不另设一个因子。任选根结点，先由叶向根收集消息，再由根向叶传出消息，即可得到所有有向消息。第 $s$ 个当前边缘为
+\begin{equation}
+ \widehat a_s(i_s)=h_s(i_s)\prod_{r\in N_G(s)}m_{r\to s}(i_s).
+ \tag{12.35}
+\end{equation}
+选中第 $s$ 块时，逐分量更新 $u_s\gets u_s\odot(a_s/\widehat a_s)$，只有 $h_s$ 随之改变。\textbf{编者注：}在正质量支撑上且边代价有限、初值为正时，分母为正。更新后该块恰好满足目标边缘，因为固定 $i_s$ 的所有张量条目都乘了同一比值。其余边缘却可能改变；不能沿用全部旧边缘继续作所谓精确坐标更新。
+
+\paragraph{一般树分解中的交汇树消息。}
+为每个一元因子选一个含该顶点的袋，为每个边因子选一个同时含两个端点的袋。每个因子只分配一次；归入袋 $B_q$ 的因子之积记为 $\psi_q(i_{B_q})$。相邻袋的交集 $D_{qq'}=B_q\cap B_{q'}$ 称为分隔集。由 $q$ 向 $q'$ 传递的消息只保留交集中的指标：
+\begin{equation}
+ M_{q\to q'}(i_{D_{qq'}})=
+ \sum_{i_{B_q\setminus D_{qq'}}}\psi_q(i_{B_q})
+ \prod_{\ell\in N_{\mathcal T}(q)\setminus\{q'\}}M_{\ell\to q}(i_{D_{\ell q}}).
+ \tag{12.36}
+\end{equation}
+遍历全树，分别完成收集与分发后，各袋的局部权重为
+\begin{equation}
+ \mathfrak b_q(i_{B_q})=\psi_q(i_{B_q})
+        \prod_{\ell\in N_{\mathcal T}(q)}M_{\ell\to q}(i_{D_{\ell q}}).
+ \tag{12.37}
+\end{equation}
+取任何一个含 $s$ 的袋，对 $B_q\setminus\{s\}$ 中的指标求和，即得 $\widehat a_s$。这里的袋权重与消息均未经归一化。相邻袋若有包含关系，可以将较小的袋并入较大的袋。如此约化后，宽度为 $w$ 的分解中，每个袋至多包含 $w+1$ 个变量，每个分隔集至多包含 $w$ 个变量。
+
+\paragraph{编者补证：为什么沿树局部求和是精确的？}
+切断树边 $qq'$。若一个变量在断开的两侧都出现，连接这两个袋的路径必经过 $q,q'$；由定义 12.18 的第三条，此变量必属于 $D_{qq'}$。固定交集指标后，两侧剩余的求和指标因而互不重叠。在叶袋上，对交集以外的指标求和，就是式（12.36）的空乘积情形。逐层向内，用每个子树已经求出的部分和替换相应的因子积，便归纳得到式（12.36）。在任意袋汇合来自所有相邻方向的消息，就等于直接消去袋外全部指标；这既证明了式（12.37），也说明同一顶点的边缘与所选袋无关。
+
+\paragraph{编者说明：复杂度针对哪一步？}
+若每个变量至多取 $n$ 个值，每张分隔集消息表至多有 $n^w$ 项，而一次局部收缩所枚举的袋状态至多有 $n^{w+1}$ 个。若袋因子已备好，并在分发阶段用前缀积与后缀积复用相邻消息，则一次对固定张量的双向传递只需 $O(|Q|n^{w+1})$ 次算术运算；保存全部有向消息需 $O(|F|n^w)$ 个数，另计袋因子及临时工作空间。这不是寻找最优树分解的代价，也不是迭代到给定精度的总成本。边数少亦不自动意味着树宽小。
+
+
+\Sec{rank}{低秩分解与容量约束}
+\subsection*{原稿第 12.3 节：低秩最优输运}
+设 $a,b$ 分别为长度为 $n,m$ 的概率向量，$\mathbf 1$ 表示维数由上下文确定的全一列向量。记 $\Pi(a,b)$ 为所有行和为 $a$、列和为 $b$ 的非负矩阵构成的集合。
+
+\textbf{定义 12.19（由因子表示的耦合）。}
+给定正整数 $r$，取非负矩阵 $Q\in\mathbb R^{n\times r}$、$R\in\mathbb R^{m\times r}$ 和概率向量 $g\in\mathbb R^r$，满足
+\[
+ Q\mathbf1=a,\qquad R\mathbf1=b,\qquad Q^\top\mathbf1=R^\top\mathbf1=g.
+\]
+若 $g_k=0$，则两矩阵的第 $k$ 列都为零。删去这类列后，三元组诱导的耦合为
+\begin{equation}
+ P=Q\operatorname{diag}(g)^{-1}R^\top,\qquad
+ P_{ij}=\sum_{k:g_k>0}\frac{Q_{ik}R_{jk}}{g_k}.\tag{12.38}
+\end{equation}
+\textbf{直观解释（编者补充）。}先按概率 $g_k$ 选取类别 $k$，再在该类别内分别按 $Q_{ik}/g_k$ 与 $R_{jk}/g_k$ 独立抽取两个端点。对看不见的类别求和，便得到端点的联合分布。这里的独立性是给定类别后的条件独立，而不是说两个端点本身独立。
+
+\textbf{命题 12.20（因子表示与非负秩）。}
+式（12.38）给出的矩阵属于 $\Pi(a,b)$，且非负秩不超过 $r$；反之，每个满足这两个条件的矩阵都有这样的表示。这里的非负秩是非负秩一矩阵之和所需的最少项数，并非通常的矩阵秩。
+
+\textbf{证明。}逐行求和得 $\sum_jP_{ij}=\sum_{k:g_k>0}Q_{ik}=a_i$；交换 $Q$ 与 $R$ 即得列和 $b_j$。每个剩余类别贡献一个非负秩一矩阵，故项数至多为 $r$。
+
+反过来，写 $P=UV^\top$，其中 $U,V$ 非负、列数不超过 $r$。令 $q_k=\sum_i U_{ik}$、$s_k=\sum_j V_{jk}$。当 $q_ks_k=0$ 时，相应外积为零，直接略去。对其余各列令
+\[
+ g_k=q_ks_k,\qquad Q_{ik}=U_{ik}s_k,\qquad R_{jk}=V_{jk}q_k .
+\]
+于是 $\sum_kg_k=\sum_{i,j}P_{ij}=1$；两因子的列和都是 $g_k$，而 $\sum_kU_{ik}s_k=\sum_jP_{ij}=a_i$，同理得 $R$ 的行和为 $b$。最后，$Q_{ik}R_{jk}/g_k=U_{ik}V_{jk}$，逐项求和即还原 $P$。若要求恰有 $r$ 个列位置，可在末尾补零列。证毕。
+
+设 $C$ 是有限实费用矩阵，$\langle C,P\rangle=\sum_{i,j}C_{ij}P_{ij}$。在所有可行三元组上最小化 $\langle C,P\rangle$，就得到限制非负秩的最优输运值。若预先指定 $g$，还可分别对两个因子作熵正则化：
+\begin{equation}
+\begin{aligned}
+ \min_{Q,R\ge0}\quad&
+ \langle C,Q\operatorname{diag}(g)^{-1}R^\top\rangle\\
+ &+\varepsilon\,\mathrm{KL}(Q\mid a\otimes g)
+ +\varepsilon\,\mathrm{KL}(R\mid b\otimes g),\\
+ \text{约束为}\quad &Q\mathbf1=a,\ R\mathbf1=b,\quad Q^\top\mathbf1=R^\top\mathbf1=g .
+\end{aligned}\tag{12.39}
+\end{equation}
+仍然只对正质量列取逆。写 $H(p)=-\sum p\log p$ 并约定 $0\log0=0$，则第一项相对熵等于 $-H(Q)+H(a)+H(g)$；第二项同理。因此边缘与 $g$ 固定时，惩罚项与 $-\varepsilon[H(Q)+H(R)]$ 只差一个常数。须留意：固定 $g$ 是额外的建模选择，并不保证保留自由选择 $g$ 时的所有耦合。
+
+\subsection*{原稿第 12.4 节：带容量上界的最优输运}
+\textbf{定义 12.21（容量约束）。}
+设 $\alpha,\beta$ 是 $\mathcal X,\mathcal Y$ 上的概率测度，$c,u$ 是乘积空间上的非负可测函数，允许取值 $+\infty$。记 $\mu=\alpha\otimes\beta$。传输密度相对于 $\mu$ 不得超过容量 $u$：
+\begin{equation}
+ \mathrm{MK}^{u}_c(\alpha,\beta)=
+ \inf_{\substack{\pi\in\Pi(\alpha,\beta),\ \pi\ll\mu\\
+                    \mathrm d\pi/\mathrm d\mu\le u\ \ (\mu\text{-几乎处处})}}
+ \int_{\mathcal X\times\mathcal Y}c\,\mathrm d\pi .\tag{12.40}
+\end{equation}
+若可行集为空，下确界取 $+\infty$。原稿对 $u\equiv+\infty$ 另作约定：同时撤去密度上界和绝对连续性要求，以恢复普通传输问题。后一要求不会因上界无限而自动消失。若 $u\ge1$ 几乎处处，则乘积耦合可行，因为它的密度恒为 $1$；这不等于说它使费用最小。
+
+离散情形中，删去零质量行、列后，把密度上界换算为质量上界 $\bar P_{ij}=u_{ij}a_i b_j$。于是
+\begin{equation}
+ \min_{P\in\Pi(a,b)}\langle C,P\rangle
+ \quad\text{使得}\quad 0\le P_{ij}\le \bar P_{ij}\quad(\text{所有 }i,j).\tag{12.41}
+\end{equation}
+
+\textbf{命题 12.22（容量约束的可行性）。}
+记 $a(I)=\sum_{i\in I}a_i$，$b(J)=\sum_{j\in J}b_j$，
+$\bar P(I,J)=\sum_{i\in I,j\in J}\bar P_{ij}$。可行耦合存在，当且仅当每一对行、列子集 $I,J$ 都满足
+\begin{equation}
+ a(I)+b(J)-1\le\bar P(I,J).\tag{12.42}
+\end{equation}
+\textbf{证明。}必要性来自 $P(I,J)=a(I)-P(I,J^c)\ge a(I)-b(J^c)=a(I)+b(J)-1$，而容量又要求 $P(I,J)\le\bar P(I,J)$。
+
+为证充分性，构造有向网络：源点到第 $i$ 个行顶点的容量为 $a_i$，行 $i$ 到列 $j$ 的容量为 $\bar P_{ij}$，列 $j$ 到汇点的容量为 $b_j$。任取一道源汇割，设源点一侧含行集 $I$、列集 $J^c$。跨割的边恰分三类：从源点去往 $I^c$，从 $I$ 去往 $J$，从 $J^c$ 去往汇点。因此割容量为
+\[
+ 1-a(I)+\bar P(I,J)+1-b(J)\ge1.
+\]
+只让源点处于一侧便得容量为 $1$ 的割。由最大流最小割定理，存在流量为 $1$ 的流。源点发出以及汇点接收的边容量之和各为 $1$，故这些边全部饱和。取行列之间的流量作 $P_{ij}$，流量守恒便恰好给出所需行和、列和。证毕。
+
+设 $\varepsilon>0$，令 $K_{ij}=a_i b_j\exp(-C_{ij}/\varepsilon)$。对应的正则化问题为
+\begin{equation}
+ \min_{\substack{P\in\Pi(a,b)\\0\le P\le\bar P}}
+ \bigl\{\langle C,P\rangle+
+       \varepsilon\,\mathrm{KL}(P\mid a\otimes b)\bigr\} .\tag{12.43}
+\end{equation}
+在有限费用和正边缘下，非空可行多面体是紧集，目标函数在其上连续且严格凸，故解存在且唯一。展开 $\log K_{ij}$ 可知，求解（12.43）等价于在可行集上最小化广义相对熵 $\sum_{ij}[P_{ij}\log(P_{ij}/K_{ij})-P_{ij}+K_{ij}]$。原稿采用带校正因子的 \href{https://arxiv.org/abs/1412.5154}{KL--Dykstra 迭代}，对行和、列和以及逐元容量这三类约束依次作相对熵投影。
+
+\textbf{校注。}原稿关于正性及收敛的叙述以有效支撑为前提。容量为零或所有可行耦合均为零的位置不应作除法。在其余位置，每个位置至少在某一可行耦合中为正；把有限个这样的耦合取平均，就得到一个在整个有效支撑上严格为正的可行起点证据。此时可应用有限维 KL--Dykstra 投影的收敛定理。这里并未断言只看 $K_{ij}>0$ 就能识别全部有效位置。
+
+再看一个\emph{可行}但支撑缩小的例子：$a=b=(1/2,1/2)$，
+$\bar P=\left(\begin{smallmatrix}1/2&1/10\\0&1/2\end{smallmatrix}\right)$。
+第二行的 $1/2$ 必须全部给第二列，恰好填满其需求，故 $P_{12}=0$，尽管 $\bar P_{12}>0$。即使某种实现的各有限步在这一位置都为正，也不能据此断言极限在该处为正。
+
+
+\Sec{inverse}{度量学习与逆最优输运}
+\subsection*{输运值的一阶变化}
+给定边缘概率测度 $\alpha,\beta$，以 $\Pi(\alpha,\beta)$ 表示具有这两个边缘的联合分布。把成本记作 $c$，正则化强度记作 $\varepsilon\ge0$，正向问题的值为
+\[
+ L^\varepsilon_c(\alpha,\beta)=\inf_{\pi\in\Pi(\alpha,\beta)}
+ \left\{\int c\,d\pi+\varepsilon\,\mathrm{KL}(\pi\mid\alpha\otimes\beta)\right\}.
+\]
+当 $\varepsilon=0$ 时整个熵项约定为零，故即使耦合相对于乘积测度奇异也可参与优化。正温情形则采用相对熵，绝对连续时它等于密度对数在 $\pi$ 下的积分，否则为正无穷。
+
+\textbf{命题 12.23（输运值的一阶变分）。}
+设 $X=\operatorname{supp}\alpha$、$Y=\operatorname{supp}\beta$ 均为紧集，$c$ 在 $X\times Y$ 上连续。
+记 $\mathcal D,\mathcal O$ 分别为当前问题的对偶与原始最优解集。
+在 $X$ 上取总质量为零的有限符号测度 $\chi$，且对所有充分小的 $t\ge0$，$\alpha+t\chi$ 均非负。对任意连续成本扰动 $h$，有
+\[
+ \begin{aligned}
+ \left.\frac{d}{dt}\right|_{0+} L^\varepsilon_c(\alpha+t\chi,\beta)
+   &=\sup_{(f,g)\in\mathcal D}\int f\,d\chi,\\
+ \left.\frac{d}{dt}\right|_{0+} L^\varepsilon_{c+th}(\alpha,\beta)
+   &=\inf_{\pi\in\mathcal O}\int h\,d\pi .
+ \end{aligned}
+\]
+对偶势可作替换 $(f,g)\mapsto(f+k,g-k)$，第一式因 $\chi(X)=0$ 而不受影响。若规范化后的源势唯一，它便代表边缘的一阶变分；若最优计划唯一，对每个固定 $h$，成本增量就等于 $t\int h\,d\pi^\star+o(t)$（双侧）。这是沿给定方向的展开，并未断言余项对所有方向一致。正温且满足上述紧性和连续性条件时，两种唯一性均成立。
+
+\textbf{证明。} 零温对偶问题在 $f(x)+g(y)\le c(x,y)$ 下对 $\int f\,d\alpha+\int g\,d\beta$ 取上确界。固定一组势，沿边缘方向的斜率就是 $\int f\,d\chi$。上包络的右导数取各活跃斜率中的最大者；规范化的成本共轭势有共同的有界性与连续模，因而可以从逼近最优的势中取收敛子列。这解释了为什么不能随意选一组势来计算右导数。
+
+正温时令 $q(x,y)=\exp((f(x)+g(y)-c(x,y))/\varepsilon)$。对偶目标在前两项之外还有 $-\varepsilon\int(q-1)\,d(\alpha\otimes\beta)$。最优时 $q$ 是计划的密度，且 $\int q(x,y)\,d\beta(y)=1$；由连续性和 $X$ 为支撑，这一等式从几乎处处推广至整个 $X$。因此固定最优势求边缘方向斜率时，附加项恰好为零，所得仍是 $\int f\,d\chi$。再用包络定理即可。最后，固定边缘与计划后，原始目标对 $c$ 是仿射的；其下包络取活跃计划的最小斜率，得到第二式。唯一性使相反方向的导数互为相反数。
+
+\textbf{有限维解释。} 未正则化时，源势向量是关于源权重的\emph{次梯度}，而最优矩阵 $P^\star$ 是关于成本矩阵 $C$ 的\emph{超梯度}：
+\[
+ L^0_{C'}(a,b)\le L^0_C(a,b)+\langle P^\star,C'-C\rangle .
+\]
+此不等式直接来自把旧的最优计划代入新目标。正温时，在权重单纯形的相对内部可沿其切空间作通常微分。若 $c_\theta$ 关于参数连续可微（紧支撑时例如在一致范数下可微），则对每一分量有
+\[
+ \partial_{\theta_j}L^\varepsilon_{c_\theta}
+    =\int\partial_{\theta_j}c_\theta\,d\pi^\star_{\theta,\varepsilon}.
+\]
+这里微分的是最优值，而非计划本身。
+
+\subsection*{由观测耦合反推成本}
+\textbf{定义 12.24（逆输运损失）。}
+给定观测计划 $\widehat\pi\in\Pi(\alpha,\beta)$；正温时另要求其相对熵有限。在一个凸的容许成本类上，要求 $\int |c|\,d\widehat\pi<\infty$，正向值有限且能取到。对可取负值的成本也沿用同一变分定义。定义
+\[
+ \mathcal F_\varepsilon(c\mid\widehat\pi)
+  =\int c\,d\widehat\pi+\varepsilon\,\mathrm{KL}(\widehat\pi\mid\alpha\otimes\beta)
+       -L_c^\varepsilon(\alpha,\beta). \tag{12.44}
+\]
+它不是两个计划之间任意选取的距离，而是观测计划在给定成本下比最优值多付出的代价。
+
+\textbf{命题 12.25（凸性与校准）。}
+固定边缘与观测计划后，损失关于成本是非负凸函数，且损失为零当且仅当观测计划为该成本的正向最优解。
+实际上，前两项关于成本分别为线性函数和常数；正向值是仿射函数族的下确界，故为凹函数。用可行计划 $\widehat\pi$ 试代即得非负性，等号恰好是达到下确界。正温时相对熵在有限熵可行集上严格凸，最优计划因而唯一。此处是\emph{给定成本确定计划}，不是\emph{给定计划唯一确定成本}：加上可积的 $u(x)+v(y)$ 会给每个计划的目标加同一个常数，在损失中完全抵消。
+
+\textbf{双线性模型。}
+设两个边缘在 $\mathbb R^d$ 上都有有限二阶矩，以
+$c_A(x,y)=\langle Ax,y\rangle$ 为成本。虽可能无界，它在任意耦合下满足
+\[
+ \int |c_A|\,d\pi\le\|A\|_{\rm op}
+ \left(\int |x|^2d\alpha\right)^{1/2}
+ \left(\int |y|^2d\beta\right)^{1/2}.
+\]
+要从有界估计进一步推出弱连续性，还需控制尾部。在 $|x||y|>R$ 处必有 $|x|>\sqrt R$ 或 $|y|>\sqrt R$。用柯西不等式分别估计，两项上界是上述二阶矩乘积，其中第一项将 $x$ 的积分限制于 $|x|>\sqrt R$，第二项将 $y$ 的积分限制于 $|y|>\sqrt R$。它们对全部耦合一致趋零。因此可截断积分，连续成本积分关于耦合弱连续。耦合集弱紧、相对熵下半连续，乘积计划又提供有限的试验值，最优计划遂存在；正温下它唯一。
+
+对任意矩阵方向 $H$，有 $\langle Hx,y\rangle=\langle H,yx^\top\rangle_{\rm F}$。正温时对正向值和损失分别求梯度，得到
+\[
+ \begin{aligned}
+ \nabla_A L^\varepsilon_{c_A}
+   &=\int yx^\top d\pi^\star
+     =\operatorname{Cov}_{\pi^\star}(Y,X)+m_\beta m_\alpha^\top,\\
+ \nabla_A\mathcal F_\varepsilon
+   &=\int yx^\top d\widehat\pi-\int yx^\top d\pi^\star .
+ \end{aligned}
+\]
+这里 $m_\alpha,m_\beta$ 是边缘均值。矩阵的次序来自 Frobenius 内积，损失梯度是“观测减模型”；两边缘中心化时原始交叉矩即为交叉协方差。对容许矩阵施加凸约束并消除不可辨识的自由度后，估计写成
+\[
+ A^\star\in\mathop{\rm argmin}_{A\in\mathcal A}
+ \mathcal F_\varepsilon(c_A\mid\widehat\pi). \tag{12.45}
+\]
+这只是估计问题的定义；仅有约束集的凸性不能保证取得最小值。
+
+\textbf{有限样本与总体。}
+零温下令 $A_0=-I$，则 $c_{A_0}=-\langle x,y\rangle$ 与 $\tfrac12|x-y|^2$ 仅差两个边缘项，故最优计划集合相同。取其中一项 $\pi_0$，独立抽取 $n$ 对样本，得 $\widehat\pi_n=n^{-1}\sum_{i=1}^n\delta_{(X_i,Y_i)}$。用于样本损失的两个边缘必须取自 $\widehat\pi_n$ 本身；一般不能把它代入固定总体边缘的可行集。样本乘积边缘对每个已观测原子都有正质量；但总体图像计划相对于连续乘积边缘可能奇异，两种熵条件不能混用。
+
+\textbf{编者补证与原文边界。}
+固定有限样本时，零温输运多面体只有有限个顶点，正向值是有限个线性函数的最小值，逆损失则是有限个线性函数的最大值。故分片线性的是零温样本问题，并非任意正温模型。原稿末段另报称：在非退化证书等条件下，正则化参数按 $n^{-1/2}$ 的尺度选取，估计误差 $\|A_n^\star-A_0\|_{\rm F}$ 可达 $O_{\mathbb P}(n^{-1/2})$（略去对数、置信度及温度因子）。该段没有列出证书、具体估计量或引文，故不把它用作本章已证明的统计定理；也不把没有附加可辨识条件的矩阵恢复说成必然成立。
+
+\noindent\textbf{文献对照。}
+Andrade、Peyré 与 Poon 的论文
+\href{https://arxiv.org/abs/2310.05461v2}{\textit{Sparsistency for Inverse Optimal Transport}}
+研究从正温最优计划抽样、用 $\ell^1$ 惩罚恢复成本的稀疏结构。该模型的抽样机制与上文的零温二次最优计划不同；不能仅凭题材相同便移用其误差率。
+
+
+\clearpage
+\Sec{practice}{编者习题与详解}
+\Prior{例一：多边缘成本为什么是加权两两平方差}
+取三个一维点 $0,2,5$，权重 $1/2,1/3,1/6$。最优中心是 $B=3/2$。
+代回得 $\tfrac12(3/2)^2+\tfrac13(1/2)^2+\tfrac16(7/2)^2=13/4$。
+用两两差直接验算：$\tfrac16\cdot4+\tfrac1{12}\cdot25+\tfrac1{18}\cdot9=13/4$。
+一般情形展开平方所得恒等式为
+$\sum_s\lambda_s\|x_s-B\|^2=\sum_{r<s}\lambda_r\lambda_s\|x_r-x_s\|^2$。
+
+\Prior{例二：逐行逐列都够，为什么仍然不可行？}
+设两端都是三个点上的均匀分布。容量矩阵的非零位置为 $(1,1),(2,1),(3,2),(3,3)$，这四处容量均为 $1/3$。每行和每列的总容量都至少为 $1/3$，问题是否可行？取 $I=\{1,2\}$、$J=\{2,3\}$，则左端为 $2/3+2/3-1=1/3$，右端为零，违背（12.42）。换言之，前两行合计要送出 $2/3$，却只能送到需求仅 $1/3$ 的第一列。这说明逐行、逐列检查容量不足以替代子集条件。
+
+\Prior{例三：成本一旦有并列，右导数未必等于左导数}
+边缘各为 $(1/2,1/2)$，基准成本为零，扰动 $H$ 只在左上角取值 $1$。
+任一耦合的左上角质量 $p$ 可在 $[0,1/2]$ 变化；所以
+$\min_p tp=0$（$t\ge0$），而 $t/2$（$t<0$）。
+右导数取活跃计划中最小的左上角质量 $0$，左导数取最大的 $1/2$。正是代价变量中的凹性，而非凸性。
+
+\Prior{例四：秩一分解只有一种独立性结构}
+若潜变量只有一个取值，它的质量必为一，行、列分解分别退化为 $a,b$ 两列。
+于是 $P=ab^\top$，固定边缘时没有其他秩一非负耦合。若要表示
+$P=\operatorname{diag}(1/2,1/2)$，可用两个潜在状态，令 $Q=R=P$、$g=(1/2,1/2)$，
+此时 $Q\operatorname{diag}(g)^{-1}R^\top=P$；普通矩阵秩已经是二，故不能再减一个状态。
+\Prior{例五：三个边缘只用两个重心原子}
+设权重均为 $1/3$，三组边缘分别在 $\{0,2\}$、$\{1,3\}$、$\{4,6\}$ 上等概率分布。求一组最优耦合及重心。\emph{解。} 配方恒等式也给出 $c_{\rm bar}=\sum_{i<j}\|Y_i-Y_j\|^2/9$。每一对的期望平方差不小于其均值差的平方。将三个小端点配成一组、大端点配成一组，各给一半概率，则每一对的差均为常数，同时达到三个下界。故成本为 $(1+16+9)/9=26/9$，重心在 $5/3$ 与 $11/3$ 各有一半质量。一般稀疏上界在这里为 $6-3+1=4$，实际只用了两个点。
+
+\Prior{例六：零逆损失不能唯一确定成本}
+两个边缘均在 $\{-1,1\}$ 上等概率，观测计划把相同的点配对。设 $c_a(x,y)=axy$。对角计划与反对角计划分别给出成本 $a$ 和 $-a$；任意耦合是二者的凸组合。故 $L^0_{c_a}=-|a|$，而 $\mathcal F_0=a+|a|$。在 $a=0$，两种计划都最优，正向值沿方向 $h$ 的右导数为 $-|h|$，正是活跃斜率的最小值。对任意 $a\le0$，观测损失均为零，这也直接说明零损失不足以识别真参数。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
