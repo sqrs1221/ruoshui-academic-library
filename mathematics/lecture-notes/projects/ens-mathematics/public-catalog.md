@@ -79,7 +79,7 @@ Gabriel Peyré 教学项目的 Monge、离散和连续 Kantorovich 三套习题�
 
 ## 已核实许可的配套教学讲义
 
-[点云的最优匹配：紧凑教学版第一章（PDF）](ot4ml-compact-matching-zh.pdf) · [LaTeX](ot4ml-compact-matching-zh.tex) · [核校记录](ens-r111-ot4ml-matching-audit.md)。基于 Gabriel Peyré 的固定版配套教学源码，现仅译第一章；不覆盖第三方原题、整本书或正式归档。其余授权线索见本轮核校记录。
+[点云的最优匹配：紧凑教学版第一章（PDF）](ot4ml-compact-matching-zh.pdf) · [LaTeX](ot4ml-compact-matching-zh.tex) · [核校记录](ens-r111-ot4ml-matching-audit.md)。基于 Gabriel Peyré 的固定版配套教学源码，第一章和第二章（[《测度之间的 Monge 问题》第二章（PDF）](ot4ml-compact-monge-measures-zh.pdf) · [LaTeX](ot4ml-compact-monge-measures-zh.tex) · [核校记录](ens-r112-ot4ml-monge-audit.md)）已译，累计原 PDF 第 2–8 页；不覆盖第三方原题、整本书或正式归档。其余授权线索见本轮核校记录。
 
 ## 已核实许可的课程配套计算资料
 
