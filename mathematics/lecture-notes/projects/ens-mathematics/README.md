@@ -278,6 +278,7 @@
 - **现代配套教学讲义续编**：[《广义 Wasserstein 距离》第 11.3–11.6 节（PDF）](ot4ml-compact-generalized-wasserstein-zh.pdf) · [LaTeX](ot4ml-compact-generalized-wasserstein-zh.tex) · [核校记录](ens-r123-ot4ml-generalized-audit.md)。完成原稿第 64 页末至第 68 页，至此第十一章译齐；含商空间、线性最优输运、谱鲁棒性和条件距离。未扩张许可范围。
 - **现代配套教学讲义续编**：[《最优输运重心》第 12.1 节（PDF）](ot4ml-compact-ot-barycenters-zh.pdf) · [LaTeX](ot4ml-compact-ot-barycenters-zh.tex) · [核校记录](ens-r124-ot4ml-barycenters-audit.md)。译校原稿第 69 页至第 73 页中第 12.2 节之前，含一维、高斯、熵正则、经验一致性与切片重建；未扩张许可范围。
 - **现代配套教学讲义续编**：[《多边缘与结构化最优输运》第 12.2–12.5 节（PDF）](ot4ml-compact-structured-ot-zh.pdf) · [LaTeX](ot4ml-compact-structured-ot-zh.tex) · [核校记录](ens-r125-ot4ml-structured-audit.md)。译校第 73 页末至第 78 页第 12.6 节之前，含多边缘、树宽、低秩、容量、度量学习与逆问题；未扩张许可范围。
+- **现代配套教学讲义续编**：[《弱最优输运与鞅耦合》第 12.6 节（PDF）](ot4ml-compact-weak-ot-zh.pdf) · [LaTeX](ot4ml-compact-weak-ot-zh.tex) · [核校记录](ens-r126-ot4ml-weak-audit.md)。译校第 78 页第 12.6 节至第 80 页末；第十二章译齐。含重心弱成本、凸序、鞅耦合与投影唯一性；未扩张许可范围。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 

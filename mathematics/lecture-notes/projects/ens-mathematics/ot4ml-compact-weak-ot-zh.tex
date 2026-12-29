@@ -1,0 +1,355 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-dual\endcsname{78}
+\expandafter\def\csname pg-bary\endcsname{79}
+\expandafter\def\csname pg-order\endcsname{79}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 弱最优输运与鞅耦合\par}
+\vspace{5mm}
+{\Large 条件均值、凸序与 Wasserstein 投影\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第十二章第 12.6 节 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑版。对照
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/generalized-ot-problems.tex#L911-L1120}{固定章节源码}与
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=78}{原稿第 78 页第 12.6 节至第 80 页末}。
+遵循作者库 MIT 许可，全文附后。本册不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{dual}{条件均值与弱输运对偶}\hfill 原稿第 78 页起\par
+\noindent\hyperlink{bary}{重心弱输运与鞅约束}\hfill 原稿第 79 页起\par
+\noindent\hyperlink{order}{随机序、凸序与 Brenier--Strassen 投影}\hfill 原稿第 79 页起\par
+\noindent\hyperlink{projection}{投影分布为何唯一（编者补证）}\hfill 本册末\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+普通二次输运先计算每对 $x,y$ 的平方位移再平均；重心弱输运先把给定 $x$ 的所有目的地取平均，再计算这一次位移。
+两者相差的是条件方差。鞅耦合并不要求 $Y=X$，只要求给定 $X$ 以后，$Y$ 的条件均值等于 $X$。
+\clearpage
+\Sec{dual}{条件均值与弱输运对偶}
+\textbf{定义 12.26（耦合的重心投影）}\quad
+设 $\alpha,\beta$ 是 $\mathbb R^d$ 上具有有限一阶矩的概率测度，$\pi$ 是二者的耦合。按出发点分解为
+$\pi(dx,dy)=\alpha(dx)\pi_x(dy)$，其中 $\pi_x$ 描述从 $x$ 出发的质量如何分配。定义
+\begin{equation}
+ b(x)=\bar T_\pi(x):=\int y\,\pi_x(dy),\qquad
+ \bar\beta_\pi:=b_\#\alpha .\tag{12.46}
+\end{equation}
+由 $\int\!\int |y|\,\pi_x(dy)\alpha(dx)=\int |y|\,\beta(dy)<\infty$，
+该均值对 $\alpha$ 几乎处处的 $x$ 存在。离散情形中，若 $P_{ij}$ 为从 $x_i$ 运往 $y_j$ 的质量，
+则对 $a_i=\sum_jP_{ij}>0$ 的行，有
+\[
+ \pi_{x_i}=\sum_j(P_{ij}/a_i)\delta_{y_j},\qquad b(x_i)=\sum_j(P_{ij}/a_i)y_j .
+\]
+零质量行无需定义条件分布。投影把一簇目的地换成其平均位置，并不保持原目标分布：从原点各送一半质量到 $-1$ 与 $1$ 时，投影目标只有原点。
+
+\textbf{命题 12.27（二次最优方案的重心投影）}\quad
+设两边缘均有有限二阶矩，$\pi$ 对成本 $|x-y|^2$ 最优。则映射 $b$ 给出的耦合
+$(\mathrm{Id},b)_\#\alpha$ 在 $\alpha$ 与\emph{投影后的目标} $\bar\beta_\pi$ 之间最优。
+
+\textbf{证明。}令 $(X,Y)\sim\pi$，$Z=b(X)$，用 $\gamma$ 记 $(Z,Y)$ 的分布，用 $\gamma_z$ 记给定 $Z=z$ 时 $Y$ 的条件分布。
+由迭代条件期望，$\mathbb E[Y\mid Z]=\mathbb E[b(X)\mid Z]=Z$。
+现任选耦合 $\eta(dx,dz)$，边缘为 $\alpha,\bar\beta_\pi$，按 $\eta(dx,dz)\gamma_z(dy)$ 延拓。
+所得 $(x,y)$ 边缘仍耦合 $\alpha,\beta$。给定 $(x,z)$，向量 $y-z$ 的均值为零；展开平方可得
+\[
+ \mathbb E|X-Y|^2=\int|x-z|^2\,d\eta+\int|z-y|^2\,d\gamma .
+\]
+左边的期望取在新构造的分布下。原方案虽然未必等于这个拼接方案，但也满足同一分解：
+此时 $Z=b(X)$，用 $\mathbb E[Y-Z\mid X]=0$ 消去交叉项即可。所有乘积由二阶矩保证可积。
+第二项与 $\eta$ 无关；若第一项能减小，原方案就不是最优方案。证毕。
+
+\textbf{定义 12.28（弱最优输运）}\quad
+设 $X,Y$ 为波兰空间（拓扑由某个完备可分度量给出），$\mathcal P(Y)$ 取弱收敛拓扑。
+与只对一对点计费不同，弱输运按从 $x$ 出发的\emph{整个条件分布}计费。记边缘为 $\alpha,\beta$ 的全体耦合为 $\Pi(\alpha,\beta)$，则
+\begin{equation}
+ \mathrm{WOT}_C(\alpha,\beta):=
+ \inf_{\pi\in\Pi(\alpha,\beta)}\int C(x,\pi_x)\,\alpha(dx).\tag{12.47}
+\end{equation}
+\textbf{编校说明。}原定义只要求 $C$ 可测且允许取 $+\infty$，这不足以排除正、负部积分同时无穷。本文只在积分有定义时使用此式；例如，若 $C(x,\nu)\ge-h(x)$ 且 $h\in L^1(\alpha)$，便没有这一问题。
+
+\textbf{命题 12.29（弱输运的康托罗维奇对偶）}\quad
+设 $X,Y$ 是紧度量空间，$C:X\times\mathcal P(Y)\to\mathbb R\cup\{+\infty\}$ 不恒为 $+\infty$、有统一下界、联合下半连续，且对第二个变量凸。
+固定 $\alpha,\beta$ 并假设 $\mathrm{WOT}_C(\alpha,\beta)<\infty$。对 $g\in C(Y)$，记
+\[
+ g^C(x)=\inf_{\nu\in\mathcal P(Y)}\left(C(x,\nu)-\int g\,d\nu\right).
+\]
+则
+\[
+ \mathrm{WOT}_C(\alpha,\beta)=
+ \sup_{g\in C(Y)}\left(\int g^C\,d\alpha+\int g\,d\beta\right).
+\]
+这里不主张上确界一定由某个连续函数达到。若 $C(x,\nu)=\int c(x,y)\,\nu(dy)$，平均值不小于下确界，而点质量可逐点取值，故 $g^C(x)=\inf_y(c(x,y)-g(y))$，恰好恢复经典对偶。
+
+\textbf{证明。}对任一耦合，代入 $\nu=\pi_x$，再对 $x$ 积分，即得右端不超过左端。
+为证明反向不等式，令 $K$ 为 $X\times\mathcal P(Y)$ 上第一边缘为 $\alpha$ 的概率测度全体。
+它是紧凸集。对 $P\in K$，定义其平均目标 $I(P)$ 与成本 $J(P)$：
+\[
+ \int g\,dI(P)=\int\!\left(\int g\,d\nu\right)dP(x,\nu),\qquad J(P)=\int C(x,\nu)\,dP(x,\nu).
+\]
+映射 $I$ 连续且仿射，$J$ 下半连续。将原耦合提升为图测度
+\[
+ P(dx,d\nu)=\alpha(dx)\delta_{\pi_x}(d\nu).
+\]
+反之，按 $x$ 分解 $P$，把条件分布 $P_x$ 替换为平均核 $\bar\nu_x=\int\nu\,P_x(d\nu)$。
+所得耦合的目标边缘为 $I(P)$；由下半连续凸函数的 Jensen 不等式，其成本不大于 $J(P)$。
+因此 $V(\lambda)=\min_{I(P)=\lambda}J(P)$ 给出原问题在目标 $\lambda$ 处的值。
+
+把 $V$ 在概率测度集外延拓为 $+\infty$。它是凸函数；由于 $K$ 紧，对每个实数 $t$，
+其次水平集 $I(\{P\in K:J(P)\le t\})$ 为紧集，故 $V$ 对有限符号测度上的弱星拓扑下半连续。
+由题设 $V(\beta)<\infty$ 及成本下界，$V$ 是真凸函数（不恒为正无穷且从不取负无穷）。芬切尔双共轭定理遂给出
+\[
+ V(\beta)=\sup_{g\in C(Y)}\left(\int g\,d\beta+
+ \inf_{P\in K}\left[J(P)-\int g\,dI(P)\right]\right).
+\]
+括号内的下确界等于 $\int g^C\,d\alpha$：一个方向由逐点下界得到；
+反向则对每个 $x$ 选择使 $C(x,\nu)-\int g\,d\nu$ 最小的 $\nu$。
+由于目标联合下半连续而 $\mathcal P(Y)$ 紧度量化，最小值函数下半连续，极小元集合有Borel图和非空紧截面，
+故可作Borel可测选择。以所选核构造图测度便达到该下界。证毕。
+
+\textbf{条件辨析。}成本处处非负且每个 $x$ 都有有限成本的选择，仍不意味着对指定目标有有限值。
+例如 $Y=\{0,1\}$，仅 $\nu=\delta_0$ 时成本为零，其余均取 $+\infty$；目标若是 $\delta_1$，每个耦合的成本都无穷。
+波兰空间上的一般理论见 Backhoff-Veraguas、Beiglböck 与 Pammer 的
+\href{https://arxiv.org/abs/1809.05893}{弱输运成本的存在性、对偶与循环单调性}。
+
+
+\Sec{bary}{重心弱输运与鞅约束}
+\paragraph{命题 12.30：重心偏移只计入二次输运费用的一部分。}
+设 $\alpha,\beta$ 是 $\mathbb R^d$ 上具有有限二阶矩的概率测度。记 $\Pi(\alpha,\beta)$ 为边缘分布分别是 $\alpha,\beta$ 的耦合集。给定耦合 $\pi$，以 $\pi_x$ 表示给定出发点 $x$ 时终点的条件分布，并记其重心为 $m_\pi(x)=\int y\,\mathrm d\pi_x(y)$。与其逐个计算终点离 $x$ 多远，不妨只看重心离 $x$ 多远。这就得到重心弱输运费用
+\begin{equation*}
+ B(\alpha,\beta)=\inf_{\pi\in\Pi(\alpha,\beta)}F(\pi),\qquad
+ F(\pi)=\int\|x-m_\pi(x)\|^2\,\mathrm d\alpha(x).
+ \tag{12.48}
+\end{equation*}
+对每个条件分布应用詹森不等式再积分，即得 $B(\alpha,\beta)\le W_2^2(\alpha,\beta)$。更确切地说，将 $x-y=(x-m_\pi)+(m_\pi-y)$ 代入平方，混合项的条件期望为零，故
+\[
+ \int\|x-y\|^2\,\mathrm d\pi
+ =F(\pi)+\int\|y-m_\pi(x)\|^2\,\mathrm d\pi(x,y).
+\]
+第二项是给定起点后仍然存在的离散程度。对这个固定耦合，两种费用相等当且仅当 $y=m_\pi(x)$ 几乎处处成立；此处说的是同一耦合的两种费用，而非两个最优值各自取到时的条件。
+
+\paragraph{离散形式与一阶费用。}
+设 $\alpha=\sum_i a_i\delta_{x_i}$、$\beta=\sum_j b_j\delta_{y_j}$，同一位置的原子先合并，零质量的源原子删去。记 $\Pi(a,b)$ 为行和为 $a$、列和为 $b$ 的非负矩阵全体。第 $i$ 行的条件概率是 $P_{ij}/a_i$，所以
+\begin{equation*}
+ B(\alpha,\beta)=\min_{P\in\Pi(a,b)}
+ \sum_i a_i\left\|x_i-\frac1{a_i}\sum_jP_{ij}y_j\right\|^2.
+ \tag{12.49}
+\end{equation*}
+这里确实能取到最小值，因为可行集紧而目标连续。为研究一般情形，固定任意另一个可行耦合 $\widehat\pi$，沿线段 $\pi_t=(1-t)\pi+t\widehat\pi$ 变化。由于源边缘固定，条件重心也线性变化。对 $F(\pi_t)$ 展开平方，一次项是
+$2\int\langle m_\pi-x,m_{\widehat\pi}-m_\pi\rangle\,\mathrm d\alpha$，二次项系数是 $\int\|m_{\widehat\pi}-m_\pi\|^2\,\mathrm d\alpha\ge0$。所有项均由二阶矩控制。因此可取线性化费用
+\begin{equation*}
+ c_\pi(x,y)=2\langle x-m_\pi(x),x-y\rangle .
+ \tag{12.50}
+\end{equation*}
+上式对 $\widehat\pi-\pi$ 的积分就是沿可行线段在零点的右导数。只依赖 $x$ 的项对这一差测度的积分为零，故计算时也可取 $2\langle m_\pi(x)-x,y\rangle$。
+
+\paragraph{带熵正则项的一阶条件。}
+取 $\varepsilon>0$，记 $H(\rho)=\mathrm{KL}(\rho\mid\alpha\otimes\beta)$；不绝对连续时约定 $H=+\infty$。可行耦合 $\pi^\star$ 若有有限相对熵，则它使 $F+\varepsilon H$ 达到最小，当且仅当它满足
+\begin{equation*}
+ \pi^\star\in\mathop{\rm argmin}_{\rho\in\Pi(\alpha,\beta)}
+ \left\{\int c_{\pi^\star}\,\mathrm d\rho+\varepsilon H(\rho)\right\}.
+ \tag{12.51}
+\end{equation*}
+充分性来自平方展开中非负的二次余项。反过来，若 $\pi^\star$ 已是原问题的最优解，对任一有限熵的 $\rho$ 比较 $\pi^\star$ 与 $(1-t)\pi^\star+t\rho$，由熵的凸性，熵增量至多是 $t[H(\rho)-H(\pi^\star)]$。将所得不等式除以 $t>0$，令 $t\downarrow0$，即得式（12.51）。这里的费用由待求的 $\pi^\star$ 自身决定，不能把一次固定费用的求解当作原问题已经解出。
+
+\paragraph{定义 12.31：鞅耦合与鞅最优输运。}
+现在只要求两边缘有有限一阶矩。耦合 $\pi$ 称为鞅耦合，是指
+\begin{equation*}
+ \int y\,\mathrm d\pi_x(y)=x\qquad(\alpha\text{ 几乎处处}).
+ \tag{12.52}
+\end{equation*}
+若 $(X,Y)$ 的联合分布为 $\pi$，这就是 $\mathbb E[Y\mid X]=X$。在给定两边缘的基础上，还要逐个起点约束终点的条件均值；仅要求 $\mathbb E Y=\mathbb E X$ 是不够的。记所有这类耦合为 $\Pi_{\rm mart}(\alpha,\beta)$。对积分有定义的费用 $c$（例如有下界的可测费用），鞅最优输运取 $\int c\,\mathrm d\pi$ 在此集上的下确界；无可行耦合时约定其值为 $+\infty$。换言之，$(X,m_\pi(X))$ 的分布在鞅约束下恰是对角耦合 $(X,X)$ 的分布，但原来的 $(X,Y)$ 不必位于对角线上。
+
+同均值只是鞅可行性的必要条件，逆向不一定可行；例一给出有明确代价差的例子。
+
+\Sec{order}{随机序、凸序与 Brenier--Strassen 投影}
+\subsection*{随机序比较位置，凸序比较散布}
+\textbf{定义 12.32 与命题 12.33（实直线上的随机序）。}
+设 $\alpha,\beta$ 为实直线上的概率测度。如果每个有界单调不减函数 $f$ 都满足
+$\int f\,d\alpha\leq\int f\,d\beta$，就记作 $\alpha\preceq_{\mathrm{st}}\beta$。
+这等价于能把两个随机变量放在同一概率空间上，使
+$X\sim\alpha$、$Y\sim\beta$，且 $X\leq Y$ 几乎处处成立。
+后一条件显然推出积分不等式。反之，取 $f=\mathbf 1_{(t,\infty)}$，
+便得分布函数满足 $F_\alpha(t)\geq F_\beta(t)$，对每个实数 $t$ 都成立。
+令 $Q_\mu(u)=\inf\{t:F_\mu(t)\geq u\}$，其中 $0<u<1$。
+上式给出 $Q_\alpha(u)\leq Q_\beta(u)$；若 $U$ 在 $(0,1)$ 上均匀分布，
+则由 $Q_\mu(u)\leq t\iff u\leq F_\mu(t)$ 可知 $Q_\mu(U)\sim\mu$。
+对两者取同一个 $U$ 即得所求耦合。这个构造同样适用于有原子的分布。
+
+\textbf{定义 12.34 与定理 12.35（凸序与鞅耦合）。}
+设 $\alpha,\beta$ 为 $\mathbb R^d$ 上具有有限一阶矩的概率测度。
+若对每个连续凸函数 $f$，只要 $|f(x)|\leq C_f(1+\|x\|)$ 就有
+$\int f\,d\alpha\leq\int f\,d\beta$，则称 $\alpha$ 在凸序下不超过 $\beta$，
+记作 $\alpha\preceq_{\mathrm{cx}}\beta$。将线性函数及其相反数分别作检验，可知两者均值相等。
+Strassen 鞅定理断言，这个序关系等价于存在边缘为 $\alpha,\beta$ 的耦合 $(X,Y)$，使
+$\mathbb E[Y\mid X]=X$ 几乎处处成立。也就是说，若用 $\pi_x$ 表示给定 $X=x$ 后
+$Y$ 的条件分布，其重心就是 $x$，但仅要求此式对 $\alpha$ 几乎处处成立。
+从鞅条件出发，对 $f$ 使用条件 Jensen 不等式再取期望，就得到凸序。
+
+\textbf{逆向证明为何需要分离。}
+先设两边缘均由紧凸集 $K$ 承载。保持第一边缘为 $\alpha$，让鞅耦合的第二边缘在 $K$ 上变化。
+可达的第二边缘组成紧凸集：联合分布的集合紧，而鞅条件等价于
+$\int h(x)(y-x)\,d\pi=0$ 对所有连续标量函数 $h$ 成立，故在弱极限下保持。
+若 $\beta$ 不可达，便存在连续函数 $g$，其在 $\beta$ 下的积分严格大于所有可达积分的上确界。
+给定 $x$ 后，在重心为 $x$ 的概率分布中最大化 $g$ 的期望，所得正是 $g$ 在 $K$ 上的最小凹上界 $G(x)$。
+最优条件分布可作可测选择（可行图闭、各纤维紧），故上述上确界等于 $\int G\,d\alpha$。
+又因 $G$ 是有界上半连续凹函数，可由有限个仿射上界之最小值组成的递减序列从上逼近
+（分离其闭下图，再利用欧氏空间的可数基）。这些有限最小值在全空间凹且至多线性增长。
+凸序因此给出 $\int G\,d\alpha\geq\int G\,d\beta\geq\int g\,d\beta$，与严格分离矛盾。
+
+对于一般的一阶矩分布，原讲义概述了用紧性与一阶矩一致可积性传递鞅约束的路线。
+仅有单个分布的一阶矩有限，不能断言整个可达族一致可积；这里的一般逆向结论引用
+\href{https://doi.org/10.1214/aoms/1177700153}{Strassen（1965）定理 8}，
+不把紧支撑证明当作一般情形的完整证明。
+
+\subsection*{把弱输运化为距离最小化}
+\textbf{命题 12.36（原式 12.53）。}
+设 $\alpha,\beta$ 均有有限二阶矩。对边缘为 $\alpha,\beta$ 的所有耦合取下确界，则
+\[
+ \inf_{(X,Y)}\mathbb E\|X-\mathbb E[Y\mid X]\|^2
+ =\inf_{\eta\in\mathcal P_2(\mathbb R^d),\ \eta\preceq_{\mathrm{cx}}\beta}
+ W_2^2(\alpha,\eta).
+\tag{12.53}
+\]
+左侧是原命题 12.30 的重心二次成本。给定一个耦合，令 $Z=\mathbb E[Y\mid X]$，其分布为 $\eta$。
+由条件 Jensen 不等式，$Z$ 二阶可积且 $\eta\preceq_{\mathrm{cx}}\beta$。
+由于 $(X,Z)$ 未必是最优耦合，能断言的是
+$W_2^2(\alpha,\eta)\leq\mathbb E\|X-Z\|^2$。这给出右侧不大于左侧。
+
+反过来，固定右侧可行的 $\eta$。取 $\alpha$ 到 $\eta$ 的二次最优耦合 $(X,Z)$，
+再由定理 12.35 取从 $\eta$ 到 $\beta$ 的鞅核。给定 $Z$ 后按此核抽取 $Y$，
+使其与 $X$ 条件独立。于是 $\mathbb E[Y\mid X,Z]=Z$，再对 $X$ 取条件期望，
+得到 $\mathbb E[Y\mid X]=\mathbb E[Z\mid X]$。最后对 $X-Z$ 使用条件 Jensen 不等式：
+\[
+ \mathbb E\|X-\mathbb E[Y\mid X]\|^2
+ \leq \mathbb E\|X-Z\|^2=W_2^2(\alpha,\eta).
+\]
+对 $\eta$ 取下确界即得反向不等式。这里的条件独立来自拼接方式，而非任意两个耦合自动满足的性质。
+
+\textbf{高斯情形：补完原稿末尾的推导。}
+对共同均值 $m$ 和半正定协方差矩阵 $\Sigma_0,\Sigma_1$，有
+\[
+ \mathcal N(m,\Sigma_0)\preceq_{\mathrm{cx}}\mathcal N(m,\Sigma_1)
+ \quad\Longleftrightarrow\quad \Sigma_1-\Sigma_0\succeq0 .
+\]
+若矩阵差半正定，令 $X\sim\mathcal N(m,\Sigma_0)$，并取独立的中心高斯向量 $H$，
+协方差为 $\Sigma_1-\Sigma_0$。则 $Y=X+H$ 具有目标分布且 $\mathbb E[Y\mid X]=X$，无需矩阵可逆。
+反向不能直接把平方函数称为线性增长函数。固定向量 $u$，记 $s=\langle u,x-m\rangle$，
+对每个 $R>0$ 取 $f_R(x)=s^2-(|s|-R)_+^2$。它在 $|s|\leq R$ 时等于 $s^2$，
+在外侧沿切线延拓为 $2R|s|-R^2$，故凸且至多线性增长。
+由 $0\leq f_R\uparrow s^2$ 与单调收敛定理，凸序推出
+$u^{\mathsf T}\Sigma_0u\leq u^{\mathsf T}\Sigma_1u$。因 $u$ 任意，矩阵差半正定。
+
+
+\Sec{projection}{投影分布为何唯一（编者补证）}
+式（12.53）是把 $\alpha$ 投影到由 $\beta$ 凸序控制的一族分布。此处不能直接把概率测度空间当作希尔伯特空间；可以使用条件均值把问题移到真正的希尔伯特空间。
+设 $H=L^2(\alpha;\mathbb R^d)$，并记
+\[
+ \mathcal K_\beta=\{T\in H:T_\#\alpha\preceq_{\rm cx}\beta\}.
+\]
+该集合非空，因为恒等于 $\beta$ 均值的常值映射可行。对两个可行映射，逐点作凸组合；凸测试函数的 Jensen 不等式表明，组合仍可行。若 $T_n\to T$ 于 $H$，则其推前分布在 $W_1$ 下收敛（直接用同一个 $x$ 耦合），连续凸且至多线性增长的测试函数在这一收敛下积分连续。因此 $\mathcal K_\beta$ 闭且凸。
+
+从任一可行弱输运计划取 $T(x)=\mathbb E[Y\mid X=x]$，条件 Jensen 给出 $T\in\mathcal K_\beta$。反之，给定任一 $T\in\mathcal K_\beta$，由 Strassen 定理可将 $T(X)$ 通过鞅核接到 $\beta$；在给定 $T(X)$ 时按此核抽取 $Y$，就有 $\mathbb E[Y\mid X]=T(X)$。因此弱成本是 $\mathrm{Id}$ 到 $\mathcal K_\beta$ 的平方距离。希尔伯特空间投影定理给出唯一映射 $T_\star$（在 $\alpha$ 几乎处处意义下），并保证有弱最优计划实现它。
+
+设 $\eta$ 是式（12.53）的一个最优分布，取 $(X,Z)$ 为从 $\alpha$ 到 $\eta$ 的最优二次耦合。接上到 $\beta$ 的鞅核后，该弱输运计划的代价不能小于式（12.53）的最小值。因此
+\[
+ \mathbb E\|X-\mathbb E[Z\mid X]\|^2
+ =\mathbb E\|X-Z\|^2 .
+\]
+平方方差恒等式迫使 $Z=\mathbb E[Z\mid X]=T_\star(X)$。
+反过来，以 $\eta=(T_\star)_\#\alpha$ 试代式（12.53），即可取到最小值。
+因此，弱二次成本为零当且仅当 $\mathrm{Id}\in\mathcal K_\beta$，也就是 $\alpha\preceq_{\rm cx}\beta$。投影分布唯一，但最终从 $\alpha$ 到 $\beta$ 的弱最优\emph{耦合}未必唯一。
+本补证不主张 $T_\star$ 的额外正则性；相关更强结果见
+\href{https://arxiv.org/abs/1808.02681}{Gozlan 与 Juillet 的 Brenier--Strassen 定理}。
+
+
+\clearpage
+\Sec{practice}{编者习题与详解}
+\Prior{例一：弱输运一般不对称}
+令 $\alpha=\tfrac12(\delta_{-1}+\delta_1)$、$\beta=\tfrac12(\delta_{-2}+\delta_2)$。
+从 $x=1$ 出发，以 $3/4$ 的概率到 $2$，以 $1/4$ 的概率到 $-2$；从 $x=-1$ 出发交换概率。这使条件均值保留原值，且目标边缘是 $\beta$，故从 $\alpha$ 到 $\beta$ 的弱平方成本是零。
+反向的条件均值只能在 $[-1,1]$，从 $\pm 2$ 出发的平方位移至少为 $1$，匹配到同号的 $\pm1$ 时取等。因此反向弱平方成本为 $1$。
+
+\Prior{例二：用一个线性对偶势复算弱成本}
+令 $\alpha=\delta_3$、$\beta=\tfrac12(\delta_{-1}+\delta_1)$。只存在一份耦合，条件均值为零，弱平方成本为 $9$，普通二次成本为 $10$。
+在弱对偶中取 $g(y)=-6y$，对任一候选条件分布 $\nu$，写 $m=\int y\,d\nu$，则
+$(3-m)^2-\int g\,d\nu=9+m^2$；$m=0$ 可达，故 $g^C(3)=9$。又 $\int g\,d\beta=0$，对偶值正好复算出 $9$。
+
+\Prior{例三：最佳条件均值唯一，计划却不唯一}
+令 $\alpha$ 在 $-1,1$ 上等权，$\beta$ 在 $-3,0,3$ 上等权。
+给定 $X=1$，在这三个目标上的概率取 $(a,\,2/3-2a,\,a+1/3)$；
+给定 $X=-1$，取 $(2/3-a,\,2a,\,1/3-a)$，其中 $0\le a\le1/3$。
+沿行求均值分别为 $1$ 与 $-1$，列边缘各为 $1/3$，所以每个 $a$ 都给出零弱成本。
+计划随 $a$ 变化，但最优条件均值映射始终为恒等映射。
+
+\Prior{例四：有序耦合与鞅耦合不是一回事}
+$\delta_0\preceq_{\mathrm{st}}\delta_1$，因为唯一可行计划支撑在 $(0,1)$。
+但 $\delta_0\not\preceq_{\mathrm{cx}}\delta_1$：凸测试 $x\mapsto -x$ 便违反凸序不等式。
+也不存在鞅耦合，因为两端均值不同。这里有序耦合给出的关系是 $X\le Y$，不是条件均值不变。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
