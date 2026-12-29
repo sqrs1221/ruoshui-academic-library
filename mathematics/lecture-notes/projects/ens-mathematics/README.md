@@ -10,6 +10,11 @@
 
 ## 当前进度
 
+### 第一百零四轮 · Rideau-Kikuchi《数理逻辑》编号条目补译
+
+- 基于 [2024 年 12 月 11 日授权原卷](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf)，逐条对照 35 个原稿编号，补译、显式编号及校勘分开记录。重点补足超积、证明编码、罗瑟论证、勒布定理与集合分离条件，保留既有主题译编。
+- [补译 PDF（10 页）](logic-numbered-supplement.pdf) · [LaTeX](logic-numbered-supplement.tex) · [逐条页码索引](logic-r104-source-map.tsv) · [核校记录](ens-r104-logic-audit.md)。未将补编宣称为整本原稿全文译毕。
+
 ### 第一百零三轮 · 莫迪《巴黎高师微分学讲义》第七册（完）
 
 - [ENS/EMAN 公有领域底本 Ms 208](https://eman-archives.org/coursENS/items/show/30) 现存正文已译校至末页。本轮核读扫描第 540–655 面（手写第 528–643 页），新增 108 面正文，另有 2 面题页、6 面无正文；七册累计 617 面正文。卷首、卷末材料另列，不计入正文。
