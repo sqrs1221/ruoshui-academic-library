@@ -1,0 +1,807 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}}
+\expandafter\def\csname src-S1\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=1}
+\expandafter\def\csname src-S2\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=2}
+\expandafter\def\csname src-S3\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=3}
+\expandafter\def\csname src-S4\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=5}
+\expandafter\def\csname src-S5\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=6}
+\expandafter\def\csname src-S6\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=8}
+\expandafter\def\csname src-S7\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=9}
+\expandafter\def\csname src-S8\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=10}
+\expandafter\def\csname src-S9\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=12}
+\expandafter\def\csname src-S10\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=13}
+\expandafter\def\csname src-S11\endcsname{exo-sinkhorn/exo-sinkhorn.pdf\#page=14}
+\expandafter\def\csname src-G1\endcsname{exo-gradient-flows/exo-gradient-flows.pdf\#page=1}
+\expandafter\def\csname src-G2\endcsname{exo-gradient-flows/exo-gradient-flows.pdf\#page=2}
+\expandafter\def\csname src-G3\endcsname{exo-gradient-flows/exo-gradient-flows.pdf\#page=3}
+\expandafter\def\csname src-G4\endcsname{exo-gradient-flows/exo-gradient-flows.pdf\#page=4}
+\expandafter\def\csname src-G5\endcsname{exo-gradient-flows/exo-gradient-flows.pdf\#page=5}
+\expandafter\def\csname src-G6\endcsname{exo-gradient-flows/exo-gradient-flows.pdf\#page=7}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权课程配套资料\par}
+\vspace{13mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{9mm}
+{\Huge\bfseries 最优传输习题精编\par}
+\vspace{5mm}
+{\Large 熵正则化、Sinkhorn 与 Wasserstein 梯度流\par}
+\vspace{9mm}
+{\large Gabriel Peyré\quad 原著\par}
+\vspace{6mm}
+{\small 中文译注 · 题目、提示与详解\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自作者教学项目 \href{https://www.gpeyre.com/ot4ml/}{\emph{Optimal Transport for Machine Learners}}
+的两套习题。固定于作者源码库的
+\href{https://github.com/gpeyre/ot4ml/tree/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}{同一版本}；
+所译两份配套文档未单列第三方原题来源，沿用仓库的 MIT 许可，原许可全文附后。
+这是课程配套习题，不是课本译本，也不并入巴黎高师数学系的正式讲义归档。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\bigskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{prepare}{读前准备：先看清目标，再做迭代}\hfill 先读\par
+\noindent\hyperlink{sinkhorn}{第一组　熵正则化与 Sinkhorn}\hfill S1–S11\par
+\noindent\hyperlink{flow}{第二组　Wasserstein 梯度流}\hfill G1–G6\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 册末\par
+\clearpage
+\Sec{prepare}{读前准备：先看清目标，再做迭代}
+\Prior{三种代价别混用}
+普通传输在给定边缘的耦合中最小化 \(\langle C,P\rangle\)；
+熵正则项取
+\[
+ \varepsilon\sum_{i,j} P_{ij}(\log P_{ij}-1),\qquad
+ \varepsilon>0,\qquad 0\log 0=0,
+\]
+会偏好分散的计划。给定总质量时，减去 \(\varepsilon\sum_{ij}P_{ij}\)
+只是常数；在非平衡问题中总运输质量可以变化，删去这项会改变最优化问题。
+此外，相对于 \(a\otimes b\) 的 KL 正则与上式在固定边缘时只差已知量；
+讨论边缘梯度或边缘自由时，须重新核对这段差值，不能直接照搬公式。
+
+\Prior{为什么对偶势只差一个常数？}
+在平衡情形，\(a,b\) 总质量相同。把行约束写为 \(a-P\mathbf1\)，
+列约束写为 \(b-P^\top\mathbf1\)，拉格朗日乘子 \(f,g\) 分别对应两者。
+对正的 \(P_{ij}\) 一阶求导，得到
+\[
+  P_{ij}=\exp\bigl((f_i+g_j-C_{ij})/\varepsilon\bigr).
+\]
+把 \(f\) 全部加 \(t\)，把 \(g\) 全部减 \(t\)，计划不变，
+线性边缘项也因等质量而不变。比较两个程序输出的势函数前，
+应先固定这一自由度，例如把 \(f\) 的加权均值平移到零。
+Sinkhorn 的行、列归一化分别满足一侧约束；
+真正的收敛检查要同时看两个边缘的残差。
+
+\Prior{梯度与下坡速度符号相反}
+对密度泛函 \(F\)，若一阶变分为 \(\delta F/\delta\rho\)，在足够光滑并有适用的边界条件时，
+Wasserstein 下坡速度写成 \(v=-\nabla(\delta F/\delta\rho)\)。
+与连续性方程 \(\partial_t\rho+\nabla\cdot(\rho v)=0\) 合并，给出
+\[
+ \partial_t\rho=\nabla\cdot\bigl(\rho\nabla(\delta F/\delta\rho)\bigr).
+\]
+若边界通量为零，分部积分产生耗散式
+\[
+ \frac{d}{dt}F(\rho_t)
+   =-\int \rho_t\left|\nabla\frac{\delta F}{\delta\rho}(\rho_t)\right|^2 .
+\]
+这说明时间方向和负号的由来；它不证明任意初值都存在全局经典解。
+核含两个积分变量时，变分会分别作用于两份测度；把其中一项漏掉，常会漏一个因子或一项转置。
+\clearpage
+\Sec{sinkhorn}{第一组　熵正则化与 Sinkhorn}
+\Ex{S1}{二阶熵正则运输及其渐近展开}
+\label{ex:2x2-entropic-4parts}
+\textbf{题目。}设 \(C=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，
+\(a=(p,1-p)^\top,\ b=(1/2,1/2)^\top\)，其中 \(0<p<1\)、\(\varepsilon>0\)。在
+\(P\ge0,\ P\mathbf1=a,\ P^\top\mathbf1=b\) 的条件下，最小化
+\[
+ \ip{C}{P}+\varepsilon\sum_{i,j}P_{ij}(\log P_{ij}-1).
+\]
+（1）设 \(x=P_{11}\)，用 \(x\) 表示其余三项，并给出可行区间 \(I(p)\)。
+（2）写出标量目标 \(F_\varepsilon(x)\) 并求导。
+（3）说明最优点在区间内部；选做：求其显式表达式。
+（4）选做：若 \(0<p<1/2\)，求 \(x_\varepsilon(p)=p+c(p)e^{-2/\varepsilon}+o(e^{-2/\varepsilon})\) 中的 \(c(p)\)。
+
+\textbf{提示。}用行列和消去三个未知元；对 \(r>0\) 有 \([r(\log r-1)]'=\log r\)。检查导数在两端的极限与单调性；最后令 \(x=p-\delta\)，比较方程两侧关于 \(e^{-2/\varepsilon}\) 的主阶。
+
+\textbf{详解。}（1）由第一行和、第一列和与第二行和依次得到
+\[
+ P(x)=\begin{pmatrix}x&p-x\\[2pt] \tfrac12-x&\tfrac12-p+x\end{pmatrix},
+ \qquad I(p)=[\max(0,p-\tfrac12),\,\min(p,\tfrac12)] .
+\]
+第二列和自动满足；区间正由四个元素的非负性给出。
+
+（2）令 \(h(r)=r(\log r-1)\) 且 \(h(0)=0\)。非对角项之和就是运输代价，故
+\[
+ F_\varepsilon(x)=p+\tfrac12-2x+\varepsilon\sum_{i,j}h(P_{ij}(x)),\qquad
+ F_\varepsilon'(x)=-2+\varepsilon\log
+ \frac{x(\tfrac12-p+x)}{(p-x)(\tfrac12-x)}
+\]
+（导数在区间内部计算）。
+
+（3）再求导得 \(F_\varepsilon''=\varepsilon\sum_{i,j}1/P_{ij}(x)>0\)。左端至少有一个对角元趋零，非对角元仍为正，故导数趋于 \(-\infty\)；右端相反，导数趋于 \(+\infty\)。导数有唯一零点，也是唯一最优点。记 \(q=e^{-2/\varepsilon}\in(0,1)\)，零点满足
+\[
+ (p-x)(\tfrac12-x)=q x(\tfrac12-p+x).
+\]
+即 \((1-q)x^2-Bx+p/2=0\)，其中 \(B=p(1-q)+(1+q)/2\)。二次多项式在区间左端为正、右端为负且首项系数正，故取较小根。将求根公式的分子有理化，得
+\(x_\varepsilon=p/(B+\sqrt{B^2-2p(1-q)})\)。
+
+（4）设 \(p<1/2,\ \delta=p-x_\varepsilon(p)\)。零点方程化为
+\[
+ \delta(\tfrac12-p+\delta)=q(p-\delta)(\tfrac12-\delta).
+\]
+由 \(0\le\delta\le qp/(1-2p)\) 得 \(\delta\to0\)，再除以 \(q\) 并取极限，得 \(\delta/q\to p/(1-2p)\)。于是 \(c(p)=-p/(1-2p)\)。\(p\) 在这里固定；当 \(p=1/2\)，两项同时退化，改得 \(\delta=\tfrac12 e^{-1/\varepsilon}/(1+e^{-1/\varepsilon})\)，阶数不同。
+
+\Ex{S2}{熵正则线性规划的对偶}
+\label{ex:entropic-LP-dual}
+\textbf{题目。}设 \(A:\R^N\to\R^m\) 线性，\(C\in\R^N,\ b\in\R^m,\ \varepsilon>0\)。考虑在 \(P\ge0,\ A(P)=b\) 下最小化
+\(\ip{C}{P}+\varepsilon H(P)\)，其中 \(H(P)=\sum_iP_i(\log P_i-1)\)，约定 \(0\log0=0\)。假设有严格正的可行点。写出（1）拉格朗日函数；（2）假设可交换下确界与上确界时的对偶；（3）原始与对偶最优点的关系；（4）经典运输边缘对应的 \(A,A^\top\)，并核对熵正则运输的对偶。
+
+\textbf{提示。}取乘子项 \(\langle\lambda,b-A(P)\rangle\)。逐坐标求 \(dp+\varepsilon p(\log p-1)\) 在 \(p\ge0\) 的最小值，再加上可行性。最后按每个 \(P_{ij}\) 的系数读出 \(A^\top\)。
+
+\textbf{详解。}（1）取
+\(\mathcal L(P,\lambda)=\ip{C}{P}+\varepsilon H(P)+\ip{\lambda}{b-A(P)}\)。
+标量函数严格凸，导数 \(d+\varepsilon\log p\) 从 \(-\infty\) 增到 \(+\infty\)，故唯一极小点为 \(p=e^{-d/\varepsilon}\)，最小值为 \(-\varepsilon e^{-d/\varepsilon}\)。
+
+（2）取 \(d=C_i-(A^\top\lambda)_i\)，逐项求极小值得
+\[
+ \sup_{\lambda\in\R^m}\left\{\ip{b}{\lambda}
+ -\varepsilon\sum_i\exp\!\left(\frac{(A^\top\lambda)_i-C_i}{\varepsilon}\right)\right\}.
+\]
+\textbf{补证。}原目标连续、严格凸，且在非负正交象限上强制有界：任一坐标趋于无穷时，熵项超线性增长，其余坐标对应的线性加熵项都有有限下界。故非空闭可行集上存在唯一 \(P^\star\)。若有零坐标，则沿任一严格正可行点的连线向内走，零坐标贡献负的 \(t\log t\) 主项，其余坐标只变动 \(O(t)\)，所以 \(P^\star\) 必为正。此时其梯度正交于 \(\ker A\)，即属于 \(\operatorname{im}A^\top\)，因此存在有限乘子并实现强对偶，不要求 \(A\) 满行秩。
+
+（3）最优性关系为
+\(P_i^\star=\exp(((A^\top\lambda^\star)_i-C_i)/\varepsilon)\)，且 \(A(P^\star)=b\)。
+反过来，这两式保证逐项极小与可行性同时成立，从而证明双方最优；若约束冗余，乘子可不唯一。
+
+（4）将泛称的右端写作 \((a,b)\)。此时
+\(A(P)=(P\mathbf1_m,P^\top\mathbf1_n)\)。
+由于 \(\ip{(f,g)}{A(P)}=\sum_{ij}(f_i+g_j)P_{ij}\)，有
+\((A^\top(f,g))_{ij}=f_i+g_j\)，于是对偶为
+\[
+ \sup_{f,g}\left\{\ip{a}{f}+\ip{b}{g}
+ -\varepsilon\sum_{ij}\exp((f_i+g_j-C_{ij})/\varepsilon)\right\}.
+\]
+令 \(u_i=e^{f_i/\varepsilon},\ v_j=e^{g_j/\varepsilon},\ K_{ij}=e^{-C_{ij}/\varepsilon}\)，得到 \(P^\star_{ij}=u_iK_{ij}v_j\)。若边缘严格正且共用总质量 \(M>0\)，\(a_i b_j/M\) 即严格正可行矩阵；不必假设总质量为一。
+
+\Ex{S3}{三个边缘的熵正则最优运输}
+\label{ex:multimarginal}
+\textbf{题目。}设 \(a,b,c\) 分别是长度 \(n_1,n_2,n_3\) 的正向量，总质量相同；\(\varepsilon>0\)，\(C\) 为同维的有限实数三阶张量。对 \(T\ge0\)，记
+\[
+ (\pi_1 T)_i=\sum_{j,k}T_{ijk},\quad
+ (\pi_2 T)_j=\sum_{i,k}T_{ijk},\quad
+ (\pi_3 T)_k=\sum_{i,j}T_{ijk}.
+\]
+在 \(\pi_1T=a,\ \pi_2T=b,\ \pi_3T=c\) 下最小化
+\(\ip{C}{T}+\varepsilon\sum_{ijk}T_{ijk}(\log T_{ijk}-1)\)，并沿用零项约定。
+（1）写出乘子为 \(f,g,h\) 的拉格朗日函数。
+（2）假定可交换极小与极大，写出对偶。
+（3）写出三个势函数的对数域 Sinkhorn 迭代。
+（4）附问：为何不能直接搬用两边缘问题中的 Hilbert 度量与 Birkhoff 压缩证明？
+
+\textbf{提示。}乘子项取 \(\ip{f}{a-\pi_1T}\) 等；逐项使用标量熵共轭。每次只匹配一个边缘，并优先使用本轮刚更新的量。三边缘情形的一次张量收缩会同时接收两个分块的射影误差。
+
+\textbf{详解。}（1）拉格朗日函数为
+\[
+ \mathcal L=\ip{C}{T}+\varepsilon\sum_{ijk}T_{ijk}(\log T_{ijk}-1)
+ +\ip{f}{a-\pi_1T}+\ip{g}{b-\pi_2T}+\ip{h}{c-\pi_3T}.
+\]
+合并后 \(T_{ijk}\) 的线性系数为 \(C_{ijk}-f_i-g_j-h_k\)，与 \(T\) 无关的项为 \(\ip{a}{f}+\ip{b}{g}+\ip{c}{h}\)。
+
+（2）逐项极小在 \(T_{ijk}=\exp((f_i+g_j+h_k-C_{ijk})/\varepsilon)\) 处取得，对偶为
+\[
+ \max_{f,g,h}\left\{\ip{a}{f}+\ip{b}{g}+\ip{c}{h}
+ -\varepsilon\sum_{ijk}\exp((f_i+g_j+h_k-C_{ijk})/\varepsilon)\right\}.
+\]
+若共同质量为 \(M>0\)，严格正可行张量为 \(a_i b_j c_k/M^2\)，所以 S2 中的有限维强对偶证明适用。
+
+（3）置 \(K_{ijk}=\exp(-C_{ijk}/\varepsilon)\)，
+\[
+ u_i=e^{f_i/\varepsilon},\qquad
+ v_j=e^{g_j/\varepsilon},\qquad
+ w_k=e^{h_k/\varepsilon}.
+\]
+于是 \(T_{ijk}=K_{ijk}u_iv_jw_k\)。依次匹配三个边缘，得到以下更新式
+\begin{align*}
+ u_i^{(\ell+1)}&=a_i\big/\sum_{jk}K_{ijk}v_j^{(\ell)}w_k^{(\ell)},\\
+ v_j^{(\ell+1)}&=b_j\big/\sum_{ik}K_{ijk}u_i^{(\ell+1)}w_k^{(\ell)},\\
+ w_k^{(\ell+1)}&=c_k\big/\sum_{ij}K_{ijk}u_i^{(\ell+1)}v_j^{(\ell+1)} .
+\end{align*}
+取对数后得到
+\begin{align*}
+ f_i^{(\ell+1)}&=\varepsilon\log a_i
+  -\varepsilon\log\sum_{jk}\exp((g_j^{(\ell)}+h_k^{(\ell)}-C_{ijk})/\varepsilon),\\
+ g_j^{(\ell+1)}&=\varepsilon\log b_j
+  -\varepsilon\log\sum_{ik}\exp((f_i^{(\ell+1)}+h_k^{(\ell)}-C_{ijk})/\varepsilon),\\
+ h_k^{(\ell+1)}&=\varepsilon\log c_k
+  -\varepsilon\log\sum_{ij}\exp((f_i^{(\ell+1)}+g_j^{(\ell+1)}-C_{ijk})/\varepsilon).
+\end{align*}
+
+（4）两边缘的单次分块更新是正线性映射后接逐坐标倒数及固定的正缩放；后两者保持 Hilbert 射影距离。三边缘时，更新 \(u\) 的输入是 \(v\otimes w\)。记 \(d_H(x,y)=\max_i\log(x_i/y_i)-\min_i\log(x_i/y_i)\)，由对数比值在两个独立指标上相加，
+\[
+ d_H(v\otimes w,\widetilde v\otimes\widetilde w)
+ =d_H(v,\widetilde v)+d_H(w,\widetilde w).
+\]
+把张量收缩视作作用于乘积输入的正线性映射，得到
+\(d_H(u^{\rm new},\widetilde u^{\rm new})\le
+\lambda[d_H(v,\widetilde v)+d_H(w,\widetilde w)]\)，其中 \(0\le\lambda<1\)。
+相对于两个输入分块误差的最大值，这只保证系数 \(2\lambda\)，未必小于一；并非 Birkhoff 系数本身大于一，也不表示实际迭代不收敛。
+
+\Ex{S4}{高斯边缘下的对偶 Sinkhorn 更新}
+\textbf{题目。}设 $\alpha,\beta\in\mathcal P_2(\R)$，$c(x,y)=\tfrac12(x-y)^2$，$\varepsilon>0$。略去与势函数无关的常数，KL 正则最优输运的对偶为
+\[
+ \sup_{f,g}\left\{\int f\,d\alpha+\int g\,d\beta
+ -\varepsilon\iint e^{(f(x)+g(y)-c(x,y))/\varepsilon}\,d\alpha(x)d\beta(y)\right\}.
+\]
+\begin{enumerate}
+\item 写出以对偶势表示的 Sinkhorn 更新 $f$ 的公式。
+\item 令 $\alpha=\mathcal N(m_1,\sigma_1^2)$、$\beta=\mathcal N(m_2,\sigma_2^2)$，其中 $\sigma_1,\sigma_2>0$。若 $g(y)=\tfrac12ay^2+by+c_0$ 且 $a<1+\varepsilon/\sigma_2^2$，算出更新式中的积分，证明更新后的 $f$ 仍为二次多项式（允许退化为一次或常数）。
+\item 从直观上解释为何此处最优对偶势可取为二次多项式，以及这对最优耦合意味着什么。
+\end{enumerate}
+\textbf{提示。}固定 $g$ 后逐点关于 $f(x)$ 取极大值；与高斯密度合并再配方，别漏归一化常数；最后对照二元高斯精度矩阵的非对角元。
+\textbf{详解。}
+\begin{enumerate}
+\item 记 $I(x)=\int e^{(g(y)-c(x,y))/\varepsilon}\,d\beta(y)$。当 $0<I(x)<\infty$ 时，逐点最大化 $u-\varepsilon e^{u/\varepsilon}I(x)$；导数为 $1-e^{u/\varepsilon}I(x)$，二阶导数为负。于是
+\[
+ f_{\rm new}(x)=-\varepsilon\log I(x).
+\]
+题面相较于概率归一化的 KL 对偶省略 $+\varepsilon$，不改变最优势或耦合。
+\item 合并指数为 $-Ay^2/2+B(x)y+D(x)$，其中
+\[
+ A=\frac{1-a}{\varepsilon}+\frac{1}{\sigma_2^2},\qquad
+ B(x)=\frac{x+b}{\varepsilon}+\frac{m_2}{\sigma_2^2},\qquad
+ D(x)=\frac{c_0-x^2/2}{\varepsilon}-\frac{m_2^2}{2\sigma_2^2}.
+\]
+由于 $A>0$，配方后得到
+\[
+ I(x)=\frac{\exp(D(x)+B(x)^2/(2A))}{\sigma_2\sqrt A},\qquad
+ f_{\rm new}(x)=\varepsilon\log(\sigma_2\sqrt A)-\varepsilon D(x)
+ -\frac{\varepsilon}{2A}B(x)^2.
+\]
+最后一式至多二次。校注：$A=0$ 时是常数乘 $e^{B(x)y}$，在整条实线上必不积；$A<0$ 时正的二次指数占优，也必发散。因此 $A>0$ 是此设定下的充要条件。
+\item 对另一势的更新同理，这说明在积分可定义时二次族对更新闭合。但闭合性本身不能证明存在最优点。直接构造具有题设两边缘的联合高斯，其交叉协方差取
+\[
+ q=\frac{\sqrt{\varepsilon^2+4\sigma_1^2\sigma_2^2}-\varepsilon}{2}>0.
+\]
+有 $q^2+\varepsilon q=\sigma_1^2\sigma_2^2$，故协方差行列式为 $\varepsilon q>0$，精度矩阵的非对角元为 $-q/(\varepsilon q)=-1/\varepsilon$。于是相对于 $\alpha\otimes\beta$ 的对数密度比所含的交叉项恰为 $xy/\varepsilon$，可与 $-c/\varepsilon$ 中的交叉项配对；剩余项各只依赖 $x$ 或 $y$，且至多二次。因此
+\[
+ \frac{d\pi^\star}{d(\alpha\otimes\beta)}
+ =e^{(f(x)+g(y)-c(x,y))/\varepsilon}.
+\]
+该耦合满足边缘条件，且使 KL 的点态 Fenchel 不等式取等，因此为最优。相对熵的严格凸性给出耦合唯一性。
+\end{enumerate}
+
+\Ex{S5}{包络定理与熵正则输运梯度}
+\textbf{题目。}回顾包络定理：若 $V(\theta)=\min_z F(z,\theta)$，可行集固定且紧，$F$ 光滑且极小点唯一，则 $\nabla_\theta V=\nabla_\theta F(z^\star,\theta)$。设 $a,b$ 是各分量严格为正的概率向量，$C\in\R^{m\times n}$，$\varepsilon>0$。令
+\[
+ \W_\varepsilon(a,b;C)=\min_{\substack{P\ge0\\P\mathbf1=a,\ P^\top\mathbf1=b}}
+ \left\{\ip CP+\varepsilon\sum_{ij}P_{ij}(\log P_{ij}-1)\right\}.
+\]
+零项依连续延拓取零。
+\begin{enumerate}
+\item 在原问题应用包络定理，计算关于 $C$ 的梯度。
+\item 若 $C_{ij}=\tfrac12\|x_i-y_j\|^2$，计算关于 $x_1$ 的梯度。
+\item 对偶式为
+\[
+ \max_{f\in\R^m,\,g\in\R^n}
+ \left\{\ip fa+\ip gb-\varepsilon\sum_{ij}e^{(f_i+g_j-C_{ij})/\varepsilon}\right\}.
+\]
+求沿 $\sum_i\dot a_i=0$ 的微扰方向的导数，并解释势函数中的加性常数为何不影响答案。
+\end{enumerate}
+\textbf{提示。}对成本矩阵求偏导时保持最优方案不动；只有第一行成本依赖 $x_1$；在概率单纯形切空间内处理边缘微扰。
+\textbf{详解。}
+\begin{enumerate}
+\item 可行集合非空且紧，目标函数连续并严格凸，因此唯一最优方案 $P^\star$ 存在。熵项在 $P_{ij}=0$ 处不光滑，但关于参数 $C$ 的偏导连续且恒为 $P$，这已经足够。具体地，若最优方案在 $C+\Delta$ 处为 $P_\Delta$，则
+\[
+ \ip{\Delta}{P_\Delta}\le
+ \W_\varepsilon(a,b;C+\Delta)-\W_\varepsilon(a,b;C)
+ \le\ip{\Delta}{P^\star}.
+\]
+由紧致性和唯一性 $P_\Delta\to P^\star$（任一子列的聚点都最优）。从夹逼得 $\nabla_C\W_\varepsilon=P^\star$，即 $\partial_{C_{ij}}\W_\varepsilon=P_{ij}^\star$。
+\item 由链式法则，$\nabla_{x_1}\W_\varepsilon=\sum_jP_{1j}^\star(x_1-y_j)=a_1x_1-\sum_jP_{1j}^\star y_j$。
+\item 先证 $P^\star>0$。若存在零元素，沿 $P^\star+t(ab^\top-P^\star)$ 进入可行集内部，所有原本为零的格子各贡献一个正倍数的 $t\log t$，其余位置与线性成本只改变 $O(t)$，故小 $t>0$ 会降低目标，矛盾。内点一阶条件表明梯度属于边缘约束的行空间，因此可写成 $C_{ij}+\varepsilon\log P_{ij}^\star=f_i+g_j$，给出对偶最优解；两势可作 $(f,g)\mapsto(f+c\mathbf1,g-c\mathbf1)$。固定 $g_n=0$ 后，对偶负 Hessian 的二次型为
+\[
+ \frac1\varepsilon\sum_{ij}P_{ij}^\star(u_i+v_j)^2 .
+\]
+在 $v_n=0$ 的子空间上它正定：先由第 $n$ 列得每个 $u_i=0$，再得每个 $v_j=0$。因此规范化最优点唯一，且隐函数定理给出其对正边缘的局部光滑依赖。求导时，最优点处的势导数项按驻值条件消失，故
+\[
+ D_a\W_\varepsilon[\dot a]=\ip{f^\star}{\dot a}
+ \quad(\mathbf1^\top\dot a=0),\qquad
+ D_b\W_\varepsilon[\dot b]=\ip{g^\star}{\dot b}
+ \quad(\mathbf1^\top\dot b=0).
+\]
+给势加常数只增加该常数乘扰动的分量和，即零。若希望用切空间中的向量表示梯度，则从 $f^\star$（或 $g^\star$）减去其分量均值；不能不加说明地称它为环境空间的唯一梯度。
+\end{enumerate}
+
+\Ex{S6}{联合凸性与只固定目标边缘的输运}
+\textbf{题目。}设 $a\in\Delta_m$、$b\in\Delta_n$ 为概率向量，$C\in\R^{m\times n}$，$\varepsilon>0$。记
+\[
+ \W_\varepsilon(a,b)=\min_{\substack{P\ge0\\P\mathbf1=a,\ P^\top\mathbf1=b}}
+ \{\ip CP+\varepsilon H(P)\},\qquad
+ H(P)=\sum_{ij}P_{ij}(\log P_{ij}-1).
+\]
+可使用对偶 $\W_\varepsilon(a,b)=\sup_{f,g}\{\ip fa+\ip gb-\varepsilon\sum_{ij}e^{(f_i+g_j-C_{ij})/\varepsilon}\}$。
+\begin{enumerate}
+\item 用对偶证明成本函数分别关于 $a,b$ 凸，并且关于 $(a,b)$ 联合凸。
+\item 证明 $\min_{a\in\Delta_m}\W_\varepsilon(a,b)$ 等价于仅要求 $P\ge0$、$P^\top\mathbf1=b$ 的半松弛问题，其目标仍为 $\ip CP+\varepsilon H(P)$。
+\item 写出半松弛问题最优方案的闭式。
+\end{enumerate}
+\textbf{提示。}仿射函数逐点取上确界得到凸函数；自由的源边缘就是 $P\mathbf1$；固定列质量后逐列优化。
+\textbf{详解。}
+\begin{enumerate}
+\item 每组固定的 $(f,g)$ 给出 $(a,b)$ 的仿射函数，因指数和不含边缘参数。取上确界仍凸，故联合凸；固定任一边缘便得另一边缘上的凸性。即使边缘有零分量，无须对偶上确界由有限势取到。
+\item 任何仅满足目标边缘条件的 $P$ 都可取 $a=P\mathbf1$，这是非负向量，质量和等于 $\sum_j b_j=1$；反之，原问题的可行 $(a,P)$ 必满足该等式。因此可以消去 $a$，两问题的可行方案与对应代价完全一致。
+\item 设 $Z_j=\sum_i e^{-C_{ij}/\varepsilon}$。若 $b_j>0$，写 $P_{ij}=b_j r_i$ 并取 $q_i=e^{-C_{ij}/\varepsilon}/Z_j$。第 $j$ 列的目标等于
+\[
+ \varepsilon b_j\left(\sum_i r_i\log\frac{r_i}{q_i}
+       +\log b_j-1-\log Z_j\right).
+\]
+相对熵非负，且仅在 $r=q$ 时为零（由凸性或 $\log t\le t-1$）。若 $b_j=0$，该列只有全零方案。合并各列得到唯一方案
+\[
+ P_{ij}^\star=\frac{b_j\,e^{-C_{ij}/\varepsilon}}{Z_j},\qquad
+ a_i^\star=\sum_jP_{ij}^\star .
+\]
+上述联合凸性只针对用 $H(P)$ 的约定。若改用 $\mathrm{KL}(P\mid a\otimes b)$，须扣除取决于边缘的项，不能沿用此证明。事实上取 $m=n=2$、$C_{ii}=0,\ C_{ij}=c>0$（$i\ne j$），在 $(a,b)=(\delta_1,\delta_1)$ 和 $(\delta_2,\delta_2)$ 的 KL 正则值皆为零；中点的值严格为正，因为要同时使非负输运成本和 KL 为零，就既要 $P$ 集中在对角线上，又要 $P=a b^\top$，而中点的独立方案不满足前者。最小值确实取得，故这给出联合凸性失效的反例。
+\end{enumerate}
+
+\Ex{S7}{连续熵正则输运：势函数平移与尺度变换}
+\textbf{题目。} 设 $X,Y$ 是紧度量空间，$\alpha,\beta$ 分别为其上的概率测度，$c:X\times Y\to\mathbb R$ 连续，$\varepsilon>0$。在耦合集 $\Pi(\alpha,\beta)$ 上最小化
+\[
+ \int c\,d\pi+\varepsilon H_{\alpha\otimes\beta}(\pi),
+ \qquad
+ H_{\alpha\otimes\beta}(\pi)=
+ \int\left(\log\frac{d\pi}{d(\alpha\otimes\beta)}-1\right)d\pi ,
+\]
+约定 $\pi$ 不绝对连续时 $H_{\alpha\otimes\beta}(\pi)=+\infty$。
+（1）若 $u\in L^1(\alpha)$、$v\in L^1(\beta)$，证明以 $c+u+v$ 代替 $c$ 不改变最优耦合。
+（2）取 $\lambda>0$，证明 $\pi_{\lambda c,\varepsilon}=\pi_{c,\varepsilon/\lambda}$。
+
+\textbf{提示。} 只依赖一个变量的项，其积分由相应边际确定；缩放时把整个目标除以正数 $\lambda$。
+
+\textbf{详解。} （1）任何可行 $\pi$ 均满足
+\[
+ \int[c(x,y)+u(x)+v(y)]\,d\pi=
+ \int c\,d\pi+\int u\,d\alpha+\int v\,d\beta .
+\]
+增量为与 $\pi$ 无关的有限常数，故即使新代价不连续，最优耦合也不变。原问题有有限目标值的可行耦合 $\alpha\otimes\beta$；耦合集弱紧，相对熵弱下半连续，且 $c$ 连续有界，因此最小值可达。对于有限熵耦合，密度上的 $s\log s$ 严格凸，故最优耦合唯一。
+（2）对任一可行耦合，
+\[
+ \int\lambda c\,d\pi+\varepsilon H_{\alpha\otimes\beta}(\pi)
+ =\lambda\left[\int c\,d\pi+
+       (\varepsilon/\lambda)H_{\alpha\otimes\beta}(\pi)\right].
+\]
+乘以正数不改变极小点，所求成立。
+
+\Ex{S8}{带 KL 边际惩罚的非平衡输运}
+\textbf{题目。} 设 $C\in\mathbb R^{m\times n}$，$a\in\mathbb R_{++}^m$、$b\in\mathbb R_{++}^n$，$\tau>0$。对非负向量定义
+\[
+ \mathrm{KL}(r\mid a)=\sum_i\bigl[r_i\log(r_i/a_i)-r_i+a_i\bigr],
+\]
+取 $0\log 0=0$，列边际的定义相同。考虑使
+\[
+ \langle C,P\rangle+\tau\mathrm{KL}(P\mathbf1_n\mid a)
+       +\tau\mathrm{KL}(P^\top\mathbf1_m\mid b)
+ \quad(P\ge0)
+\]
+最小的问题。
+（1）引入 $r=P\mathbf1_n$ 和 $s=P^\top\mathbf1_m$，写出等价问题，并证明最优计划在自身实际边际之间也是平衡最优计划。
+（2）用势 $f,g$ 写拉格朗日函数。
+（3）在可以交换下确界与上确界的前提下，求仅含两个势的对偶。
+（4）若两指定边际质量相等，求 $\tau\to\infty$ 时对偶目标的逐点极限，并证明最优值也收敛。
+
+\textbf{提示。} 拉格朗日项采用 $\langle f,r-P\mathbf1_n\rangle+\langle g,s-P^\top\mathbf1_m\rangle$。先对 $P$ 取下确界，随后用 KL 的标量共轭。最优值的极限需用平衡可行计划作比较，并证明最优计划的质量有界。
+
+\textbf{详解。} （1）新问题以 $P,r,s\ge0$ 为变量，目标改写为 $\langle C,P\rangle+\tau\mathrm{KL}(r\mid a)+\tau\mathrm{KL}(s\mid b)$，加上题设的两个边际等式。因给定 $P$ 后 $r,s$ 唯一确定，问题等价。固定最优实际边际 $r^\star,s^\star$ 后，惩罚不变；若有更便宜的同边际计划，便能降低原目标，矛盾。
+\par （2）拉格朗日函数为
+\[
+ \mathcal L=\langle C,P\rangle+\tau\mathrm{KL}(r\mid a)
+  +\tau\mathrm{KL}(s\mid b)
+  +\langle f,r-P\mathbf1_n\rangle+\langle g,s-P^\top\mathbf1_m\rangle.
+\]
+（3）$P_{ij}$ 的系数为 $C_{ij}-f_i-g_j$；只有全部系数非负时，对 $P\ge0$ 取下确界才有限，且为零。标量问题
+$\inf_{r_i\ge0}\{\tau[r_i\log(r_i/a_i)-r_i+a_i]+f_i r_i\}$
+的极小点为 $a_i e^{-f_i/\tau}$，代入得 $\tau a_i(1-e^{-f_i/\tau})$。列边际同理，故对偶为
+\[
+ \sup_{f_i+g_j\le C_{ij}}\left[
+ \tau\sum_i a_i(1-e^{-f_i/\tau})
+ +\tau\sum_j b_j(1-e^{-g_j/\tau})\right].
+\]
+这里确有强对偶：在辅助变量表述中可任选逐项严格正的 $P$，再令 $r,s$ 为其真实边际；该相对内部可行点不要求 $r=a,s=b$。指数中的负号来自上述乘子约定。
+\par （4）对固定可行势，$\tau(1-e^{-z/\tau})\to z$，故逐点趋于平衡对偶目标 $\langle a,f\rangle+\langle b,g\rangle$。但不能仅靠逐点收敛交换极限与取上确界。记共同输入质量为 $M>0$，平衡最优值为 $V$，非平衡最优值为 $V_\tau$。对总质量 $q$ 的计划，按对数和不等式有
+\[
+ \mathrm{KL}(r\mid a)+\mathrm{KL}(s\mid b)
+       \ge2[q\log(q/M)-q+M],\qquad
+ \langle C,P\rangle\ge-\max_{i,j}|C_{ij}|\,q .
+\]
+这也说明每个固定 $\tau>0$ 的目标具有有界次水平集，故可取最优计划 $P_\tau$。因平衡最优计划是零惩罚竞争者，$V_\tau\le V$；上列界在 $\tau\ge1$ 时使 $P_\tau$ 的质量一致有界。于是两个 KL 惩罚之和为 $O(1/\tau)$，任何聚点的边际均为 $a,b$。沿实现下极限的子列取聚点，用代价的连续性和惩罚的非负性得 $\liminf V_\tau\ge V$，从而 $V_\tau\to V$。输入质量相等是该平衡可行集非空的必要条件。
+
+\Ex{S9}{熵正则非平衡输运与交替缩放}
+\textbf{题目。} 保持 S8 的 $C,a,b,\tau$，另设 $\varepsilon>0$，加入
+$H(P)=\sum_{ij}P_{ij}(\log P_{ij}-1)$，即在 $P\ge0$ 上最小化
+\[
+ \langle C,P\rangle+\varepsilon H(P)
+  +\tau\mathrm{KL}(P\mathbf1_n\mid a)
+  +\tau\mathrm{KL}(P^\top\mathbf1_m\mid b).
+\]
+（1）求二势对偶；（2）固定 $g$，求最优 $f$ 的更新；（3）在两指定边际等质量时，给出 $\tau\to\infty$ 的对偶目标逐点极限。
+
+\textbf{提示。} 使用上一题的乘子约定，只有对 $P$ 的极小化发生改变；对每个 $f_i$ 求导。求极限时固定势函数，不要令它与 $\tau$ 一同变化。
+
+\textbf{详解。} （1）逐项最小化 $P$ 的部分，得
+\[
+ \inf_{p\ge0}\{(C_{ij}-f_i-g_j)p+\varepsilon p(\log p-1)\}
+   =-\varepsilon e^{(f_i+g_j-C_{ij})/\varepsilon}.
+\]
+故对偶是无约束极大化
+\[
+ \mathcal D(f,g)=
+ \tau\sum_i a_i(1-e^{-f_i/\tau})+\tau\sum_j b_j(1-e^{-g_j/\tau})
+ -\varepsilon\sum_{i,j}e^{(f_i+g_j-C_{ij})/\varepsilon}.
+\]
+相对内部条件同上一题，原始最优计划与对偶最优势满足
+$P_{ij}^\star=e^{(f_i^\star+g_j^\star-C_{ij})/\varepsilon}$。
+\par （2）写 $K_{ij}=e^{-C_{ij}/\varepsilon}$、$v_j=e^{g_j/\varepsilon}$、
+$S_i=(Kv)_i>0$；驻点条件为 $a_i e^{-f_i/\tau}=S_i e^{f_i/\varepsilon}$。
+因此
+\[
+ f_i^{\mathrm{new}}=\frac{\varepsilon\tau}{\varepsilon+\tau}
+       \log\frac{a_i}{S_i},\qquad
+ u_i^{\mathrm{new}}=e^{f_i^{\mathrm{new}}/\varepsilon}
+       =\left(\frac{a_i}{(Kv)_i}\right)^{\tau/(\tau+\varepsilon)} .
+\]
+每个坐标目标严格凹，故这是唯一极大点。列更新把 $K$ 换为 $K^\top$，并相应交换行列变量。
+\par （3）固定 $f,g$ 后，逐点极限为
+\[
+ \langle a,f\rangle+\langle b,g\rangle
+ -\varepsilon\sum_{i,j}e^{(f_i+g_j-C_{ij})/\varepsilon},
+\]
+即只对输运矩阵施加熵正则的平衡对偶目标。缩放指数趋于 $1$，恢复普通 Sinkhorn 更新。
+\par\emph{范围说明。} 逐点公式本身不需要等质量；等质量用于使相应的平衡原问题可行。本问不凭逐点收敛断言极大化势的收敛。
+
+\Ex{S10}{$\varphi$-散度的变分表示与非平衡最优输运}
+\textbf{题目。}设 $\alpha,\beta$ 是可测空间 $X$ 上的有限非负测度。设 $\varphi$ 在 $[0,\infty)$ 上取有限值、凸且下半连续，并满足 $\varphi(1)=0$、$\lim_{r\to\infty}\varphi(r)/r=+\infty$。定义
+\[
+ D_\varphi(\alpha\mid\beta)=
+ \begin{cases}
+ \displaystyle\int\varphi(d\alpha/d\beta)\,d\beta,&\alpha\ll\beta,\\
+ +\infty,&\text{否则。}
+ \end{cases}
+\]
+（1）写出 $\varphi$ 的凸共轭。（2）证明
+\[
+ D_\varphi(\alpha\mid\beta)=
+ \sup_{f}\left(\int f\,d\alpha-\int\varphi^\star(f)\,d\beta\right),
+\]
+其中上确界遍历有界可测函数。（3）对有界可测代价 $c$，用（2）求下列问题的二势函数对偶下界：
+\[
+ \inf_{\pi\ge0}\left\{\int c\,d\pi
+  +D_\varphi(\pi_1\mid\alpha)+D_\varphi(\pi_2\mid\beta)\right\}.
+\]
+这里 $\pi$ 遍历积空间上的有限非负测度，$\pi_1,\pi_2$ 为其边缘。说明在何种意义下，允许交换上确界和下确界即可得到等号，勿在任意可测空间上直接断言强对偶。
+
+\textbf{提示。}（1）将 $\varphi$ 在负半轴延拓为 $+\infty$。（2）用 Fenchel–Young 不等式得到一侧；另一侧从可数稠密斜率取有限项的逐点最大值。若存在奇异部分，可在相应零测集上取任意大的测试值。（3）先形式代入，再对非负测度取下确界，留意势函数符号。
+
+\textbf{详解。}（1）延拓后有
+\[
+ \varphi^\star(t)=\sup_{u\ge0}\{ut-\varphi(u)\}.
+\]
+超线性增长使 $ut-\varphi(u)$ 在 $u\to\infty$ 时趋于 $-\infty$；结合紧区间上的上半连续性可知 $\varphi^\star(t)$ 处处有限，因而作为实直线上的凸函数连续。
+
+（2）先设 $\alpha\ll\beta$，记 $u=d\alpha/d\beta$。Fenchel–Young 不等式 $uf-\varphi^\star(f)\le\varphi(u)$ 给出上界。枚举有理斜率 $t_1,t_2,\ldots$，在前 $N$ 个仿射函数 $ut_k-\varphi^\star(t_k)$ 中，逐点选取第一个达到最大值的斜率作为 $f_N$。比较的是有限多个可测函数，故 $f_N$ 有界可测；又由双共轭公式及 $\varphi^\star$ 的连续性知这些最大值递增至 $\varphi(u)$。减去可积的首个仿射项 $ut_1-\varphi^\star(t_1)$ 后用单调收敛定理，再加回该项，即得到等号。若 $\alpha\not\ll\beta$，存在可测集 $A$ 使 $\beta(A)=0<\alpha(A)$。取 $f=M\mathbf1_A$，变分值为 $M\alpha(A)-\varphi^\star(0)\beta(X)$，随 $M$ 趋于无穷而发散。编者注：没有超线性增长时，奇异部分一般须计入衰退斜率所给的成本，不能仍一律赋值 $+\infty$。
+
+（3）代入（2），原问题成为
+\[
+ \inf_{\pi\ge0}\sup_{u,v}\left\{\int(c+u+v)\,d\pi
+ -\int\varphi^\star(u)\,d\alpha-\int\varphi^\star(v)\,d\beta\right\},
+\]
+其中 $u,v$ 有界可测，积空间被积式中的 $u,v$ 分别取在第一、第二坐标。交换两种极值只能先得到下界。若 $c+u+v\ge0$ 处处成立，线性项以 $\pi=0$ 取下确界 $0$；否则在违反不等式的点取任意大量的狄拉克质量，线性项趋于 $-\infty$。令 $f=-u,\ g=-v$，得到下界
+\[
+ \sup_{\substack{f,g\text{ 有界可测}\\ f(x)+g(y)\le c(x,y)\ \forall x,y}}
+ \left\{-\int\varphi^\star(-f)\,d\alpha
+        -\int\varphi^\star(-g)\,d\beta\right\}.
+\]
+若另有足够条件保证上述极小极大交换，才可将下界改为等号。取 $\varphi(r)=\tau(r\log r-r+1)$、$\tau>0$（$0\log0=0$），以 $r=e^{t/\tau}$ 代入共轭目标可得 $\varphi^\star(t)=\tau(e^{t/\tau}-1)$，与 KL 边缘惩罚的势函数符号一致。
+
+
+\par\textbf{编者补证：有限支撑何时有等号。}
+若两个空间是有限集合、各参考边缘的权重都严格为正且代价有限，可将 \(\pi\) 写成非负矩阵
+\(P\)。记 \(A P=(P\mathbf1,P^\top\mathbf1)\)，把两个边缘散度的和记为 \(H(AP)\)，
+把 \(\langle C,P\rangle\) 加上非负矩阵集合的示性函数记为 \(F(P)\)。
+Fenchel--Rockafellar 的有限维强对偶条件在此成立：取逐项严格正的 \(P_0\)，
+则两边缘均严格正，而 \(\varphi\) 在正半轴连续，所以 \(H\) 在 \(AP_0\) 的邻域有限且连续。
+因此
+\[
+ \inf_P \{F(P)+H(AP)\}
+   =\sup_z\{-F^\star(-A^\top z)-H^\star(z)\}.
+\]
+\(F^\star(-A^\top z)\) 恰在 \(C+A^\top z\ge0\) 时为零，否则为无穷大；
+\(H^\star(z)\) 是两个按参考边缘加权的 \(\varphi^\star\) 之和。
+把 \(z\) 的两部分分别记成 \(-f,-g\)，便得到上式的对偶可行域和目标。
+这一有限维补证不把任意可测代价的版本也判定为强对偶。
+
+\Ex{S11}{熵正则最优输运的重心投影}
+\textbf{题目。}设 $\alpha=\sum_i a_i\delta_{x_i}$、$\beta=\sum_j b_j\delta_{y_j}$ 是有限支撑概率测度，同一支撑内的点互异，所有权重严格为正。对有限代价矩阵 $C_{ij}=c(x_i,y_j)$，记熵正则最优计划为 $P_\varepsilon$，并定义
+\[
+ T_\varepsilon(x_i)=\frac{1}{a_i}\sum_j(P_\varepsilon)_{ij}y_j .
+\]
+（1）设无正则最优计划唯一，且由映射 $T:\{x_i\}\to\{y_j\}$ 诱导，矩阵记为 $P^\star$。已知 $P_\varepsilon$ 在 $\varepsilon\downarrow0$ 时逐项趋于 $P^\star$，证明每个 $T_\varepsilon(x_i)$ 都趋于 $T(x_i)$。（2）令 $c(x,y)=\tfrac12\|x-y\|^2$，由包络定理公式
+\[
+ \nabla_{x_i}\W_\varepsilon(a,b)=a_i x_i-\sum_j(P_\varepsilon)_{ij}y_j
+\]
+表示 $T_\varepsilon(x_i)$。说明为何负梯度除以 $a_i$ 给出的是位移，而不是目标点本身。
+
+\textbf{提示。}（1）图计划第 $i$ 行只有一个非零条目，用逐项收敛计算有限加权和。（2）移项，分清位置向量和位移向量。
+
+\textbf{详解。}（1）对固定 $i$，$P_\varepsilon$ 与 $P^\star$ 的第 $i$ 行和都恒等于 $a_i$（并非仅在极限中相等）。图计划的这一行把全部质量 $a_i$ 放在 $T(x_i)$ 对应列；因此
+\[
+ \sum_j(P_\varepsilon)_{ij}y_j\longrightarrow
+ \sum_j(P^\star)_{ij}y_j=a_iT(x_i).
+\]
+除以 $a_i>0$ 即得结论。
+
+（2）梯度公式右端为 $a_i(x_i-T_\varepsilon(x_i))$，所以
+\[
+ T_\varepsilon(x_i)-x_i=-a_i^{-1}\nabla_{x_i}\W_\varepsilon(a,b),
+ \qquad
+ T_\varepsilon(x_i)=x_i-a_i^{-1}\nabla_{x_i}\W_\varepsilon(a,b).
+\]
+这表示从 $x_i$ 出发沿负梯度施加相应位移，零梯度时位移为零。编者注：此处只讨论重心投影，有限正则强度下其值可以落在目标点的凸包中而非某个目标原子上，一般也不将 $\alpha$ 精确推送到 $\beta$。
+
+\clearpage
+\Sec{flow}{第二组　Wasserstein 梯度流}
+\Ex{G1}{$\varphi$-散度及其 Wasserstein 梯度流}
+\textbf{题目。}设参考概率测度 $\nu\in\mathcal P_2(\R^d)$。凸、下半连续的函数
+$\varphi:[0,\infty)\to\R\cup\{+\infty\}$ 在 $(0,\infty)$ 上为 $C^2$，并满足 $\varphi(1)=0$。对概率测度 $\alpha\ll\nu$，令 $r=d\alpha/d\nu$，定义
+$D_\varphi(\alpha\mid\nu)=\int\varphi(r)\,d\nu$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $D_\varphi(\alpha\mid\nu)\ge0$。
+\item 令 $f(\alpha)=D_\varphi(\alpha\mid\nu)$。本问假定 $\alpha,\nu\in\mathcal P_2(\R^d)$ 具有光滑严格正的密度，$f(\alpha)<\infty$，所求梯度场属于 $L^2(\alpha)$。沿光滑且衰减足以作分部积分的解进行形式计算。
+\begin{enumerate}[label=(\alph*)]
+\item 求第一变分 $\delta f/\delta\alpha$ 及 Wasserstein 梯度。
+\item 写出对应的 Wasserstein 梯度流方程。
+\item 在 $\varphi(s)=s\log s$ 时写出具体形式。
+\end{enumerate}
+\end{enumerate}
+\textbf{提示。}（1）对概率测度 $\nu$ 使用 Jensen 不等式。（2a）扰动 $\alpha$ 的勒贝格密度，固定参考密度。（2b）将第一变分的负空间梯度代入连续性方程。（2c）用 $\rho\nabla\log\rho=\nabla\rho$。
+
+\textbf{详解。}
+（1）由于 $\int r\,d\nu=1$，Jensen 不等式给出
+$D_\varphi(\alpha\mid\nu)\ge\varphi(1)=0$。若 $\varphi$ 严格凸，取等当且仅当 $r=1$ 在 $\nu$ 意义下几乎处处成立，即 $\alpha=\nu$。
+
+（2a）写 $d\alpha=\rho\,dx$、$d\nu=n\,dx$。对具有紧支撑且积分为零的光滑扰动 $\eta$，有
+\[
+ \left.\frac{d}{dh}f((\rho+h\eta)\,dx)\right|_{h=0}
+ =\int\varphi'(\rho/n)\eta\,dx .
+\]
+紧支撑上的正密度允许正负两向的小扰动。第一变分在加常数意义下为 $q=\varphi'(\rho/n)$。从
+$\partial_t\rho=-\nabla\cdot(\rho v)$ 得
+$\frac{d}{dt}f=\int\rho\nabla q\cdot v\,dx$，所以 Wasserstein 梯度场为 $\nabla q$。
+
+（2b）令速度 $v_t=-\nabla q_t$，得
+$\partial_t\rho_t=\nabla\cdot(\rho_t\nabla[\varphi'(\rho_t/n)])$。
+若无穷远处质量通量及能量积分中的边界项均消失，则质量守恒，且
+$\frac{d}{dt}f(\alpha_t)=-\int\rho_t|\nabla q_t|^2\,dx\le0$。
+这些计算确定光滑解的演化表达式，不证明一般情形下的存在性。
+
+（2c）因为 $\varphi'(s)=1+\log s$，梯度场为 $\nabla\log(\rho/n)$，方程为
+$\partial_t\rho_t=\Delta\rho_t-\nabla\cdot(\rho_t\nabla\log n)$。
+若 $n=Z^{-1}e^{-V}$，漂移项即 $+\nabla\cdot(\rho_t\nabla V)$；标准高斯对应 $V(x)=|x|^2/2$。反向 KL 散度则对应 $\varphi(s)=-\log s$，形式方程为
+$\partial_t\rho_t=-\nabla\cdot(\rho_t\nabla(n/\rho_t))$。
+
+\Ex{G2}{Dirichlet 能量与 Fisher 信息的两种梯度流}
+\textbf{题目。}在总体积为 $1$ 的平坦环面 $\mathbb T^d$ 上，设 $d\alpha=\rho\,dx$，其中 $\rho$ 光滑且严格为正。周期条件消除边界项；在 $\R^d$ 上若分部积分合法，同样的局部微分表达式仍成立。
+\begin{enumerate}[label=(\arabic*)]
+\item 对 Dirichlet 能量 $\mathcal E(\alpha)=\int|\nabla\rho|^2\,dx$：
+\begin{enumerate}[label=(\alph*)]
+\item 求第一变分及无约束的 $L^2(dx)$ 下降方程 $\partial_t\rho=-\delta\mathcal E/\delta\rho$。
+\item 求 Wasserstein 梯度，并写出其连续性方程。
+\end{enumerate}
+\item 对 Fisher 信息 $\mathcal I(\alpha)=\int\rho|\nabla\log\rho|^2\,dx=\int|\nabla\rho|^2/\rho\,dx$ 重做以上计算。无约束的 $L^2$ 流是否保持质量？若要求 $\int\rho\,dx=1$，如何修正？所有方程只在解光滑且为正时讨论。
+\end{enumerate}
+\textbf{提示。}（1a）对 $\rho+h\eta$ 求导后分部积分。（1b）速度是第一变分的负空间梯度，而非第一变分的负值。（2）分子分母都要微分；等质量的切空间由所有均值为零的扰动组成。
+
+\textbf{详解。}
+（1a）变分为 $2\int\nabla\rho\cdot\nabla\eta\,dx=-2\int\Delta\rho\,\eta\,dx$，故
+$\delta\mathcal E/\delta\rho=-2\Delta\rho$。无约束的 $L^2$ 下降是保持质量的热方程 $\partial_t\rho=2\Delta\rho$。
+
+（1b）Wasserstein 梯度为 $-2\nabla\Delta\rho$，速度为 $2\nabla\Delta\rho$，所以
+$\partial_t\rho=-2\nabla\cdot(\rho\nabla\Delta\rho)$。这是四阶方程，不同于热方程。在常密度 $\bar\rho$ 附近线性化，得到 $\partial_t\eta=-2\bar\rho\Delta^2\eta$。
+
+（2）直接求导得到
+\[
+ \delta\mathcal I[\eta]
+ =\int\left(\frac{2\nabla\rho\cdot\nabla\eta}{\rho}
+           -\frac{|\nabla\rho|^2}{\rho^2}\eta\right)dx .
+\]
+第一项分部积分，再用 $\nabla\rho/\rho=\nabla\log\rho$，可得
+$q=\delta\mathcal I/\delta\rho=-2\Delta\log\rho-|\nabla\log\rho|^2=-4\Delta\sqrt\rho/\sqrt\rho$；
+最后一式来自 $\Delta e^u=e^u(\Delta u+|\nabla u|^2)$，取 $u=\tfrac12\log\rho$。
+无约束方程 $\partial_t\rho=-q$ 的质量变化率是
+$\int|\nabla\log\rho|^2\,dx$，除常密度外严格为正。将负梯度投影到均值为零的方向，得到
+\[
+ \partial_t\rho=-q+\int q\,dx
+ =2\Delta\log\rho+|\nabla\log\rho|^2-\int|\nabla\log\rho|^2\,dx .
+\]
+这里体积为 $1$；若体积不为 $1$，投影须减去空间平均值而非积分。投影保证质量守恒，但不单独证明正性。Wasserstein 梯度为 $\nabla q$，相应方程为
+$\partial_t\rho=\nabla\cdot(\rho\nabla q)$，即
+\[
+ \partial_t\rho=-\nabla\cdot\left(\rho\nabla[2\Delta\log\rho+|\nabla\log\rho|^2]\right).
+\]
+在周期条件下，积分散度为零，且 $\frac{d}{dt}\mathcal I=-\int\rho|\nabla q|^2\,dx$。定义中密度因子 $\rho$ 不可省略。
+
+\Ex{G3}{线性动力学下高斯分布的演化}
+\textbf{题目。}令 $X^{(\ell+1)}=(I-\tau A^{(\ell)})X^{(\ell)}$，其中 $X^{(\ell)}\in\R^d$，固定步长 $\tau>0$，$A^{(\ell)}$ 为确定的实矩阵。记 $\alpha^{(\ell)}$ 为 $X^{(\ell)}$ 的分布。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $X^{(0)}\sim\mathcal N(0,\Sigma^{(0)})$，其中 $\Sigma^{(0)}$ 对称半正定，证明所有 $X^{(\ell)}$ 仍为高斯，并给出协方差的递推。
+\item 考虑连续时间方程 $\dot X_t=-A_tX_t$（$A_t$ 连续），初值 $X_0\sim\mathcal N(0,\Sigma_0)$。说明各时刻仍为高斯，并用第一问的 $\tau\to0$ 展开识别协方差的矩阵微分方程。
+\end{enumerate}
+\textbf{提示。}（1）确定性线性变换保持高斯性。（2）引入基本矩阵，再与离散递推的一阶项对照。
+
+\textbf{详解。}
+（1）令 $B^{(\ell)}=I-\tau A^{(\ell)}$。线性变换后均值仍为零，且
+$\Sigma^{(\ell+1)}=B^{(\ell)}\Sigma^{(\ell)}(B^{(\ell)})^\top$。
+这由将 $B^{(\ell)}X^{(\ell)}$ 与其转置相乘再取期望得到；归纳即得结论，协方差可以奇异。保持高斯性无须限制步长，但这不等于离散方案长期稳定。
+
+（2）设 $\dot\Phi_t=-A_t\Phi_t$、$\Phi_0=I$，则
+$X_t=\Phi_tX_0$，所以 $\Sigma_t=\Phi_t\Sigma_0\Phi_t^\top$。乘积求导得到
+$\dot\Sigma_t=-A_t\Sigma_t-\Sigma_tA_t^\top$。
+离散方面，取 $A^{(\ell)}=A_{\ell\tau}$，展开可得
+\[
+ (I-\tau A)\Sigma(I-\tau A)^\top
+ =\Sigma-\tau(A\Sigma+\Sigma A^\top)+\tau^2 A\Sigma A^\top .
+\]
+故差商在 $A,\Sigma$ 有界时等于连续方程右端加 $O(\tau)$；这是一致性计算，连续方程本身已由基本矩阵证明，不依赖未经论证的离散收敛。初始条件为给定的 $\Sigma_0$，本题没有空间边界条件。
+
+\Ex{G4}{两类矩核能量的 Wasserstein 梯度流}
+\textbf{题目。} 设 $\alpha\in\mathcal P_2(\mathbb R^d)$，记其均值为 $m=\int x\,d\alpha$，协方差为 $\Sigma=\int(x-m)(x-m)^\top d\alpha$。考察能量 $f(\alpha)=\iint k(x,y)\,d\alpha(x)d\alpha(y)$。
+（1）若 $k(x,y)=\langle Ax,y\rangle$，其中 $A$ 为实 $d$ 阶方阵，用 $m,A$ 表示能量，求 Wasserstein 梯度，写出流方程并求任意初始分布 $\alpha_0$ 的显式解。
+（2）若 $k(x,y)=\langle Ax,y\rangle\langle Bx,y\rangle$，其中 $A,B$ 为实 $d$ 阶方阵，求梯度；若初始分布为 $\mathcal N(0,\Sigma_0)$，利用前题的线性动力学说明在协方差方程的存在区间内分布仍为中心高斯，并写出协方差方程。
+
+\textbf{提示。} 第一问只需矩阵的对称部分；均值解出后，整个分布随它平移。第二问要对两份测度分别变分，所用的二阶矩不是一般意义下的协方差。
+
+\textbf{详解。} （1）分别对 $x,y$ 积分，得 $f=m^\top A_{\mathrm s}m$，其中 $A_{\mathrm s}=(A+A^\top)/2$。在零质量方向 $\eta$ 上，$\delta m=\int x\,d\eta$，故一阶变分代表为 $2x^\top A_{\mathrm s}m$，空间梯度为 $2A_{\mathrm s}m$。连续性方程为
+\[
+ \partial_t\alpha_t+\nabla\cdot(\alpha_t v_t)=0,\qquad v_t=-2A_{\mathrm s}m_t .
+\]
+该速度与位置无关，故 $\dot m_t=v_t$，从而
+\[
+ m_t=e^{-2tA_{\mathrm s}}m_0,\qquad
+ \alpha_t=(x\mapsto x+m_t-m_0)_{\#}\alpha_0 .
+\]
+把测试函数沿这一路径求导，即验证连续性方程的弱形式，不要求 $\alpha_0$ 有密度。协方差保持不变，且无须对 $A_{\mathrm s}$ 求逆。
+
+（2）设 $S=\int xx^\top\,d\alpha=\Sigma+mm^\top$。一阶变分代表为 $\int[k(x,y)+k(y,x)]\,d\alpha(y)=x^\top(A^\top SB+ASB^\top)x$。求空间梯度得到 $M(S)x$，其中
+\[
+ M(S)=A^\top SB+B^\top SA+ASB^\top+BSA^\top.
+\]
+矩阵 $M(S)$ 对称；不能漏掉第二份测度给出的项，也不能在均值未知时将 $S$ 换成 $\Sigma$。令 $\Sigma_t$ 解下列局部 Lipschitz 的矩阵方程：
+\[
+ \dot\Sigma_t=-M(\Sigma_t)\Sigma_t-\Sigma_tM(\Sigma_t),\qquad
+ \Sigma_{t=0}=\Sigma_0 .
+\]
+沿此解取基解矩阵 $F_t$，使 $\dot F_t=-M(\Sigma_t)F_t$、$F_0=I$。直接求导可知 $F_t\Sigma_0 F_t^\top$ 和 $\Sigma_t$ 满足同一线性矩阵方程及初值，故相等。因此由 $F_t$ 推前初始分布，确实得到 $\mathcal N(0,\Sigma_t)$，并验证原连续性方程。任意 $A,B$ 下未必全局存在：一维取 $A=1,B=-1$，则方差 $s$ 满足 $\dot s=8s^2$，当 $s_0>0$ 时在 $t=1/(8s_0)$ 发散。
+
+\Ex{G5}{两层线性网络的均场梯度流}
+\textbf{题目。} 给定数据分布 $\rho\in\mathcal P_2(\mathbb R^d)$ 和目标函数 $h\in L^2(\rho)$。设参数分布 $\alpha\in\mathcal P_2(\mathbb R\times\mathbb R^d)$，记 $x=(u,v)$，定义
+\[
+ g_\alpha(z)=\int u\langle z,v\rangle\,d\alpha(u,v),\qquad
+ f(\alpha)=\int|g_\alpha(z)-h(z)|^2\,d\rho(z).
+\]
+（1）将 $f$ 写成 $\iint k(x,y)\,d\alpha(x)d\alpha(y)+\int b(x)\,d\alpha(x)+c$，给出核及线性项。常数 $c$ 可不写出。
+（2）对速度为负 Wasserstein 梯度的连续性方程，证明若初值 $\alpha_0=\mathcal N(0,\Sigma_0)$，则解对所有 $t\ge0$ 仍为高斯分布。
+
+\textbf{提示。} 写出数据二阶矩及参数的交叉矩。先找局部闭合方程，再用能量耗散估计速度矩阵的范数，排除有限时刻发散。
+
+\textbf{详解。} （1）置 $K=\int zz^\top d\rho(z)$、$c_h=\int zh(z)d\rho(z)$、$q=\int uv\,d\alpha(u,v)$。柯西不等式保证 $c_h$ 有限，而 $2|u|\|v\|\le u^2+\|v\|^2$ 保证 $q$ 有限。因为 $g_\alpha(z)=z^\top q$，展开得到
+\[
+ f=q^\top Kq-2c_h^\top q+\int h^2\,d\rho.
+\]
+故 $k((u,v),(u',v'))=uu'v^\top Kv'$，$b(u,v)=-2u c_h^\top v$。这里 $K$ 是未中心化的二阶矩；核在每个参数组上是二次的，不是双线性的。
+
+（2）令 $r=Kq-c_h$。一阶变分为 $2u\,r^\top v$（可差一个常数），其空间梯度为
+\[
+ M(\alpha)\binom{u}{v},\qquad
+ M(\alpha)=2\begin{pmatrix}0&r^\top\\r&0\end{pmatrix}.
+\]
+因没有常数速度项，中心初值沿线性特征线保持中心。在零均值时 $q$ 即协方差的 $(v,u)$ 块，故有闭合方程
+$\dot\Sigma=-M(\Sigma)\Sigma-\Sigma M(\Sigma)$。如上题，由线性基解矩阵推前即得局部高斯解，且 $\Sigma$ 始终半正定。
+沿参数特征线，链式法则给出
+\[
+ \dot f=2r^\top\dot q=-4\int\big((r^\top v)^2+u^2\|r\|^2\big)\,d\alpha\le0 .
+\]
+另一方面，$r=\int z(g_\alpha(z)-h(z))\,d\rho(z)$，故 $\|r\|\le(\int\|z\|^2d\rho)^{1/2}\sqrt{f(\alpha_0)}$。因此 $\|M\|_{\rm op}=2\|r\|$ 有统一上界 $L$，而 $\frac d{dt}\operatorname{tr}\Sigma\le2L\operatorname{tr}\Sigma$。Gronwall 不等式保证每个有限时间区间内迹有界；对半正定矩阵，这也控制所有矩阵元素，从而可延拓局部方程，不会有限时爆破。
+
+\Ex{G6}{平方距离的梯度流与位移插值}
+\textbf{题目。} 固定 $\beta\in\mathcal P_2(\mathbb R^d)$，设 $f(\alpha)=W_2^2(\alpha,\beta)$。计算一阶变分时，假设 $\alpha$ 有光滑严格正的密度，且所用扰动满足包络求导的条件；构造流时只设初值 $\alpha_0$ 绝对连续。采用二次成本 $c(x,y)=\|x-y\|^2/2$。
+（1）由 Kantorovich 对偶与包络定理求一阶变分，说明成本归一化产生的系数。
+（2）用从 $\alpha$ 到 $\beta$ 的最优映射表示梯度。
+（3）证明梯度流沿 McCann 位移插值运行，并通过比较速度求出时间变换。
+
+\textbf{提示。} 半平方成本的对偶表示 $f/2$。源端势可写作 $\|x\|^2/2-u(x)$。若 $I_s=(1-s)\mathrm{Id}+sT$，不要把到终点的剩余位移误当成相对于 $s$ 的速度。
+
+\textbf{详解。} （1）设 $\varphi_\alpha$ 是半平方成本的源端最优势。对允许的零质量扰动 $\eta$，由包络求导得到 $Df(\alpha)[\eta]=2\int\varphi_\alpha\,d\eta$，故变分代表为 $2\varphi_\alpha$，可加任意常数。
+（2）由 Brenier 定理，$T_\alpha=\nabla u_\alpha$，其中 $u_\alpha$ 为凸势；由 $\varphi_\alpha(x)=\|x\|^2/2-u_\alpha(x)$ 得梯度 $2(x-T_\alpha(x))$，下降速度为 $2(T_\alpha(x)-x)$。
+
+（3）取初始到终点的最优映射 $T$，令 $\mu_s=(I_s)_{\#}\alpha_0$。当 $s<1$ 时，$T$ 的单调性给出
+\[
+ \langle I_s(x)-I_s(y),x-y\rangle\ge(1-s)\|x-y\|^2 .
+\]
+因而 $I_s^{-1}$ 在像上为 Lipschitz 映射；它把零测集的子集送到零测集，故 $\mu_s$ 绝对连续。$T_s=T\circ I_s^{-1}$ 将 $\mu_s$ 推到 $\beta$，其平方代价为 $(1-s)^2W_2^2(\alpha_0,\beta)$，由测地线的等速性知这就是最优代价。对 $x=I_s(x_0)$，相对于 $s$ 的速度为 $w_s(x)=T(x_0)-x_0=(T_s(x)-x)/(1-s)$。设 $\alpha_t=\mu_{s(t)}$，取 $s'=2(1-s)$、$s(0)=0$，即可使这条曲线的速度等于下降速度（若初值本就是终点，则直接取常值解）。得到
+\[
+ \alpha_t=(e^{-2t}\mathrm{Id}+(1-e^{-2t})T)_{\#}\alpha_0,\qquad
+ W_2(\alpha_t,\beta)=e^{-2t}W_2(\alpha_0,\beta).
+\]
+因此能量按 \(f(\alpha_t)=e^{-4t}f(\alpha_0)\) 衰减。
+曲线的度量速度与下降速度的平方可由同一个量 \(4W_2^2(\alpha_t,\beta)\) 给出；
+后一速度使用 \(L^2(\alpha_t)\) 范数。能量导数正好是
+\[
+ \dot f(\alpha_t)=-4W_2^2(\alpha_t,\beta).
+\]
+此处直接核对耗散，不要求整条插值路径都满足第一问的光滑密度假设。
+
+\textbf{校注。}
+在密度仅绝对连续时，仍可用最优计划比较一阶代价。设 \(\xi\) 光滑有界且导数有界。
+位移扰动 \(I+\epsilon\xi\) 在 \(|\epsilon|\) 充分小时可逆。
+把原最优计划推到扰动后的边缘，给出上界；把扰动后的最优计划拉回原边缘，给出下界。
+拉回计划的两个边缘固定，因而紧，并且对应平方成本一致可积。
+扰动后的最优值连续，故任何弱极限都是原问题的最优计划；源边缘绝对连续保证该计划唯一。
+上下界便给出同一方向导数
+\[
+ 2\int \langle x-T_\alpha(x),\xi(x)\rangle\,d\alpha(x).
+\]
+若初值与终点不同，只能在 $t\to\infty$ 时到达终点。
+
+
+\Needspace{23\baselineskip}
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留作者仓库的版权和许可声明。中文译注及勘误在各题相应位置标明。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}

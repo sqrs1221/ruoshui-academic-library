@@ -75,6 +75,8 @@
 
 Gabriel Peyré 教学项目的 Monge、离散和连续 Kantorovich 三套习题已译校（13＋5＋6 题）。[最优传输习题精编：Monge 与 Kantorovich（PDF）](ot4ml-monge-kantorovich-exercises-zh.pdf) · [LaTeX](ot4ml-monge-kantorovich-exercises-zh.tex) · [原题索引](ot4ml-exercises-source-map.tsv) · [核校记录](ens-r109-ot4ml-exercises-audit.md)。本项只覆盖这三套，不延伸至其他作者改编题、课本或幻灯片，也不计入数学系正式讲义归档。
 
+续编：[熵正则化、Sinkhorn 与 Wasserstein 梯度流（PDF）](ot4ml-entropy-sinkhorn-flow-exercises-zh.pdf) · [LaTeX](ot4ml-entropy-sinkhorn-flow-exercises-zh.tex) · [原题索引](ot4ml-entropy-flow-source-map.tsv) · [核校记录](ens-r110-ot4ml-audit.md)。新收录熵正则化与 Sinkhorn 11 题、Wasserstein 梯度流 6 题；五套配套题单累计 41 题，不计入正式归档。另三套有第三方原题署名，未沿用本次许可判断。
+
 ## 已核实许可的课程配套计算资料
 
 - Gabriel Peyré [OT4ML 笔记 7](https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/notebooks/7-wasserstein-flows.ipynb)：Wasserstein 梯度流，MIT。[PDF（3 页）](ot4ml-wasserstein-flows-zh.pdf) · [TeX](ot4ml-wasserstein-flows-zh.tex) · [中文笔记本](ot4ml-wasserstein-flows-zh.ipynb)。

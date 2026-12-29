@@ -1,0 +1,18 @@
+译题编号	原稿组	原题号	原 PDF 题首页	源 LaTeX 标签	原 PDF 链接
+S1	sinkhorn	1	1	ex:2x2-entropic-4parts	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=1
+S2	sinkhorn	2	2	ex:entropic-LP-dual	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=2
+S3	sinkhorn	3	3	ex:multimarginal	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=3
+S4	sinkhorn	4	5	ex:gaussian-sinkhorn	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=5
+S5	sinkhorn	5	6	ex:envelope-entropic	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=6
+S6	sinkhorn	6	8	ex:semi-relaxed-simple	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=8
+S7	sinkhorn	7	9	ex:invariance-primal-dual-cont	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=9
+S8	sinkhorn	8	10	ex:uot	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=10
+S9	sinkhorn	9	12	ex:uot-entropic-short	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=12
+S10	sinkhorn	10	13	ex:phi-div	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=13
+S11	sinkhorn	11	14	ex:barycentric	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-sinkhorn/exo-sinkhorn.pdf#page=14
+G1	gradient-flows	1	1	ex:phi-divergence-W2	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-gradient-flows/exo-gradient-flows.pdf#page=1
+G2	gradient-flows	2	2	ex:dirichlet-fisher	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-gradient-flows/exo-gradient-flows.pdf#page=2
+G3	gradient-flows	3	3	ex:gaussian-linear-dynamics	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-gradient-flows/exo-gradient-flows.pdf#page=3
+G4	gradient-flows	4	4	ex:wasserstein-kernels	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-gradient-flows/exo-gradient-flows.pdf#page=4
+G5	gradient-flows	5	5	ex:mf-linear-network	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-gradient-flows/exo-gradient-flows.pdf#page=5
+G6	gradient-flows	6	7	ex:rigorous-W2-squared	https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises/exo-gradient-flows/exo-gradient-flows.pdf#page=7
