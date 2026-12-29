@@ -1,0 +1,346 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-relax\endcsname{56}
+\expandafter\def\csname pg-cone\endcsname{58}
+\expandafter\def\csname pg-damped\endcsname{59}
+\expandafter\def\csname pg-gauss\endcsname{59}
+\expandafter\def\csname pg-partial\endcsname{60}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 非平衡最优传输\par}
+\vspace{5mm}
+{\Large 边缘松弛、锥提升与部分输运\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第十一章第 11.1 节 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑版。
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/generalized-wasserstein.tex#L1-L593}{固定章节源码}与
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=56}{原稿第 56 页至第 61 页中第 11.2 节之前}。
+遵循作者库 MIT 许可，全文附后。补证与例题不计作译量。本册不是巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{relax}{边缘松弛、质量与形状}\hfill 原稿第 56 页起\par
+\noindent\hyperlink{cone}{锥提升与 Wasserstein--Fisher--Rao 距离}\hfill 原稿第 58 页起\par
+\noindent\hyperlink{damped}{带阻尼的 Sinkhorn 更新}\hfill 原稿第 59 页起\par
+\noindent\hyperlink{gauss}{高斯型费用与协方差闭式解}\hfill 原稿第 59 页起\par
+\noindent\hyperlink{partial}{固定质量与部分输运}\hfill 原稿第 60 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+原有边缘质量可以不同；但一份非负输运计划取两个边缘，质量必相同。
+非平衡模型放松的是计划边缘必须等于输入的条件，而不是让同一份计划的两组质量不同。
+还须区分边缘的相对熵惩罚与计划自身的相对熵正则。
+本分册只覆盖 11.1；切片、商空间与条件距离属于后续各节。
+\Sec{relax}{边缘松弛、质量与形状}
+\paragraph{定义 11.1 与命题 11.2：让两个边缘可以变动。}
+令 $\pi_i=(p_i)_\#\pi$ 为非负有限计划的边缘。对非负可测成本和正常下半连续凸熵
+$\psi_i\ge0$、$\psi_i(1)=0$，定义
+\[
+ U_c(\alpha,\beta)=\inf_{\pi\ge0}
+ \left[\int c\,d\pi+D_{\psi_1}(\pi_1\mid\alpha)+D_{\psi_2}(\pi_2\mid\beta)\right].
+\]
+把计划按边缘分组，固定一对边缘 $\widetilde\alpha,\widetilde\beta$ 时，两项散度为常数，
+内部只须求平衡输运成本，其值为归一化成本乘共同质量 $M$（$M=0$ 时定义为零）。
+再对所有同质量边缘取下确界就得到原值。目标有限时，内外两层同时最优与原计划最优等价。
+
+\paragraph{命题 11.3：KL 罚项的质量与形状精确分离。}
+设 $A=\alpha(X)>0$、$B=\beta(Y)>0$，$\widehat\alpha=\alpha/A,\widehat\beta=\beta/B$。
+两个 KL 系数分别为 $\tau_0,\tau_1>0$，令 $T=\tau_0+\tau_1$。记
+$E$ 为概率边缘 $p,q$ 上的
+$\operatorname{OT}_c(p,q)+\tau_0\mathrm{KL}(p\mid\widehat\alpha)+
+\tau_1\mathrm{KL}(q\mid\widehat\beta)$ 的下确界。则
+\[
+ M_*=A^{\tau_0/T}B^{\tau_1/T}e^{-E/T},\qquad
+ U_c(\alpha,\beta)=\tau_0A+\tau_1B-TM_* .
+\]
+\textbf{证明。} 写非零计划为 $M\bar\pi$。
+$\mathrm{KL}(Mp\mid A\widehat\alpha)=M\mathrm{KL}(p\mid\widehat\alpha)+M\log(M/A)-M+A$。
+两边代入后，最小化质量的目标导数为
+$E+\tau_0\log(M/A)+\tau_1\log(M/B)$，二阶导数 $T/M>0$。
+故上式给出唯一最优质量；若形状与内部耦合都达到其最优值，则将概率耦合乘 $M_*$ 得原解。
+若 $E=\infty$，所有非零计划目标无穷，取零计划得到该式。
+
+\paragraph{命题 11.4：小罚项的局部极限。}
+设底空间紧，$c$ 连续、非负，且恰在对角线为零；两边缘散度非负、弱星下半连续、次水平集紧。
+令两个熵罚项均乘 $\tau$，则
+\[
+ \lim_{\tau\downarrow0}\frac{U_{c,\tau}}{\tau}
+ =\inf_{\chi\ge0}\bigl[D_{\bar\psi_1}(\chi\mid\alpha)+D_{\bar\psi_2}(\chi\mid\beta)\bigr].
+\]
+对角计划给上界。下界取绝对误差 $o(\tau)$ 的近优计划；若缩放值在子列上有界，
+其输运费是 $O(\tau)$、两边缘质量有界，故能抽出弱收敛子列。
+极限计划成本零，只在对角线，因而两边缘同为 $\chi$。散度的下半连续性给出下界。
+\emph{校注：} 不是搬运费变得可以忽略，而是缩放后的 $c/\tau$ 很大，非对角质量被压到零。
+在共同参考测度 $\lambda$ 下，若最优共同边缘可写成 $r\lambda$，
+极小化可逐点做；超线性情况下有限能量自动排除奇异部分。
+同为 KL 时，密度 $a,b>0$ 处求导得 $r=\sqrt{ab}$，若 $ab=0$ 则 $r=0$，
+得到 $\int(\sqrt a-\sqrt b)^2\,d\lambda$，不含 $1/2$ 因子。
+
+\paragraph{命题 11.5：连续对偶。}
+紧度量空间、有限连续代价，若两熵都超线性，或两无穷远斜率之和加 $\min c$ 严格为正，
+并有一个有限能量的可行计划，则
+\[
+U_c=\sup_{\substack{f\in C(X),\,g\in C(Y)\\f(x)+g(y)\le c(x,y)}}
+\bigl[-D_{\psi_1}^*(-f\mid\alpha)-D_{\psi_2}^*(-g\mid\beta)\bigr].
+\]
+对散度用第七章的共轭，再用
+\href{https://arxiv.org/abs/1508.07941}{Liero--Mielke--Savaré 的熵输运对偶定理}交换上下确界。
+关于 $\pi$ 的线性项为 $\int(c-f-g)\,d\pi$，若括号在某点为负，放任点质量变大即得负无穷，
+否则零计划取到零。紧性和强制性是强对偶所用条件，不只是形式上的乘子计算。
+
+\paragraph{定义 11.6：反向与齐次局部费用。}
+置 $R_i(t)=t\psi_i(1/t)$（$t>0$），$R_i(0)=\psi'_{i,\infty}$，
+$L_c(r,s)=c+R_1(r)+R_2(s)$。若
+$\alpha=F\pi_1+\alpha^\perp,\ \beta=G\pi_2+\beta^\perp$，
+目标等于 $\int L_c(F,G)\,d\pi+\psi_1(0)\alpha^\perp(X)+\psi_2(0)\beta^\perp(Y)$。
+只写积分会漏掉完全没有被计划承接的参考质量。
+对有限 $c$，将下式取下半连续包络：
+\[
+H_c(r,s)=\operatorname{lsc}\inf_{t>0}
+ [r\psi_1(t/r)+s\psi_2(t/s)+tc].
+\]
+正象限先计算；坐标轴取闭包值。禁运处的值是
+$r\psi_1(0)+s\psi_2(0)$，采用零乘无穷的约定。
+单位 KL 时，最小正质量为 $\sqrt{rs}e^{-c/2}$，故
+$H_c(r,s)=r+s-2\sqrt{rs}e^{-c/2}$，包括坐标轴和 $c=+\infty$ 的极限。
+
+\paragraph{命题 11.7：齐次化保持最优值。}
+用同一个底测度 $\lambda$ 与非负权 $u,v$，满足
+$(p_1)_\#(u\lambda)=\alpha$、$(p_2)_\#(v\lambda)=\beta$，再最小化 $\int H_c(u,v)\,d\lambda$。
+在波兰空间、非负下半连续代价和有限可行能量下，若两熵超线性，或
+$\psi'_{1,\infty}+\psi'_{2,\infty}+\inf c>0$ 且 $c$ 次水平集紧，两值相同。
+引用上述熵输运齐次化定理。对正权和有限代价，
+从逐点近优的 $t$ 构造 $t\lambda$，按边缘条件化并用凸透视的 Jensen 不等式，
+即可使原能量不超过齐次近似能量。反向用反向表达与 $H_c\le L_c$。
+保持边缘的闭包松弛处理零权、奇异质量及禁运点；不能把除零的形式表达当作证明。
+\Sec{cone}{锥提升与 Wasserstein--Fisher--Rao 距离}
+\paragraph{定义 11.8、11.9：把质量编入半径。}
+两端底空间与熵相同，把 $X\times[0,\infty)$ 上所有 $(x,0)$ 识别为同一锥顶 $o$。
+对 $p\ge1$，锥成本由 $\Delta((x,r),(y,s))^p=H_{c(x,y)}(r^p,s^p)$ 给出。
+在 $p=2$、单位 KL 下，两个半径分别代表质量 $r^2,s^2$。
+设 $c=-2\log\cos(d(x,y)\wedge\pi/2)$，便得 WFR（又称 Hellinger--Kantorovich）的锥成本平方
+\[
+ \Delta^2=r^2+s^2-2rs\cos(d(x,y)\wedge\pi/2).
+\]
+若代价换成 $d^2$，余弦项换成 $e^{-d^2/2}$。
+当该高斯核半正定时，以单位特征 $\Phi(x)$ 表示核内积，距离平方是
+$\|r\Phi(x)-s\Phi(y)\|^2$。度量底空间中不同点的核值小于一，故能分离非锥顶点；
+一般度量空间不能无条件假定该核半正定。
+若用全变差和 $p=1$，则最小化 $dt+|r-t|+|s-t|$，得到
+$\Delta=r+s-(r\wedge s)(2-d)_+$。
+
+对锥测度 $\eta$，若径向 $p$ 阶矩有限，定义加权投影
+$\int f\,dP_p\eta=\int r^p f(x)\,d\eta(x,r)$。锥顶权为零，其底点代表不影响投影。
+令 $C_{\rm cone}$ 为满足 $P_p\gamma_1=\alpha,P_p\gamma_2=\beta$ 的计划上
+$\int\Delta^p\,d\gamma$ 的下确界。在上述截断余弦成本中，WFR 即 $\sqrt{C_{\rm cone}}$。
+
+\paragraph{定理 11.10：齐次方案与锥方案等价。}
+在命题 11.7 条件下，若底空间紧且 $H_c$ 联合凸、下半连续，则原值、齐次值及锥值相同。
+齐次计划沿半径 $(u^{1/p},v^{1/p})$ 推前，保留两边缘和费用。
+反之，按底点对条件化锥计划，用 $r^p,s^p$ 的条件均值构造 $u,v$；
+联合凸性和 Jensen 不等式使费用不增。锥顶的空间代表由轴上费用独立性保证无关。
+
+若 $\Delta$ 还是连续距离，则 $C_{\rm cone}^{1/p}$ 是距离。
+\textbf{三角不等式。} 相同的加权中间边缘不等于相同的普通中间边缘。
+将中间半径 $s>0$ 的每一对点的两半径都除以 $s$，计划按 $s^p$ 重新加权。
+若中间半径为零，按非零的另端半径归一；双锥顶先删掉。
+这些操作保留加权边缘与作用量。两计划的中间普通边缘现在都在半径一处等于共同底测度，
+只有锥顶的质量可能不同；给不足的一方补上双锥顶即可拼接。
+对拼接的三体计划用 $\Delta$ 的三角不等式及 Minkowski，再取下确界得三角不等式。
+\textbf{分离性。} 另用 $(r^p+s^p)^{1/p}$ 逐对归一，
+使半径有界且计划总质量固定为 $\alpha(X)+\beta(X)$。
+弱紧性及下半连续给出极小元。若费用为零，计划受限于锥对角线，两端加权投影相同。
+
+\Sec{damped}{带阻尼的 Sinkhorn 更新}
+\paragraph{给输运计划本身加熵。}
+在紧空间、连续有限成本、超线性边缘熵条件下，目标再加
+$\varepsilon D_\phi(\pi\mid\alpha\otimes\beta)$，其中 $\phi$ 超线性且在正半轴有限。
+对偶为最大化
+\[
+-D_{\psi_1}^*(-f\mid\alpha)-D_{\psi_2}^*(-g\mid\beta)
+-\varepsilon D_\phi^*((f\oplus g-c)/\varepsilon\mid\alpha\otimes\beta).
+\]
+这是以边缘映射应用 Fenchel--Rockafellar 对偶；须有相应的有限可行性。
+计划正则用 KL 时，最优密度为 $e^{(f+g-c)/\varepsilon}$。
+若两个边缘都用 $\tau\,\mathrm{KL}$，则对偶三项的被积式分别是
+$-\tau(e^{-f/\tau}-1)$、$-\tau(e^{-g/\tau}-1)$ 及
+$-\varepsilon(e^{(f+g-c)/\varepsilon}-1)$。
+固定 $g$ 后的一阶等式为
+\[
+ e^{-f(x)/\tau}=e^{f(x)/\varepsilon}\int e^{(g(y)-c(x,y))/\varepsilon}\,d\beta(y).
+\]
+设 $\omega=\tau/(\tau+\varepsilon)$，所以依次更新 $f^+=\omega S_\beta g$、
+$g^+=\omega S_\alpha f^+$，其中 $S$ 是第八章的软变换。
+两参考测度必须非零，离散零权重行列先删去。令 $K_{ij}=a_i b_j e^{-C_{ij}/\varepsilon}$，
+逐项更新 $u=(a/(Kv))^\omega,\ v=(b/(K^\top u))^\omega$，
+计划为 $\operatorname{diag}(u)K\operatorname{diag}(v)$。$K$ 已含乘积权重，不再额外乘一次。
+
+\paragraph{命题 11.11：联合误差的线性收缩。}
+软变换反序、常数平移反号，故在一致范数下不扩张。
+设两势初始误差的最大值为 $D$。完整循环两分量误差分别至多 $\omega D,\omega^2D$；
+因此联合一次收缩因子可取 $\omega$，不能把 $\omega^2$ 写成两分量统一界。
+当成本有界、参考测度有限非零，更新保持有界势，Banach 定理给出唯一不动点及
+$\omega^\ell$ 误差上界。边缘 KL 打破了平衡问题的加减常数不变性，势按各自测度几乎处处唯一。
+取 $u=e^{f/\varepsilon}$、$v=e^{g/\varepsilon}$，
+Thompson 距离是两对数差的最大一致范数，即势距离除以 $\varepsilon$；
+常数因子不改变速率。
+\Sec{gauss}{高斯型费用与协方差闭式解}
+\paragraph{定义 11.12：高斯型 Hellinger--Kantorovich 费用。}
+将 $c(x,y)=\|x-y\|^2$、两边缘罚项 $\tau\,\mathrm{KL}$ 代入 $U_c$，记值为 $H_{\rm G}^2$。
+它采用平方距离而非截断余弦对应的对数成本，不与上节 WFR 公式混同。
+以下两边为 $\alpha=r_0N(m_0,S_0)$、$\beta=r_1N(m_1,S_1)$，其中 $r_i>0,\ S_i\succ0$。
+
+\paragraph{定义 11.13 与命题 11.14：软化的 Bures 协方差费用。}
+对正定矩阵定义
+$D_{\rm L}(P\mid S)=\operatorname{tr}(S^{-1}P)-\log\det(S^{-1}P)-d$。
+令 $C_\tau$ 为在 $P,Q\succ0$ 上
+\[
+ B^2(P,Q)+\tfrac{\tau}{2}[D_{\rm L}(P\mid S_0)+D_{\rm L}(Q\mid S_1)]
+\]
+的最小值；$B$ 为 Bures 距离，记 $C_\infty=B^2(S_0,S_1)$。
+置 $h=2/\tau,\ R_i=S_i^{-1}+hI$。则唯一最优矩阵由
+\[
+ L=R_1^{-1/2}(R_1^{1/2}R_0 R_1^{1/2})^{1/2}R_1^{-1/2},\quad
+ P=(R_0-hL)^{-1},\quad Q=LPL
+\]
+给出，且 $C_\tau=(\tau/2)\log[\det S_0\det S_1/(\det P\det Q)]$。
+\textbf{证明。} 当 $L$ 为将 $P$ 映到 $Q$ 的正定线性映射时，
+$B^2$ 对两协方差的梯度分别为 $I-L$ 与 $I-L^{-1}$。
+故驻点满足 $P^{-1}=R_0-hL$、$Q^{-1}=R_1-hL^{-1}$。
+把 $Q=LPL$ 代入得 $LR_1 L=R_0$；其正定解由唯一正定平方根给出。
+由
+$2P^{-1}=h(I-L)^2+S_0^{-1}+LS_1^{-1}L$
+可知反演确实可行。Bures 平方联合凸，两项 LogDet 严格凸，故驻点是唯一全局最优解。
+两驻点式分别乘 $P,Q$ 再取迹相加，利用 $\operatorname{tr}(PL)=\operatorname{tr}(QL^{-1})$，
+迹项及常数和 $B^2$ 抵消，只余对数项。
+
+\paragraph{命题 11.15：高斯端点费用。}
+令 $\delta=m_0-m_1$、$G=S_0+S_1+\tau I/2$，则
+\[
+ H_{\rm G}^2=\tau\left[r_0+r_1-2\sqrt{r_0r_1}
+ \exp\left(-\tfrac14\delta^\top G^{-1}\delta-\frac{C_\tau}{2\tau}\right)\right].
+\]
+固定非零质量 $s$ 后归一化两个边缘。同均值、协方差的高斯替换使二次输运费用不增
+（均值协方差下界由高斯达到）；KL 的信息投影恒等式则说明熵罚也不增。
+均值部分最小化
+$\|u-v\|^2+(\tau/2)(\|u-m_0\|_{S_0^{-1}}^2+\|v-m_1\|_{S_1^{-1}}^2)$。
+置 $w=G^{-1}\delta$，驻点是 $u=m_0-S_0w$、$v=m_1+S_1w$，
+目标为 $\tau\delta^\top w/2$。加上 $C_\tau$ 得单位质量的形状费用。
+最后以命题 11.3 对 $s$ 极小化，得到所给闭式。这里没有用带计划 KL 的高斯正则输运闭式去替代边缘 KL。
+
+\Sec{partial}{固定质量与部分输运}
+\paragraph{定义 11.16：固定质量、罚式和全变差模型。}
+记 $A=|\alpha|$、$B=|\beta|$、$M=\min(A,B)$。
+子耦合是满足 $\pi_1\le\alpha,\pi_2\le\beta$ 的非负计划。
+以 $F(m)$ 表示在质量为 $m\in[0,M]$ 的子耦合中最小化 $\int c\,d\pi$ 的值。
+若未匹配质量的单价为 $\lambda\ge0$，在所有子耦合中最小化
+$\int c\,d\pi+\lambda(A+B-2|\pi|)$，记为 $T_\lambda$。
+若不设边缘上界而以 $\lambda[\|\alpha-\pi_1\|_{\rm TV}+\|\beta-\pi_2\|_{\rm TV}]$ 罚偏离，
+记为 $U_\lambda^{\rm TV}$；此处全变差是变差测度总质量，未除以二。
+
+\paragraph{命题 11.17：剪裁后得到等价的部分输运。}
+若两空间紧、$c\ge0$ 连续，则
+\[
+ U_\lambda^{\rm TV}=T_\lambda=\lambda(A+B)
+ +\min_{0\le m\le M}\,[F(m)-2\lambda m].
+\]
+\textbf{证明。} 以 $d(\pi_1\wedge\alpha)/d\pi_1$ 为因子在源端剪裁。
+每删掉质量 $a$，源端全变差减少 $a$、目标端全变差最多增加 $a$；
+非负成本也不增。再在目标端做同样剪裁，不会破坏源端约束。
+故存在可选的最优子耦合，不意味着任一未经剪裁的最优计划都满足上界。
+对子耦合，两边变差等于 $A-m,B-m$，按质量分组得等式。
+混合两个子耦合得 $F$ 的凸性；紧性和连续成本给出极小值可达。
+把 $F$ 在区间外延为 $+\infty$，则固定该质量的最优子耦合同时解两种罚式的充要条件是
+$2\lambda\in\partial F(m)$。端点须保留法锥，不能改写成普通导数等式。
+
+\paragraph{命题 11.18：等质量切片上的平衡输运。}
+当 $c=d^p$、$p\ge1$，两输入质量均为 $m>0$ 且有有限 $p$ 阶矩时，
+$F(m)=mW_p(\alpha/m,\beta/m)^p$。
+因为边缘亏损是非负零质量测度，必为零，计划除以 $m$ 恰给出概率耦合。
+于是定义在此等质量切片上的 $F(m)^{1/p}$ 等于相应 Wasserstein 距离乘 $m^{1/p}$。
+\Sec{practice}{编者习题与详解}
+\Prior{例一：单点问题能验出阻尼指数}
+源和目标各只有一个点，质量 $a,b>0$、单位搬运成本 $c$。边缘 KL 系数都为 $\tau$，
+计划 KL 系数为 $\varepsilon$。求最优搬运量。
+\textbf{解。} 令计划质量为 $t$，其导数为
+$c+\tau\log(t/a)+\tau\log(t/b)+\varepsilon\log(t/(ab))$，
+二阶导数为 $(2\tau+\varepsilon)/t>0$。
+故 $t_*=(ab)^{(\tau+\varepsilon)/(2\tau+\varepsilon)}e^{-c/(2\tau+\varepsilon)}$。
+当 $\varepsilon\downarrow0$，恢复 $\sqrt{ab}e^{-c/(2\tau)}$。
+这个闭式可用来检查核权重是否被重复乘入。
+
+\Prior{例二：最佳搬运质量不一定唯一}
+两个质量均为一的原子，单位搬运成本为 $c\ge0$。求罚式中的最佳质量。
+\textbf{解。} 唯一位置只有一条边，$F(m)=cm$，$0\le m\le1$。罚式是
+$2\lambda+(c-2\lambda)m$。$c<2\lambda$ 时运满，$c>2\lambda$ 时不运；
+相等时每个 $m$ 都最优。端点的次梯度条件在这三种情形均成立。
+
+\Prior{例三：为什么反向表达必须补奇异质量}
+取 $\alpha=\delta_x$，令计划 $\pi=0$。在单位 KL 下求源侧罚项。
+\textbf{解。} $\mathrm{KL}(0\mid\alpha)=\int (0\log0-0+1)\,d\alpha=1$。
+若只把被积函数对 $\pi$ 积分，得到零。这里全部参考质量落在 $\alpha^\perp$，
+遗漏的正是 $\psi_1(0)\alpha^\perp(X)$，它等于一。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
