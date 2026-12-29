@@ -84,6 +84,7 @@ Gabriel Peyré 教学项目的 Monge、离散和连续 Kantorovich 三套习题�
 第三章续编：[《Kantorovich 松弛》第三章（PDF）](ot4ml-compact-kantorovich-zh.pdf) · [LaTeX](ot4ml-compact-kantorovich-zh.tex) · [核校记录](ens-r113-ot4ml-kantorovich-audit.md)。新增原 PDF 第 9–14 页，前三章累计原稿第 2–14 页。
 
 第四章续编：[《Wasserstein 空间》第四章（PDF）](ot4ml-compact-wasserstein-space-zh.pdf) · [LaTeX](ot4ml-compact-wasserstein-space-zh.tex) · [核校记录](ens-r114-ot4ml-wasserstein-audit.md)。新增原 PDF 第 15–21 页，前四章累计原稿第 2–21 页。其余授权线索见本轮核校记录。
+第五章续编：[《最优传输的对偶问题》第五章（PDF）](ot4ml-compact-dual-problem-zh.pdf) · [LaTeX](ot4ml-compact-dual-problem-zh.tex) · [核校记录](ens-r115-ot4ml-dual-audit.md)。新增原 PDF 第 22–24 页，前五章累计原稿第 2–24 页。未扩张现代讲义的授权范围。
 
 ## 已核实许可的课程配套计算资料
 

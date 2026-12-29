@@ -1,0 +1,334 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-discrete\endcsname{22}
+\expandafter\def\csname pg-continuous\endcsname{22}
+\expandafter\def\csname pg-transform\endcsname{23}
+\expandafter\def\csname pg-closure\endcsname{24}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 最优传输的对偶问题\par}
+\vspace{5mm}
+{\Large 从费用下界到凸共轭\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第五章 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版，
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/dual.tex}{固定章节源码}和
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=22}{原稿第 22–24 页}。
+遵循作者库 MIT 许可，原文附后。补证和例题不计作译量。本册不是巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{discrete}{5.1 离散对偶}\hfill 原稿第 22 页起\par
+\noindent\hyperlink{continuous}{5.2 连续对偶}\hfill 原稿第 22 页起\par
+\noindent\hyperlink{transform}{5.3 \(c\)-变换}\hfill 原稿第 23 页起\par
+\noindent\hyperlink{closure}{5.3 续：二次代价、固定点与 \(c\)-凹函数}\hfill 原稿第 24 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+上一章常从一份运输方案得到费用上界；本章改问：怎样证明没有更便宜的方案？
+对起点和终点分别赋一个势，只要每条路线的两势之和不超过路线费用，加总后就是所有方案的共同下界。
+上下界一旦相遇，既找到了最优方案，也给出了可核对的最优性证书。
+证明中用到三个工具：有限维线性规划强对偶、紧空间上测度的弱星紧性，以及凸函数共轭。
+
+\Sec{discrete}{5.1 离散对偶}
+\paragraph{定义 5.1：可行势。}
+Kantorovich 的离散问题是一个线性规划，也可以通过求其对偶问题计算最小代价。
+设 $a,b$ 是分别定义在 $n,m$ 个点上的概率向量，$C\in\R^{n\times m}$ 为有限费用矩阵。
+势对 $(f,g)\in\R^n\times\R^m$ 可行，是指每条路线都满足 $f_i+g_j\le C_{ij}$。
+记所有这样的势对为 $D(C)$。可行域取决于费用，不取决于各点所占的质量。
+\paragraph{命题 5.2：离散 Kantorovich 对偶。}
+令 $U(a,b)$ 为行和、列和分别为 $a,b$ 的非负矩阵全体。则
+\[
+\min_{P\in U(a,b)}\langle C,P\rangle
+=\max_{(f,g)\in D(C)}(a^\top f+b^\top g).
+\]
+\textbf{证明。} 对行和与列和约束分别引入乘子 $f,g$，保留 $P\ge0$，得到
+\[
+\begin{aligned}
+\mathcal L(P,f,g)&=\langle C,P\rangle+f^\top(a-P\mathbf1_m)
+       +g^\top(b-P^\top\mathbf1_n)\\
+ &=a^\top f+b^\top g+\sum_{i,j}P_{ij}(C_{ij}-f_i-g_j).
+\end{aligned}
+\]
+固定势对后，若某个系数为负，单独增大相应的 $P_{ij}$，下确界就是 $-\infty$；
+若全部非负，则可在 $P=0$ 处取得下确界 $a^\top f+b^\top g$。
+这正给出右侧对偶问题。原可行集含 $ab^\top$，且闭而有界，故最小值存在且有限。
+由有限维线性规划强对偶定理，对偶最大值也取得，且两值相等。
+
+\paragraph{命题 5.3：互补松弛。}
+对任一可行方案与可行势，有
+\[
+\langle C,P\rangle-a^\top f-b^\top g
+=\sum_{i,j}P_{ij}(C_{ij}-f_i-g_j)\ge0.
+\]
+第一处等号来自边缘约束。双方同时最优，当且仅当间隙为零：正流量的每条路线都满足 $f_i+g_j=C_{ij}$。
+反过来，该条件使每项乘积为零；弱对偶于是排除了任何进一步改进。
+约束取等不意味着一定有正流量。
+
+\Sec{continuous}{5.2 连续对偶}
+\paragraph{定义 5.4 与命题 5.5：紧空间上的对偶。}
+设 $X,Y$ 为非空紧度量空间，$\alpha,\beta$ 为其上的 Borel 概率测度，
+$c\in C(X\times Y)$。记 $\Pi(\alpha,\beta)$ 为边缘为 $\alpha,\beta$ 的耦合集，
+$D(c)$ 为满足 $f(x)+g(y)\le c(x,y)$（对所有 $x,y$）的连续势对。
+则
+\[
+V:=\min_{\pi\in\Pi(\alpha,\beta)}\int c\,d\pi
+=\max_{(f,g)\in D(c)}
+\left(\int f\,d\alpha+\int g\,d\beta\right).
+\]
+达到最大值的势称为 Kantorovich 势。一般波兰空间须另核费用的下半连续性及可积条件；
+值相等和对偶最优势存在是两件事。
+
+\textbf{先证值相等。} 原问题的可行集含乘积测度，在紧空间上弱星闭且紧，故取得最小值。
+把可行性不等式按任一耦合积分，得到对偶值不超过 $V$。反过来，在有限符号测度空间的弱星拓扑下考察凸锥
+\[
+K=\bigl\{(\pi_X,\pi_Y,\textstyle\int c\,d\pi+r):
+           \pi\ge0,\ r\ge0\bigr\}.
+\]
+这里的 $\pi$ 是任意有限正测度，不必是概率测度。若锥中的一网收敛，以常函数 $1$ 测试第一边缘，得到相应正测度的总质量最终有界。
+乘积空间紧，故可选弱星收敛子网；边缘与 $c$ 的积分在极限中保持，剩余量 $r$ 仍非负。于是 $K$ 为闭锥。
+
+取 $t<V$，则 $(\alpha,\beta,t)\notin K$。用连续线性泛函严格分离该点与闭凸锥，得到 $F\in C(X),G\in C(Y),\lambda\in\R$，使
+\[
+\int F\,d\alpha+\int G\,d\beta+\lambda t<0
+\le\int F\,d\eta+\int G\,d\zeta+\lambda s
+\quad ((\eta,\zeta,s)\in K).
+\]
+取 $(0,0,r)$ 得 $\lambda\ge0$；取由单位点质量 $\delta_{(x,y)}$ 生成、且 $r=0$ 的元素，得
+$F(x)+G(y)+\lambda c(x,y)\ge0$。
+若 $\lambda=0$，对此式按 $\alpha\otimes\beta$ 积分便与严格分离矛盾。
+故 $\lambda>0$，而 $(-F/\lambda,-G/\lambda)$ 是目标值大于 $t$ 的可行势对。
+令 $t\uparrow V$ 即得反向不等式。
+
+\textbf{再证最大值可达。} 从极大化序列 $(f_k,g_k)$ 出发，依次取
+\[
+v_k(y)=\min_x\{c(x,y)-f_k(x)\},\qquad
+u_k(x)=\min_y\{c(x,y)-v_k(y)\}.
+\]
+每步都保留可行性，目标也不会降低。对 $u_k$ 减、对 $v_k$ 加同一个常数，使 $u_k(x_0)=0$。
+两边缘总质量相同，故目标不变。费用的一致连续性使更新后的两列势分别等度连续。
+\emph{编者补证：} 归一化后第二个取最小值的等式保持。在 $x_0$ 处取一个最小点 $y_k$，
+得到 $v_k(y_k)=c(x_0,y_k)$；等度连续性所继承的费用振幅界于是给出 $\|v_k\|_\infty\le 3\|c\|_\infty$。
+同理由 $u_k(x_0)=0$ 得 $\|u_k\|_\infty\le 2\|c\|_\infty$。
+由 Arzelà--Ascoli 定理，两列势有共同的一致收敛子列。极限仍可行，且其目标为 $V$。
+
+\paragraph{命题 5.6：支撑上的接触。}
+令松弛量 $s(x,y)=c(x,y)-f(x)-g(y)$。对可行耦合、可行势，目标之差就是 $\int s\,d\pi\ge0$，
+双方同时最优当且仅当该积分为零。若连续非负函数 $s$ 在 $\operatorname{supp}\pi$ 内某点为正，
+就在该点的一个正质量邻域内有正下界，与零积分矛盾。因此最优计划的支撑包含于接触集 $\{s=0\}$。
+反过来，该支撑条件也使间隙为零。在有限点集上，$f_i=f(x_i)$、$g_j=g(y_j)$，连续松弛量就是各条路线的费用余量。
+接触集可以严格大于实际运输支撑。
+
+\Sec{transform}{5.3 \texorpdfstring{\(c\)}{c}-变换}
+\paragraph{定义 5.7：取最大的可行回应。}
+固定 $f$ 后，可行性要求 $g(y)$ 不超过所有上界 $c(x,y)-f(x)$，因此最大的逐点选择是
+\[
+f^c(y)=\inf_{x\in X}\{c(x,y)-f(x)\},\qquad
+g^{\bar c}(x)=\inf_{y\in Y}\{c(x,y)-g(y)\},
+\]
+其中 $\bar c(y,x)=c(x,y)$。费用处处有限；原像允许取 $-\infty$，但不能恒为 $-\infty$，
+并约定 $c-(-\infty)=+\infty$。每个变换值有限或为 $-\infty$；
+若中间变换恒为 $-\infty$，不继续作复合。紧致、连续且输入为实值连续函数时，下确界是有限最小值，
+变换连续（见下文）。
+\paragraph{命题 5.8：固定一侧时的最优性。}
+在命题 5.5 的条件下，固定 $f$，对连续可行的 $g$ 最大化第二项积分。
+每个可行 $g$ 均满足 $g\le f^c$，而 $f^c$ 本身可行并达到最大值。
+由非负差的积分判据，全部极大解恰好是满足 $g=f^c$ 在 $\beta$ 几乎处处成立的可行函数；
+在连续情形，这也等价于在 $\operatorname{supp}\beta$ 上相等。
+固定 $g$ 的情形对称，改用 $f=g^{\bar c}$ 和 $\alpha$。
+
+\paragraph{命题 5.9：连续模和 Lipschitz 常数。}
+假设对所有 $x,y,y'$ 都有 $|c(x,y)-c(x,y')|\le\omega(d_Y(y,y'))$。
+仅在 $f(x)$ 有限的点上取下确界，不改变变换；此时可把
+$c(x,y)-f(x)\le c(x,y')-f(x)+\omega(d_Y(y,y'))$
+对 $x$ 取下确界，再交换 $y,y'$。只要变换值有限，便得
+\[
+|f^c(y)-f^c(y')|\le\omega(d_Y(y,y')).
+\]
+这样不需要计算两个无穷值之差。交换空间可得另一侧的结论。特别地，费用若一致满足 $L$-Lipschitz 条件，
+相应变换就继承同一个常数。
+
+\paragraph{有限点集上的 \(C\)-变换。}
+当 $\alpha=\sum_i a_i\delta_{x_i}$、$\beta=\sum_j b_j\delta_{y_j}$，置 $C_{ij}=c(x_i,y_j)$，
+有 $(f^C)_j=\min_i(C_{ij}-f_i)$ 和 $(g^{C^\top})_i=\min_j(C_{ij}-g_j)$。
+前者取列最小值，后者取行最小值。可行性要求回应不超过每一个上界，所以是取最小值，不是最大值；
+用最大值的写法须另行改变符号约定。
+
+\paragraph{定义 5.10：平方距离与凸共轭。}
+设 $q(x)=\|x\|^2/2$、$c(x,y)=q(x-y)$，两边缘有有限二阶矩。
+展开平方，将与耦合无关的两项分离：
+\[
+\int c\,d\pi=\int q\,d\alpha+\int q\,d\beta-\int\langle x,y\rangle\,d\pi .
+\]
+内积可积由 Cauchy--Schwarz 不等式保证。定义勒让德–芬切尔共轭
+$h^*(y)=\sup_x\{\langle x,y\rangle-h(x)\}$，双共轭为 $h^{**}=(h^*)^*$。
+置 $\phi=q-f$，则 $f^c=q-\phi^*$、$f^{c\bar c}=q-\phi^{**}$，以变换有定义为前提。
+因而 $f=f^{c\bar c}$ 等价于 $\phi$ 是正常、下半连续的凸函数。
+“正常”指不取 $-\infty$ 且至少一处有限。若 $f$ 处处有限，条件即 $f-q$ 为凹函数，
+也称 $f$ 为 $1$-半凹函数。这说明对偶势与 Brenier 映射中的凸势为什么会相遇。
+
+\Sec{closure}{5.3 续：二次代价、固定点与 \texorpdfstring{\(c\)}{c}-凹函数}
+\paragraph{命题 5.11：非紧欧氏空间的二次对偶达到。}
+设 $\alpha,\beta\in\mathcal P_2(\R^d)$，$c(x,y)=\|x-y\|^2/2$。
+在处处可行且分别对两边缘可积的 Borel 势对中，对偶最大值能够取得。
+可取 $f=q-\phi$、$g=q-\phi^*$，其中 $\phi$ 正常、下半连续且凸；
+逐点有 $g=f^c,\ f=g^{\bar c}$。两势在相应边缘零测集上允许取 $-\infty$。
+每个最优计划都满足 $\phi(x)+\phi^*(y)=\langle x,y\rangle$，也即 $y\in\partial\phi(x)$，在 $\pi$ 几乎处处成立。
+
+\textbf{证明。} 因为 $0\le c(x,y)\le\|x\|^2+\|y\|^2$，费用由两边缘的可积函数之和控制。
+原稿在此援引可积对偶达到定理，取达到对偶值的处处可行代表 $(f_0,g_0)$；
+并非把前面的紧致证明直接用于 $\R^d$。
+置 $\phi_0=q-f_0$，取 $g_0(y_0)$ 有限的一点，得到仿射下界
+\[
+\phi_0(x)\ge\langle x,y_0\rangle-q(y_0)+g_0(y_0).
+\]
+令 $\phi=\phi_0^{**}$。仿射下界与 $\phi_0$ 至少一处有限，保证 $\phi$ 正常；
+又有 $\phi\le\phi_0$ 与 $\phi^*=\phi_0^*$，所以 $f\ge f_0$。
+原可行性给出 $\phi_0^*(y)\le q(y)-g_0(y)$，故 $g\ge g_0$。
+芬切尔不等式保证新势对可行。取 $f(x_1),g(y_1)$ 有限，则
+\[
+f(x)\le c(x,y_1)-g(y_1),\qquad
+g(y)\le c(x_1,y)-f(x_1).
+\]
+两势的正部由可积的二次上界控制，负部由 $f_0,g_0$ 的负部控制，故可积。
+目标不小于原最优值，弱对偶又不许更大，因而仍最优。
+由双共轭等式可得两个逐点变换关系；对任一最优计划，非负松弛量积分为零，
+即得所述芬切尔等式和次梯度条件。
+
+\paragraph{命题 5.12：为什么交替取回应会停住？}
+在所有中间变换都有定义时，
+\[
+\begin{gathered}
+f\le f'\ \Longrightarrow\ f^c\ge(f')^c,\qquad
+f\le f^{c\bar c},\qquad g\le g^{\bar c c},\\
+ f^{c\bar c c}=f^c .
+\end{gathered}
+\]
+第一条来自定义中的负号。由 $f^c(y)\le c(x,y)-f(x)$ 可知 $c(x,y)-f^c(y)\ge f(x)$，
+对 $y$ 取下确界得到第二条；交换变量即得第三条。把反序性用于第二条得
+$f^{c\bar c c}\le f^c$，把第三条用于 $g=f^c$ 得到反向不等式。
+对应于凸共轭的 $h^{***}=h^*$；当正常函数有仿射下界时，其双共轭是最大的下半连续凸下界。
+\[
+(f,g)\ \longmapsto\ (f,f^c)\ \longmapsto\ (f^{c\bar c},f^c).
+\]
+\emph{校注：} 原稿的这组更新之后有一句未收束。按后续恒等式可知：再更新任何一侧，都不会改变所得势对。
+但逐坐标固定点的目标值依赖初始势，因此未必联合最优。
+
+\paragraph{定义 5.13、5.14 与命题 5.15：\(c\)-凹函数。}
+在 $Y$ 上，形如 $f^c$ 的函数称为 $c$-凹函数；在 $X$ 上，形如 $g^{\bar c}$ 的函数称为 $\bar c$-凹函数。
+记 $\operatorname{Conc}_c(Y)$ 为其中处处有限的类；它的原像仍可取 $-\infty$。
+设 $u_r=f_r^c\in\operatorname{Conc}_c(Y)$、$a_r\in\R$，指标 $1\le r\le R$ 有限且非空，则
+\[
+\min_r(u_r+a_r)=\bigl[\max_r(f_r-a_r)\bigr]^c .
+\]
+右侧在 $y$ 处的值为 $\inf_x\min_r\{c(x,y)-f_r(x)+a_r\}$，
+两种取法都是对全部 $(x,r)$ 取下确界。因而这类函数对逐点最小值和加常数封闭，
+称为最小加法意义下的热带凸锥；这不蕴含一般代价下对普通算术平均封闭。
+
+\textbf{两种常见代价（编者补证）。}
+其一，$\tau>0$ 且 $c_\tau(x,y)=\|x-y\|^2/(2\tau)$ 时，实值 $u$ 是 $c_\tau$-凹的，
+当且仅当 $u(y)-\|y\|^2/(2\tau)$ 为凹函数。必要性来自扣掉二次项后得到一族仿射函数的下确界。
+为证充分性，令 $h(y)=\|y\|^2/(2\tau)-u(y)$。这是有限凸函数，因而连续且 $h=h^{**}$。
+代入 $f(x)=\|x\|^2/(2\tau)-h^*(x/\tau)$，便得 $f^{c_\tau}=u$。
+其二，在非空度量空间 $(X,d)$ 上，$\operatorname{Conc}_d(X)$ 恰好是全部实值 $1$-Lipschitz 函数。
+必要性来自三角不等式和命题 5.9；反之取 $f=-u$，则 $d(x,y)+u(x)\ge u(y)$，而 $x=y$ 处取等。
+
+\Sec{practice}{编者习题与详解}
+\Prior{例一：用一对势证明两点运输的最小费用}
+在 $\{0,1\}$ 上取通常距离，令 $\alpha=(3/4,1/4)$、$\beta=(1/4,3/4)$。
+求最小运输费用，并检查从零势出发的交替更新。
+\textbf{解。} 第一行总质量为 $3/4$，第一列只能接收 $1/4$；至少 $1/2$ 的质量必须由 $0$ 运到 $1$。
+取 $P_{00}=P_{11}=1/4$、$P_{01}=1/2$、$P_{10}=0$ 即达到这个下界。
+也可取 $f(x)=-x$、$g(y)=y$，因为 $y-x\le |x-y|$，它们可行，且加权和为 $1/2$。
+在对角及正向路线取等，反向路线松弛量为 $2$。
+从零势出发，两边的距离变换都因对角线上的零值而仍为零，停在目标为零的固定点。
+两边缘都满支撑，故失败不由零权重造成。
+
+\Prior{例二：平方位移为何是最优费用}
+设 $\beta$ 是 $\alpha\in\mathcal P_2(\R^d)$ 经平移 $x\mapsto x+b$ 后的分布。
+给出二次费用 $c(x,y)=\|x-y\|^2/2$ 下的最优值和一对相互变换的势。
+\textbf{解。} 取 $\phi(x)=\|x\|^2/2+\langle b,x\rangle$。对 $x$ 配方，得 $\phi^*(y)=\|y-b\|^2/2$，
+因而 $f(x)=-\langle b,x\rangle$、$g(y)=\langle b,y\rangle-\|b\|^2/2$。
+此时
+\[
+c(x,y)-f(x)-g(y)=\tfrac12\|y-x-b\|^2.
+\]
+可行性直接由平方非负得证，且只在 $y=x+b$ 时取等。平移耦合的每一点都接触，故最优；
+费用为 $\|b\|^2/2$。反过来，任何最优计划都须令上式几乎处处为零，由第一边缘便确定同一平移耦合。
+两势互为变换由 $\phi^{**}=\phi$ 得出，也可分别在闭式最小点 $x=y-b$、$y=x+b$ 验证。
+
+\Prior{例三：热带平均与算术平均并不等价}
+令 $X=Y=\{1,2,3\}$，距离矩阵改为如下有限代价矩阵（并未要求是度量）：
+\[
+C=\begin{pmatrix}0&0&2\\0&2&0\\2&0&0\end{pmatrix}.
+\]
+取第一行、第二行所对应的两个 $C$-凹向量。验证其算术平均并非 $C$-凹。
+\textbf{解。} 每一行自身都是一个变换的值：输入势在该行取 $0$、其余行取 $-\infty$。
+前两行的平均 $u=(0,1,1)$。计算反向变换 $u^{C^\top}=(-1,-1,-1)$；
+再取正向变换得 $u^{C^\top C}=(1,1,1)\ne u$。
+若 $u$ 是 $C$-凹的，由三重变换恒等式应当满足 $u^{C^\top C}=u$，故矛盾。
+相反，两个向量逐点取最小值得到 $(0,0,0)$，恰为零势的 $C$-变换。
+
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
