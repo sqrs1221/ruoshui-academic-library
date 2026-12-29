@@ -276,6 +276,7 @@
 - **现代配套教学讲义续编**：[《非平衡最优传输》第 11.1 节（PDF）](ot4ml-compact-unbalanced-ot-zh.pdf) · [LaTeX](ot4ml-compact-unbalanced-ot-zh.tex) · [核校记录](ens-r121-ot4ml-unbalanced-audit.md)。完成原稿第 56 页至第 61 页中第 11.2 节之前；包括 KL 松弛、锥提升、非平衡缩放、高斯与部分输运。
 - **现代配套教学讲义续编**：[《切片 Wasserstein 距离》第 11.2 节（PDF）](ot4ml-compact-sliced-wasserstein-zh.pdf) · [LaTeX](ot4ml-compact-sliced-wasserstein-zh.tex) · [核校记录](ens-r122-ot4ml-sliced-audit.md)。译校原稿第 61 页至第 64 页中第 11.3 节之前，含方向平均、子空间切片与 Min-SW；未扩张许可范围。
 - **现代配套教学讲义续编**：[《广义 Wasserstein 距离》第 11.3–11.6 节（PDF）](ot4ml-compact-generalized-wasserstein-zh.pdf) · [LaTeX](ot4ml-compact-generalized-wasserstein-zh.tex) · [核校记录](ens-r123-ot4ml-generalized-audit.md)。完成原稿第 64 页末至第 68 页，至此第十一章译齐；含商空间、线性最优输运、谱鲁棒性和条件距离。未扩张许可范围。
+- **现代配套教学讲义续编**：[《最优输运重心》第 12.1 节（PDF）](ot4ml-compact-ot-barycenters-zh.pdf) · [LaTeX](ot4ml-compact-ot-barycenters-zh.tex) · [核校记录](ens-r124-ot4ml-barycenters-audit.md)。译校原稿第 69 页至第 73 页中第 12.2 节之前，含一维、高斯、熵正则、经验一致性与切片重建；未扩张许可范围。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 

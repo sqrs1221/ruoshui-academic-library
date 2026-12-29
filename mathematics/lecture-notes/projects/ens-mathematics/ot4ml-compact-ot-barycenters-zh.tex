@@ -1,0 +1,481 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-basics\endcsname{69}
+\expandafter\def\csname pg-gauss\endcsname{70}
+\expandafter\def\csname pg-entropy\endcsname{71}
+\expandafter\def\csname pg-population\endcsname{72}
+\expandafter\def\csname pg-sliced\endcsname{73}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 最优输运重心\par}
+\vspace{5mm}
+{\Large 从一维分位数到高斯、熵正则与 Radon 重建\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第十二章第 12.1 节 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑版。对照
+\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/generalized-ot-problems.tex#L3-L515}{固定章节源码}与
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=69}{原稿第 69 页至第 73 页中第 12.2 节之前}。
+遵循作者库 MIT 许可，全文附后。本册不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{basics}{重心、测地线与一维分位数}\hfill 原稿第 69 页起\par
+\noindent\hyperlink{gauss}{高斯重心与不动点迭代}\hfill 原稿第 70 页起\par
+\noindent\hyperlink{entropy}{熵正则、对偶与 Sinkhorn 重心}\hfill 原稿第 71 页起\par
+\noindent\hyperlink{population}{从经验重心到总体重心}\hfill 原稿第 72 页起\par
+\noindent\hyperlink{sliced}{切片重心与 Radon 重建}\hfill 原稿第 73 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+混合分布把各输入的质量并在一起；输运重心则允许质量移动，寻找加权运输代价最小的分布。
+在一维，分位数函数把二次输运距离化为平方积分。
+在高斯情形，均值与协方差必须分别处理；协方差不交换时不能直接对矩阵特征值逐项平均。
+\clearpage
+\Sec{basics}{重心、测地线与一维分位数}
+\paragraph{定义 12.1：从点的平均到分布的平均。}
+给定空间 $X$ 上的概率测度 $\beta_1,\ldots,\beta_S$ 及权重 $\lambda_s\ge0$，其中 $\sum_s\lambda_s=1$。先删去零权重输入。记 $\Pi(\alpha,\beta)$ 为具有指定边缘分布的全部耦合，令 $\mathrm{OT}_c(\alpha,\beta)=\inf_{\pi\in\Pi(\alpha,\beta)}\int c(x,y)\,\mathrm d\pi(x,y)$。最优输运重心是下列问题的任一极小解：
+\begin{equation}\tag{12.1}\label{r124:frechet}
+ \min_{\alpha\in\mathcal P(X)}\sum_s\lambda_s \mathrm{OT}_c(\alpha,\beta_s).
+\end{equation}
+这是概率测度空间中的弗雷歇均值表述；代价为距离平方时，目标就是加权平方距离之和。未知的是整个测度，事先不必指定其支集。
+
+\paragraph{定义 12.2：固定支点的离散重心。}
+设 $\beta_s=\sum_j b_{s,j}\delta_{x_{s,j}}$，其中 $\delta_x$ 为位于 $x$ 的单位点质量。选定候选点 $Y=(y_i)_{i=1}^n$，记 $\Delta_n=\{a\in[0,\infty)^n:\sum_i a_i=1\}$。以 $a,b_s$ 为行和、列和的非负矩阵给出相应的运输方案，故离散最优成本为
+\[
+ L_s(a;Y)=\min_{\substack{P\ge0,\ P{\bf1}=a\\ P^\top{\bf1}=b_s}}
+              \sum_{i,j}P_{ij} c(y_i,x_{s,j}).
+\]
+固定支点的离散重心是 $\sum_i a_i^\star\delta_{y_i}$，其中
+\begin{equation}\tag{12.2}\label{r124:fixed}
+ a^\star\in\mathop{\rm argmin}_{a\in\Delta_n}\sum_s\lambda_s L_s(a;Y).
+\end{equation}
+若改用平方欧氏代价并允许移动支点，则应在 $a\in\Delta_n$、$Y\in(\mathbb R^d)^n$ 上联合极小化 $\sum_s\lambda_s L_s(a;Y)$，成本矩阵元素为 $\|y_i-x_{s,j}\|^2$。固定 $Y$ 时，由运输方案的凸组合可知目标关于 $a$ 是凸的；支点可变时，联合问题一般非凸。选择支点不是无关紧要的预处理。此处给定 $n$ 只允许至多 $n$ 个支点，不同于式~\eqref{r124:frechet} 对所有概率测度的优化。
+
+\paragraph{编者补证：二次重心的存在性与唯一性。}
+在 $\mathbb R^d$ 上，正权输入有有限二阶矩。任取一组有限目标的极小化序列。用任一个正权项和到 $\delta_0$ 的三角不等式，可将该序列的二阶矩一致控制；因此有弱收敛子列，其极限仍有有限二阶矩。最优代价对弱收敛下半连续，故极限取到最小值。
+若至少一个正权输入 $\beta_j$ 对 Lebesgue 测度绝对连续，则候选唯一。确实，对两个不同候选 $\alpha_0,\alpha_1$，把从 $\beta_j$ 出发的两份最优计划作非平凡凸组合，得到向混合候选的可行计划。若第 $j$ 项的凸性不等式取等，这个组合也应最优；但从 $\beta_j$ 出发的最优计划必须由唯一映射给出。两个不同候选的相应映射必在正测集上不同，其计划的非平凡混合不是映射计划，矛盾。其余各项为凸函数，所以总目标严格凸。参见\href{https://epubs.siam.org/doi/10.1137/100805741}{Agueh 与 Carlier 的重心理论}。
+
+\paragraph{命题 12.3：两个输入的重心。}
+设 $\beta_0,\beta_1\in\mathcal P_2(\mathbb R^d)$，即二者均具有有限二阶矩。记 $W_2$ 为平方欧氏最优成本的平方根。对权重 $(1-t,t)$，$0\le t\le1$，全体重心恰是连接两输入的常速 $W_2$ 测地线在时刻 $t$ 的取值；最小成本为 $t(1-t)W_2^2(\beta_0,\beta_1)$。对任一最优耦合 $(X,Y)$，随机变量 $(1-t)X+tY$ 的分布都是重心。若 $\beta_0$ 有密度，重心唯一，等于 $((1-t)\mathrm{Id}+tT)_\#\beta_0$，其中 $T$ 是从 $\beta_0$ 到 $\beta_1$ 的Brenier映射，下标 $\#$ 表示推前测度。
+
+\emph{证明。} 两端点直接给出 $\beta_0,\beta_1$。设 $0<t<1$，令 $A=W_2(\beta_0,\alpha)$、$B=W_2(\alpha,\beta_1)$、$D=W_2(\beta_0,\beta_1)$。配方及三角不等式给出
+\[
+ (1-t)A^2+tB^2=t(1-t)(A+B)^2+((1-t)A-tB)^2\ge t(1-t)D^2.
+\]
+最优耦合的直线插值给出 $A\le tD,\ B\le(1-t)D$。因 $D\le A+B$，两式必取等，故插值达到下界。反过来，每个极小解必须使配方中的平方项为零且 $A+B=D$，即 $A=tD$、$B=(1-t)D$。将两段最优插值分别安排在 $[0,t]$、$[t,1]$ 上，速度均为 $D$。跨越接合点的任一段若能缩短，整条路的长度也会小于端点距离 $D$，故拼接后仍是测地线。$D=0$ 时为常值路径。
+
+\emph{译注：为什么端点耦合唯一就能推出重心唯一？}
+将两段最优耦合沿共同边缘 $\alpha$ 拼为 $(X,Z,Y)$。恒等式
+\[
+ (1-t)\|X-Z\|^2+t\|Z-Y\|^2
+ =t(1-t)\|X-Y\|^2+\|Z-((1-t)X+tY)\|^2
+\]
+取期望后，左侧已达到下界，故 $(X,Y)$ 必为最优耦合，而 $Z=(1-t)X+tY$ 几乎处处成立。因此所有重心均来自端点最优耦合。若起点有密度，Brenier定理保证端点最优耦合唯一，所述唯一性随即成立。
+
+\paragraph{命题 12.4：均值和支集。}
+对平方欧氏代价，设 $\alpha^\star$ 是有限个输入 $\beta_s\in\mathcal P_2(\mathbb R^d)$ 的重心。记 $m_\mu=\int x\,\mathrm d\mu(x)$，令 $K$ 为正权输入支集之并的闭凸包，则
+\[
+ m_{\alpha^\star}=\sum_s\lambda_s m_{\beta_s},
+ \qquad \operatorname{supp}(\alpha^\star)\subset K .
+\]
+\emph{证明。} 记 $\mu^0$ 为将 $\mu$ 平移到均值为零后所得的分布。对任一耦合，将位移写成均值之差与中心化位移之和；交叉项的期望为零，且平移使两类耦合一一对应。因此
+\[
+ W_2^2(\alpha,\beta_s)=\|m_\alpha-m_{\beta_s}\|^2+W_2^2(\alpha^0,\beta_s^0).
+\]
+固定 $\alpha^0$，只平移 $\alpha$。加权目标的第二部分不变，而第一部分在 $m_\alpha=\sum_s\lambda_s m_{\beta_s}$ 处唯一取最小值，得均值公式。
+
+再令 $p=P_K(x)$ 为 $x$ 在 $K$ 上的度量投影。对 $y\in K$，有 $\langle x-p,y-p\rangle\le0$，故 $\|x-y\|^2\ge\|p-y\|^2+\|x-p\|^2$。把每个最优耦合中的第一个坐标投影到 $K$ 上，第二个坐标本来就几乎必然属于 $K$。积分并对 $s$ 加权求和后，投影使目标至少下降 $\int\operatorname{dist}(x,K)^2\,\mathrm d\alpha^\star(x)$。最优性迫使这一非负积分为零。因 $K$ 是闭集，遂有 $\operatorname{supp}(\alpha^\star)\subset K$。在有限维欧氏空间，有限个紧支集之并的凸包仍紧，此时无需再取闭包。
+
+\paragraph{命题 12.5：一维情形平均的是分位数。}
+设所有输入均属于 $\mathcal P_2(\mathbb R)$。取广义分位数 $Q_\mu(r)=\inf\{x:\mu((-\infty,x])\ge r\}$，$0<r<1$。平方距离下的重心唯一，其分位数满足
+\[
+ Q_{\alpha^\star}(r)=\sum_{s=1}^S\lambda_s Q_{\beta_s}(r).
+\]
+\emph{证明。} 一维单调最优耦合给出
+\[
+ \sum_s\lambda_s W_2^2(\alpha,\beta_s)
+ =\int_0^1\sum_s\lambda_s|Q_\alpha(r)-Q_{\beta_s}(r)|^2\,\mathrm dr .
+\]
+逐点配方，最优取值正是上述分位数的加权平均。记此函数为 $q$，它非减、左连续，且是有限个平方可积分位数的线性组合。若 $U$ 在 $(0,1)$ 上均匀分布，$q(U)$ 就服从所求重心。其他极小解的分位数必几乎处处等于 $q$，故对应同一分布。采用左连续版本，等式在开区间上逐点成立。
+
+
+
+\Sec{gauss}{高斯重心与不动点迭代}
+
+\textbf{命题 12.6（高斯输入的重心）}\quad
+设所有正权重输入均为 $\beta_s=\mathcal N(m_s,\Sigma_s)$，其中 $\Sigma_s\succeq0$，至少有一个 $\Sigma_s\succ0$。权重之和为 $1$。平方 Wasserstein 距离意义下的重心唯一，仍是高斯分布 $\mathcal N(m,\Sigma)$。其均值为 $m=\sum_s\lambda_s m_s$；其协方差 $\Sigma$ 正定，是下述问题在全体半正定矩阵上的唯一极小点：
+\[
+ \mathcal E(X)=\sum_s\lambda_s\,\mathcal B(X,\Sigma_s)^2. \tag{12.3}
+\]
+这里 $\mathcal B$ 表示 Bures 距离。对任意正定 $X$，令
+\begin{align}
+ R_s(X)&=(X^{1/2}\Sigma_s X^{1/2})^{1/2},&
+ T_s(X)&=X^{-1/2}R_s(X)X^{-1/2},\tag{12.4}\\
+ \overline T(X)&=\sum_s\lambda_sT_s(X),&
+ \Psi_\lambda(X)&=\sum_s\lambda_sR_s(X).\tag{12.5}
+\end{align}
+特取半正定平方根。矩阵 $T_s$ 对称半正定，且 $T_sXT_s=\Sigma_s$；由高斯最优输运公式，它将 $\mathcal N(0,X)$ 最优地推送到 $\mathcal N(0,\Sigma_s)$。重心协方差是下列任一方程的唯一\emph{正定}解：
+\[
+ \overline T(\Sigma)=I\quad\Longleftrightarrow\quad\Psi_\lambda(\Sigma)=\Sigma. \tag{12.6}
+\]
+一维情形尤其直观：应当取标准差的加权平均，而不是方差的加权平均。
+
+\textbf{证明}\quad
+给任一具有有限二阶矩的候选测度 $\alpha$ 配上均值和协方差均与它相同的高斯分布 $G\alpha$。由 Gelbrich 不等式，
+$W_2(G\alpha,\beta_s)=W_2(G\alpha,G\beta_s)\leq W_2(\alpha,\beta_s)$。对平方加权求和，目标值不会增大。重心存在，故将一个极小解如此投影就得到高斯极小解；又因至少一个正权重输入绝对连续，重心唯一。这说明重心本身就是该高斯分布，而不仅是某个与它有相同矩的分布。
+
+对高斯候选，目标分解为 $\sum_s\lambda_s\|m-m_s\|^2+\mathcal E(X)$。配方即得均值；协方差的唯一性随之而来。\emph{编者补证（排除奇异极小点）。}
+若 $X$ 奇异，考察 $X+tI$，其中 $t>0$。写
+$A_s=\Sigma_s^{1/2}X\Sigma_s^{1/2}$，则 Bures 平方距离等于
+$\operatorname{tr}X+\operatorname{tr}\Sigma_s-2\operatorname{tr}\sqrt{A_s}$。对任意 $s$，沿此扰动根迹不减。取一个正定输入 $\Sigma_j\succeq aI$，$a>0$。由于 $A_j$ 有零特征值，且 $A_j+t\Sigma_j\succeq A_j+taI$，按特征值逐个比较可知其根迹至少增加 $\sqrt{ta}$。于是能量增量至多为 $dt-2\lambda_j\sqrt{ta}$，对充分小的 $t$ 为负，矛盾。
+
+为写出一阶条件，注意 $R_s(X)$ 与 $\sqrt{A_s}$ 的迹相等：取 $C=X^{1/2}\Sigma_s^{1/2}$，比较 $CC^{\mathsf T}$ 与 $C^{\mathsf T}C$ 的奇异值分解即可。若 $\Sigma_s\succ0$，根迹对方向 $Z=Z^{\mathsf T}$ 的导数为
+$\tfrac12\operatorname{tr}(\Sigma_s^{1/2}A_s^{-1/2}\Sigma_s^{1/2} Z)$。括号内与 $Z$ 相乘的矩阵正是 $T_s$：它半正定且满足 $TXT=\Sigma_s$，而此方程的半正定解由对 $X^{1/2}TX^{1/2}$ 取平方根唯一确定。
+\emph{编者说明（奇异输入）。} 原文通过 $\Sigma_s+\delta I$ 作正则化；也可直接在 $\operatorname{ran}\Sigma_s$ 上求导，此处 $A_s$ 正定，在其正交补上则恒为零。把所得逆平方根在正交补上延拓为零，前述矩阵仍满足 $TXT=\Sigma_s$，所以同样得到
+\[
+ D\mathcal E(X)[Z]=\operatorname{tr}\bigl((I-\overline T(X))Z\bigr). \tag{12.7}
+\]
+正定锥是开集，令各方向导数为零即得 $\overline T=I$；再用 $\Psi_\lambda=X^{1/2}\overline T X^{1/2}$ 得式（12.6）。反之，根迹对半正定矩阵是凹函数，故式（12.3）是凸函数，正定驻点必为全局极小点。一维时 $\mathcal B(\sigma^2,\sigma_s^2)^2=(\sigma-\sigma_s)^2$，对 $\sigma\geq0$ 配方即得 $\sigma=\sum_s\lambda_s\sigma_s$。\hfill$\square$
+
+\Needspace{8\baselineskip}\paragraph{从最优映射得到迭代。}
+将均值固定为 $m$ 后，第 $s$ 个最优映射为 $x\mapsto m_s+T_s(X)(x-m)$。将这些映射逐点加权平均，再用所得映射推送当前分布，协方差就更新为
+\[
+ \mathcal K_1(X)=\overline T(X)X\overline T(X)
+             =X^{-1/2}\Psi_\lambda(X)^2X^{-1/2}. \tag{12.8}
+\]
+这是 \href{https://arxiv.org/abs/1511.05355}{Álvarez-Esteban 等}人的输运不动点迭代。为缩短每步位移，可取固定步长 $0<\eta\leq1$，令 $B_\eta=(1-\eta)I+\eta\overline T(X)$，用
+\[
+ \mathcal K_\eta(X)=B_\eta X B_\eta \tag{12.9}
+\]
+代替整步更新。式（12.6）是驻点方程；此处证明收敛的是式（12.9），两者不应混为同一个迭代格式。
+
+\textbf{命题 12.7（输运不动点迭代的收敛性）}\quad
+在命题 12.6 的条件下，从任意 $X^{(0)}\succ0$ 出发令 $X^{(\ell+1)}=\mathcal K_\eta(X^{(\ell)})$。各次迭代均正定，且收敛到重心协方差 $\Sigma$。定义
+$\mathcal R(X)=\operatorname{tr}((I-\overline T)X(I-\overline T))$，则
+\[
+ \mathcal E(X^{(\ell+1)})\leq\mathcal E(X^{(\ell)})
+         -\eta(2-\eta)\mathcal R(X^{(\ell)}). \tag{12.10}
+\]
+因此 $\sum_{\ell\geq0}\mathcal R(X^{(\ell)})<\infty$。相邻两次迭代的 Bures 距离平方恰为 $\eta^2\mathcal R(X^{(\ell)})$。
+
+\textbf{证明}\quad
+固定 $X\succ0$，简记 $B=B_\eta$。取 $Z\sim\mathcal N(0,X)$，则 $(BZ,T_sZ)$ 给出了新高斯分布与第 $s$ 个输入之间的一种耦合。设 $V(z)=\sum_s\lambda_s\|\overline Tz-T_sz\|^2$。以 $\overline Tz$ 为中心展开平方，因加权交叉项为零，得
+\begin{align*}
+ \sum_s\lambda_s\|Bz-T_sz\|^2&=V(z)+(1-\eta)^2\|z-\overline Tz\|^2,\\
+ \sum_s\lambda_s\|z-T_sz\|^2&=V(z)+\|z-\overline Tz\|^2 .
+\end{align*}
+第二式取期望得旧能量，第一式取期望是新能量的上界，两式相减即得（12.10）。当 $\eta<1$ 时，$B\succeq(1-\eta)I\succ0$；当 $\eta=1$ 时，正定输入对应的 $T_s\succ0$，故仍有 $B\succ0$。于是 $BXB$ 正定，且映射 $z\mapsto Bz$ 就是从旧分布到新分布的最优映射，其代价 $\mathbb E\|(I-B)Z\|^2=\eta^2\mathcal R(X)$ 给出所称步长。
+
+还须排除迭代趋向奇异边界。置 $\delta(X)=(\det X)^{1/(2d)}$，$c_0=\sum_s\lambda_s\delta(\Sigma_s)>0$。对组成 $B$ 的各项使用 Minkowski 行列式不等式，利用 $T_sXT_s=\Sigma_s$，有
+\begin{align*}
+ \delta(BXB)&=\delta(X)(\det B)^{1/d}\\
+ &\geq(1-\eta)\delta(X)+\eta\sum_s\lambda_s\delta(X)(\det T_s)^{1/d}\\
+ &=(1-\eta)\delta(X)+\eta c_0 .
+\end{align*}
+归纳得 $\delta(X^{(\ell)})\geq\min\{\delta(X^{(0)}),c_0\}>0$。由 Schatten 范数的柯西不等式，
+\[
+ \|X^{1/2}\Sigma_s^{1/2}\|_1\leq\sqrt{\operatorname{tr}X\operatorname{tr}\Sigma_s},
+ \qquad
+ \mathcal B(X,\Sigma_s)^2\geq(\sqrt{\operatorname{tr}X}-\sqrt{\operatorname{tr}\Sigma_s})^2.
+\]
+这里 $\|\cdot\|_1$ 是奇异值之和，右式来自 Bures 公式。
+旧能量为所有后续能量的上界，故各步的迹有一致上界。行列式有正下界且最大特征值有上界，最小特征值也就有正下界。所有迭代点因此落在正定锥内同一个紧集中。
+
+最后，对（12.10）逐项相加，利用能量非负，可知残差可和，从而趋于零。在上述紧集上，开平方与求逆均连续；每一聚点 $X_\infty$ 遂满足 $\mathcal R(X_\infty)=0$。残差又等于 $\|(I-\overline T)X_\infty^{1/2}\|_{\mathrm F}^2$，由可逆性得 $\overline T(X_\infty)=I$。命题 12.6 保证该聚点只能是 $\Sigma$，结合紧性即得全序列收敛。$\eta=1$ 的结论是 Álvarez-Esteban 等人定理 4.2 的高斯特例；上面的证明同时覆盖阻尼情形。\hfill$\square$
+
+
+\Sec{entropy}{熵正则、对偶与 Sinkhorn 重心}
+设第 $s$ 组数据的概率向量为 $b_s\in\mathbb R^{n_s}$，待求重心在给定网格上的概率向量为 $a\in\Delta_n$。以下略去零权组，并删去各 $b_s$ 中质量为零的坐标；于是 $\lambda_s>0$、$\sum_s\lambda_s=1$，且各 $b_s$ 的分量均为正。有限代价矩阵记为 $C_s$，正则参数取 $\varepsilon>0$。
+
+\paragraph{从运输成本到共同边际。}
+令 $H(P)=-\sum_{ij}P_{ij}\log P_{ij}$，约定 $0\log0=0$。在行、列边际分别为 $a,b_s$ 的非负矩阵中，取 $\langle C_s,P\rangle-\varepsilon H(P)$ 的最小值，记为 $L_{C_s}^\varepsilon(a,b_s)$。熵正则离散重心由下式给出：
+\[
+ \min_{a\in\Delta_n}\sum_s\lambda_s L_{C_s}^\varepsilon(a,b_s).
+\tag{12.11}
+\]令 $K_{s,ij}=\exp(-C_{s,ij}/\varepsilon)$，取广义相对熵
+\[
+ D(P\mid K)=\sum_{ij}\bigl[P_{ij}\log(P_{ij}/K_{ij})-P_{ij}+K_{ij}\bigr].
+\]
+由于可行矩阵的总质量为一，$\varepsilon D(P\mid K_s)$ 与对应运输目标只相差常数 $\varepsilon(\sum_{ij}K_{s,ij}-1)$。因此原式（12.12）可写为
+\[
+ \min_{P_s\ge0}\ \varepsilon\sum_s\lambda_sD(P_s\mid K_s),
+ \qquad P_s^{\mathsf T}\mathbf1=b_s,\quad P_s\mathbf1=a\quad(1\le s\le S),
+\tag{12.12}
+\]
+其中 $a$ 不预先给定。最优耦合具有缩放形式，重心即其共同的行边际：
+\[
+ P_s=\operatorname{diag}(u_s)K_s\operatorname{diag}(v_s).
+\tag{12.13}
+\]
+
+\paragraph{为什么是几何平均？}
+从 $u_s^{(0)}=\mathbf1$ 出发。以下乘方、除法和乘积均按分量计算；每轮依次取
+\begin{align}
+ v_s^{(\ell+1)}&=b_s/(K_s^{\mathsf T}u_s^{(\ell)}),\tag{12.14}\\
+ u_s^{(\ell+1)}&=a^{(\ell+1)}/q_s,\tag{12.15}\\
+ a^{(\ell+1)}&=\prod_s q_s^{\lambda_s},\qquad q_s=K_s v_s^{(\ell+1)}.\tag{12.16}
+\end{align}
+计算时先由（12.14）得到 $v_s^{(\ell+1)}$，再计算（12.16），最后代入（12.15）。
+第一步恢复列边际，第二步使行边际一致；一次更新未必同时满足两类约束。\textbf{编者提示：}中间量 $a^{(\ell+1)}$ 未必总和为一，不能为了将它显示为概率而改动算法中的更新式。
+
+\paragraph{命题 12.8（熵正则重心的对偶）。}
+写 $u_s=e^{f_s/\varepsilon}$、$v_s=e^{g_s/\varepsilon}$。在 $\sum_s\lambda_s f_s=0$ 的向量约束下，原式（12.17）最大化凹函数
+\[
+ \sum_s\lambda_s\left[\langle g_s,b_s\rangle
+ -\varepsilon\langle e^{f_s/\varepsilon},K_s e^{g_s/\varepsilon}\rangle
+ +\varepsilon\sum_{ij}K_{s,ij}\right].
+\tag{12.17}
+\]
+\textit{证明。} 在目标中加入
+$\sum_s\lambda_s[\langle a-P_s\mathbf1,f_s\rangle+
+\langle b_s-P_s^{\mathsf T}\mathbf1,g_s\rangle]$。共同边际的非负性和归一化已由耦合保证，故可对任意 $a\in\mathbb R^n$ 取下确界；结果有限当且仅当 $\sum_s\lambda_s f_s=0$。取严格正的概率向量 $a$ 及 $P_s=ab_s^{\mathsf T}$ 即得严格正可行点，故强对偶成立。对每个矩阵元，若 $k>0$，则
+\[
+ \sup_{r\ge0}\{tr-r\log(r/k)+r-k\}=k(e^t-1),
+ \qquad r_{\rm opt}=ke^t .
+\]
+若 $k=0$，有限相对熵强制 $r=0$，右端仍为零。逐项求和得到共轭函数：
+\[
+ D^*(V\mid K)=\sum_{i,j}K_{ij}(e^{V_{ij}}-1).
+\tag{12.18}
+\]
+代入 $t=(f_{s,i}+g_{s,j})/\varepsilon$，便得到上述对偶目标和最优耦合的缩放形式。固定 $f_s$ 对 $g_s$ 求极大，一阶条件即 $v_s(K_s^{\mathsf T}u_s)=b_s$（此处向量乘积按分量理解）。再固定 $g_s$，对受约束的全体 $f_s$ 求极大，一阶条件要求 $u_s q_s$ 与 $s$ 无关。不妨将此公共向量记为 $a^+$；由 $\sum_s\lambda_s\log u_s=0$ 可得 $\log a^+=\sum_s\lambda_s\log q_s$。这说明几何平均并非经验选择，而是受约束极大化的结果。一轮更新就是对凹对偶目标依次精确优化两个变量块。
+
+\paragraph{定义 12.9（双重正则化）。}
+设参考概率测度为 $\gamma$。与上述仅对耦合加负熵的约定不同，现以乘积测度 $\alpha\otimes\beta_s$ 为参考，在运输成本中加入 $\varepsilon D(\pi\mid\alpha\otimes\beta_s)$，所得最优值记为 $\mathcal L_c^\varepsilon(\alpha,\beta_s)$。原式（12.19）在概率测度 $\alpha$ 上极小化
+\[
+ \mathcal E_{\varepsilon,\tau}(\alpha)=
+ \sum_s\lambda_s\mathcal L_c^\varepsilon(\alpha,\beta_s)+\tau D(\alpha\mid\gamma),
+ \qquad \varepsilon,\tau\ge0 .
+\tag{12.19}
+\]
+系数为零时相应惩罚项不计，特别地 $\mathcal L_c^0$ 为未正则化的运输值。在紧致度量空间上，连续代价有界；取 $\alpha=\gamma$，并取独立耦合即可得到有限目标值。相对熵的联合凸性与下半连续性，结合边际约束及概率测度空间的弱紧性，保证目标凸且下半连续、极小值可达。若 $\tau>0$，外层相对熵在有限值域上严格凸，因此重心唯一，且必对 $\gamma$ 绝对连续。
+
+离散情形下，以 $g_i$ 表示参考网格质量。将 $\log(P_{ij}/(a_i b_j))$ 拆开并利用两组边际，再代入 $D(a\mid g)=-H(a)-\sum_i a_i\log g_i$，便得原式（12.20）：
+\begin{align}
+ \mathcal E_{\varepsilon,\tau}(a)
+  ={}&\sum_s\lambda_s L_{C_s}^\varepsilon(a,b_s)
+       +(\varepsilon-\tau)H(a)\notag\\
+     &-\tau\sum_i a_i\log g_i
+       +\varepsilon\sum_s\lambda_s H(b_s).
+\tag{12.20}
+\end{align}
+当 $g_i=1/n$ 且 $\tau=\varepsilon$ 时，与 $a$ 有关的两项分别消失或成为常数；两种约定给出的极小点相同，而目标值并不必然相等。若 $g_i=0$ 且 $\tau>0$，有限目标只允许 $a_i=0$，应先限制到参考测度的支撑再作分解。
+
+
+\Sec{population}{从经验重心到总体重心}
+\paragraph{分布的分布与混合边缘。}
+把一个随机概率测度的分布记为 $\mathfrak A\in\mathcal P(\mathcal P(\Omega))$。
+它的混合边缘 $\bar\alpha_{\mathfrak A}$ 由
+$\int f\,d\bar\alpha_{\mathfrak A}=\int(\int f\,d\alpha)\,d\mathfrak A(\alpha)$ 定义，
+即先抽取测度再从该测度中抽点。输运重心则解另一问题：
+\[
+ \mathcal B_c(\mathfrak A)
+ =\arg\min_{\beta\in\mathcal P(\Omega)}
+     \int \mathrm{OT}_c(\beta,\alpha)\,d\mathfrak A(\alpha).
+\]
+当此集合是单点时，记其唯一元素为 $\widetilde\alpha_{\mathfrak A}$。
+原稿以成本下半连续、至少存在一个有有限目标值的候选为背景，
+但这两条不单独保证取到极小值。比如在 $\Omega=\mathbb R$ 上取非负连续成本
+$c(x,y)=e^{-x}$，将 $\beta$ 取为 $\delta_n$ 可使目标趋于零，任一概率测度却都有严格正的目标值。
+下述命题加上了紧性与成本连续性。
+
+\paragraph{命题 12.10：经验重心的大数律。}
+设 $\Omega$ 为紧度量空间，$c$ 为实值连续成本。令 $\alpha_i$ 独立同分布，公共分布为 $\mathfrak A$，记
+$\widehat{\mathfrak A}_n=n^{-1}\sum_{i=1}^n\delta_{\alpha_i}$。几乎必然有
+\[
+ \widehat{\mathfrak A}_n\rightharpoonup\mathfrak A,\qquad
+ \bar\alpha_{\widehat{\mathfrak A}_n}\rightharpoonup\bar\alpha_{\mathfrak A}.
+\tag{12.21}
+\]
+若总体输运重心唯一，则任取经验输运重心 $\widetilde\alpha_n\in\mathcal B_c(\widehat{\mathfrak A}_n)$，几乎必然有
+\[
+ \widetilde\alpha_n\rightharpoonup\widetilde\alpha_{\mathfrak A}.
+\tag{12.22}
+\]
+\textbf{证明。}令 $K=\mathcal P(\Omega)$，赋予弱拓扑后它是紧度量空间。
+先对 $C(K)$ 中的一个可数稠密集逐个用标量强大数律；在其概率为一的共同事件上，对任一连续函数作一致逼近，就得到经验分布的弱收敛。将检验函数选为 $\alpha\mapsto\int f\,d\alpha$（$f\in C(\Omega)$），即得混合边缘的弱收敛。
+
+最优值 $\mathrm{OT}_c(\beta,\alpha)$ 关于两边缘连续。
+下半连续性由最优计划的弱紧性及积分连续性得到。
+上半连续性可从一份极限最优计划出发，对两个坐标分别拼接与近似边缘的耦合；
+紧度量空间中弱收敛蕴涵可选取期望位移趋零的耦合，拼接后的计划因成本一致连续而逼近原代价。
+于是 $\{\alpha\mapsto\mathrm{OT}_c(\beta,\alpha):\beta\in K\}$ 在一致范数下紧。
+对它取有限一致网，先在网点用经验分布的弱收敛，再以两测度总质量各为一控制网内误差，
+可见经验目标 $F_n$ 一致收敛到总体目标 $F$。
+两者连续且在紧集上取到最小值。若 $\beta_{n_j}$ 是收敛的经验最优解子列，极限为 $\beta$，则
+对任意 $\gamma\in K$，由 $F_{n_j}(\beta_{n_j})\le F_{n_j}(\gamma)$ 得 $F(\beta)\le F(\gamma)$。
+所以任何聚点都是总体最优解。唯一性保证所有聚点相同，故全列收敛。
+证明在同一个概率为一的事件上适用于经验极小点的任意选法。
+
+\paragraph{编者补充：一维波动为何较容易处理。}
+一维二次输运将分布表示为 $L^2(0,1)$ 中的分位数；经验重心的分位数就是样本分位数的平均。
+例如各随机分布都支撑于同一紧区间，分位数是可测且平方可积的希尔伯特空间值随机变量。
+此时可用希尔伯特空间中心极限定理研究中心化、按 $\sqrt n$ 缩放的分位数平均：
+极限是由总体分位数协方差决定的中心高斯元，允许退化。
+这并不是高维输运重心的一般中心极限定理。
+
+
+\Needspace{13\baselineskip}\Sec{sliced}{切片重心与 Radon 重建}
+设 $P_\theta(x)=\theta\cdot x$，$\sigma$ 为单位球面上的均匀概率测度，输入分布 $\beta_s$ 具有有限二阶矩，权重 $\lambda_s\ge0$ 之和为一。记 $\beta_{s,\theta}=(P_\theta)_\#\beta_s$。将 Wasserstein 距离换为切片距离后，重心问题变为
+\[
+ \inf_{\alpha\in\mathcal P_2(\mathbb R^d)}
+ \int_{\mathbb S^{d-1}}\sum_s\lambda_s
+ W_2^2((P_\theta)_\#\alpha,\beta_{s,\theta})\,d\sigma(\theta).
+\]
+这里所有投影必须来自\emph{同一个}分布 $\alpha$。若放宽这一条件，允许各方向独立选取一维分布 $\gamma_\theta$（要求随方向可测），便可逐方向求解。记 $Q_{s,\theta}$ 为投影的广义分位数。由于一维平方距离等于两分位数之差的平方积分，配方即得最优分位数 $\sum_s\lambda_sQ_{s,\theta}$。这个函数仍然单调不减且平方可积。特别地，对两输入和 $0\le t\le1$，有
+\[
+ Q_t(\theta,r)=(1-t)Q_{0,\theta}(r)+tQ_{1,\theta}(r),\qquad
+ \gamma_{t,\theta}=(Q_t(\theta,\cdot))_\#\mathrm{Leb}_{(0,1)}.
+\tag{12.23}
+\]
+端点 $r=0,1$ 的取值不影响分布。逐方向最优只给出原问题最小值的下界；只有当所得投影族确实来自某个可行分布时，才能据此得到切片重心。
+
+\paragraph{如何从投影重建密度？（命题 12.11）}
+以下假定投影具有密度 $h(\theta,u)$；原子投影不能直接套用密度公式。采用傅里叶变换
+\[
+ \widehat h(\theta,\omega)=\int_{\mathbb R}e^{-i\omega u}h(\theta,u)\,du,\qquad
+ h(\theta,u)=\frac1{2\pi}\int_{\mathbb R}e^{i\omega u}\widehat h(\theta,\omega)\,d\omega .
+\tag{12.24}
+\]
+设 $d\ge2$，$R$ 表示密度的 Radon 变换，取定义域
+$\mathcal D(R)=\{\rho\in L^2(\mathbb R^d):R\rho\in L^2(d\sigma\,du)\}$。
+若 $h\in L^2(d\sigma\,du)$ 且下述重建式定义了 $\mathcal D(R)$ 中的元素，则
+下式有唯一极小解：
+\[
+ \min_{\rho\in\mathcal D(R)}\|R\rho-h\|_2^2 .
+\tag{12.25}
+\]令
+$c_d=|\mathbb S^{d-1}|/[2(2\pi)^d]$，该解为
+\[
+ (R^\dagger h)(x)=c_d\int_{\mathbb S^{d-1}}\int_{\mathbb R}
+ e^{i\omega\theta\cdot x}|\omega|^{d-1}\widehat h(\theta,\omega)\,d\omega\,d\sigma(\theta).
+\tag{12.26}
+\]
+仅有平方可积时，逆变换按傅里叶意义理解，不保证逐点绝对收敛；也不保证所得函数可积或非负。
+
+\paragraph{证明}
+多维变换取核 $e^{-i\xi\cdot x}$，逆变换的系数为 $(2\pi)^{-d}$。傅里叶切片公式给出
+\[
+ \widehat{R\rho}(\theta,\omega)=\widehat\rho(\omega\theta).
+\tag{12.27}
+\]
+对 $u$ 用 Plancherel 等式后，只须最小化
+$\int|\widehat\rho(\omega\theta)-\widehat h(\theta,\omega)|^2\,d\omega\,d\sigma$。
+每个非零频率 $\xi=re$（$r=|\xi|$, $e=\xi/r$）对应 $(e,r)$ 与 $(-e,-r)$ 两组参数，两项权重相同。对两项平方误差配方，唯一的最优值为
+\[
+ \widehat{R^\dagger h}(\xi)=\tfrac12\{\widehat h(e,r)+\widehat h(-e,-r)\}.
+\tag{12.28}
+\]
+原点是零测集。改用极坐标作逆变换，雅可比给出 $r^{d-1}$，概率球面测度换为面积测度给出 $|\mathbb S^{d-1}|$；合并正负频率时再除以二，即得所示系数。若 $h=R\rho$，两项均等于 $\widehat\rho(\xi)$，故在上述定义域内重建原函数。
+
+\paragraph{带窗滤波与显示}
+高频权重 $|\omega|^{d-1}$ 会放大细尺度扰动。取偶低通窗 $\chi$，使 $\chi(0)=1$，并以
+$m_\Omega(\omega)=|\omega|^{d-1}\chi(\omega/\Omega)$ 替换重建式中的权重：
+\[
+ (R_\Omega^\dagger h)(x)=c_d\int_{\mathbb S^{d-1}}\int_{\mathbb R}
+ e^{i\omega\theta\cdot x}m_\Omega(\omega)\widehat h(\theta,\omega)\,d\omega\,d\sigma(\theta).
+\tag{12.29}
+\]对插值资料 $h_t$，若可选 $\eta_t\ge0$ 使 $g_t=(R_\Omega^\dagger h_t-\eta_t)_+$ 可积且总质量非零，则显示密度为
+\[
+ A_t(x)=\frac{g_t(x)}{\int g_t(z)\,dz}.
+\tag{12.30}
+\]截负和归一化保证非负、单位质量，却不保证保留各方向投影，也不保证解出原切片重心问题。
+
+
+
+\clearpage
+\Sec{practice}{编者习题与详解}
+\Prior{例一：输运重心不等于混合}
+取 $\beta_0=\delta_0$、$\beta_1=\delta_2$，权重各半。
+混合是 $\tfrac12(\delta_0+\delta_2)$。对任意候选 $\alpha$，目标为
+$\int[x^2+(x-2)^2]\,d\alpha(x)/2=1+\int(x-1)^2\,d\alpha(x)$，
+故唯一重心是 $\delta_1$。约束候选只支撑在 $\{0,2\}$ 时，目标恒为 $2$，
+在这个网格上反而没有唯一最优解。
+
+\Prior{例二：平均标准差，不平均方差}
+取两个居中高斯，方差分别为 $1$ 和 $9$，权重分别为 $1/4$ 和 $3/4$。
+标准差按权重平均得 $1/4+9/4=5/2$，故最优方差为 $25/4$，而输入方差的平均是 $7$。
+由一维高斯公式，重心的最优目标为
+$\tfrac14(5/2-1)^2+\tfrac34(5/2-3)^2=3/4$。
+
+\Prior{例三：中途的 Sinkhorn 行边缘未必归一化}
+设两个已各自归一化的正列投影所得行边缘为 $q_1=(9/10,1/10)$ 与 $q_2=(1/10,9/10)$，
+权重各半。逐项几何均值为 $(3/10,3/10)$，质量只有 $3/5$。
+这不是归一化失败，而是第二个投影只要求两个计划的行边缘相同，暂不维持各自列边缘。
+只有在两类约束同时满足时，公共行边缘才必为概率向量。
+
+\Prior{例四：方向分位数分别平均，可以不对应二维分布}
+令第一输入在 $(\pm1,0)$ 上等权，第二输入在 $(0,\pm1)$ 上等权。
+沿单位方向 $\theta$，两投影均为对称双点分布；等权重心的标准差是
+$(|\theta_1|+|\theta_2|)/2$。若这些重心来自同一个二维概率测度，其均值必为零，
+沿横、纵轴的方差均为 $1/4$，则对角方向与反对角方向的方差之和必须是协方差的迹 $1/2$。
+但按上述公式，这两个方向的方差都为 $1/2$，和为 $1$，矛盾。
+因此逐方向最优只是放松问题的解，仍须检查投影一致性。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
