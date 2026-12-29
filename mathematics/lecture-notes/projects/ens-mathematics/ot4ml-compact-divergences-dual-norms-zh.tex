@@ -1,0 +1,328 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-ipm\endcsname{32}
+\expandafter\def\csname pg-kernels\endcsname{32}
+\expandafter\def\csname pg-phi\endcsname{33}
+\expandafter\def\csname pg-gan\endcsname{34}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 散度与对偶范数\par}
+\vspace{5mm}
+{\Large 从弱收敛、核均值到对抗损失\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第七章 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版，
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/dual-norms.tex}{固定章节源码}和
+\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=32}{原稿第 32–35 页}。
+遵循作者库 MIT 许可，原文附后。补证与例题不计作译量。本册不是巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{ipm}{7.1 对偶范数与积分概率度量}\hfill 原稿第 32 页起\par
+\noindent\hyperlink{kernels}{7.2 核空间对偶范数与最大均值差异}\hfill 原稿第 32 页起\par
+\noindent\hyperlink{phi}{7.3 \(\phi\)-散度}\hfill 原稿第 33 页起\par
+\noindent\hyperlink{gan}{7.4 对偶视角下的生成对抗网络}\hfill 原稿第 34 页起\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+上一章用 Lipschitz 函数观察两个概率测度之差。这一章先换一组观察函数，
+再问得到的差异能否分辨测度、能否判断弱收敛。
+随后改看密度比：若 $\beta$ 给某处零质量，而 $\alpha$ 在那里有质量，
+普通比值公式就不够，须按熵函数的无穷远斜率记账。
+这两条路线都能变成对抗优化，但对有限观察类取上确界一般只会得到原值的下界。
+\Sec{ipm}{7.1 对偶范数与积分概率度量}
+\paragraph{定义 7.1：用测试函数比较测度。}
+设 $B$ 是非空、凸且关于原点对称的实值函数族，相关积分均有定义。
+对有限符号测度 $\xi$ 置
+\[
+\|\xi\|_B=\sup_{f\in B}\int f\,d\xi=\sup_{f\in B}\left|\int f\,d\xi\right|.
+\]
+第二个等号由对称性给出。此量允许为无穷；在给定线性空间上处处有限且能分离测度时才是范数。
+对概率差 $\alpha-\beta$ 得到积分概率度量；要成为通常意义的距离，还须在该概率类上有限且能分离。
+
+\paragraph{命题 7.2：与弱收敛的关系。}
+设 $X$ 是紧度量空间、$\alpha_n,\alpha$ 是其上的 Borel 概率测度。
+若 $\operatorname{span} B$ 在 $C(X)$ 中一致稠密，则 $\|\alpha_n-\alpha\|_B\to0$ 蕴含弱收敛。
+确实，对 $h=\sum_j c_j f_j$ 有
+$|\int h\,d(\alpha_n-\alpha)|\le(\sum_j|c_j|)\|\alpha_n-\alpha\|_B$。
+再用 $h$ 一致逼近任意连续函数，误差至多为一致误差的两倍。
+反之，若 $B\subset C(X)$ 在一致范数下紧，则弱收敛蕴含该半范数趋零。
+沿实现上极限的子列选最大化函数 $f_k$，再取一致收敛子列 $f_k\to f$；
+测试 $f_k$ 的积分之差由测试固定 $f$ 的差再加 $2\|f_k-f\|_\infty$ 控制，二者均趋零。
+
+\paragraph{推论 7.3：紧空间上的 Wasserstein 拓扑。}
+$W_1$ 可取全体 $1$-Lipschitz 函数为测试类，其线性张成含所有 Lipschitz 函数，
+在 $C(X)$ 中一致稠密，例如可用连续函数的 Lipschitz 下包络逼近。
+检验反方向时把势在基点归零；归零不改变概率差上的积分，且使测试族闭、等度连续且一致有界，
+因而可用 Arzelà--Ascoli 定理。归零族本身不必稠密于全部连续函数。
+设直径 $D>0$，由幂均值和 $d^p\le D^{p-1}d$ 得
+$W_1\le W_p\le D^{1-1/p}W_1^{1/p}$，故所有有限阶 $W_p$ 都刻画弱收敛；单点空间显然。
+
+\Sec{kernels}{7.2 核空间对偶范数与最大均值差异}
+\paragraph{定义 7.4：正定、条件正定和条件负定。}
+对称 Borel 核 $K$ 称正定，若任意有限点列与实系数满足
+$\sum_{i,j}r_i r_jK(x_i,x_j)\ge0$，这里允许半正定。
+若只对 $\sum_i r_i=0$ 的向量成立，称条件正定；若同一限制下不等号反向，称条件负定。
+对普通正定核用 $L=K$；仅条件正定时，固定基点 $o$ 并置
+\[
+L(x,y)=K(x,y)-K(x,o)-K(o,y)+K(o,o).
+\]
+在系数列后附上 $-\sum_i r_i$、点列后附上 $o$，使用条件正定，
+即知 $L$ 正定。在相应积分存在时，中心化项在总质量为零的二次型上抵消。
+
+\paragraph{定义 7.5 与命题 7.6：核均值的对偶公式。}
+设 $H_L$ 是 $L$ 的再生核 Hilbert 空间，特征映射 $\Phi(x)=L(x,\cdot)$ 强可测；
+有限符号测度 $\xi$ 满足 $\int\sqrt{L(x,x)}\,d|\xi|(x)<\infty$，
+仅条件正定情形还要求 $\xi(X)=0$。定义
+\[
+\|\xi\|_K^2=\iint L(x,y)\,d\xi(x)d\xi(y),\qquad
+\operatorname{MMD}_K(\alpha,\beta)=\|\alpha-\beta\|_K .
+\]
+只要能从零 MMD 推出概率测度相等，就称核在所论概率类上有特征性。
+核均值 $m_\xi=\int\Phi\,d\xi$ 以 Bochner 意义存在，因为 $\|\Phi(x)\|=\sqrt{L(x,x)}$。
+再生性质给出 $\int h\,d\xi=\langle h,m_\xi\rangle$。
+以单位球内 $h$ 取上确界，得 $\|m_\xi\|=\|\xi\|_K$；
+若核均值非零，最大化方向是 $m_\xi/\|m_\xi\|$。
+展开内积得到二次积分，换序由 $|L(x,y)|\le\sqrt{L(x,x)L(y,y)}$ 保证。
+
+\paragraph{命题 7.7 与定义 7.8：通用核和弱收敛。}
+设 $K$ 是紧度量空间上的连续正定核。若有限个核截面的线性组合在 $C(X)$ 中一致稠密，
+则称之为通用核。等价地，其 RKHS 一致稠密：核截面张成在 Hilbert 范数稠密，
+而 $\|h\|_\infty\le\sup_x\sqrt{K(x,x)}\,\|h\|_{H_K}$。
+MMD 趋零意味着任意 $h\in H_K$ 对概率差的积分趋零，再用一致逼近得到弱收敛。
+反过来，弱收敛使 $\alpha_n\otimes\alpha_n$ 和 $\alpha_n\otimes\alpha$ 都弱收敛到
+$\alpha\otimes\alpha$。先验证乘积函数，再用 Stone--Weierstrass 定理一致逼近一般连续函数。
+把平方 MMD 展开为两个自相互作用减去两倍交叉项，连续有界的 $K$ 使此式趋零。
+\emph{校注：} 这里说通用的是未强制在基点取零的正定核；若先中心化，
+整个函数空间在基点都为零，不再稠密于 $C(X)$。概率差二次型不因此改变。
+
+\paragraph{离散计算。}
+对普通正定核及离散测度 $\alpha=\sum_i a_i\delta_{x_i}$，
+$\|\alpha\|_K^2=a^\top G a$，$G_{ii'}=K(x_i,x_{i'})$。
+对另一离散概率 $\beta=\sum_j b_j\delta_{y_j}$，有
+\[
+\begin{aligned}
+\operatorname{MMD}_K^2(\alpha,\beta)
+ &=\sum_{i,i'}a_i a_{i'}K(x_i,x_{i'})
+   +\sum_{j,j'}b_j b_{j'}K(y_j,y_{j'})\\
+ &\quad-2\sum_{i,j}a_i b_j K(x_i,y_j).
+\end{aligned}
+\]
+总质量相同，故仅条件正定的情形也可在该差值公式中直接代入 $K$。
+\Sec{phi}{7.3 \texorpdfstring{\(\phi\)}{phi}-散度}
+\paragraph{定义 7.9、7.10：密度比与奇异质量。}
+熵函数 $\phi:\R\to\R\cup\{+\infty\}$ 正常、下半连续且凸，
+有效域包含于 $[0,\infty)$ 并含有正数。令 $L=\lim_{s\to\infty}\phi(s)/s$，
+由凸函数割线斜率单调可知该极限存在；$L=+\infty$ 时称超线性。
+下文关于连续对偶与弱星收敛的陈述在紧度量空间、有限 Radon 测度下讨论。
+对有限非负测度，作勒贝格分解 $\alpha=r\beta+\alpha^\perp$，其中 $\alpha^\perp\perp\beta$。
+定义
+\[
+D_\phi(\alpha\mid\beta)=\int\phi(r)\,d\beta+L\,\alpha^\perp(X).
+\]
+约定 $0\cdot(+\infty)=0$；若任一自变量不是非负测度，值定为 $+\infty$。
+在共同离散底集上，对 $b_i>0$ 累加 $b_i\phi(a_i/b_i)$，再加 $L\sum_{b_i=0}a_i$。
+两个权重都为零的点不产生贡献。
+
+\paragraph{命题 7.11：联合凸、共同缩放与下半连续。}
+定义闭透视函数
+\[
+P(u,v)=
+\begin{cases}
+v\phi(u/v),&u\ge0,\ v>0,\\
+Lu,&u>0,\ v=0,\\
+0,&u=v=0,\\
++\infty,&\text{其他情形}.
+\end{cases}
+\]
+对共同支配测度 $\lambda$，$D_\phi=\int P(d\alpha/d\lambda,d\beta/d\lambda)\,d\lambda$。
+在 $v>0$，合并两点的密度比相当于先按各自的 $v$ 加权，再用 Jensen 不等式，
+故 $P$ 凸；边界 $v=0,u>0$ 的值由衰退斜率 $L$ 给出，
+原点的闭性可由仿射下界 $\phi(s)\ge cs+d$ 检查。
+$P$ 下半连续、凸且一次齐次，积分对两测度也联合凸、共同一次齐次。
+在紧空间中，向量测度的凸一次齐次积分泛函下半连续定理给出联合弱星下半连续；
+若被积函数可取负，先减去 $cu+dv$，再加回弱星连续的线性项。
+这不意味着可把结论无条件搬到非紧空间的仅紧支撑测试拓扑。
+
+\paragraph{命题 7.12：非负性与何时取等。}
+若 $\phi(1)=0$ 且两者为概率，取 $\lambda=\alpha+\beta$，密度记作 $a,b$，则 $a+b=1$。
+对概率 $\lambda/2$ 用 Jensen，不等式为
+$D_\phi/2\ge P(1/2,1/2)=0$。
+若 $\phi$ 严格凸，则 $P$ 在有效域与 $u+v=1$ 的截线上严格凸：
+两个内部点对应不同的密度比；若 $v=0$ 端点有限，任一有限两点割线斜率仍严格小于渐近斜率。
+故取等须 $a=b=1/2$ 几乎处处，即 $\alpha=\beta$。若 $\phi\ge0$，
+任意有限质量时仍有非负性；仅取 $\phi(1)=0$ 则不够，例如 $\phi(s)=s-1$ 给出质量差。
+
+\paragraph{定理 7.13：Pinsker 不等式。}
+使用完整全变差范数 $\|\alpha-\beta\|_{\rm TV}=|\alpha-\beta|(X)$ 和自然对数，
+对概率有 $\|\alpha-\beta\|_{\rm TV}^2\le2\,{\rm KL}(\alpha\mid\beta)$。
+有限离散时左侧就是 $\ell^1$ 差的平方。
+\textbf{证明。} 相对熵有限时，取 $\alpha-\beta$ 的正 Hahn 集 $A$，
+记 $p=\alpha(A),q=\beta(A)$，则全变差为 $2(p-q)$。
+在 $A,A^c$ 分别用 Jensen 得到二元相对熵下界 $h_q(p)$，其中
+$h_q(p)=p\log(p/q)+(1-p)\log((1-p)/(1-q))$。
+函数 $h_q(p)-2(p-q)^2$ 在 $p=q$ 值及一阶导数为零，二阶导数为
+$1/[p(1-p)]-4\ge0$；端点取单侧极限，若 $q=0$ 或 $1$ 且熵有限，则 $p=q$。
+
+\paragraph{三类典型散度。}
+$\gamma\ne0,1$ 时，幂散度生成函数为
+$\phi_\gamma(s)=(s^\gamma-\gamma s+\gamma-1)/[\gamma(\gamma-1)]$（$s>0$）。
+在零处，$\gamma>0$ 时取 $1/\gamma$，$\gamma<0$ 时取 $+\infty$。
+衰退斜率在 $\gamma>1$ 时为 $+\infty$，在 $\gamma<1$ 时为 $1/(1-\gamma)$。
+取 $\phi_H(s)=(\sqrt s-1)^2$，得到 Hellinger 距离
+$\|\sqrt{d\alpha/d\lambda}-\sqrt{d\beta/d\lambda}\|_{L^2(\lambda)}$，
+此约定不含 $1/\sqrt2$。
+令 $m=(\alpha+\beta)/2$，则 Jensen--Shannon 距离满足
+\[
+ {\rm JS}^2=\tfrac12\bigl[{\rm KL}(\alpha\mid m)+{\rm KL}(\beta\mid m)\bigr],
+ \qquad
+ \phi_{\rm JS}(s)=\tfrac12\left[s\log s-(s+1)\log\frac{s+1}{2}\right].
+\]
+$\phi_{\rm JS}$ 生成的是距离的\emph{平方}；共同一次齐次的是平方，而不是距离。
+两测度同质量 $M$ 时，因相对混合测度的密度均不超过二，得 $0\le{\rm JS}^2\le M\log2$。
+特别地，概率情形 $M=1$。有限测度情形由同一生成函数定义相对熵，沿用共同齐次延拓。
+
+\paragraph{命题 7.14：变分表示。}
+定义 $\phi^*(s)=\sup_{r\ge0}[sr-\phi(r)]$，则
+\[
+D_\phi(\alpha\mid\beta)=
+ \sup_{\substack{f\in C(X)\\ f\le L}}
+ \left(\int f\,d\alpha-\int\phi^*(f)\,d\beta\right).
+\]
+$L=+\infty$ 时不设上限；若 $L$ 有限，上限是全空间逐点条件。
+\textbf{证明。} 固定 $\beta$，对第一变量取凸共轭。将可变测度写成 $r\beta+\eta$，
+绝对连续部分由 $\sup_r\int[fr-\phi(r)]\,d\beta$ 给出。
+在有效域取相对内部的可数稠密集并纳入属于有效域的端点；单点域只取该点。
+对前 $n$ 个候选逐点选择最小编号的最大者，得到有界可测密度。
+其收益单调趋于 $\phi^*(f)$；减去首项的可积下界后用单调收敛定理，
+就得到 $\int\phi^*(f)\,d\beta$，无需假定逐点最优密度可积。
+若 $L$ 有限且 $f\le L$，奇异部分 $\int(f-L)\,d\eta$ 的上确界为零。
+若开集 $U=\{f>L\}$ 非空且 $\beta(U)>0$，绝对连续部分已无界；
+若 $\beta(U)=0$，可在 $U$ 的一点加任意大的奇异点质量。
+$L=+\infty$ 时有限散度只允许绝对连续部分。
+所以凸共轭在 $f\le L$ 时为 $\int\phi^*(f)\,d\beta$，否则为 $+\infty$。
+命题 7.11 和 Fenchel--Moreau 定理给出变分式；原泛函取常数密度为某个有效域中的值时有限，故是正常的。
+\Sec{gan}{7.4 对偶视角下的生成对抗网络}
+\paragraph{从散度到对抗损失。}
+设潜变量 $Z\sim\zeta$、生成映射 $g_\theta$，模型分布 $\alpha_\theta=(g_\theta)_\#\zeta$；
+数据分布取经验测度 $\beta=m^{-1}\sum_j\delta_{y_j}$。在上一节的紧致性条件下，
+\[
+\inf_\theta D_\phi(\alpha_\theta\mid\beta)
+=\inf_\theta\sup_{\substack{f\in C(X)\\ f\le L}}
+\left[\int f(g_\theta(z))\,d\zeta(z)-\frac1m\sum_j\phi^*(f(y_j))\right].
+\]
+$L=+\infty$ 时不设上限。实际计算可用连续神经网络评分函数 $f_\xi$ 取代 $f$；
+若 $L$ 有限，输出参数化须在整个 $X$ 上保证不超过 $L$，而非仅约束抽到的点。
+这样得到受限对抗问题，内层值不超过全函数类的值；不能不加条件地认为两者相等。
+通常在 $\theta$ 上做随机下降、在 $\xi$ 上做随机上升；这里不承诺交替迭代必达全局解。
+
+\paragraph{原始 GAN 的常数从何而来。}
+原始极小极大版本采用未缩放的生成函数
+$\widehat\phi_{\rm JS}=2\phi_{\rm JS}$，它的共轭为
+$\widehat\phi_{\rm JS}^*(u)=-\log(2-e^u)$（$u<\log2$），其余为 $+\infty$。
+\emph{编者补证：} 对 $s>0$，该生成函数的导数为 $\log(2s/(1+s))$。
+当 $u<\log2$ 时，令导数等于 $u$ 得 $s=e^u/(2-e^u)$，代回即得共轭；
+在 $u=\log2$ 时，$us-\widehat\phi_{\rm JS}(s)$ 随 $s$ 增大而无界，因此端点不有限。
+定义 $D=e^f/2$ 后，$f=\log(2D)$，两项化为
+\[
+2\log2+\int \log D\,d\alpha_\theta+\int\log(1-D)\,d\beta .
+\]
+此处 $D$ 表示判成生成样本的概率；改用 $1-D$ 就是判成真实样本的惯用记法。
+因此去掉常数 $2\log2$ 后，内层的全函数类值为 $2{\rm JS}^2-2\log2$。
+严格取 $0<D<1$ 已足以逼近上确界，不表示边界分类器必须在该开区间取得它。
+
+\paragraph{用对偶范数代替密度比。}
+也可改用测试类 $B$ 给出的积分概率度量：
+\[
+\inf_\theta\|\alpha_\theta-\beta\|_B
+=\inf_\theta\sup_{f\in B}
+\left[\int f(g_\theta(z))\,d\zeta(z)-\frac1m\sum_j f(y_j)\right].
+\]
+这种做法直接比较同一个函数的两种期望，无须对经验分布和生成分布作密度相除。
+\Sec{practice}{编者习题与详解}
+\Prior{例一：线性核看不见哪些差别？}
+在 $[-1,1]$ 上取 $K(x,y)=xy$。比较 $\alpha=(\delta_{-1}+\delta_1)/2$ 和 $\beta=\delta_0$。
+\textbf{解。} 核二次型是均值差的平方，因为
+$\iint xy\,d\xi(x)d\xi(y)=(\int x\,d\xi)^2$。
+两测度均值都是零，故 MMD 为零，但测试 $x^2$ 的积分分别为一和零。
+所以正定性不保证具有特征性，更不保证通用性。
+
+\Prior{例二：两个不同位置的点质量}
+若 $x\ne y$，取 $\alpha=\delta_x,\beta=\delta_y$，求三种散度。
+\textbf{解。} 密度比在 $y$ 处是零，全部 $\alpha$ 质量又是奇异的，故答案为 $\phi(0)+L$。
+KL 的 $L=+\infty$，所以为无穷；平方 Hellinger 的两项各为一，合计二；
+JS 的两项各为 $(\log2)/2$，平方距离为 $\log2$。在实轴上取 $x_n=1/n$、$y=0$，
+则 $W_1$ 趋零，三种散度却保持原值。这说明弱收敛不保证这些散度趋零。
+
+\Prior{例三：为什么必须处处限制对偶函数？}
+在两点空间取生成函数 $\phi(s)=|s-1|$（$s\ge0$，负半轴取无穷），
+$\alpha=\delta_x,\beta=\delta_y$，$x\ne y$。比较仅在 $\beta$ 几乎处处设置上限与逐点设置上限。
+\textbf{解。} $L=1$，共轭是
+$\phi^*(v)=\max(v,-1)$（$v\le1$），而 $v>1$ 时为无穷。
+只限制 $f(y)\le1$，可令 $f(y)=-1$、$f(x)\to+\infty$，则变分目标无界。
+逐点限制后，取 $f(x)=1,f(y)=-1$ 得 $1-(-1)=2$，
+恰为两点质量的全变差范数，也等于 $\phi(0)+L$。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
