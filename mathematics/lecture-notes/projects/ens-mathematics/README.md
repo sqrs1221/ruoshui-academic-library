@@ -15,6 +15,7 @@
 - 优先处理上轮注明的两处缺口：在等特征零条件下补伪柯西滤子的跨域延拓论证，并以统一剩余环判据补全高层 RV 加法的漏项。
 - NIP 转移给出已发表定理支持的独立路径；几何虚元加上编码归约和语法适用条件，不宣称原高维证明已闭合。附三道解析例题。
 - [证明补编 PDF（7 页）](valued-proof-repairs.pdf) · [LaTeX](valued-proof-repairs.tex) · [核校记录](ens-r106-vf-proof-audit.md)。
+- [连续校订：带孔球、代数闭包与几何编码（PDF）](valued-continuous-revision.pdf) · [LaTeX](valued-continuous-revision.tex) · [核校记录](ens-r107-valued-audit.md)。旧译第 2.2 节关于最大真子球的表述，以本校订澄清的包含关系为准。
 
 ### 第一百零五轮 · Rideau-Kikuchi《赋值域模型论》编号条目补译
 
