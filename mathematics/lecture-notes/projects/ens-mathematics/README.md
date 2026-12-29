@@ -285,6 +285,9 @@
 - **现代配套教学讲义续编**：[《动态最优输运》§14.1–14.4（PDF）](ot4ml-compact-dynamic-ot-zh.pdf) · [LaTeX](ot4ml-compact-dynamic-ot-zh.tex) · [核校记录](ens-r130-ot4ml-dynamic-audit.md)。译校原稿第 96–103 页，止于 §14.5 之前。含连续性方程、Benamou–Brenier 对偶、薛定谔桥与广义动态距离。未扩张许可范围。
 - **现代配套教学讲义续编**：[《动态输运中的跳跃、反应与拥挤》§14.5–14.7（PDF）](ot4ml-compact-nonlocal-wfr-mfg-zh.pdf) · [LaTeX](ot4ml-compact-nonlocal-wfr-mfg-zh.tex) · [核校记录](ens-r131-ot4ml-nonlocal-audit.md)。译校原稿第 103–106 页，至第十四章末。含连续和离散跳跃度量、WFR 与锥模型，以及势型平均场博弈。未扩张许可范围。
 - **现代配套教学讲义续编**：[《Wasserstein 梯度流》§15.1–15.5（PDF）](ot4ml-compact-wasserstein-flow-zh.pdf) · [LaTeX](ot4ml-compact-wasserstein-flow-zh.tex) · [核校记录](ens-r132-ot4ml-wasserstein-flow-audit.md)。译校原稿第 107–114 页，第十五章译齐。含 JKO、位移凸性与耗散、对数 Sobolev 不等式、均值场神经网络与条件 ResNet。未扩张许可范围。
+- **现代配套教学讲义收尾**：[《基于输运的生成模型》（PDF）](ot4ml-compact-transport-generative-zh.pdf) · [LaTeX](ot4ml-compact-transport-generative-zh.tex) · [核校记录](ens-r133-ot4ml-generative-audit.md)。译校原稿第 115–123 页全部五节，补流匹配、矩测度、自注意力和高斯流的证明及习题。
+
+[紧凑教学版全 16 章阅读索引](ot4ml-compact-reading-index.md)：按原稿页码查找 23 册 PDF、LaTeX 与核校记录。
 
 ### 第六十八轮 · 刘维尔馆藏译毕，另开德洛内力学组
 

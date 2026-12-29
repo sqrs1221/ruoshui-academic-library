@@ -1,0 +1,585 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-flow\endcsname{115}
+\expandafter\def\csname pg-one\endcsname{117}
+\expandafter\def\csname pg-moment\endcsname{118}
+\expandafter\def\csname pg-attention\endcsname{119}
+\expandafter\def\csname pg-gauss\endcsname{120}
+
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 基于输运的生成模型\par}
+\vspace{5mm}
+{\Large 从流匹配到高斯流形上的演化\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第 16.1--16.5 节 · 中文译校\par}
+\vspace{2mm}
+{\small 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版。
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/transportation-models.tex\#L3-L796}{固定章节源码}
+与\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=115}{原稿第 115--123 页}。
+本册不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{flow}{流匹配：从随机路径到确定性速度场}\hfill 原稿第 115 页起\par
+\noindent\hyperlink{one}{单步生成模型：参数更新如何移动分布}\hfill 原稿第 117 页起\par
+\noindent\hyperlink{moment}{矩测度：由凸势构造生成映射}\hfill 原稿第 118 页起\par
+\noindent\hyperlink{attention}{Transformer：深度方向的连续动力学}\hfill 原稿第 119 页起\par
+\noindent\hyperlink{gauss}{高斯流形：闭合、约束与投影}\hfill 原稿第 120 页起\par
+
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+若 $X$ 服从 $\mu$，则 $T(X)$ 的分布记作 $T_\#\mu$，称为推前测度。
+同一边缘分布可以由不同粒子路径实现；给定当前位置作条件平均，才得到只依赖位置的速度。
+另外，匹配终点分布、使运输成本最小、保持模型族不变，是三个不同命题。
+\clearpage
+\Sec{flow}{流匹配：从随机路径到速度场}
+设想两束粒子在同一点相遇，速度却不同。若生成器只看粒子当前的位置，它该选哪个速度？平方损失给出的答案是：取此处各条路径速度的条件平均。这个平均保留了概率质量的演化，却未必保留每条路径，更未必使端点之间的运输成本最小。
+
+\paragraph{插值与条件回归（原定义 16.1、命题 16.2）。}
+设 $\pi$ 是 $\alpha_0,\alpha_1$ 的一个耦合。确定性插值 $I_t(x,y)$ 需联合可测；对 $\pi$ 几乎处处的端点对，它是从 $x$ 到 $y$ 的绝对连续路径。要求导数联合可测，且
+$\int_0^1\int |\partial_t I_t|\,d\pi\,dt<\infty$。令 $\alpha_t=(I_t)_\#\pi$。这里的“确定性”指给定两端之后路径确定，并不是说由起点就能确定终点。更一般地，可从任意维数的潜变量 $U\sim\pi$ 出发，记 $X_t=I_t(U)$、$Y_t=\partial_t I_t(U)$，生成空间的维数不必等于潜空间的维数。
+
+若进一步有 $\int_0^1\mathbb E|Y_t|^2\,dt<\infty$，则对几乎处处的 $t$，
+\[
+  \underset{w\in L^2(\alpha_t;\mathbb R^d)}{\operatorname{argmin}}\,
+      \mathbb E|w(X_t)-Y_t|^2
+   = v_t,\qquad v_t(x)=\mathbb E[Y_t\mid X_t=x].
+\]
+等号按 $\alpha_t$ 几乎处处理解。证明的关键是：对任意平方可积的 $m(X_t)$，残差 $Y_t-v_t(X_t)$ 与它正交。因此任取 $w$，平方损失都恰好等于最优残差的平方均值加上 $\|w-v_t\|_{L^2(\alpha_t)}^2$。把 $dt\,\pi(du)$ 按映射 $(t,u)\mapsto(t,I_t(u))$ 分解，可选出联合可测的 $v$；条件 Jensen 不等式给出 $\int |v_t|^2d\alpha_t\leq\mathbb E|Y_t|^2$。
+
+对任一 $\varphi\in C_c^\infty(\mathbb R^d)$，沿路径用链式法则，再用 Fubini 定理（$\nabla\varphi$ 有界，路径速度在时空上可积），得
+\[
+ \frac{d}{dt}\int\varphi\,d\alpha_t
+ =\mathbb E\langle\nabla\varphi(X_t),Y_t\rangle
+ =\int\langle\nabla\varphi,v_t\rangle\,d\alpha_t
+ \quad\text{（几乎处处的 }t\text{）}.
+\]
+乘以时间测试函数再积分，就是连续性方程
+$\partial_t\alpha_t+\operatorname{div}(\alpha_t v_t)=0$ 的分布表述。
+
+\paragraph{从方程到采样：不能省掉适定性。}
+用回归估计速度后，实际采样从 $x\sim\alpha_0$ 出发，积分 $\dot T_t(x)=v_t(T_t(x))$、$T_0(x)=x$。对精确场，例如空间上全局 Lipschitz 且 Lipschitz 常数与 $|v_t(0)|$ 都对时间可积时，特征线唯一，连续性方程也唯一，故 $(T_t)_\#\alpha_0=\alpha_t$。回归只确定一个等价类，不能直接推出此结论。\textbf{反例（编者补充）：}取 $Z=\pm1$ 等概率，$X_t=tZ$。对 $t>0$ 在支集上 $v_t(x)=x/t$，总动能 $\int_0^1\mathbb E|v_t(X_t)|^2dt=1$，弱方程成立；但任何确定性映射都只能把 $\delta_0$ 推成一个点质量，不能推成两个点质量。问题出在初时刻：空间 Lipschitz 常数 $1/t$ 不可积。
+
+\paragraph{高斯噪声与密度得分（原命题 16.3、16.4）。}
+独立端点的直线插值 $X_t=(1-t)X_0+tX_1$ 的分布是两端分布按系数缩放后的卷积。此时回归的输入是 $(t,X_t)$，目标是 $X_1-X_0$，可直接从独立的端点样本训练。若 $Y=W+\sigma Z$，其中 $W$ 有有限一阶矩，$Z$ 为独立标准高斯，$\sigma>0$，则 $Y$ 的密度 $\rho_\sigma$ 光滑且处处为正。写 $\varphi_\sigma$ 为噪声密度，利用高斯核及其导数有界，在积分号下求导即得
+\[
+ \sigma^2\nabla\rho_\sigma(y)
+ =\int(w-y)\varphi_\sigma(y-w)\,dP_W(w).
+\]
+除以 $\rho_\sigma(y)$，由贝叶斯公式得到条件均值的一个处处有定义的版本
+$\mathbb E[W\mid Y=y]=y+\sigma^2\nabla\log\rho_\sigma(y)$，这就是 Tweedie 恒等式。
+
+当 $X_0$ 有限二阶矩、$X_1=Z$ 时，对 $0<t<1$ 代入 $W=(1-t)X_0$、$\sigma=t$。记 $\rho_t$ 为 $X_t$ 的密度，$s_t=\nabla\log\rho_t$ 为得分，则
+\[
+ \mathbb E[Z\mid X_t=x]=-t s_t(x),\qquad
+ \mathbb E[X_0\mid X_t=x]=\frac{x+t^2s_t(x)}{1-t}.
+\]
+二式相减，得到 $v_t(x)=-(x+t s_t(x))/(1-t)$。因此每一时刻速度都是梯度场，对应势函数为 $-(|x|^2/2+t\log\rho_t(x))/(1-t)$。这是内部时刻的公式，不能把 $t=1$ 直接代入分母。
+
+\paragraph{何时得到最优映射（原命题 16.5）？}
+考虑独立中心高斯端点，其协方差 $A,B$ 正定。记
+\[
+ H_t=(1-t)^2 A+t^2 B,\qquad
+ D=A^{1/2},\qquad C=D^{-1}BD^{-1}.
+\]
+联合高斯的条件均值等于线性回归。由于
+$\operatorname{Cov}(X_1-X_0,X_t)=tB-(1-t)A$，速度是 $[tB-(1-t)A]H_t^{-1}x$，矩阵相乘的次序不可颠倒。对白化变量 $D^{-1}X$，协方差变为 $K_t=(1-t)^2I+t^2C$。在 $C$ 的正交特征基中逐项微分平方根，得到
+$\frac{d}{dt}K_t^{1/2}=[tC-(1-t)I]K_t^{-1/2}$。右边恰是白化后的速度矩阵乘 $K_t^{1/2}$，且 $K_0^{1/2}=I$，所以
+\[
+ T_t^{\rm FM}=DK_t^{1/2}D^{-1},\qquad
+ T_1^{\rm FM}=DC^{1/2}D^{-1},\qquad
+ T^{\rm OT}=D^{-1}(DBD)^{1/2}D^{-1}.
+\]
+最后一式是将两端相连的正定对称映射，即平方成本的 Brenier 映射。流匹配的末端矩阵与 $C^{1/2}$ 相似，特征值皆正；它最优当且仅当它对称。将其转置并左右同乘 $D$ 可见，对称等价于 $AC^{1/2}=C^{1/2}A$。平方以及正定平方根的谱分解说明这又等价于 $AC=CA$，即 $AB=BA$。当 $A,B$ 可交换时，它们可同时正交对角化，两种映射沿每条共同主轴均放大 $\sqrt{\lambda_{1}/\lambda_{0}}$ 倍。
+
+\paragraph{例题（编者补充）：终点分布正确，成本仍可能偏高。}
+取 $A=\operatorname{diag}(4,1)$、$B=\left(\begin{smallmatrix}20&8\\8&5\end{smallmatrix}\right)$。求流匹配的末端矩阵，并与最优运输作定量比较。\textbf{解：}
+$D=\operatorname{diag}(2,1)$，白化后的 $C$ 的对角元都是 $5$，非对角元都是 $4$，故
+\[
+ C^{1/2}=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+ \qquad T=DC^{1/2}D^{-1}=\begin{pmatrix}2&2\\1/2&2\end{pmatrix}.
+\]
+直接相乘得 $TAT^\top=B$，但 $T$ 不对称。其运输成本为
+$\mathbb E|X_0-TX_0|^2=\operatorname{tr}(A+B)-2\operatorname{tr}(TA)=30-20=10$。最优映射的相应交叉项为 $\operatorname{tr}\bigl((DBD)^{1/2}\bigr)$，此处意指\emph{先取矩阵平方根，再取迹}。因为 $DBD$ 的迹为 $85$、行列式为 $144$，两个特征值平方根的和等于 $\sqrt{85+2\sqrt{144}}=\sqrt{109}$。最小成本是 $30-2\sqrt{109}<10$。这笔差额并非来自回归误差：我们使用的是精确的总体回归。
+
+\paragraph{换钟、高斯插值与 OU 扩散（原命题 16.6）。}
+沿直线桥换用单调绝对连续的时钟 $r=\lambda(t)$（两端固定），只会把速度改为 $\dot\lambda(t)v^{\rm lin}_{\lambda(t)}$，不会改变经过的分布。更一般地，取相互独立的 $X_0$ 与 $Z\sim N(0,\sigma^2 I)$，令 $X_t=a_t X_0+b_t Z$，其中 $a_t,b_t$ 在所论区间可微且为正。由 Tweedie 恒等式，
+\[
+ \mathbb E[X_0\mid X_t=x]=\frac{x+b_t^2\sigma^2 s_t(x)}{a_t},
+ \qquad \mathbb E[Z\mid X_t=x]=-b_t\sigma^2 s_t(x).
+\]
+按 $\dot a_t,\dot b_t$ 加权相加，得到
+\[
+ v_t(x)=\frac{\dot a_t}{a_t}x+
+ \left(\frac{\dot a_t b_t^2}{a_t}-\dot b_t b_t\right)\sigma^2s_t(x).
+\]
+取 $a_\tau=e^{-\tau},\ b_\tau=\sqrt{1-e^{-2\tau}}$（$\tau>0$），得 $v_\tau=-x-\sigma^2s_\tau$。另一方面，解 Ornstein--Uhlenbeck 方程 $dQ_\tau=-Q_\tau\,d\tau+\sqrt 2\,\sigma\,dB_\tau$：
+\[
+ Q_\tau=e^{-\tau}Q_0+\sqrt2\,\sigma\int_0^\tau e^{-(\tau-s)}\,dB_s.
+\]
+若初值与布朗运动独立，且 $Q_0$ 与 $X_0$ 同分布，则第二项是协方差为 $\sigma^2(1-e^{-2\tau})I$ 的独立高斯向量。因此每个固定时刻的边缘分布相同，并不意味着两种过程的路径律相同。取 $a_t=\cos(\pi t/2), b_t=\sin(\pi t/2)$，正是同一条边缘分布曲线改用时钟 $\tau=-\log\cos(\pi t/2)$；$t\uparrow1$ 对应 $\tau\to\infty$。
+
+\paragraph{随机插值（原定义 16.7）。}
+在原耦合之外独立抽取一个标准高斯向量 $Z$，再选绝对连续的 $\gamma$，使 $\gamma(0)=\gamma(1)=0$。令
+\[
+ X_t=I_t(X_0,X_1)+\gamma(t)Z .
+\]
+所有时刻共用同一个 $Z$，故给定潜变量 $(X_0,X_1,Z)$ 后，仍得到绝对连续路径，且端点不受扰动。若 $\partial_t I_t(X_0,X_1)+\dot\gamma(t)Z$ 的时空平方均值有限，对该速度取给定 $X_t=x$ 的条件均值，便得到新的欧拉速度场和相同形式的连续性方程。
+
+\Sec{one}{一步生成模型}
+\paragraph{一步指生成，不指训练。}
+设目标分布为 $\beta$。取非负差异量 $\mathcal D$，使 $\mathcal D(\alpha,\beta)=0$
+当且仅当 $\alpha=\beta$，并记 $E(\alpha)=\mathcal D(\alpha,\beta)$。
+先不限定模型族，把概率分布本身当成未知量。在能量具有一阶变分
+$\delta E/\delta\alpha$、相应空间梯度有意义时，形式上的 Wasserstein 下降流为
+\[
+ \partial_t\alpha_t+\nabla\!\cdot(\alpha_t v_t)=0,\qquad
+ v_t=-\nabla_x\frac{\delta E}{\delta\alpha}(\alpha_t).
+\]
+若该流全局适定，且收敛到全局极小点，则极限只能是 $\beta$。
+差异量的零点唯一，并不能替我们证明适定性或收敛性。若演化保持经验分布，
+$\alpha_t=n^{-1}\sum_i\delta_{X_i(t)}$，则只需沿粒子求解 $\dot X_i=v_t(X_i)$；
+固定 $n$ 的等权原子分布一般无法精确表示连续目标。
+
+以球面均匀概率测度 $\sigma$ 对各方向的\emph{半平方}一维 Wasserstein 距离求平均为例。
+写 $P_u x=u^\top x$。若投影后的单调输运由映射 $T_u$ 实现，则形式下降速度为
+\[
+ v(x)=\int_{\mathbb S^{d-1}}
+       \bigl[T_u(P_u x)-P_u x\bigr]u\,d\sigma(u).
+\]
+一维位移是标量，乘上 $u$ 才是原空间的速度。这里不能默认原子一定能由映射拆分；
+若一维最优解只是一份耦合，应另行处理条件重心及可微性，不能照抄映射公式。
+
+\paragraph{在参数空间下降，样本怎样运动？}
+令 $Z\sim\zeta$ 为易于采样的潜变量，$f_\theta$ 为生成器，训练目标为
+$H(\theta)=E((f_\theta)_\#\zeta)$。参数按欧氏梯度流
+$\dot\theta_t=-\nabla H(\theta_t)$ 更新。训练结束后，生成一个样本只需计算一次
+$f_\theta(Z)$，不必重新积分训练轨道。
+
+先看一般的参数曲线。设 $\theta_t$ 在 $[0,T]$ 上连续可微，
+$\theta\mapsto f_\theta(z)\in\mathbb R^d$ 对几乎处处的 $z$ 连续可微，导数关于
+$(t,z)$ 联合可测。记 $X_t=f_{\theta_t}(Z)$、
+$W_t=D_\theta f_{\theta_t}(Z)\dot\theta_t$，并假定
+$\int_0^T\mathbb E|W_t|\,dt<\infty$。
+以 $\eta_{t,x}$ 表示给定 $(t,X_t)=(t,x)$ 时潜变量的条件律
+（取关于时间和位置联合可测的分解）。则
+\[
+ v_t(x)=\mathbb E[W_t\mid X_t=x]
+       =\int D_\theta f_{\theta_t}(z)\dot\theta_t\,d\eta_{t,x}(z)
+\]
+给出 $\alpha_t=\operatorname{Law}(X_t)$ 的一个连续性方程速度。
+证明时，取时间和空间均紧支撑的光滑试验函数 $\varphi$。
+沿每条样本路径对 $\varphi(t,X_t)$ 用链式法则并对时间积分。
+由可积性可交换期望与积分，而梯度 $\nabla_x\varphi(t,X_t)$ 只依赖当前位置，
+故可将 $W_t$ 换成其条件均值。两端的试验函数为零，于是得到
+\[
+ \int_0^T\!\int \bigl(\partial_t\varphi+\nabla_x\varphi\cdot v_t\bigr)
+                \,d\alpha_t\,dt=0 .
+\]
+代入参数梯度流便得到训练诱导的速度。它取决于生成器的参数化；
+即使两个参数给出同一分布，也未必给出同一速度。另一个区别是小批量偏差：
+把 $\beta$ 换成经验律后，对非线性损失取参数梯度，所得梯度一般并非无偏估计。
+
+\paragraph{先求空间速度，再拟合残差。}
+另一条路线先选平滑相对熵、最大均值差异（MMD）、其他积分概率度量或去偏的
+Sinkhorn 散度，再用适当的一阶变分求出当前模型分布上的下降方向 $v_t$。
+这些损失的可微性须分别检查。以残差场 $U_\eta$ 在当前分布上作最小二乘拟合：
+\[
+ \min_\eta\int |U_\eta(x)-v_t(x)|^2\,d\alpha_t(x).
+\]
+步长为 $\tau$ 时，模型分布和生成器分别更新为
+\[
+ \alpha^+=(\mathrm{Id}+\tau U_\eta)_\#\alpha_t,\qquad
+ G^+(z)=G(z)+\tau U_\eta(G(z)).
+\]
+这是对空间速度作近似再离散；它不等于在原参数上做一次欧氏梯度下降，
+复合得到的 $G^+$ 也未必仍属于原先固定的参数族。
+
+\paragraph{Stein 变分梯度下降。}
+设目标有严格正的 $C^1$ 密度 $\rho_\beta$，记 $s_\beta=\nabla\log\rho_\beta$。
+令 $k$ 为可微的正定核，$\mathcal H$ 为其再生核希尔伯特空间，且一阶导数求值有界。
+假定 $k(y,\cdot)s_\beta(y)+\nabla_1 k(y,\cdot)$ 在 $\mathcal H^d$ 中关于
+$\alpha$ 可作 Bochner 积分，即其向量值平均存在。
+在 $\mathcal H^d$ 中，考虑下列带二次惩罚的方向选择问题：
+\[
+ \min_v\left\{\frac12\|v\|_{\mathcal H^d}^2
+ -\int\bigl(s_\beta\cdot v+\nabla\!\cdot v\bigr)\,d\alpha\right\}.
+\]
+用再生性质分别表示函数值及导数值，积分中的线性泛函便成为与下列向量的内积：
+\[
+ h_\alpha(x)=\int\bigl[k(y,x)s_\beta(y)+\nabla_1 k(y,x)\bigr]\,d\alpha(y).
+\]
+目标函数因此等于 $\tfrac12\|v-h_\alpha\|^2-\tfrac12\|h_\alpha\|^2$，
+唯一极小点为 $h_\alpha$。对光滑正密度，在变形及边界积分合法时，
+上述负号线性项正是沿 $(\mathrm{Id}+s v)_\#\alpha$ 的相对熵一阶导数：
+变量替换后的对数雅可比贡献 $-\nabla\!\cdot v$，目标对数密度贡献
+$-s_\beta\cdot v$。经验测度相对于连续目标的相对熵是无穷，但核积分仍然可以计算。
+在连续性方程中取 $v_t=h_{\alpha_t}$，粒子的显式一步就是
+\[
+ X_i^+=X_i+\frac{\tau}{n}\sum_{j=1}^n
+          \bigl[k(X_j,X_i)s_\beta(X_j)+\nabla_1k(X_j,X_i)\bigr].
+\]
+
+\paragraph{归一化核漂移。}
+对严格正的核 $K_\epsilon$，设分子绝对可积且分母有限。定义局部加权位移
+\[
+ B_\epsilon[\nu](x)=
+ \frac{\int (y-x)K_\epsilon(x,y)\,d\nu(y)}
+      {\int K_\epsilon(x,y)\,d\nu(y)} .
+\]
+对高斯核 $K_\epsilon(x,y)=\exp(-|x-y|^2/(2\epsilon))$，$\epsilon>0$，
+令 $q_\nu(x)=\int K_\epsilon(x,y)\,d\nu(y)$。核对 $x$ 的梯度等于
+$(y-x)K_\epsilon/\epsilon$，且该梯度有界，故可在积分号下求导。于是
+\[
+ B_\epsilon[\nu]=\epsilon\nabla\log q_\nu,\qquad
+ v_t=B_\epsilon[\beta]-B_\epsilon[\alpha_t]
+     =\epsilon\nabla\log(q_\beta/q_{\alpha_t}).
+\]
+从给定初始律出发，在连续性方程或粒子方程中反复更新这个速度。
+第一项指向数据的局部重心；减去自身的加权位移，可以抵消向自身团簇的聚拢。
+这不是从完全重合的粒子中重新造出多样性的机制：所有粒子都在同一点时，
+自身位移为零，而每个粒子的目标漂移相同。
+
+\paragraph{编者习题：一次抽样能否给出无偏梯度？}
+在实线上取 $f_\theta(z)\equiv\theta$，$\beta=(\delta_{-1}+\delta_1)/2$。
+令 $\mathcal D(\alpha,\nu)=W_2^4(\alpha,\nu)$。求精确的训练梯度，
+并与只抽一个目标样本时的平均训练梯度比较。
+
+\emph{解。} 从 $\delta_\theta$ 出发的耦合只有一种，故到 $\beta$ 的平方距离等于
+$\mathbb E(\theta-Y)^2=\theta^2+1$。全目标的梯度为 $4\theta(\theta^2+1)$。
+只抽一个 $Y$ 时，损失为 $(\theta-Y)^4$，其导数的期望为
+$4\mathbb E(\theta-Y)^3=4(\theta^3+3\theta)$。两者相差 $8\theta$；
+在 $\theta=0$ 处相等，在其他各点都不相等。偏差来自对经验目标施加非线性运算，
+并非求导时漏了常数。
+
+\Sec{moment}{矩测度：由一个凸势决定分布和映射}
+取正常、下半连续的凸函数 $u:\mathbb R^d\to\mathbb R\cup\{+\infty\}$，并设
+\[
+ 0<Z_u=\int e^{-u(x)}\,dx<\infty,\qquad
+ d\eta_u(x)=Z_u^{-1}e^{-u(x)}\,dx .
+\]
+有效定义域有正体积，所以其内部非空；边界是零测集，内部的凸函数又几乎处处可微。因而可先取 $X\sim\eta_u$，再观察随机向量 $\nabla u(X)$。它的分布
+$\mathfrak M(u)=(\nabla u)_\#\eta_u$ 称为 $u$ 的\textbf{矩测度}。这里的「矩」并不是说只记录若干阶矩。
+
+\textbf{哪些分布能够这样表示？}
+若密度光滑且分部积分没有边界项，则
+\[
+ \int y\,d\mathfrak M(u)=-Z_u^{-1}\int\nabla(e^{-u})\,dx=0 .
+\]
+要把这一结论推广到非光滑情形，不能只靠凸性。\textbf{本质连续}指扩展实值函数 $u$ 下半连续，且其不连续点集的 $(d-1)$ 维 Hausdorff 测度为零。
+\href{https://arxiv.org/abs/1304.0630}{Cordero-Erausquin 与 Klartag 的刻画定理}指出：对有限一阶矩的概率测度 $\alpha$，存在本质连续凸势使 $\mathfrak M(u)=\alpha$，当且仅当 $\alpha$ 的重心是原点，且其支集不包含在任何仿射超平面内。势的自变量可作平移，函数值可加常数；除此以外，势是唯一的。事实上，令 $\tilde u(x)=u(x-a)+b$，归一化消去 $b$；让输入平移 $a$ 后，所得梯度的分布仍不变。
+
+\textbf{最大相关与熵。}
+把两个给定边缘分布 $\eta,\alpha$ 的所有联合分布记为 $\Pi(\eta,\alpha)$。最大相关指最大化内积期望，而非归一化的相关系数：
+\[
+ C_\alpha(\eta)=\sup_{\pi\in\Pi(\eta,\alpha)}\int x\cdot y\,d\pi
+ =\inf_{v\ {\rm convex}}\left\{\int v\,d\eta+\int v^*\,d\alpha\right\}.
+\]
+这里 $v^*(y)=\sup_x\{x\cdot y-v(x)\}$；限取积分有定义的势，最大相关可为 $+\infty$。在仅有一阶矩时，取积分有意义的耦合，不作无穷量之差。对偶上界来自 $x\cdot y\le v(x)+v^*(y)$，等号成立恰在 $y\in\partial v(x)$；对偶等值则是输运对偶定理的结论。若两边缘均有二阶矩，把 $|x-y|^2$ 展开即可得到
+\[
+ 2C_\alpha(\eta)=\int |x|^2\,d\eta+\int |y|^2\,d\alpha-W_2^2(\eta,\alpha).
+\]
+对密度 $r$ 定义 $H(r\,dx)=\int r\log r\,dx$，约定 $0\log 0=0$；没有密度时取 $+\infty$。参照测度是 Lebesgue 测度，并非概率测度，故此处的熵可以为负。
+
+设 $\alpha$ 满足上述刻画定理的条件。在具有有限一阶矩的概率测度中极小化 $F(\eta)=H(\eta)+C_\alpha(\eta)$，所得极小元恰是满足矩测度方程的本质连续凸势所给的 $\eta_u$，且仅差平移。说明如下。
+
+\textbf{存在性与必要性。}
+平移 $\eta$ 使最大相关增加 $a\cdot\int y\,d\alpha=0$，且不改变熵，故可令极小化序列重心为零。支集不落在超平面内，保证 $C_\alpha(\eta)\ge c_\alpha\int |x|\,d\eta$，其中 $c_\alpha>0$。把密度与正比于 $e^{-\varepsilon|x|}$ 的概率密度比较，由相对熵非负得
+\[
+ H(\eta)\ge -\varepsilon\int |x|\,d\eta
+              -\log\int e^{-\varepsilon|x|}\,dx .
+\]
+取 $\varepsilon<c_\alpha$，即可控制一阶矩、取得紧性，再以相应的下半连续性得到极小元。设 $u$ 是极小元处的最优对偶势；固定 $u$ 后的目标函数处处不小于 $F$，而在该极小元处二者相等。因此极小元也极小化 $H(\eta)+\int u\,d\eta$。归一化后，后者与以 $\eta_u$ 为参照的相对熵仅差常数，故最优密度为 $Z_u^{-1}e^{-u}$。最优耦合达到对偶等号；在可微点，次梯度只含 $\nabla u(x)$，于是目标分布确为 $\mathfrak M(u)$。势在定义域边界上的本质连续性并不由内部的一阶条件推出，严格论证见 \href{https://arxiv.org/abs/1507.04187}{Santambrogio，第 4 节}。
+
+\textbf{充分性：为何驻点是全局极小元？}
+先以紧支撑、有限熵的 $\nu$ 作比较。设 $T=\nabla v$ 把 $\eta_u$ 最优地输送到 $\nu$；沿 $((1-t){\rm Id}+tT)_\#\eta_u$ 记目标函数的右下导数为 $D^+F$。输运熵的单侧导数估计和最大相关的可行耦合分别给出
+\[
+ D^+F\ge \int(d-\Delta^{\rm ac}v)\,d\eta_u
+       +\int(\nabla v-x)\cdot\nabla u\,d\eta_u .
+\]
+其中 $\Delta^{\rm ac}v$ 是分布拉普拉斯测度的绝对连续部分的密度，不可简单地用它代替整个测度。由边界估计 $\int x\cdot\nabla u\,d\eta_u\le d$，再记 $r=Z_u^{-1}e^{-u}$，可得
+\[
+ D^+F\ge -\int r\,\Delta^{\rm ac}v\,dx-\int\nabla v\cdot\nabla r\,dx\ge0 .
+\]
+最后一步中，$\Delta v$ 的奇异部分非负，故把第一项改为 $-\int r\,d(\Delta v)$ 只会降低下界；再截断并作分部积分，两项相消。紧支撑目标允许选取有界梯度的势，而密度的衰减与 $\nabla r$ 的可积性保证截断误差消失。
+
+熵沿二次输运测地线为凸函数。对具有二阶矩的目标，上述极化恒等式中二阶矩项与负的距离平方项的曲率下界相抵，故 $C_\alpha$ 也沿测地线凸。仅有一阶矩的目标则须用逼近，不能在恒等式中硬减两个无穷量。由凸性，右下导数非负给出 $F(\nu)\ge F(\eta_u)$；以熵和最大相关同时收敛的紧支撑竞争者逼近一般竞争者，即得全局极小性。平移以外的唯一性来自凸性等号情形，而不是从「存在平移不变性」反推唯一性。见上述论文第 3 节及命题 5.1。
+
+\textbf{用于生成的共轭版本。}
+\href{https://arxiv.org/abs/2503.10576}{Vesseron、Béthune 与 Cuturi} 考虑的是另一个问题：若目标概率测度 $\beta$ 对 Lebesgue 测度绝对连续，且支撑在紧凸集上，则存在凸势 $w$，使
+\[
+ \beta=(\nabla w^*)_\#\eta_w,\qquad d\eta_w(z)=Z_w^{-1}e^{-w(z)}\,dz .
+\]
+决定抽样密度的是 $w$，决定推前映射的是它的共轭 $w^*$。这不是把上一条刻画定理的字母换一换；此处既不要求 $\beta$ 居中，也不能仅凭这个存在性结果断言唯一。
+
+\textbf{编者习题：一条边界能否改变重心？}
+在实线上，分别计算 $u(x)=|x|$ 和 $v(x)=x$（$x\ge0$，否则取 $+\infty$）的矩测度。为什么第二个答案不与刻画定理矛盾？
+
+\textbf{解。} 第一例的归一化常数为 $2$，梯度在两侧依次为 $-1,1$，两侧各有一半概率；原点不可微，但单点质量为零。因此 $\mathfrak M(u)=(\delta_{-1}+\delta_1)/2$。第二例的归一化常数为 $1$，梯度在输入分布下几乎处处等于 $1$，故 $\mathfrak M(v)=\delta_1$。直接积分也给出 $-\int_0^\infty(e^{-x})'\,dx=1$，缺掉的正是零点处的边界项。扩展实值函数 $v$ 在零点不连续，而单点的 $\mathcal H^0$ 测度为 $1$；这里不满足本质连续性。
+
+\Sec{attention}{沿网络深度看自注意力}
+\paragraph{一个词元的速度由整组词元决定。}
+把第 $i$ 个词元的表示记为 $x_i\in\mathbb R^d$。给定查询矩阵、键矩阵
+$Q,K\in\mathbb R^{r\times d}$ 和值矩阵 $V\in\mathbb R^{d\times d}$，
+令 $s(x,y)=\langle Qx,Ky\rangle$。在只保留单头自注意力的残差层中，
+词元先按相似程度对其余词元及自身赋权，再把值向量的加权和加回原位置。
+设网络共有 $T$ 层，每层步长为 $\tau=1/T$，则原式（16.37）写成
+\[
+ w_{ij}=\frac{e^{s(x_i,x_j)}}{\sum_{k=1}^{n}e^{s(x_i,x_k)}},
+ \qquad x_i^+=x_i+\tau\sum_{j=1}^{n}w_{ij}Vx_j .
+\]
+各行权重之和都是 $1$，但不同词元看到的权重一般不同。
+
+\paragraph{从逐点更新到质量守恒。}
+记 $\theta=(Q,K,V)$，用经验分布 $\alpha=n^{-1}\sum_i\delta_{x_i}$
+描述这组词元。在分母和分子均有意义时，定义
+\[
+ \Gamma_{\theta}[\alpha](x)=
+ \frac{\int Vy\,e^{s(x,y)}\,\mathrm d\alpha(y)}
+      {\int e^{s(x,y)}\,\mathrm d\alpha(y)} .
+\]
+代入经验分布，两个 $1/n$ 恰好约去。于是从第 $\ell$ 层到后一层的变化
+就是把每个原子沿同一个映射搬运，即原式（16.38）：
+\[
+ \alpha^{(\ell+1)}
+ =\bigl(\mathrm{Id}+\tau\Gamma_{\theta^{(\ell)}}[\alpha^{(\ell)}]\bigr)_{\#}
+   \alpha^{(\ell)},\qquad 0\leq \ell<T .
+\]
+这一步是恒等式，并不要求词元数趋于无穷。若把深度变量写成 $t=\ell/T$，
+原稿给出的连续模型是
+\[
+ \partial_t\alpha_t+\operatorname{div}
+       \bigl(\alpha_t\Gamma_{\theta_t}[\alpha_t]\bigr)=0 .
+\]
+\emph{编者补证。}用光滑紧支撑的试验函数 $\varphi$ 检查一步推送。若该步
+速度为 $g$，则 $\int\varphi\,\mathrm d\alpha^+-\int\varphi\,\mathrm d\alpha$
+的一阶项是 $\tau\int\nabla\varphi\cdot g\,\mathrm d\alpha$，余项绝对值
+不超过 $\tfrac12\tau^2\|D^2\varphi\|_\infty\int |g|^2\,\mathrm d\alpha$。
+因此原式（16.39）是形式上的深度极限；仅给出一组任意层参数，不能断言
+插值轨道收敛。有限词元、参数为同一有界连续时间函数在网格上的取值时，
+可直接对有限维粒子方程使用欧拉法：速度对位置局部利普希茨，且最大词元
+模长的增长率不超过 $\|V_t\|$ 乘以该模长，从而在有限深度区间上有一致界。
+
+\paragraph{高斯权重与均值漂移。}
+另一种注意力用距离而不是内积给权。设 $\varepsilon>0$，写
+\[
+ k_\varepsilon(x,y)=e^{-\|x-y\|^2/(2\varepsilon)},\quad
+ \rho(x)=\int k_\varepsilon(x,y)\,\mathrm d\alpha(y),\quad
+ m(x)=\frac{\int y k_\varepsilon(x,y)\,\mathrm d\alpha(y)}{\rho(x)} .
+\]
+对任意概率分布，$\rho(x)>0$。注意 $\nabla_x k_\varepsilon
+=(y-x)k_\varepsilon/\varepsilon$，且此导数有界，故可在积分号下求导。
+原式（16.40）便是
+\[
+ M[\alpha](x):=m(x)-x=\varepsilon\nabla\log\rho(x).
+\]
+阻尼更新 $x^+=(1-\tau)x+\tau m(x)$ 是以 $M[\alpha]$ 为速度的显式欧拉步。
+这里移向局部均值的是差向量 $m(x)-x$，不是把 $m(x)$ 直接当作速度。
+在每一层都重算权重，连续模型相应为
+$\partial_t\alpha_t+\operatorname{div}(\alpha_t M[\alpha_t])=0$。
+
+\paragraph{空间梯度不等于分布能量的梯度。}
+回到内积权重。为保证以下运算合法，可先令 $\alpha$ 及其扰动具有紧支撑。
+若 $V=Q^\top K$，记
+$\Phi_\alpha(x)=\int e^{s(x,y)}\,\mathrm d\alpha(y)$，
+$U_\alpha=\log\Phi_\alpha$。对固定的分布求空间导数，有
+\[
+ \nabla_x U_\alpha(x)
+ =\frac{\int Q^\top Ky\,e^{s(x,y)}\,\mathrm d\alpha(y)}{\Phi_\alpha(x)}
+ =\Gamma_\theta[\alpha](x).
+\]
+这并不说明它是能量 $F(\alpha)=\int U_\alpha(x)\,\mathrm d\alpha(x)$
+的 Wasserstein 梯度。事实上，让 $\alpha$ 沿质量为零的有符号方向 $h$ 变化，
+外层积分给出 $\int U_\alpha\,\mathrm dh$，内层的对数配分函数也要随之变化。
+交换内外积分，得到一阶变分（可相差常数）
+\[
+ \frac{\delta F}{\delta\alpha}(z)
+ =U_\alpha(z)+
+   \int\frac{e^{s(x,z)}}{\Phi_\alpha(x)}\,\mathrm d\alpha(x).
+\]
+右端第二项记录了键的分布变化对所有查询的影响。忽略它，正是把两种梯度
+混为一谈的原因。这个计算只检验上述候选能量，不排除特定模型另有变分结构。
+
+\paragraph{习题与解析（编者补充）。}
+在直线上令 $Q=K=V=1$、$\alpha=\delta_a$，其中 $a\ne0$。
+分别沿点质量平移和冻结分布求导，说明上述区别在最简单的例子中已经出现。
+\emph{解：}若分布冻结，$\Phi_\alpha(x)=e^{xa}$，故 $U_\alpha'(x)=a$，
+注意力在唯一词元处的速度就是 $a$。若把点质量沿 $a+t$ 平移，
+则 $F(\delta_{a+t})=(a+t)^2$，在 $t=0$ 的导数为 $2a$。
+再用一阶变分核对：第二项为 $e^{az-a^2}$，其空间导数在 $z=a$ 等于 $a$；
+两项相加恰得 $2a$。当 $a=0$ 时两种结果都为零，反而看不出差别。
+
+\Sec{gauss}{高斯分布族上的流}
+一条分布曲线的均值和协方差往往不足以确定其演化。高斯族却有一个特殊之处：只要速度场是仿射的，高斯初值便始终保持高斯。这里要区分三个问题：原方程是否保持高斯性，只允许在高斯族中运动时如何求最速下降，以及一般分布的矩能否独立演化。
+
+\paragraph{仿射速度为何保持高斯性？}
+设初始分布为 $N(m_0,S_0)$，$S_0$ 正定。给定局部可积的向量 $b_t$ 与矩阵 $A_t$，令
+\[
+ v_t(x)=b_t+A_t(x-m_t),\qquad
+ \dot m_t=b_t,\quad \dot S_t=A_tS_t+S_tA_t^\top .
+\]
+相应的 $N(m_t,S_t)$ 是连续性方程的一个精确解，而非以高斯拟合真实密度的近似。事实上，令 $\dot\Phi_t=A_t\Phi_t$，$\Phi_0=I$。特征线满足
+\[
+ X_t=m_t+\Phi_t(X_0-m_0),\qquad S_t=\Phi_t S_0\Phi_t^\top .
+\]
+基本解矩阵可逆，故在解存在的时间内 $S_t$ 正定。取均值与协方差便得上述两式；把测试函数沿特征线求导，即得连续性方程的弱形式。若某泛函的 Wasserstein 梯度在高斯输入处为 $b+A(x-m)$，且 $A$ 对称，则其下降流的矩方程取上述两式的负号。这构造出原偏微分方程的高斯解；只有在所选解类中另有唯一性时，才能断言它就是该初值的一切解。
+
+反过来，给定光滑的高斯曲线，令 $b=\dot m$，解对称矩阵方程 $AS+SA=\dot S$。在 $S$ 的正交特征基下，若特征值为 $s_i>0$，就有 $A_{ij}=\dot S_{ij}/(s_i+s_j)$，因而对称解唯一。这里矩阵分量指同一时刻、同一基下的矩阵元，并非对随时间转动的基中分量求导。速度是势函数 $b^\top x+(x-m)^\top A(x-m)/2$ 的梯度。若另一有限动能切向梯度 $V$ 给出同一密度变化，则 $W=V-v$ 满足 $\operatorname{div}(\rho W)=0$。按弱形式，$W$ 与一切光滑紧支撑函数的梯度正交；而 $W$ 又在这些梯度的 $L^2(\rho)$ 闭包中，故 $W=0$。不能删去梯度要求：二维标准高斯在匀速旋转下静止，旋转速度却不为零。
+
+\paragraph{哪些泛函给出精确的高斯解？}
+以下把\emph{下降}速度统一写作 $h+C(x-m)$；给出 $h,C$ 就等于给出了 $\dot m=h$ 和 $\dot S=CS+SC$（下列 $C$ 均对称）。目标为 $N(\bar m,Q)$，$Q$ 正定，记 $e=m-\bar m$，$D=Q^{-1}$。下列平方距离均没有预乘 $1/2$。
+
+\begin{itemize}
+\item 若泛函在所有分布上只依赖一、二阶矩，即 $f(\alpha)=g(m,S)$，则 $h=-\nabla_m g$，$C=-2\nabla_S g$；矩阵导数采用对称 Frobenius 内积。对零总质量的扰动 $\eta$，均值变分是 $\int x\,d\eta$，协方差变分是 $\int(x-m)(x-m)^\top d\eta$，因为中心化产生的交叉项积分为零。因此第一变分略去常数就是线性函数加二次型，对空间变量求导给出所列速度。
+\item 二次势能 $\int(x^\top Bx/2+\ell^\top x)\,d\alpha$ 对应 $h=-Bm-\ell$，$C=-B$。相互作用能 $\tfrac14\iint(x-y)^\top G(x-y)\,d\alpha(x)d\alpha(y)$ 对应 $h=0$，$C=-G$；变分时两份边缘各贡献一次。此处 $B,G$ 均对称。
+\item 相对熵 $\int\rho\log(\rho/\rho_\gamma)\,dx$ 对应 $h=-De$，$C=S^{-1}-D$，因为对数密度比的梯度是 $-S^{-1}(x-m)+D(x-\bar m)$。于是 $\dot S=2I-DS-SD$。相对 Fisher 信息 $\mathcal I=\int|\nabla u|^2\rho\,dx$（$u=\log(\rho/\rho_\gamma)$）对应 $h=-2D^2 e$，$C=2(S^{-2}-D^2)$。后一结论并非假设矩阵可交换：对 $\mathcal I/2$ 分部积分所得第一变分为
+\[
+ -\Delta u-\tfrac12|\nabla u|^2-\nabla u\cdot\nabla\log\rho_\gamma .
+\]
+代入高斯密度后是二次函数，二次项中的交叉乘积相消，再乘二并取负梯度即可。一般密度的 Fisher 流是四阶方程，高斯族的闭合是此处的特殊性质。
+\item 对 $W_2^2(\alpha,\gamma)$，令 $M=S^{-1/2}(S^{1/2}QS^{1/2})^{1/2}S^{-1/2}$。最优映射是 $T(x)=\bar m+M(x-m)$，下降速度为 $2(T(x)-x)$，故 $h=-2e$，$C=2(M-I)$。
+\item 二次核 $k(x,y)=(x^\top y)^2$ 的平方最大均值差异等于 $\|R\|_{\mathrm F}^2$，其中 $R=S+mm^\top-Q-\bar m\bar m^\top$ 是\emph{未中心化}二阶矩之差。第一变分是 $2x^\top R x$，故 $h=-4Rm$，$C=-4R$。相同的未中心化二阶矩已经足以使该量为零，不必同分布。
+\end{itemize}
+
+\paragraph{两种常用的正则化或投影距离。}
+平方欧氏代价、熵系数 $\epsilon>0$ 下，去偏的 Sinkhorn 差异在高斯族上等于 $|e|^2$ 加一个协方差项。定义
+\[
+ \tau(r)=\frac{\sqrt{\epsilon^2+16r^2}-\epsilon}{4r},\quad
+ B=Q^{1/2}SQ^{1/2},\quad
+ M_\epsilon=Q^{1/2}\tau(B^{1/2}) B^{-1/2}Q^{1/2}.
+\]
+正定矩阵的函数按特征值计算。交叉耦合里 $Y$ 给定 $X=x$ 的条件均值为 $\bar m+M_\epsilon(x-m)$；自耦合则为 $m+\tau(S)(x-m)$。二次代价的软变换对 $x$ 的梯度等于 $2x$ 减去两倍条件均值。交叉势减去自势后，得到 $h=-2e$ 和 $C=-2[\tau(S)-M_\epsilon]$。方括号内正是协方差项的 Frobenius 梯度。此处先验证了环境空间中的速度为仿射场，不能仅由高斯族上的函数值推出这一点。若 $Q=I$，$S$ 的每个特征值 $s$ 沿下降流满足
+\[
+ \dot s=4\sqrt{s+\epsilon^2/16}-4\sqrt{s^2+\epsilon^2/16}.
+\]
+相应速度的线性系数为 $\dot s/(2s)$，并不是 $\dot s$ 本身。
+
+对切片距离，取球面的均匀概率测度 $\nu$。沿单位向量 $\theta$ 投影后，高斯的均值为 $\theta^\top m$，方差为 $a=\theta^\top S\theta$；记目标方差 $q=\theta^\top Q\theta$。一维最优映射的斜率为 $\sqrt{q/a}$。将各方向的平方距离平均，得到
+\[
+ \mathrm{SW}_2^2=\int\bigl[(\theta^\top e)^2+(\sqrt a-\sqrt q)^2\bigr]\,d\nu(\theta).
+\]
+把各方向上一维的下降速度提升回原空间并平均，仍是仿射场：
+\[
+ h=-2e/d,\qquad C=-2\int (1-\sqrt{q/a})\,\theta\theta^\top\,d\nu(\theta).
+\]
+均值项中的 $1/d$ 来自 $\int\theta\theta^\top d\nu=I/d$，不能把归一化球面测度误当作方向求和。
+
+\paragraph{一维检验。}
+用标准差 $s>0$ 而非方差作坐标，则 $N(m,s^2)$ 与 $N(n,t^2)$ 的 $W_2^2$ 就是 $(m-n)^2+(s-t)^2$。高斯族因而是开半平面，在这个坐标系中只需对限制泛函作普通欧氏梯度下降。以目标标准差 $t$ 为例，记
+\[
+ \psi_\epsilon(r)=-\frac{\sqrt{\epsilon^2+16r^2}-\epsilon}{2}
+ -\frac{\epsilon}{2}\log\frac{2\epsilon}{\sqrt{\epsilon^2+16r^2}+\epsilon}.
+\]
+去偏的 Sinkhorn 差异即 $(m-n)^2+\psi_\epsilon(st)-[\psi_\epsilon(s^2)+\psi_\epsilon(t^2)]/2$；这是交叉正则化代价减去两项自身代价的一半。求导得 $\psi'_\epsilon(r)=-2\tau(r)$，与上述速度一致。紧凑版原稿提到的列表在该节源码中只有表题或引语、没有表体；以上各项均从保留下来的定义与证明展开，未把推导所得的式子冒作原表。
+
+\paragraph{只在高斯族中运动。}
+设 $F(m,S)=f(N(m,S))$。即使原方程不保持高斯性，也可以在高斯族内寻找最速下降方向。这相当于把环境梯度在 $L^2(N(m,S))$ 中正交投影到仿射梯度场；若采用限制在高斯族上的 JKO 步，离散极限的识别还须有相应的存在性、正则性与收敛条件。对任意切速度 $b+A(x-m)$（$A=A^\top$），记 $G=\nabla_S F$。由矩方程与迹的循环性，
+\begin{align*}
+ dF[b,AS+SA]
+ &=\nabla_m F\cdot b+\operatorname{tr}(G(AS+SA))\\
+ &=\int [\nabla_m F+2G(x-m)]\cdot[b+A(x-m)]\,dN(m,S)(x).
+\end{align*}
+第二式用到对称性使 $\operatorname{tr}(GAS)=\operatorname{tr}(GSA)$，并未交换矩阵。由内积表征，限制梯度为 $\nabla_m F+2G(x-m)$；因此 $\dot m=-\nabla_m F$，$\dot S=-2(SG+GS)$。
+
+\paragraph{同矩高斯投影不扩大距离。}
+对任意有限二阶矩分布 $\alpha$，令 $P\alpha=N(m_\alpha,S_\alpha)$，此处允许协方差半正定。Gelbrich 不等式给出
+\[
+ W_2^2(P\alpha,P\beta)
+ =|m_\alpha-m_\beta|^2+
+ \operatorname{tr}\!\left(S+Q-2(S^{1/2}QS^{1/2})^{1/2}\right)
+ \le W_2^2(\alpha,\beta),
+\]
+其中 $S=S_\alpha$，$Q=S_\beta$。证明时任取耦合，记中心化后的交叉协方差为 $K$。若 $S,Q$ 正定，联合协方差的半正定性给出 $K=S^{1/2}LQ^{1/2}$，$\|L\|_{\rm op}\le1$（用两侧逆平方根归一化，再取 Schur 补）。由算子范数与核范数的对偶性，
+$\operatorname{tr}K\le\|Q^{1/2}S^{1/2}\|_*=\operatorname{tr}\bigl[(S^{1/2}QS^{1/2})^{1/2}\bigr]$。
+这里最后一式表示矩阵\emph{先开方再取迹}。在平方位移的期望中，交叉项恰是 $-2\operatorname{tr}K$，对所有耦合取下确界即得不等式。奇异时给协方差对角块各加 $\eta I$，保持交叉块不变，联合矩阵仍半正定；令 $\eta\downarrow0$，利用矩阵平方根的连续性。高斯两侧距离的等式来自高斯最优输运公式。
+
+由此得到原稿归于 Hugo Lavenant 的判据：若对所有 $\alpha$ 有 $f(P\alpha)\le f(\alpha)$，则从高斯 $\gamma$ 出发，在完整空间作一次 JKO 极小化时，每个极小点 $\eta$ 的投影 $P\eta$ 也是极小点。因为 $P\gamma=\gamma$，投影既不增加能量，也不增加到 $\gamma$ 的平方距离。故极小点若唯一必为高斯；不唯一时只能保证存在高斯极小点，且结论以极小点确实存在为前提。
+
+\paragraph{不仅高斯分布才有矩闭合。}
+对于在完整空间上只依赖 $m,S$ 的能量，前面的第一变分计算并未用到高斯性。因此任意足够正则的初始分布都满足同样的矩方程；但具有相同的矩，并不意味着其分布会变成高斯。
+
+还有一个精确的一维矩判据。设 $\Omega$ 连通开，$\varphi\in C^2(\Omega)$，$z=\int\varphi\,d\alpha$。假设 $\varphi$、$|\nabla\varphi|^2$ 可积，且演化、微分与边界处理均有意义。对能量 $g(z)$，第一变分为 $g'(z)\varphi$，沿下降流便有
+\[
+ \dot z=-g'(z)\int |\nabla\varphi|^2\,d\alpha .
+\]
+右端对任意分布和任意光滑 $g$ 都仅依赖 $z$，当且仅当 $|\nabla\varphi|^2=a+b\varphi$，其中 $a,b$ 为常数。充分性直接来自积分。必要性只取 $g(s)=s$：先比较点质量可知 $|\nabla\varphi|^2=q(\varphi)$；再取任意两点，以所有权重作混合，并与具有同一 $\varphi$ 值期望的点质量比较。由于 $\varphi(\Omega)$ 是区间，得到 $q((1-t)u+tv)=(1-t)q(u)+tq(v)$，故 $q$ 仿射。
+
+在任意不含临界点的连通开区域，取 $c$ 在该区域的值域内，令
+\[
+ r(x)=\int_c^{\varphi(x)}\frac{ds}{\sqrt{a+bs}} .
+\]
+于是 $|\nabla r|=1$，且 $\varphi=c+\sqrt{a+bc}\,r+br^2/4$，包括 $b=0$ 的情形。反过来，若 $|\nabla r|=1$，$\varphi=c+\kappa r+\lambda r^2/2$，则 $|\nabla\varphi|^2=\kappa^2-2\lambda c+2\lambda\varphi$。这是正则区域上的表征，不要求距离型坐标穿越临界点。
+
+\paragraph{习题与解析（编者补充）：投影下降与精确下降何时不同？}
+取一维能量 $f(\alpha)=\int x^4\,d\alpha/4$，从 $N(0,s_0^2)$、$s_0>0$ 出发。原方程下降速度为 $-x^3$，特征线解为 $X_t=X_0/\sqrt{1+2tX_0^2}$。对每个 $t>0$，$|X_t|<(2t)^{-1/2}$；所得分布并非非退化高斯。若限制在高斯族，则对称性保持零均值，限制能量为 $3s^4/4$，欧氏标准差坐标满足 $\dot s=-3s^3$，故 $s_t=s_0/\sqrt{1+6s_0^2t}$。也可直接将 $-x^3$ 投影到线性场 $cx$：正交条件给出 $c=-\mathbb E[X^4]/\mathbb E[X^2]=-3s^2$，恰有 $\dot s=cs$。两条曲线初始方差导数都是 $-6s_0^4$，但一条立刻具有有界支撑，另一条始终具有全实轴支撑。这说明方差的初始变化率吻合，不能代替分布方程的验证。
+
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
