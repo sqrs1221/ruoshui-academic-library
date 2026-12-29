@@ -1,0 +1,428 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\expandafter\def\csname pg-discrete\endcsname{9}
+\expandafter\def\csname pg-algorithms\endcsname{12}
+\expandafter\def\csname pg-continuous\endcsname{12}
+\begin{document}
+\begin{center}
+\vspace*{13mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{13mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries Kantorovich 松弛\par}
+\vspace{6mm}
+{\Large 从有限运输矩阵到一般测度的耦合\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第三章 · 中文译校\qquad 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自作者 \emph{Optimal Transport for Machine Learners} 紧凑教学版第三章。
+以 \href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/kantorovich.tex}{固定章节源码}
+及同提交 \href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=9}{PDF 第 9–14 页}为准。
+本章为作者配套教学文档，按同库 MIT 许可发布，许可原文附后。
+编者补证及新增习题单列，不计作新增译页。本册不计作巴黎高师数学系正式归档讲义。
+读者反馈请通过公众号「三千弱水杂谈」。
+\par\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{discrete}{3.1 离散松弛：支撑、极点与置换分解}\hfill 原稿第 9–12 页\par
+\noindent\hyperlink{algorithms}{3.2 线性规划算法}\hfill 原稿第 12 页\par
+\noindent\hyperlink{continuous}{3.3 一般测度的松弛}\hfill 原稿第 12–14 页\par
+\noindent\hyperlink{practice}{编者习题与详解}\hfill 本册末\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+\clearpage
+\noindent\textbf{读前准备。}
+上一章的 Monge 映射要求一个源点把质量送往一个目标位置；
+本章放宽为耦合：源点可以把质量分给多个目标点。
+离散情形先看行、列和是否匹配，再讨论成本；
+一般测度情形把“行、列和”换成两个坐标投影的推前测度。
+要区分三个问题：可行计划是否存在、下确界能否取到、取得最小值的计划能否由映射产生。
+
+\Sec{discrete}{3.1 离散松弛}
+\paragraph{把质量分开运送}
+设源测度与目标测度分别为 $\alpha=\sum_i a_i\delta_{x_i}$ 与 $\beta=\sum_j b_j\delta_{y_j}$。与置换 $\sigma$ 或映射 $T$ 不同，耦合矩阵 $P\in\mathbb R_+^{n\times m}$ 允许同一起点的质量分赴几个终点：$P_{ij}$ 就是从 $x_i$ 运往 $y_j$ 的质量。可行性的全部要求是质量守恒：
+\[
+ U(a,b)=\{P\ge0:P\mathbf1_m=a,\ P^{\mathsf T}\mathbf1_n=b\}.
+\]
+这里 $\mathbf1_k$ 是由 $k$ 个一组成的列向量；两个向量等式分别要求 $\sum_jP_{ij}=a_i$、$\sum_iP_{ij}=b_j$。
+
+设 $a\in\Delta_n,b\in\Delta_m$，其中 $\Delta_k$ 表示由 $k$ 个非负分量组成的概率向量全体。独立抽取起点和终点标签，得到乘积耦合 $D=a\otimes b$，即 $D_{ij}=a_ib_j$。对另一指标求和即知 $D\in U(a,b)$。因此乘积耦合总能证明可行集非空，但它一般不是最优解。
+
+\paragraph{何时独立分配已经最优？}
+删去质量为零的行、列，并设成本矩阵 $C$ 的各项均有限。记 $\langle C,P\rangle=\sum_{i,j}C_{ij}P_{ij}$。乘积耦合最优，当且仅当所有可行耦合都最优。一个方向显然。反过来，若 $D$ 最优，任取 $Q\in U(a,b)$。由于 $D$ 的每一项均为正，可取充分小的 $t>0$，使 $R=(1+t)D-tQ$ 各项非负。其行和、列和仍为 $a,b$，且
+\[
+ D=\frac{1}{1+t}R+\frac{t}{1+t}Q .
+\]
+右侧两方案的成本均不低于 $D$；两者成本的严格正权平均却恰为 $D$ 的成本，故两者均与之相等。于是任意 $Q$ 都最优。换言之，独立分配最优恰好是整个运输多面体上成本为常数的退化情形。
+
+\paragraph{线性规划与最优值的曲率}
+离散康托罗维奇问题的最优值为
+\[
+ L_C(a,b)=\min_{P\in U(a,b)}\langle C,P\rangle .
+\]
+达到最小值的 $P$ 称为最优耦合或最优运输方案。固定 $C$ 时，此值关于两个边缘分布联合凸；固定 $a,b$ 时，此值关于 $C$ 凹。
+为证明前者，令 $P_0,P_1$ 分别为边缘 $(a_0,b_0),(a_1,b_1)$ 的最优方案，$0\le t\le1$。令 $a_t=(1-t)a_0+ta_1$，$b_t$ 同理。由于 $P_t=(1-t)P_0+tP_1\in U(a_t,b_t)$，有
+\[
+ L_C(a_t,b_t)\le\langle C,P_t\rangle=(1-t)L_C(a_0,b_0)+tL_C(a_1,b_1).
+\]
+另一方面，对固定边缘的每个可行 $P$，有
+\[
+ \langle(1-t)C_0+tC_1,P\rangle\ge(1-t)L_{C_0}(a,b)+tL_{C_1}(a,b).
+\]
+对左边取最小值，即得关于成本的凹性。
+
+\paragraph{用约束算子的秩控制支撑大小}
+设 $\mathcal A:\mathbb R^{n\times m}\to\mathbb R^q$ 线性，$d\in\mathbb R^q$。考虑在 $P\ge0,\ \mathcal A(P)\le d$ 下极小化 $\langle C,P\rangle$，其中不等式按分量理解。若有可行点且目标有下界，则存在一个最优解 $P^\star$，其正元素个数不超过 $\operatorname{rank}\mathcal A=\dim(\operatorname{Im}\mathcal A)$。将不等式换成 $\mathcal A(P)=d$，结论仍成立。
+
+证明如下。非空多面体上线性目标有下界时，由线性规划的最优值可达定理，存在最优点。在最优点中选择正元素最少的一个，记其支撑为 $S$。若 $|S|>\operatorname{rank}\mathcal A$，则把 $\mathcal A$ 限制到仅在 $S$ 上可能非零的矩阵空间后，其核非平凡。故存在非零矩阵 $H$，支撑包含在 $S$ 内且 $\mathcal A(H)=0$。对足够小的 $t>0$，两个扰动 $P^\star\pm tH$ 仍非负，约束算子的值也没有变化。若 $\langle C,H\rangle\ne0$，其中必有一个成本更低，与最优性矛盾。
+
+取符号 $\sigma\in\{-1,1\}$ 使 $\sigma H$ 至少有一项为负，令
+\[
+ t_\star=\min_{\sigma H_{ij}<0}\frac{P^\star_{ij}}{-\sigma H_{ij}}>0 .
+\]
+此时 $P^\star+t_\star\sigma H$ 仍可行且成本不变，却至少有一个原来为正的元素恰好变为零，$S$ 之外也无新增正元素。这与 $S$ 的极小性矛盾。
+
+\paragraph{最优运输可以稀疏}
+若两组边缘质量均严格为正、总和均为一，则至少有一个最优耦合的非零项不超过 $n+m-1$。事实上，运输多面体非空、有界且闭，故最优值有限且可达。边缘算子
+\[
+ \mathcal A_{\mathrm{marg}}(P)=(P\mathbf1_m,P^{\mathsf T}\mathbf1_n)
+\]
+的值落在 $\mathbb R^{n+m}$ 中；行和的总和与列和的总和相同，因而至少有一个线性依赖。为证明仅有这一个，设 $u\in\mathbb R^n,v\in\mathbb R^m$ 满足对所有 $P$ 都有
+$\langle u,P\mathbf1_m\rangle+\langle v,P^{\mathsf T}\mathbf1_n\rangle=0$。逐一代入只有第 $(i,j)$ 项为一的矩阵，得 $u_i+v_j=0$。于是全部 $u_i$ 都是同一常数，全部 $v_j$ 都是它的相反数。像空间的正交补恰为一维，算子秩即 $n+m-1$，代入上段等式约束的结论即得。
+
+\paragraph{从西北角构造可行方案}
+现只要求 $a,b$ 非负且总质量相等、为正，不必归一化。将 $P$ 初始化为零，从左上角 $(1,1)$ 起，令剩余供应量 $r_i=a_i$、剩余需求量 $s_j=b_j$。跳过余量为零的行或列，在当前格写入 $P_{ij}=\min(r_i,s_j)$，再从两个余量中各减去同一个数。哪个余量归零就推进相应下标；若同时归零，两个下标同时推进。重复直至余量耗尽。
+
+每次写入均非负，既不超过供应，也不超过需求。离开某行或某列时，其余量必为零；两侧剩余总量始终相同，故一侧耗尽时另一侧亦耗尽。这就证明了全部边缘约束。每一次正分配至少用尽一行或一列；最后一次之前，行至多推进 $n-1$ 次，列至多推进 $m-1$ 次。因此正元素至多有 $n+m-1$ 个。再以行与列为二部图的两类顶点，每个正元素为一条边。已经越过的下标不会重新出现，故每条新边至少引进一个新顶点：它或另起一个连通分量，或与当前分量相连，不可能闭合成环。
+
+\paragraph{编者辨析：稀疏不等于最优}
+令 $a=b=(1/2,1/2)$，取 $C_{11}=C_{22}=1$、$C_{12}=C_{21}=0$。西北角法在主对角线各放 $1/2$，成本为一；转而在副对角线各放 $1/2$，边缘不变而成本为零，且因成本非负已达最优。前一结论谈的是最优解中存在稀疏者，并没有说任意稀疏可行解都是最优解。
+
+\paragraph{一维加权情形：依次配满即为最优}
+设两组支撑点分别按 $x_1\le\cdots\le x_n$ 与 $y_1\le\cdots\le y_m$ 排序，质量分别为 $a_i,b_j$，总代价按 $c(x,y)=h(x-y)$ 计算，其中 $h$ 为凸函数。从左上角开始，每次在当前格子放入所在行、列剩余质量的较小者，随后跳过所有已经配满的行或列。这个称为“西北角法”的方案使总运输代价达到最小。
+
+\textbf{证明。}算法按序配满行与列，不可能同时在 $i<i'$、$j>j'$ 的两个格子 $(i,j),(i',j')$ 中放入正质量。现从任意可行方案 $P$ 出发。若 $P_{11}<\min(a_1,b_1)$，则存在 $j>1$、$i>1$ 使 $P_{1j},P_{i1}>0$。令 $\eta=\min(P_{1j},P_{i1})$，在这两格各减去 $\eta$，在 $(1,1),(i,j)$ 各加上 $\eta$。每一行、列的总质量均未改变。凸性给出蒙日不等式
+\[
+ h(x_1-y_j)+h(x_i-y_1)\ge h(x_1-y_1)+h(x_i-y_j).
+\]
+确实，令 $u=x_1-y_j$、$d=x_i-x_1\ge0$、$e=y_j-y_1\ge0$；增量 $h(t+e)-h(t)$ 随 $t$ 不减，在 $t=u,u+d$ 处比较即得。因此交换不增加代价。每次交换至少使首行或首列中一个非对角正项归零，且不会在首行、首列中产生新的此类正项。有限次后，$P_{11}=\min(a_1,b_1)$。删除已配满的行或列，保留另一方的剩余质量，对 $n+m$ 归纳，即得到完整的西北角方案。排序需要 $O(n\log n+m\log m)$ 时间，扫描至多产生 $n+m-1$ 个正分配项。零质量的行列可预先删除；凸性不严格时不保证最优方案唯一。
+
+\paragraph{置换、耦合与双随机矩阵}
+对 $\{1,\ldots,n\}$ 的置换 $\sigma$，置换矩阵 $P_\sigma$ 在第 $i$ 行第 $\sigma(i)$ 列取 $1$，其余位置取 $0$。记全体置换矩阵为 $\mathcal P_n^{\mathrm{perm}}$。归一化后，每个匹配对承担质量 $1/n$；若 $C$ 为代价矩阵，则
+\[
+ \langle C,P_\sigma/n\rangle=\frac1n\sum_{i=1}^n C_{i,\sigma(i)}.
+\]
+比尔科夫多胞体 $\mathcal B_n$ 是所有非负、每行和每列的元素之和均为 $1$ 的 $n\times n$ 矩阵构成的集合。两侧均为均匀概率权重时，耦合集合是 $\mathcal B_n/n$，而非 $\mathcal B_n$ 本身。由于
+\[
+ \mathcal P_n^{\mathrm{perm}}=\mathcal B_n\cap\{0,1\}^{n\times n},
+ \qquad
+ \min_{P\in\mathcal B_n}\langle C,P\rangle
+ \le \min_{P\in\mathcal P_n^{\mathrm{perm}}}\langle C,P\rangle,
+\]
+放宽整数约束首先只给出一个下界。为什么这个界一定能达到？关键在于极点。
+
+\paragraph{极点与线性目标的最优解}
+有限维凸集 $K$ 的点 $x$ 称为极点，是指只要 $x=(y+z)/2$ 且 $y,z\in K$，就必有 $y=z=x$。非空紧凸集必有极点。为说明这一点，从 $K$ 本身开始：若当前的紧面含有两个不同的点，则可取一个在其上不恒定的线性泛函。泛函的最大值点组成非空紧真面，包含在当前仿射包的一个真超平面内，因此仿射维数严格下降。面的面仍为原集合的面；如此至多下降 $\dim K$ 次便得到一个单点面，这个点就是所求的极点。这里的面是指：若一条以集合内两点为端点的线段有内点落在面中，则这两个端点也属于该面。
+
+线性泛函 $\ell$ 在非空紧凸集 $K$ 上必可在极点处取得最小值。事实上，最小值点集 $S$ 非空、紧且凸；取其极点 $x$。若 $x=(y+z)/2$，其中 $y,z\in K$，则 $\ell(y),\ell(z)$ 均不小于最低值，而二者平均恰为最低值。因此 $y,z\in S$。由 $x$ 在 $S$ 中的极性可知 $y=z=x$，故 $x$ 也是 $K$ 的极点。
+
+\paragraph{比尔科夫与冯·诺伊曼定理}
+$\mathcal B_n$ 的极点恰是置换矩阵。先证一个方向：若 $P_\sigma=(Q+R)/2$，其中 $Q,R\in\mathcal B_n$，则二者的每个元素均在 $[0,1]$ 内。两数的平均数若为 $0$ 或 $1$，两数便只能同为该端点。逐项比较得 $Q=R=P_\sigma$，故置换矩阵是极点。
+
+反过来，设 $P\in\mathcal B_n$ 不是置换矩阵。因行列和皆为 $1$，只含整数项的双随机矩阵必为置换矩阵，故 $P$ 中至少有一个严格介于 $0$ 与 $1$ 之间的元素。以行、列分别为左右顶点，仅在 $0<P_{ij}<1$ 时连接第 $i$ 行和第 $j$ 列。值为 $1$ 的元素已独占其行与列，不参与连边。一行若有一个介于两端之间的元素，则尚有正的剩余质量，且剩余质量小于 $1$，所以该行至少还有一个这样的元素。列亦同理，故图中每个非孤立顶点的度至少为二。
+
+从任意一条边出发，不立即沿来路返回，总可以再走一步。有限图中必有顶点被再次访问，于是得到一条圈；取其中最短的一条，它没有重复顶点。二分图的圈必为偶圈，可写作 $i_1,j_1,i_2,j_2,\ldots,i_p,j_p,i_1$。记 $i_{p+1}=i_1$，将圈边分成两组：
+\[
+ A=\{(i_s,j_s):1\le s\le p\},\qquad
+ B=\{(i_{s+1},j_s):1\le s\le p\}.
+\]
+取 $\epsilon=\min_{(i,j)\in A\cup B}\min(P_{ij},1-P_{ij})>0$。把 $A$ 中各元素增大 $\epsilon/2$、$B$ 中各元素减小 $\epsilon/2$，得到 $Q$；将增减反向则得到 $R$。其余元素保持不变。由 $\epsilon$ 的选取，所有元素仍在 $[0,1]$ 内。圈上的每行、每列各有一条 $A$ 边和一条 $B$ 边，增减恰好抵消，故 $Q,R$ 仍为双随机矩阵。又因圈非空且 $\epsilon>0$，有 $Q\ne R$，而 $P=(Q+R)/2$，故 $P$ 不是极点。
+
+\paragraph{推论：均匀离散运输就是匹配问题的精确松弛}
+当 $m=n$，且两端权重均为 $1/n$ 时，离散康托罗维奇问题至少有一个最优解形如 $P_\sigma/n$。事实上，可行域 $\mathcal B_n/n$ 非空、紧且凸，线性代价可在极点处取得最小值。乘上正数 $1/n$ 不改变极点间的对应关系；由上述定理，该极点必是一个归一化置换矩阵。它的代价就是对应匹配的平均代价，故 $\sigma$ 为最优指派。结论是“存在”这样的最优解，并非“每个”最优解都是置换耦合：当 $n\ge2$ 且 $C$ 为零矩阵时，所有可行耦合都是最优解。
+
+\paragraph{双随机矩阵的构造性分解}
+设 $\mathcal B_n$ 为所有行和、列和都等于 $1$ 的非负方阵组成的集合。每个 $P\in\mathcal B_n$ 都能写成置换矩阵的凸组合：
+\[
+ P=\sum_{r=1}^L\lambda_rP_{\sigma_r},\qquad
+ \lambda_r>0,\quad \sum_{r=1}^L\lambda_r=1,\quad L\le(n-1)^2+1.
+\]
+为什么这些矩阵足够？记置换矩阵的凸包为 $K$，显然 $K\subset\mathcal B_n$。若 $P\in\mathcal B_n\setminus K$，因 $K$ 紧而凸，严格分离定理给出线性泛函 $h$，满足 $h(P)<\min_{Q\in K}h(Q)$。但前述极点定理说明：$h$ 在 $\mathcal B_n$ 上的最小值由某个置换矩阵取得，因而这个最小值就等于 $\min_{Q\in K}h(Q)$，矛盾。
+
+再看项数。行和与列和的 $2n$ 条方程只有一条独立的线性关系：全部行和之和等于全部列和之和。事实上，若其系数的线性组合为零，则对每个格位 $(i,j)$，相应的行系数 $u_i$ 与列系数 $v_j$ 必满足 $u_i+v_j=0$；故所有 $u_i$ 相同，而所有 $v_j$ 都是它的相反数。方程组的秩因此是 $2n-1$。所有元素均为 $1/n$ 的矩阵严格为正，在约束仿射空间内作充分小的扰动仍然非负，所以多面体的仿射维数恰为 $(n-1)^2$。在此空间应用卡拉泰奥多里定理，再去掉零系数，即得上述项数上界。
+
+\paragraph{如何逐项提取置换}
+令余量矩阵 $R$ 初始为 $P$，记各行、各列共同的和为 $s$。只要 $s>0$，就把正元素所在的格位连成二分图。对于任意行顶点集 $I$，记其邻点集为 $N(I)$。由非负性，
+\[
+ s|I|=\sum_{i\in I}\sum_{j\in N(I)}R_{ij}
+ \le\sum_{j\in N(I)}\sum_i R_{ij}=s|N(I)|.
+\]
+于是霍尔条件成立，正支撑中存在完美匹配 $\sigma$。取 $\lambda=\min_iR_{i,\sigma(i)}>0$，从 $R$ 中减去 $\lambda P_\sigma$；新矩阵仍非负，行和、列和变为 $s-\lambda$。若 $\lambda=s$，余量全为零，分解完毕；否则
+\[
+ \widehat P'=\frac{R-\lambda P_\sigma}{s-\lambda}
+\]
+仍是双随机矩阵。每一步至少消去一个正元素，且不产生新的正元素。
+
+\textit{编者补证（构造的项数与开销）。}
+在当前正支撑外固定元素为零，所得面含有 $R/s$。非末步操作后，该面上至少一个原先为正的坐标被固定为零，得到一个真子面，维数至少下降一维。因此非末步不超过 $(n-1)^2$ 次，再加最后一次提取即可。这也说明上述构造本身满足项数界，而不只是某个抽象分解满足。设当步有 $E$ 条支撑边，用增广路寻找完美匹配，至多做 $n$ 次广度优先搜索，每步需要 $O(nE)$ 次图操作。稠密情形提取一项需 $O(n^3)$ 次操作，总计至多 $O(n^5)$ 次算术与图操作；这里不是按输入的二进制位数计费，也不是一般线性规划的复杂度界。
+
+\paragraph{有理权重：拆成等质量的副本}
+设 $k_i,\ell_j$ 为正整数，$\sum_i k_i=\sum_j\ell_j=N$，并令
+\[
+ \alpha=\sum_{i=1}^n\frac{k_i}{N}\delta_{x_i},\qquad
+ \beta=\sum_{j=1}^m\frac{\ell_j}{N}\delta_{y_j}.
+\]
+把 $x_i$ 拆为 $k_i$ 个位置相同、编号不同的副本，把 $y_j$ 拆为 $\ell_j$ 个这样的副本；每个副本质量都是 $1/N$。则两组副本间的最小平均匹配费用等于原离散康托罗维奇问题的最优值。具体地，可取到形如 $P_{ij}=n_{ij}/N$ 的最优耦合，其中 $n_{ij}$ 是非负整数，其行和为 $k_i$，列和为 $\ell_j$。能由副本匹配合并得到的耦合，恰好是所有满足 $NP_{ij}$ 为整数的耦合。
+
+\textit{证明。}
+令 $n_{ij}$ 为从第 $i$ 类源副本送往第 $j$ 类目标副本的个数。数出各类副本，即得规定的行和、列和；匹配费用为 $N^{-1}\sum_{i,j}n_{ij}c(x_i,y_j)=\sum_{i,j}P_{ij}c(x_i,y_j)$。反过来，给定满足边际条件的整数表，先把第 $i$ 类源副本按 $n_{ij}$ 分组。送往第 $j$ 类目标的副本恰有 $\ell_j$ 个，与该类目标副本逐一配对即可。
+
+还须证明忽略非整数表不会错失最优值。令 $Q=NP$，边际方程右端均为整数；把所有目标端方程乘以 $-1$，其系数矩阵就是二分图的有向点边关联矩阵。该矩阵全幺模：任取方形子矩阵，若某列至多含一个非零元，则按该列展开并归纳；否则每列恰含一正一负，行和向量为零，行列式为零。故每个非奇异基矩阵的行列式皆为 $\pm1$，整数右端由克拉默法则给出整数基本解。可行域非空且有界，线性费用在某个顶点取得最小值，故存在整数最优表。这里强调的是“存在”：例如两端均有两个各占一半质量的点，且所有费用都为零，则两种匹配的均值也是最优耦合，四个元素均为 $1/4$，乘以 $N=2$ 后都不是整数。
+
+\Sec{algorithms}{3.2 线性规划算法}
+\paragraph{内点法}
+设两端边际为 $a,b$。删去质量为零的行或列后，对运输费用加入对数障碍项：
+\[
+ P_\varepsilon=\underset{\substack{P\mathbf1_m=a,\;P^{\mathsf T}\mathbf1_n=b\\P_{ij}>0}}{\arg\min}
+ \left\{\sum_{i,j} C_{ij}P_{ij}-\varepsilon\sum_{i,j}\log P_{ij}\right\},\qquad \varepsilon>0.
+\]
+边际为正且总质量为 $1$ 时，$ab^{\mathsf T}$ 就是严格可行点。只要有一个元素趋于零，相应的负对数就趋于正无穷；内点迭代保持严格可行，逐渐减小 $\varepsilon$，相应极小点所成的中心路径趋近原线性规划的最优解集。这里的“内部”指边际等式所确定的仿射空间中的相对内部，并非整个矩阵空间中的内部。
+
+\Sec{continuous}{3.3 一般测度的松弛}
+% 上游 compact/sections/kantorovich.tex，第 238–331 行。
+\paragraph{从联合分布取出边缘分布}
+记 $\mathcal P(X)$ 为 $X$ 上的博雷尔概率测度全体。设 $\pi\in\mathcal P(X\times Y)$，坐标投影为 $P_X(x,y)=x$、$P_Y(x,y)=y$。联合测度的两个\textbf{边缘测度}是投影下的推前
+\[
+ \pi_1=(P_X)_\#\pi,\qquad \pi_2=(P_Y)_\#\pi.
+\]
+因此，对任意有界连续试验函数 $f\colon X\to\mathbb R$、$g\colon Y\to\mathbb R$，有
+\[
+ \int f(x)\,d\pi(x,y)=\int f\,d\pi_1,\qquad
+ \int g(y)\,d\pi(x,y)=\int g\,d\pi_2.
+\]
+离散情形的行和与列和，在这里可形式地记成 $\int_Y d\pi(x,y)=d\alpha(x)$ 和 $\int_X d\pi(x,y)=d\beta(y)$。这两式不是在假定 $\pi$ 有密度；其准确含义是：对所有可测集 $A\subseteq X$、$B\subseteq Y$，均有 $\pi(A\times Y)=\alpha(A)$、$\pi(X\times B)=\beta(B)$。
+
+\paragraph{耦合与独立耦合}
+给定 $\alpha\in\mathcal P(X)$、$\beta\in\mathcal P(Y)$，两者的\textbf{耦合}是以它们为边缘的任一联合分布。全体耦合组成集合
+\[
+ \Pi(\alpha,\beta)=
+ \{\pi\in\mathcal P(X\times Y):\pi_1=\alpha,\ \pi_2=\beta\},
+\]
+即离散运输多面体在一般测度情形下的对应物。乘积测度 $\alpha\otimes\beta$ 由下式刻画：对每个有界可测函数 $h$，有
+\[
+ \int h\,d(\alpha\otimes\beta)
+ =\int_X\!\left(\int_Y h(x,y)\,d\beta(y)\right)d\alpha(x).
+\]
+取 $h(x,y)=f(x)$，内层积分为 $f(x)\beta(Y)=f(x)$，故第一边缘为 $\alpha$；同理，取 $h(x,y)=g(y)$ 即得第二边缘为 $\beta$。这个方案使两个坐标独立，称为\textbf{独立耦合}，又称平凡耦合。它总是可行，但并不总是最优。
+
+\paragraph{命题：独立耦合何时最优？}
+设 $X,Y$ 是紧致度量空间，费用 $c\colon X\times Y\to\mathbb R$ 连续。记 $S=\operatorname{supp}\alpha$、$D=\operatorname{supp}\beta$。以下三项等价：
+\begin{enumerate}
+\item 独立耦合使 $\int c\,d\pi$ 达到最小；
+\item $\Pi(\alpha,\beta)$ 中所有耦合都是最优方案；
+\item 在 $S\times D$ 上可写成 $c(x,y)=u(x)+v(y)$，其中 $u\in C(S)$、$v\in C(D)$。
+\end{enumerate}
+\textit{证明。} 第二项显然推出第一项。设第一项成立，任取 $x_0,x_1\in S$、$y_0,y_1\in D$，先证矩形恒等式
+\[
+ c(x_0,y_0)+c(x_1,y_1)=c(x_0,y_1)+c(x_1,y_0).
+\]
+若不成立，必要时交换 $y_0,y_1$，可使左端严格大于右端。此时两横坐标互异，两纵坐标也互异。由连续性，可在 $x_i,y_i$ 处分别取邻域 $U_i,V_i$，使 $U_0,U_1$ 不交，$V_0,V_1$ 亦不交，并使在这些邻域内任取四点时，左端比右端至少大某个常数 $\delta>0$。由支集的定义，这四个邻域各有正的边缘质量。
+
+用 $\alpha_i,\beta_i$ 分别表示限制到 $U_i,V_i$ 后归一化所得的概率测度。取
+\[
+ 0<\lambda\leq\min\{\alpha(U_0)\beta(V_0),\alpha(U_1)\beta(V_1)\}.
+\]
+将两个同编号矩形各自的质量抽出一部分，交叉配对：
+\begin{align*}
+ \widetilde\pi={}&\alpha\otimes\beta
+ -\lambda(\alpha_0\otimes\beta_0+\alpha_1\otimes\beta_1)\\
+ &+\lambda(\alpha_0\otimes\beta_1+\alpha_1\otimes\beta_0).
+\end{align*}
+被扣除的测度不超过原测度在相应矩形上的限制，故新测度非负；每个 $\alpha_i$、$\beta_i$ 在其边缘中各增减一次，故两个边缘不变。对上述四点不等式关于四个归一化测度的乘积积分，可知新方案的费用至少减少 $\lambda\delta$，与最优性矛盾。矩形恒等式得证。
+
+固定 $x_*\in S$ 与 $y_*\in D$，矩形恒等式给出
+\[
+ c(x,y)=\underbrace{c(x,y_*)-c(x_*,y_*)}_{u(x)}
+       +\underbrace{c(x_*,y)}_{v(y)}.
+\]
+这两个函数在各自的支集上连续，因而第一项推出第三项。最后，任一可行耦合在 $S\times D$ 外的质量为零，故第三项意味着 $\int c\,d\pi=\int u\,d\alpha+\int v\,d\beta$。右端与配对方式无关，第二项成立。\hfill$\square$
+
+\paragraph{由运输映射得到的耦合}
+若可测映射 $T\colon X\to Y$ 满足 $T_\#\alpha=\beta$，则取 $x\mapsto(x,T(x))$ 的推前就得到\textbf{图耦合} $\pi=(\mathrm{Id},T)_\#\alpha$。它满足
+\[
+ \int h(x,y)\,d\pi(x,y)=\int_X h(x,T(x))\,d\alpha(x).
+\]
+依次取 $h(x,y)=f(x)$ 与 $h(x,y)=g(y)$，即得 $\pi_1=\alpha$ 与 $\pi_2=\beta$。图耦合正是确定性蒙日运输映射在康托罗维奇框架中的表示。
+
+\paragraph{连续康托罗维奇问题}
+给定两个概率边缘和非负博雷尔费用 $c\colon X\times Y\to[0,+\infty]$，定义
+\[
+ K_c(\alpha,\beta)=\inf_{\pi\in\Pi(\alpha,\beta)}
+                     \int_{X\times Y}c(x,y)\,d\pi(x,y).
+\]
+此值属于 $[0,+\infty]$；达到下确界的耦合称为\textbf{最优耦合}或\textbf{最优运输方案}。单凭这一写法，尚不能断定存在使费用取到下确界的耦合。
+
+\paragraph{命题：关于边缘联合凸，关于费用凹}
+固定非负博雷尔费用 $c$，则 $(\alpha,\beta)\mapsto K_c(\alpha,\beta)$ 联合凸；固定一对边缘，则 $c\mapsto K_c(\alpha,\beta)$ 在非负博雷尔费用构成的锥上是凹的。两条结论都按广义实数理解；在值处处有限的凸费用族上，后者就是通常的凹性。
+
+\textit{证明。} 取两对边缘 $(\alpha_i,\beta_i)$，$i=0,1$。记 $\alpha_t=(1-t)\alpha_0+t\alpha_1$，$\beta_t=(1-t)\beta_0+t\beta_1$。在 $t=0,1$ 时，联合凸不等式就是等式。设 $0<t<1$；若右端有一项为正无穷，不等式自然成立。否则，对任意 $\eta>0$，可分别选取耦合 $\pi_i$，使 $\int c\,d\pi_i\leq K_c(\alpha_i,\beta_i)+\eta$。因为 $(1-t)\pi_0+t\pi_1$ 的边缘恰是 $\alpha_t,\beta_t$，所以
+\[
+ K_c(\alpha_t,\beta_t)\leq (1-t)K_c(\alpha_0,\beta_0)
+                     +tK_c(\alpha_1,\beta_1)+\eta.
+\]
+令 $\eta\downarrow0$ 即得第一条结论，不需要假定最优耦合已经存在。
+
+再固定边缘，简写 $K_c=K_c(\alpha,\beta)$。给定非负费用 $c_0,c_1$，若 $0<t<1$，对每个可行耦合 $\pi$ 都有
+\[
+ \int \bigl((1-t)c_0+tc_1\bigr)\,d\pi
+ =(1-t)\int c_0\,d\pi+t\int c_1\,d\pi
+ \geq(1-t)K_{c_0}+tK_{c_1}.
+\]
+取左端关于 $\pi$ 的下确界，便得 $K_{(1-t)c_0+tc_1}\geq(1-t)K_{c_0}+tK_{c_1}$。端点情形直接代入原费用即可，无须计算 $0\cdot(+\infty)$。\hfill$\square$
+
+\paragraph{下半连续费用：最优计划存在。}
+设 $X,Y$ 是波兰空间（其拓扑可由完备可分的度量给出），$\alpha,\beta$ 分别是两空间上的概率测度。若费用 $c:X\times Y\to[0,+\infty]$ 下半连续，则在所有边缘为 $\alpha,\beta$ 的联合分布中，至少有一个使 $\int c\,\mathrm d\pi$ 取到最小值。紧度量空间上的非负连续费用当然满足条件。
+
+\textbf{证明。}记可行集为 $\Pi(\alpha,\beta)$。乘积测度 $\alpha\otimes\beta$ 可行，故此集非空。对任意 $\varepsilon>0$，取紧集 $K_X,K_Y$，使两边缘在各自紧集外的质量均不超过 $\varepsilon/2$。对每一个可行的 $\pi$，由并集估计，
+\[
+ \pi((K_X\times K_Y)^c)\leq \alpha(K_X^c)+\beta(K_Y^c)\leq\varepsilon .
+\]
+同一对紧集对所有计划都有效，这就是一致紧性。由普罗霍罗夫定理，可行集关于概率测度的弱收敛相对紧。又因两个坐标投影连续，弱极限仍有指定的边缘：以任意有界连续函数检验第一坐标或第二坐标即可。因此可行集弱紧。由弱收敛的波特芒托定理，若 $\pi_n$ 弱收敛于 $\pi$，则
+$\int c\,\mathrm d\pi\leq\liminf_n\int c\,\mathrm d\pi_n$。取极小化序列的收敛子列，便得最优计划。这里的存在性按扩展实数理解：若所有可行计划的费用都是 $+\infty$，并不据此得到有限费用。
+
+\paragraph{布雷尼耶定理下的两种模型。}
+设 $\alpha,\beta$ 是 $\mathbb R^d$ 上具有有限二阶矩的概率测度，且 $\alpha$ 对勒贝格测度绝对连续。对于平方距离费用 $c(x,y)=\lVert x-y\rVert^2$，若 $T$ 是求解蒙日问题的布雷尼耶映射，则唯一的最优康托罗维奇计划为
+$ (\mathrm{Id},T)_{\#}\alpha$。两种问题的最优费用相等。
+
+\textbf{证明。}布雷尼耶定理的证明给出：任一最优计划均集中在某个凸势 $\phi$ 的次微分图像上。凸势在其有效域内部几乎处处可微；由源测度的绝对连续性，有关的不可微点及有效域边界不承载源质量。在可微点，$\partial\phi(x)=\{\nabla\phi(x)\}$，故最优计划在给定 $x$ 后的目标位置几乎必然唯一。为说明不同计划也不能选出不同映射，不妨取任意两个最优计划的平均。费用是计划的线性函数，平均仍最优，从而也集中在一张映射图像上；两计划都只能集中在这张图像上。其第一边缘同为 $\alpha$，故两计划相同。所得映射计划在蒙日问题中可行，而蒙日映射产生的计划又都在松弛问题中可行，两边最优值遂相等；由布雷尼耶映射的几乎处处唯一性，该图像计划正是 $(\mathrm{Id},T)_{\#}\alpha$。
+
+\paragraph{一维最优计划：用同一个分位数配对。}
+设 $\alpha,\beta$ 是实线上的概率测度，$h:\mathbb R\to[0,+\infty)$ 为有限值凸函数，费用为 $c(x,y)=h(x-y)$。对 $0<r<1$ 定义广义分位数
+$q_\alpha(r)=\inf\{x:\alpha((-\infty,x])\ge r\}$，$q_\beta$ 同理。若
+$\int_0^1h(q_\alpha(r)-q_\beta(r))\,\mathrm dr<\infty$，则取同一个均匀随机数 $U$，使 $X=q_\alpha(U)$、$Y=q_\beta(U)$，所得联合分布 $\pi^\star$ 是最优计划。这也给出 $h(t)=|t|^p$、$p\geq1$ 的一维最优配对；结论是最优，并不一般保证唯一。广义分位数将均匀测度推至指定边缘，因此 $\pi^\star$ 可行。
+
+\textbf{第一步：消除交叉。}设 $x<x'$ 而 $y>y'$。令 $a=x-y$、$\delta=x'-x$、$\eta=y-y'$。凸函数在固定步长 $\eta$ 上的增量随起点单调不减，故
+\begin{align*}
+ h(a+\eta)-h(a)&\leq h(a+\delta+\eta)-h(a+\delta),\\
+ h(x-y')+h(x'-y)&\leq h(x-y)+h(x'-y').
+\end{align*}
+在两个按位置递增排列的有限网格上，若 $i<i'$、$j>j'$ 且交叉的两个格子都有正质量，从这两个格子各减去二者质量的较小值，再向 $(i,j')$ 与 $(i',j)$ 各补上同样的质量，便能保持行、列和不变，且不增加费用。可依次填满左上角：若左上格尚小于其行余量和列余量中的较小值，则该行右侧和该列下方各有正质量，恰可作一次上述交换。每次至少清空一个这样的格子，直到耗尽首行或首列；删去耗尽的行或列，继续处理余下矩阵。因此有限步即可得到顺序配对。行、列边缘均为 $1/N$ 时，结果就是对角计划；网格值相等时交换可以不改变费用。
+
+\textbf{第二步：把一般计划提升到分位数坐标。}给定任意 $\pi\in\Pi(\alpha,\beta)$，取 $(X,Y)\sim\pi$。记 $K_\alpha(x,\mathrm dr)$ 为均匀变量 $U$ 在条件 $q_\alpha(U)=x$ 下的正则条件分布，同样定义 $K_\beta(y,\mathrm ds)$。给定 $(X,Y)$ 后，按这两个核分别独立抽取 $R,S$。其联合分布 $\gamma$ 的两个边缘都是均匀分布，而且 $q_\alpha(R)=X$、$q_\beta(S)=Y$ 几乎必然成立。因而 $(q_\alpha,q_\beta)_{\#}\gamma=\pi$（此处两分位数分别作用于两个坐标）。这样做并不要求分布无原子；若某个原子对应一段分位数区间，条件核正好保留了这段区间内的随机性。
+
+\textbf{第三步：有界截断与有限网格。}记
+$\kappa_M(u)=\max(-M,\min(u,M))$，令 $q_{\alpha,M}=\kappa_M\circ q_\alpha$，$q_{\beta,M}$ 同理。把 $(0,1)$ 等分成 $N$ 段 $I_k$，分别用两截断分位数在各段的平均值构造阶梯函数 $a_N,b_N$。二者单调不减，在相应分位函数的每个连续点收敛，故几乎处处收敛。矩阵 $G_{k\ell}=\gamma(I_k\times I_\ell)$ 的所有行和与列和均为 $1/N$。应用第一步可得
+\[
+ \int_0^1 h(a_N(r)-b_N(r))\,\mathrm dr
+ \leq \int_{(0,1)^2}h(a_N(r)-b_N(s))\,\mathrm d\gamma(r,s).
+\]
+右侧的例外集也是 $\gamma$-零集，因为两个边缘均匀。有限值凸函数在实线上连续，在 $[-2M,2M]$ 上有界；由控制收敛定理可令 $N\to\infty$，把两侧阶梯函数换回截断分位数。
+
+\textbf{第四步：去掉截断。}映射 $\kappa_M$ 单调且为 $1$-利普希茨映射，故 $\kappa_M(x)-\kappa_M(y)=t(x-y)$，其中 $0\leq t\leq1$（$x=y$ 时取 $t=0$）。于是
+\[
+ h\bigl(\kappa_M(x)-\kappa_M(y)\bigr)
+ \leq (1-t)h(0)+t h(x-y)\leq h(0)+h(x-y).
+\]
+左侧积分按定理假设有可积控制函数。若待比较计划的费用为无穷，所求不等式自动成立；若其费用有限，右侧积分也有可积控制函数。由于 $\kappa_M(x)\to x$，再次使用控制收敛定理，得到
+\[
+ \int_0^1 h(q_\alpha(r)-q_\beta(r))\,\mathrm dr
+ \leq \int_{\mathbb R^2} h(x-y)\,\mathrm d\pi(x,y).
+\]
+任意可行计划都不能优于同分位配对，定理得证。
+
+\Sec{practice}{编者习题与详解}
+\paragraph{例 1｜最优不可从行、列约束直接读出。}
+源和目标边缘都取 \((1/2,1/2)\)，令成本矩阵
+\(
+ C=\begin{pmatrix}3&1\\2&4\end{pmatrix}
+\)。
+比较西北角点方案、独立耦合与最优方案，并检查乘积耦合退化判据。
+\textbf{解。}令 \(t=P_{11}\in[0,1/2]\)，则
+\(P_{22}=t\)、\(P_{12}=P_{21}=1/2-t\)，线性成本为 \(3/2+4t\)。
+西北角点给 \(t=1/2\)，成本 \(7/2\)；独立耦合给 \(t=1/4\)，成本 \(5/2\)；
+反对角方案给 \(t=0\)，成本 \(3/2\)，且是唯一最优。
+交叉差 \(C_{11}+C_{22}-C_{12}-C_{21}=4\ne0\)，
+所以成本不能写成行项加列项；乘积耦合不可能最优。
+
+\paragraph{例 2｜用一次减法完成置换分解。}
+将双随机矩阵
+\(
+ Q=\begin{pmatrix}
+ 1/3&2/3&0\\0&1/3&2/3\\2/3&0&1/3
+ \end{pmatrix}
+\)
+分解，并说明不能因为 \(Q\) 有分解就认为每个最优解都为置换矩阵。
+\textbf{解。}取主对角置换，它在正支撑上，最小边质量为 \(1/3\)。
+扣掉 \((1/3)I\) 后，剩下 \((2/3)P_\sigma\)，其中
+\(\sigma(1)=2,\ \sigma(2)=3,\ \sigma(3)=1\)。
+分解系数加起来是 \(1\)。若成本矩阵恒为零，
+每个双随机方案都最优，包括这两个不同置换的严格凸组合 \(Q\)。
+极点结论说“存在一个置换最优解”，而不是“所有最优解都是置换”。
+
+\paragraph{例 3｜紧空间上，下确界为何仍会取不到。}
+令 \(X=Y=\mathbb R/\mathbb Z\) 为单位圆周，两个边缘皆取均匀测度。
+取 \(c(x,x)=1\)，对 \(x\ne y\) 令 \(c(x,y)=d(x,y)\)，其中 \(d\) 是圆周测地距离。
+此成本的下确界是否能取到？
+\textbf{解。}对 \(0<s<1/2\)，旋转 \(x\mapsto x+s\) 保持均匀测度，
+其图像耦合成本为 \(s\)，故下确界为 \(0\)。
+但 \(c\) 处处严格为正，任一概率耦合的成本严格大于零：
+因为集合 \(\{c\ge1/n\}\) 的可数并是全空间，其中至少一个有正测度。
+沿 \(s\downarrow0\) 的极限耦合落在对角线上，成本反跳到 \(1\)。
+这不是紧性失效，而是成本在对角线不下半连续。
+
+\Needspace{23\baselineskip}
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
