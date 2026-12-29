@@ -1,0 +1,471 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,needspace,enumitem,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.20\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{itemsep=.3em,topsep=.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Wone}{\mathcal W_1}
+\newcommand{\Wtwo}{\mathcal W_2}
+\newcommand{\push}{\#}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\gradW}{\mathord{\nabla\mkern-9.3mu\nabla}}
+\newcommand{\Prior}[1]{\Needspace{7\baselineskip}\par\medskip\noindent\textbf{#1}\par}
+\definecolor{sourcecolor}{HTML}{AB443E}
+\definecolor{targetcolor}{HTML}{285E8B}
+\definecolor{mapcolor}{HTML}{227369}
+\tikzset{exo source/.style={sourcecolor,line width=1.1pt},exo target/.style={targetcolor,line width=1.1pt},exo map/.style={mapcolor,line width=1.1pt},exo axis/.style={gray,-{Stealth}},exo guide/.style={gray,dashed}}
+\newcommand{\RawRoot}{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/exercises}
+\newcommand{\Ex}[2]{%
+  \Needspace{8\baselineskip}\par\bigskip
+  {\color{structurecolor}\hrule height .42pt}\vspace{.45em}\noindent
+  \hypertarget{ex-#1}{\textbf{#1\quad#2}}\hfill
+  \href{\RawRoot/\csname src-#1\endcsname}{\small 原题}\par\nobreak\smallskip}
+\newcommand{\Sec}[2]{\Needspace{9\baselineskip}\section*{\hypertarget{#1}{#2}}\pdfbookmark[1]{#2}{bmk-#1}\ifcsname pg-#1\endcsname\noindent\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=\csname pg-#1\endcsname}{\small 原稿第 \csname pg-#1\endcsname 页}\par\medskip\fi}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Sphere}{\mathbb S}
+\expandafter\def\csname pg-flow\endcsname{96}
+\expandafter\def\csname pg-bb\endcsname{97}
+\expandafter\def\csname pg-hj\endcsname{97}
+\expandafter\def\csname pg-bridge\endcsname{98}
+\expandafter\def\csname pg-viscous\endcsname{99}
+\expandafter\def\csname pg-endpoint\endcsname{99}
+\expandafter\def\csname pg-action\endcsname{100}
+\expandafter\def\csname pg-models\endcsname{102}
+\begin{document}
+\begin{center}
+\vspace*{12mm}
+{\small 巴黎高师数学讲义精编\quad\textbar\quad 授权配套教学讲义\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{33mm}{.65pt}\par}
+\vspace{8mm}
+{\Huge\bfseries 动态最优输运\par}
+\vspace{5mm}
+{\Large 连续性方程、薛定谔桥与广义距离\par}
+\vspace{9mm}
+{\large Gabriel Peyré\ 原著\par}
+\vspace{5mm}
+{\small 紧凑教学版第 14.1--14.4 节 · 中文译校\par}
+\vspace{2mm}
+{\small 三千弱水杂谈\par}
+\end{center}
+\noindent\textbf{底本与许可。}
+译自 \emph{Optimal Transport for Machine Learners} 紧凑教学版。
+对照\href{https://github.com/gpeyre/ot4ml/blob/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/sections/dynamic-ot.tex#L3-L844}{固定章节源码}
+与\href{https://raw.githubusercontent.com/gpeyre/ot4ml/65faa673d3b2b2b276502f18bd7233d7e64e3454/compact/CourseOT-compact.pdf\#page=96}{原稿第 96--103 页}（止于非局部输运之前）。
+本册是作者授权配套讲义，不是巴黎高师数学系正式归档讲义。读者反馈请通过公众号「三千弱水杂谈」。
+
+\medskip
+\noindent\textbf{阅读地图}\par
+\noindent\hyperlink{flow}{连续性方程与最小动能速度}\hfill 原稿第 96 页起\par
+\noindent\hyperlink{bb}{从位移距离到最小动能}\hfill 原稿第 97 页起\par
+\noindent\hyperlink{hj}{对偶、近端分裂与路径表示}\hfill 原稿第 97 页起\par
+\noindent\hyperlink{bridge}{薛定谔桥：从确定路径到参考扩散}\hfill 原稿第 98 页起\par
+\noindent\hyperlink{viscous}{黏性方程与 Fisher 信息}\hfill 原稿第 99 页起\par
+\noindent\hyperlink{endpoint}{端点熵与布朗桥混合}\hfill 原稿第 99 页起\par
+\noindent\hyperlink{action}{一般动态作用量及其距离性质}\hfill 原稿第 100 页起\par
+\noindent\hyperlink{models}{迁移率、谱与核化距离}\hfill 原稿第 102 页起\par
+\noindent\hyperlink{license}{MIT 许可原文}\hfill 本册末\par
+
+\medskip
+\noindent\textbf{读前准备（编者补充）。}
+静态输运先决定起点与终点怎样配对；动态输运还要描述质量在中间每一刻怎样流动。
+连续性方程做质量账，动能衡量流动的代价。读到弱形式时先核对时间端点与空间边界项；
+读到布朗运动时先核对扩散系数，再比较有噪声的参考路径与无噪声的最小动能路径。
+\clearpage
+\Sec{flow}{测度空间中的演化}
+\paragraph{两种观察运动的方式。}
+拉格朗日描述给每个粒子编号，跟踪同一粒子的位置 $x(t)$；欧拉描述则固定空间中的观察位置，记录质量怎样流过。两者使用同一个速度场 $v_t$：
+\[
+ \dot x(t)=v_t(x(t)),\qquad
+ \partial_t\alpha_t+\operatorname{div}(\alpha_t v_t)=0.
+\]
+后式称为连续性方程。若 $\alpha_t=\rho_t\,dx$ 且各量光滑，它是密度的局部守恒律；若质量集中在离散点上，便不能对密度逐点求导。此时取时空内部紧支撑的光滑测试函数 $\varphi$，将导数移到测试函数上，所得条件为
+\[
+ \int_0^1\!\int (\partial_t\varphi+v_t\cdot\nabla_x\varphi)\,d\alpha_t\,dt=0.
+\]
+对光滑密度作分部积分，即可在经典形式和上述弱形式之间转换。
+
+\paragraph{带端点和边界的可行演化。}
+设 $\Omega=\mathbb R^d$，或是有界 Lipschitz 区域。称概率测度曲线 $\alpha_t$ 窄连续，是指每个有界连续函数关于 $\alpha_t$ 的积分均随 $t$ 连续。若场 $v$ 联合 Borel 可测且
+$\int_0^1\int |v_t|^2\,d\alpha_t\,dt<\infty$，并对每个
+$\varphi\in C^1([0,1]\times\overline\Omega)$ 都有
+\[
+ \int_0^1\!\int_{\overline\Omega}(\partial_t\varphi+v_t\cdot\nabla_x\varphi)\,d\alpha_t\,dt
+ =\int\varphi(1,x)\,d\alpha_1(x)-\int\varphi(0,x)\,d\alpha_0(x),
+\]
+便称二者构成连接指定端点的可行演化。在全空间上，测试函数须在空间方向紧支撑；在有界区域上，它不必在边界消失。这一点至关重要：对光滑情形分部积分，边界上剩下的是法向通量 $(\rho_t v_t)\cdot n$，而非整个速度。上式要求该通量为零，仍允许沿边界运动。一般测度不必有逐点的边界迹，以上积分恒等式就是边界条件的含义。
+
+\paragraph{由粒子轨道推出守恒律。}
+设 $T_t$ 为全空间上一族随时间光滑变化的微分同胚，$T_0$ 为恒等映射。将初始质量沿 $T_t$ 搬运，记所得推前测度为 $\alpha_t=(T_t)_\#\alpha_0$，即
+$\int f\,d\alpha_t=\int f(T_t(y))\,d\alpha_0(y)$。令
+$v_t(T_t(y))=\partial_tT_t(y)$。在允许对积分求导的可积性条件下，链式法则给出
+\[
+ \frac{d}{dt}\int\varphi(t,x)\,d\alpha_t
+ =\int\!\left[\partial_t\varphi(t,T_t(y))
+ +\nabla_x\varphi(t,T_t(y))\cdot\partial_tT_t(y)\right]d\alpha_0(y).
+\]
+用推前关系把右端改写为关于 $\alpha_t$ 的积分，再对时间积分，就得到上述含端点的守恒律。特别地，初始经验测度
+$n^{-1}\sum_{i=1}^n\delta_{y_i}$ 在时刻 $t$ 变为
+$n^{-1}\sum_{i=1}^n\delta_{T_t(y_i)}$：每个原子的质量不变，改变的是它的位置。
+
+\paragraph{由密度演化反求速度。}
+给定曲线 $\alpha_t$ 并不能唯一确定速度。可以给可行速度加上无散度、无边界通量的扰动 $\alpha_t h$，而不改变密度的演化。在有界区域，这两个条件可以合写为
+\[
+ \int \nabla\psi\cdot h\,d\alpha_t=0,
+\]
+其中测试函数 $\psi$ 不必在边界上消失。
+
+Dacorogna--Moser 构造先找通量，再除以密度。为说明经典结论，设区域有界、连通且边界光滑，端点密度在闭包上光滑、严格为正，总质量相同。取
+$\rho_t=(1-t)\rho_0+t\rho_1$。解诺伊曼问题
+\[
+ \Delta u=\rho_1-\rho_0,\qquad \partial_n u=0,\qquad \int_\Omega u\,dx=0.
+\]
+等质量正是右端积分为零的相容条件；最后一个条件固定加法常数。置 $w=-\nabla u$、$v_t=w/\rho_t$，则
+$\operatorname{div}w=\rho_0-\rho_1=-\partial_t\rho_t$，且 $w\cdot n=0$。这也解释了形式记号
+$v_t=-\rho_t^{-1}\nabla\Delta^{-1}(\partial_t\rho_t)$ 中负号的来历。由于密度有正下界，所得速度光滑并与边界相切。从恒等映射出发解流方程，记雅可比行列式为 $J_t=\det DT_t$。由
+$\dot J_t=J_t(\operatorname{div}v_t)\circ T_t$ 可知
+\[
+ \frac{d}{dt}\bigl[\rho_t(T_t(y))J_t(y)\bigr]
+ = J_t(y)\,[\partial_t\rho_t+\operatorname{div}(\rho_tv_t)](T_t(y))=0.
+\]
+故 $\rho_1(T_1(y))\det DT_1(y)=\rho_0(y)$。仅有弱解不能直接推出经典微分同胚；密度可为零时，上述除法也未必成立。
+
+\paragraph{最小动能为何选出梯度场？}
+现在固定整条密度曲线，而不只固定端点。在所有实现该曲线的速度中，最小化
+$\frac12\int_0^1\int|v_t|^2\rho_t\,dx\,dt$。
+固定时刻，用乘子 $\phi$ 乘连续性约束并积分。散度项分部积分后，与 $v$ 有关的部分是
+$\int(\tfrac12|v|^2-\nabla\phi\cdot v)\rho_t\,dx$，配方提示最优速度应为 $\nabla\phi$。代回约束，得到加权泊松方程
+\[
+ -\operatorname{div}(\rho_t\nabla\phi)=\partial_t\rho_t,
+ \qquad (\rho_t\nabla\phi)\cdot n=0.
+\]
+在有界连通 Lipschitz 区域，若密度一致有正下界和有限上界，右端属于 $L^2$ 且均值为零，则在零均值 $H^1$ 空间上，庞加莱不等式保证双线性型 $\int\rho_t\nabla\phi\cdot\nabla\psi$ 强制，从而存在唯一零均值弱解。任一可行速度可写成 $v=\nabla\phi+h$。二者满足同一约束，故
+$\int\rho_t h\cdot\nabla\phi=0$。于是
+\[
+ \int\rho_t|v|^2=\int\rho_t|\nabla\phi|^2+\int\rho_t|h|^2.
+\]
+这给出真正的最小性证明：等号恰在 $h=0$（关于 $\rho_t\,dx$ 几乎处处）时成立。各时刻结论可对时间积分。若域不连通，右端须在每个连通分支分别零均值，势函数也只在每个分支上相差常数。对一般奇异测度，应使用加权平方可积空间中梯度场的闭包，不能凭记号断言存在光滑势。上述最小化是对指定曲线选速度，不是证明这条曲线在所有端点相同的曲线中最短。
+
+\paragraph{编者习题：密度不动，粒子一定不动吗？}
+在单位圆盘上取恒定的概率密度 $\rho=1/\pi$，令 $v(x,y)=(-y,x)$。验证连续性方程、边界条件，并求这条密度曲线的最小动能速度。
+\emph{解：} $\partial_x(-y)+\partial_y x=0$，故内部散度为零。圆周上的外法向量为 $(x,y)$，与速度的内积是 $-xy+xy=0$，故没有质量穿出。粒子沿同心圆转动，但旋转保持均匀分布。该速度在单位时间内的动能为
+$\tfrac1{2\pi}\int_0^{2\pi}\int_0^1 r^2r\,dr\,d\theta=1/4$。静止速度实现同一密度曲线且动能为零，非负性表明它是唯一的最优速度（忽略零测集）。可见最小动能条件消去了密度观测不到的旋转。
+
+\Sec{bb}{最短搬运如何写成最小动能}
+原稿第 14.2 节前半（紧凑版第 97 页，式 14.9 至 14.13）。设起点与终点 $\alpha_0,\alpha_1$ 是 $\mathbb R^d$ 上有有限二阶矩的概率测度。取弱连续的概率曲线 $t\mapsto\alpha_t$（即每个有界连续函数的积分随时间连续）以及可测速度场 $v$。定义作用量
+\[
+ E(\alpha,v)=\int_0^1\!\int |v_t(x)|^2\,d\alpha_t(x)\,dt .
+\]
+本节不用物理动能中的因子 $1/2$。要求端点取给定值，并且任取紧空间支撑的光滑时空试验函数 $f$，都有
+\[
+ \int f(1,x)\,d\alpha_1-\int f(0,x)\,d\alpha_0
+ =\int_0^1\!\int(\partial_t f+\nabla f\cdot v_t)\,d\alpha_t\,dt .
+\]
+这就是包含端点的连续性方程；它不要求质量具有密度。贝纳穆与布雷尼耶的公式断言：满足上述条件的作用量的最小值恰为 $W_2^2(\alpha_0,\alpha_1)$。
+
+\textbf{从端点配对得到速度。}
+取一个最优耦合 $\pi$，记 $Z_t=(1-t)X+tY$，其中 $(X,Y)$ 服从 $\pi$。令 $\alpha_t$ 为 $Z_t$ 的分布。固定任一有界连续函数，用控制收敛定理即可验证曲线弱连续。对直线上的 $f(t,Z_t)$ 求导并积分，得到速度项 $\nabla f(t,Z_t)\cdot(Y-X)$。在乘积概率 $dt\,d\pi$ 下按 $(t,Z_t)$ 作条件分解，取
+\[
+ v_t(z)=\mathbb E[Y-X\mid t,Z_t=z].
+\]
+于是试验函数积分不变，连续性方程成立；条件詹森不等式给出 $E(\alpha,v)\leq\int |y-x|^2\,d\pi$。若起点有密度，可用最优映射 $T$ 取代最优耦合：此时 $Z_t=(1-t)X+tT(X)$。对 $0<t<1$，最优映射在满测集上具有单调性，故插值映射满足
+\[
+ (Z_t(x)-Z_t(x'))\cdot(x-x')\ge(1-t)|x-x'|^2 .
+\]
+因此在该集上插值映射单射，可沿轨道写 $v_t(Z_t(x))=T(x)-x$，无须假设 $T$ 光滑可逆。
+
+\textbf{从速度还原端点配对。}
+在有全局光滑流的情形，每个粒子的位移等于其速度对时间的积分；柯西不等式给出位移平方不超过速度平方的时间积分。对一般有限作用量解，速度未必产生唯一的常微分方程流。此处用连续性方程的叠加原理：存在绝对连续路径上的概率，使时刻 $t$ 的位置分布为 $\alpha_t$，且几乎每条路径满足 $\dot\gamma(t)=v_t(\gamma(t))$（几乎处处）。所需速度可积性由 $\int |v|\,d\alpha_t\,dt\le\sqrt E$ 保证。将上述位移不等式在路径上取平均，起终点的联合分布即为一个可行耦合，所以 $W_2^2\le E$。结合两方向的不等式，既证明最小值公式，也证明最优耦合的直线插值取到此值。它是常速测地线：同一耦合给出 $W_2(\alpha_s,\alpha_t)\le(t-s)W_2(\alpha_0,\alpha_1)$（$s\le t$）；沿 $0,s,t,1$ 使用三角不等式便迫使每一段都取等。该直线构造在欧氏空间进行；有障碍的非凸区域不能直接照搬。
+
+\textbf{用动量消去非凸约束。}
+令向量测度 $\omega_t=v_t\alpha_t$。连续性方程在 $(\alpha,\omega)$ 中是线性的。对质量 $a\ge0$ 与动量 $m$ 定义
+\[
+ J(a,m)=\begin{cases}|m|^2/a,&a>0,\\0,&a=0,\ m=0,\\+\infty,&a=0,\ m\ne0.\end{cases}
+\]
+由于 $J(a,m)=\sup_{q\in\mathbb R^d}(2q\cdot m-a|q|^2)$，它凸、下半连续，且为一次正齐次。任选控制 $\alpha$ 和 $|\omega|$ 的有限正测度 $\lambda$，置
+\[
+ \mathcal J(\alpha,\omega)
+ =\int J\!\left(\frac{d\alpha}{d\lambda},
+                  \frac{d\omega}{d\lambda}\right)d\lambda .
+\]
+更换参考测度不改变结果：对两种参考测度先取其和，再用密度的链式法则和一次齐次性消去转换因子。在 $d\alpha/d\lambda=0$ 处，有限作用量强制 $d\omega/d\lambda=0$；其余点取两密度之比 $v$，即得 $\omega=v\alpha$ 以及 $\mathcal J=\int |v|^2d\alpha$。反之，每个平方可积的 $v$ 都给出这样的有限动量代价。因而在同样的端点与连续性方程下，最小化 $\int_0^1\mathcal J(\alpha_t,\omega_t)dt$ 是凸问题，最小值仍为 $W_2^2$。若两者具有密度 $\rho,m$，被积函数便是 $J(\rho,m)$，真空区仍须保留上述约定。
+
+\textbf{编者习题：一份质量怎样均分到两端？}
+从实线原点的一单位质量出发，终点是 $-2$ 与 $2$ 各半单位。求最小作用量，并解释原点是否必须指定两个速度。
+
+\textbf{解。} 起点固定，唯一端点耦合给两条直线 $\gamma_\pm(t)=\pm2t$ 各半权重，静态费用为 $\tfrac12(4+4)=4$。令
+\[
+ \alpha_t=\tfrac12(\delta_{-2t}+\delta_{2t}),\qquad
+ \omega_t=-\delta_{-2t}+\delta_{2t}.
+\]
+对 $t>0$，动量与质量之比分别是 $-2$ 和 $2$，故单位时间作用量为 $4$。两条直线上分别使用链式法则，按半权相加，即得到连续性方程的弱形式；总作用量为 $4$，与下界一致。初始时刻两原子重合，动量为零，而速度在这个单独时刻的指定不影响时间积分；取 $v_0(0)=0$ 即可。拆分由路径的分布表达，并非要求一个单值速度在同一时空点同时取两个值。此例也说明：若未作绝对连续假设，不能仅用相对于空间体积的密度描述最优解。
+
+\Sec{hj}{动量表述的对偶、近端分裂与路径空间}
+本节沿用代价 $|x-y|^2$，不在动能前乘 $1/2$；这决定了下文的系数 $1/4$。
+
+\paragraph{一个势函数如何给出下界？}
+设端点分布为 $\alpha_0,\alpha_1$。先对光滑密度和动量计算，并假定空间边界项为零。连续性方程乘以时空测试势 $\phi$ 后分部积分，得到
+\[
+ B(\phi):=\int\phi(1,y)\,d\alpha_1(y)-\int\phi(0,x)\,d\alpha_0(x)
+ =\int_0^1\!\int (\rho\,\partial_t\phi+m\cdot\nabla\phi)\,dx\,dt .
+\]
+若 $\partial_t\phi+|\nabla\phi|^2/4\le0$，则在 $\rho>0$ 处，作用量密度 $J=|m|^2/\rho$ 与右端被积函数的差为
+\[
+ \frac{|m-\rho\nabla\phi/2|^2}{\rho}
+ -\rho\left(\partial_t\phi+\tfrac14|\nabla\phi|^2\right)\ge0 .
+\]
+在真空处，有限作用量要求 $m=0$，取 $J(0,0)=0$。因此每个可行势都给出下界。反之，把连续性约束并入拉格朗日函数，先对 $m$ 取下确界，余下 $-\rho(\partial_t\phi+|\nabla\phi|^2/4)$；再对 $\rho\ge0$ 取下确界，结果恰在上述不等式成立时为零，否则为负无穷。对偶公式为
+\[
+ W_2^2(\alpha_0,\alpha_1)=\sup_{\phi} B(\phi).
+\]
+这一步不能仅靠交换两个极值来证明。原稿以凸对偶定理说明无间隙；下段给出与静态对偶相接的解释。如果原始、对偶两端都有光滑最优解，那么在正密度处两项必须分别为零：速度为 $\nabla\phi/2$，势满足哈密顿--雅可比方程。这里不要求每个最优势都光滑，也不对真空区的速度作规定。
+
+\paragraph{从动态势到静态对偶（含译者补证）}
+沿任一绝对连续曲线 $\gamma$，链式法则与配方给出
+$\frac{d}{dt}\phi(t,\gamma(t))\le|\dot\gamma(t)|^2$。固定两端，直线匀速运动使右端积分最小，于是
+$\phi(1,y)-\phi(0,x)\le |x-y|^2$；静态可行势对是 $(-\phi_0,\phi_1)$，而不是 $(\phi_0,\phi_1)$。
+反向看，对一个有界 Lipschitz 初值 $u$ 取
+\[
+ Q_tu(y)=\inf_x\{u(x)+|x-y|^2/t\},\quad t>0,\qquad Q_0u=u .
+\]
+在静态约束下，这是起点势固定为 $-u$ 时最大的终点势（取 $t=1$）。二次代价的拼接给出 $Q_sQ_t=Q_{s+t}$，相应的时空势是哈密顿--雅可比方程的黏性解。对紧支撑端点，静态对偶可用上述初值逼近：先取两支撑集上的连续可行势 $(f,g)$；以 $\sup_y(g(y)-|x-y|^2)$ 延拓初值，再从下方用足够低的常数截断。所得 $u$ 有界且 Lipschitz，在起点支撑上不超过 $-f$，并使 $Q_1u\ge g$ 于终点支撑。故松弛后的动态上确界不小于静态值。若只用光滑测试势，可先将 $Q_{t+\delta}u$ 在时空中以半径小于 $\delta$ 的光滑核卷积；由哈密顿量的凸性，卷积仍是次解。随后让 $\delta$ 与卷积半径趋零，端点积分收敛。该论证在欧氏空间内进行，不把一般度量空间的斜率直接当作梯度。
+
+\paragraph{把每一步拆成局部更新与整体投影}
+在离散时空网格上记 $U=(\rho,m)$，$\mathcal F$ 为各格点作用量的加权和，$\mathcal C$ 为满足离散连续性方程及固定端点条件的仿射集。补记原稿未在此显式定义的 $\mathcal G=\iota_{\mathcal C}$：在集内取零，集外取正无穷。于是原问题为最小化 $\mathcal F+\mathcal G$。对 $\tau>0$，近端映射使 $\|U-\bar U\|^2/2+\tau\mathcal F(U)$ 最小；若以 $\mathcal G$ 替代 $\mathcal F$，则映射就是到 $\mathcal C$ 的正交投影。
+对与积分权重配套的标准乘积度量，前一映射可逐格点计算。令输入为 $(a,b)$。固定输出密度 $r>0$ 后，最优动量为 $r b/(r+2\tau)$，故只需在 $r\ge0$ 上最小化
+\[
+ h(r)=\tfrac12(r-a)^2+\frac{\tau |b|^2}{r+2\tau}.
+\]
+此式延拓到 $r=0$ 的值正是真空候选 $(0,0)$ 的目标值。由于
+$h''(r)=1+2\tau |b|^2/(r+2\tau)^3>0$，
+当 $a+|b|^2/(4\tau)\le0$ 时，输出恰为 $(0,0)$，等号也归这一支；否则取
+$(r-a)(r+2\tau)^2=\tau |b|^2$ 的唯一正根，再代回动量公式，不能任取一个实根。
+
+写 $P=\operatorname{prox}_{\tau\mathcal F}$，$C$ 为上述投影。道格拉斯--拉奇福德迭代为
+\[
+ U_{k+1}=P(Z_k),\qquad V_{k+1}=C(2U_{k+1}-Z_k),\qquad
+ Z_{k+1}=Z_k+V_{k+1}-U_{k+1}.
+\]
+在有限维下，若两函数正常、闭、凸，最优值取到，且 $\mathcal C$ 与 $\operatorname{ri}(\operatorname{dom}\mathcal F)$ 相交，则存在所需原对偶解，精确计算时影子序列 $U_k$ 收敛到最优解；这并不说明每次局部更新后已满足连续性方程。
+
+\paragraph{从端点耦合到随机路径}
+在连续路径空间 $S=C([0,1];\mathbb R^d)$ 上令 $e_t(\gamma)=\gamma(t)$。端点二阶矩有限时，$W_2^2$ 也等于所有具有指定端点分布的路径概率律 $M$ 的最小平均能量。能量定义为 $\int_0^1|\dot\gamma|^2dt$，非绝对连续或速度非平方可积时取正无穷。理由是：每条有限能量路径的能量不小于其端点距离的平方，等号当且仅当它是匀速直线；而任一最优端点耦合沿直线插值，就能达到该下界，不必预设最优映射存在。
+再看最优路径是否会在途中相交。最优耦合可集中在单调集合上，其中任意两对端点满足 $(x-x')\cdot(y-y')\ge0$。若在 $0<t<1$ 时两条插值路径相遇，则 $y-y'=-(1-t)(x-x')/t$，代入即得 $x=x'$ 且 $y=y'$。所以内部时刻按当前位置取条件分布后，速度集中在单点；在欧拉表述中对几乎处处的时刻就是最优速度场。该论证不排除同一起点在初始时刻分流。
+
+\paragraph{习题与解析（译者补充）}
+把任意紧支撑概率分布整体平移向量 $b$。求最小动能，并构造达到同一值的对偶势。
+取路径 $x+tb$，其速度恒为 $b$，故平均能量为 $|b|^2$。为使配方中的平方项为零，取 $\nabla\phi=2b$；再为使哈密顿--雅可比不等式取等，取 $\phi(t,x)=2b\cdot x-t|b|^2$。终点处 $\phi(1,x+b)-\phi(0,x)=|b|^2$，积分后即得反向界。故最小值恰为 $|b|^2$；$b=0$ 时两界均为零。
+
+\Sec{bridge}{从最小作用量到随机路径}
+设起点与终点都在同一波兰空间 $X$ 中，即 $X$ 可分且可由完备距离度量。选取相容的有界完备距离，在连续路径空间 $\Omega=C([0,1];X)$ 上使用一致距离。记 $e_t(\omega)=\omega(t)$，$T_\#M$ 表示映射 $T$ 将概率律 $M$ 推送得到的分布，$\Pi(\alpha,\beta)$ 表示边缘分别为 $\alpha,\beta$ 的联合分布。
+
+\paragraph{先选端点，还是先选路径？}
+给定非负、下半连续的作用量 $A$，在所有起点分布为 $\alpha$、终点分布为 $\beta$ 的路径律中，使平均作用量 $\int A\,dM$ 最小。定义端点代价
+\[
+ c_A(x,y)=\inf\{A(\omega):\omega(0)=x,\ \omega(1)=y\},
+\]
+无可行路径时取正无穷。在欧氏空间，若 $A$ 是绝对连续路径的速度平方积分（其他路径取正无穷），则柯西不等式给出 $A(\omega)\geq |y-x|^2$，而匀速直线取等，故 $c_A(x,y)=|y-x|^2$。此处尚未乘以后文控制能量中的 $1/2$。
+
+更一般地，若对每个 $\delta>0$，可在有限代价的端点对上普遍可测地选取作用量不超过 $c_A+\delta$ 的路径，则路径问题与最小化 $\int c_A\,d\pi$ 的静态问题具有相同下确界。事实上，任给可行路径律，将其推到两端所得的 $\pi$ 满足 $\int A\,dM\geq\int c_A\,d\pi$。反之，对任一代价有限的 $\pi$，按端点分布混合所选路径的点质量，即得可行路径律，总代价至多多出 $\delta$。令 $\delta$ 趋于零即得结论；若静态最优解存在且几乎处处可测地选到精确极小路径，则这一混合本身就是最优解。
+
+\paragraph{偏离参考过程的代价}
+取参考路径概率律 $R^\varepsilon$，$\varepsilon>0$。若 $P\ll Q$，相对熵为
+\[
+ D(P\Vert Q)=\int\log(dP/dQ)\,dP;
+\]
+否则取正无穷。薛定谔桥问题是在两个端点边缘固定的条件下最小化 $\varepsilon D(M\Vert R^\varepsilon)$。以从 $\alpha$ 出发的布朗运动 $dX_t=\sqrt{\varepsilon}\,dB_t$ 为例：在有限相对熵条件下，受控路径在自身自然滤过下具有适应漂移 $v_t$，扣除此漂移后的噪声仍可写成布朗运动。熵与漂移能量满足
+\[
+ \varepsilon D(M\Vert R^\varepsilon)
+   =\frac12\mathbb E_M\int_0^1|v_t|^2\,dt.
+\]
+若参考初始律为 $r_0$，则右端还须加 $\varepsilon D(\alpha\Vert r_0)$。等式用的是轨道自身可见的漂移；反向从给定漂移作吉尔萨诺夫换测度时，还须保证指数局部鞅是真鞅，不能仅凭形式代换。若最优桥有正且足够光滑的终端调和因子 $h_t$，则最优反馈漂移为 $\varepsilon\nabla\log h_t$。因此这里的极小化是在保留噪声的同时改变漂移，而不是把每条随机轨道变成光滑曲线。
+
+\Sec{viscous}{扩散如何进入最小作用量}
+取光滑正密度 $\rho$ 和前向漂移 $v$，令单位时间噪声方差为 $\sigma$（上文对应 $\sigma=\varepsilon$）。其密度满足
+\[
+ \partial_t\rho+\nabla\!\cdot(\rho v)=\tfrac{\sigma}{2}\Delta\rho.
+\]
+定义流速 $u=v-(\sigma/2)\nabla\log\rho$ 后，方程化为 $\partial_t\rho+\nabla\!\cdot(\rho u)=0$。记 $H(\rho)=\int\rho\log\rho\,dx$，$I(\rho)=\int |\nabla\log\rho|^2\rho\,dx$。假设各项可积、端点熵有限，且分部积分无边界项（例如周期边界，或在无穷远充分衰减）。沿连续性方程求导，有
+\[
+ \frac{d}{dt}H(\rho_t)=\int\rho_t u_t\cdot\nabla\log\rho_t\,dx.
+\]
+将 $v=u+(\sigma/2)\nabla\log\rho$ 代回速度平方，交叉项正是这一导数乘以 $\sigma/2$，故
+\begin{align*}
+ \frac12\int_0^1\!\int |v|^2\rho\,dx\,dt
+ &=\int_0^1\!\left(\frac12\int |u|^2\rho\,dx
+         +\frac{\sigma^2}{8}I(\rho_t)\right)dt\\
+ &\quad +\frac{\sigma}{2}\bigl(H(\rho_1)-H(\rho_0)\bigr).
+\end{align*}
+固定端点后，末项不影响极小化者，却会改变最小值。若扩散项写成 $\sigma\Delta\rho$，信息项系数相应变为 $\sigma^2/2$。特别地，自由热流的前向漂移为零，流速却为 $-(\sigma/2)\nabla\log\rho$，于是 $H'=-(\sigma/2)I$。这是负微分熵约定下的德布鲁因恒等式，不能将它不加修改地用于有漂移的过程，也不能对点质量直接套用有限端点熵的公式。
+
+\Sec{endpoint}{固定两端之后，为什么应当保留参考桥}
+记 $R_{01}=(e_0,e_1)_\#R^\varepsilon$，以 $R^{x,y}$ 表示参考律给定两端后的条件路径律。对可行的 $M$ 也作同样的分解，得到端点律 $\pi$ 与条件律 $M^{x,y}$。在上述波兰路径空间中可取正则条件概率。若 $M$ 具有有限相对熵，则 $\pi\ll R_{01}$，且相对熵的链式分解为
+\[
+ D(M\Vert R^\varepsilon)=D(\pi\Vert R_{01})
+   +\int D(M^{x,y}\Vert R^{x,y})\,d\pi(x,y).
+\]
+后一项非负，等于零当且仅当两种条件路径律对 $\pi$ 几乎处处相同。故对于给定的有限熵端点律，唯一最优路径律就是 $\int R^{x,y}\,d\pi(x,y)$。只需再在 $\Pi(\alpha,\beta)$ 上最小化 $\varepsilon D(\pi\Vert R_{01})$。若没有有限熵的可行耦合，两个问题的值都为正无穷，不存在有限代价的桥。若有一个，则固定边缘保证耦合集紧，相对熵的弱下半连续性保证最小值达到，严格凸性保证有限熵解唯一。
+
+\paragraph{从热核读出静态代价。}
+在 $\mathbb R^d$ 中，单位时长的布朗转移密度为
+\[
+ p_\varepsilon(x,y)=(2\pi\varepsilon)^{-d/2}
+       \exp\!\left(-\frac{|x-y|^2}{2\varepsilon}\right).
+\]
+于是 $-\varepsilon\log p_\varepsilon$ 的距离项为 $|x-y|^2/2$；若要使核的指数为 $-|x-y|^2/\varepsilon$，应改用方差 $\varepsilon/2$，而不是把噪声的标准差直接减半。
+更一般地，设 $R_{01}=Z^{-1}e^{-c/\varepsilon}(\bar\alpha\otimes\bar\beta)$，其中两参考边缘为概率测度，$0<Z<\infty$。若 $\alpha\ll\bar\alpha$、$\beta\ll\bar\beta$ 且各项有限，展开密度比并依次对两边缘积分，得到
+\begin{align*}
+ \varepsilon D(\pi\Vert R_{01})
+ &=\int c\,d\pi+\varepsilon D(\pi\Vert\alpha\otimes\beta)\\
+ &\quad+\varepsilon\bigl[D(\alpha\Vert\bar\alpha)+D(\beta\Vert\bar\beta)+\log Z\bigr].
+\end{align*}
+方括号与耦合的选取无关。对从 $\alpha$ 出发的布朗参考，若 $\beta=b\,dy$，则距离代价取 $|x-y|^2/2$，端点常数变为 $\varepsilon\int\log b\,d\beta+(d\varepsilon/2)\log(2\pi\varepsilon)$。这是相对勒贝格测度计算的结果，不要求 $\beta\ll\alpha$。反之，若终端律集中于勒贝格零测集，参考终端落入该集的概率为零，强制此终端条件便不可能有有限相对熵。
+
+\paragraph{编者习题：从定点出发，平移终端高斯分布。}
+在实线上令 $X_0=0$，参考噪声方差为 $\varepsilon$，要求 $X_1\sim N(m,\varepsilon)$。求最优漂移，并用端点律复核代价。对任意有限能量可行漂移，取期望得 $m=\mathbb E\int_0^1v_t\,dt$；由平方函数的凸性，能量至少为 $m^2/2$。取常漂移 $v_t=m$，终端分布恰为所求，故达到下界。独立核算：两终端高斯密度之比的对数为 $(2my-m^2)/(2\varepsilon)$，在目标律下取期望得 $m^2/(2\varepsilon)$，乘以 $\varepsilon$ 正好是 $m^2/2$。起点虽为点质量，却与参考初始律完全相同，不产生额外初始代价；本例不使用上一节的密度端点熵差公式。
+
+\Sec{action}{从瞬时作用量到端点距离}
+这里始终固定总质量，不允许在途中产生或消灭质量。
+
+\paragraph{先定义代价，再判断是不是距离。}
+用非负函数 $\mathbb A(\alpha,v)$ 表示质量分布为 $\alpha$、速度为 $v$ 时的瞬时代价；取值 $+\infty$ 表示该运动不可行。两端点之间的最小总作用量为
+\[
+ E(\alpha_0,\alpha_1)=\inf\left\{\int_0^1\mathbb A(\alpha_t,v_t)\,dt:
+ \partial_t\alpha_t+\operatorname{div}(\alpha_t v_t)=0, \alpha(0)=\alpha_0,\ \alpha(1)=\alpha_1\right\}.
+\]
+这里连续性方程取弱意义，端点取曲线的迹。在有边界的区域同时采用无通量条件。相同的测度变化可以有多种速度表示：若 $\operatorname{div}(\alpha(v-w))=0$ 且边界通量相同，两者便给出相同的瞬时变化。若代价依赖代表元，则应在代表元中取下确界，而不是随意选一个。任意作用量未必对称，可能让不同端点的代价为零；对它开平方也不能自动得到三角不等式。
+
+\paragraph{二次型与局部作用量。}
+若每个 $\alpha$ 对应一个正的自伴算子 $Q_\alpha$，则双线性型为
+$\langle Q_\alpha v,w\rangle_{L^2(\alpha)}$，瞬时作用量为
+$\langle Q_\alpha v,v\rangle_{L^2(\alpha)}$。取上述路径积分的下确界即得 $D_Q^2$。在切向变化的商空间上还须有非退化性；配合下文关于闭性与极小元的假设，$D_Q$ 才是扩展距离。$Q_\alpha$ 取恒等算子时便回到通常的二阶 Wasserstein 几何。
+
+给定固定参考测度 $\lambda$，设 $\alpha=a\lambda$。局部速度作用量形如
+$\mathbb A(\alpha,v)=\int A(a(x),v(x))\,d\lambda(x)$。
+例如 $A(a,v)=a|v|^2$ 给出 $\int|v|^2\,d\alpha$。若 $A$ 对密度变量正一次齐次，并在零密度处取零，则此值不依赖支配测度。事实上，比较两个参考测度时以它们之和为共同参考；密度的换元因子恰由一次齐次性移出被积函数。一般的密度依赖模型不能省略 $\lambda$。
+
+\paragraph{动量表示与真空。}
+令 $\omega=\alpha v=m\lambda$。当 $a>0$ 时置 $J_A(a,m)=A(a,m/a)$；当 $a=0$ 时，速度表示只容许 $m=0$，规定 $J_A(0,0)=0$，其余取 $+\infty$。于是
+\[
+ \mathbb J_{A,\lambda}(\alpha,\omega)=\int J_A(a,m)\,d\lambda,
+ \qquad J_2(a,m)=|m|^2/a\quad(a>0).
+\]
+守恒方程变成线性约束 $\partial_t\alpha+\operatorname{div}\omega=0$。以下从动量被积函数出发的松弛构造，边界取值须另行核对，不应与上面的真空约定混用。
+
+\paragraph{为什么凹迁移率能给出凸作用量？}
+取凸区间 $I\subset[0,\infty)$、凹函数 $\theta:I\to[0,\infty)$ 与非负凸函数 $L$，其中 $L(0)=0$。在 $\theta(a)>0$ 处定义
+\[
+ J_{\theta,L}(a,m)=\theta(a)L\bigl(m/\theta(a)\bigr),
+ \qquad A_{\theta,L}(a,v)=J_{\theta,L}(a,av).
+\]
+令 $P(s,m)=sL(m/s)$。这是联合凸函数：对两点作权重 $1-u,u$ 的凸组合时，在 $L$ 内部使用权重 $(1-u)s_0/s_u,us_1/s_u$ 即可，其中 $s_u=(1-u)s_0+us_1$。固定 $m$，若 $s_2\ge s_1>0$，再把 $m/s_2$ 写为 $m/s_1$ 与零的凸组合，便得 $P(s_2,m)\le P(s_1,m)$。因此，对 $a_u=(1-u)a_0+ua_1$、$m_u=(1-u)m_0+um_1$，
+\[
+ P(\theta(a_u),m_u)\le P(s_u,m_u)
+ \le (1-u)J_{\theta,L}(a_0,m_0)+uJ_{\theta,L}(a_1,m_1),
+ \qquad s_i=\theta(a_i).
+\]
+在边界取上图集的闭包所给的下半连续延拓。取 $\theta(a)=a$ 得 $A=aL(v)$；取 $L(z)=|z|^2$ 则 $A=a^2|v|^2/\theta(a)$。这两个选择分别改变密度和速度的作用方式，不能互换。
+
+\paragraph{何时可以称为距离？}
+设 $J_A$ 联合凸且下半连续，对动量为偶函数，在有效密度处满足
+\[
+ J_A(a,0)=0,\qquad J_A(a,m)=0\ \Longrightarrow\ m=0,\qquad
+ J_A(a,\xi m)=|\xi|^r J_A(a,m)\quad(\xi\ne0,\ r>1).
+\]
+零倍情形由 $J_A(a,0)=0$ 单列，避免 $0\cdot\infty$ 的歧义。这里只对\emph{动量}取 $r$ 次齐次，与前面对\emph{密度}取一次齐次并非同一假设。在总质量为 $M$、$J_A(a,0)=0$ 几乎处处成立的状态 $\alpha=a\lambda$ 上，定义 $D$ 为容许路径总动量作用量下确界的 $1/r$ 次幂。假设松弛问题在所用收敛方式下序列闭合，有限下确界能达到，且零作用量仍只能对应零通量。则 $D$ 为扩展距离；在任意两点间代价有限的每个分支上，它是通常的距离。
+
+常值路径给出 $D(\alpha,\alpha)=0$；反之，若 $D=0$，取达到下确界的路径，非负性及非退化性迫使 $\omega_t=0$ 几乎处处成立。守恒方程于是给出 $\partial_t\alpha=0$，两端点必相等。倒放路径时令 $\widetilde\omega_t=-\omega_{1-t}$，方程保持成立，而偶性保证代价不变。
+
+最后考察拼接。设两条首尾相接的路径各自用时一单位，代价为 $E_1,E_2$。把第一条压缩到 $[0,\tau]$，其通量须乘 $1/\tau$；第二条压缩到 $[\tau,1]$，通量须乘 $1/(1-\tau)$。两条路径的端点迹相合，因此拼接处不会出现额外的质量源。换元后总代价为
+\[
+ F(\tau)=\tau^{1-r}E_1+(1-\tau)^{1-r}E_2.
+\]
+当两代价均为正时，$F'(\tau)=0$ 等价于 $E_1/\tau^r=E_2/(1-\tau)^r$。该函数严格凸，故唯一最优分配为
+$\tau=E_1^{1/r}/(E_1^{1/r}+E_2^{1/r})$，最小值为 $(E_1^{1/r}+E_2^{1/r})^r$。一段代价为零时令其占时趋零，两段均为零时任取 $\tau\in(0,1)$。让各段代价趋近下确界便得三角不等式；若右侧无穷，不等式自然成立。
+
+\paragraph{编者习题：不能由凸性推断真空处禁止通量。}
+取 $\theta(a)=a$、$L(z)=|z|$。对任何 $a>0$，有 $J_{\theta,L}(a,m)=a|m/a|=|m|$；让 $a\downarrow0$，闭延拓给出的仍是 $|m|$，并非对非零 $m$ 取无穷大。换成 $L(z)=|z|^2$，固定 $m\ne0$ 时 $|m|^2/a\to+\infty$，这才与前述真空约定一致。这说明：一般凹迁移率构造的凸性结论不等于后一条距离命题的全部假设；还应核对边界松弛、齐次次数和极小元的存在性。
+
+\Sec{models}{三种不同的运动代价：迁移率、谱与核}
+\paragraph{凹迁移率（原书第102页，定义14.15、命题14.16）。}
+设 $I\subset[0,\infty)$ 是闭区间，连续凹函数 $\theta:I\to[0,\infty)$ 在相对内部严格为正。密度为 $a$、动量为 $m$ 时，定义
+\[
+ J_\theta(a,m)=
+ \begin{cases}
+ |m|^2/\theta(a),&a\in I,\ \theta(a)>0,\\
+ 0,&a\in I,\ \theta(a)=0,\ m=0,\\
+ +\infty,&\text{其他情形。}
+ \end{cases}
+\]
+取固定参考测度 $\lambda$，只考虑总质量为 $M$、可写作 $\alpha=a\lambda$ 且 $a\in I$ 几乎处处成立的状态。速度形式的作用密度为 $A_\theta(a,w)=J_\theta(a,aw)$。沿满足连续性方程的曲线积分，再对全部可行曲线取下确界，所得最小作用的平方根即 $\mathsf W_{\theta,\lambda}$。在 $\theta(a)>0$ 处，以 $d\alpha$ 代替 $d\lambda$ 后，速度平方的权重是 $a/\theta(a)$；在零迁移率处仍须沿用分段定义，不可直接约分。除线性迁移率外，此作用一般不随密度作一次齐次变化。若 $\theta(a)=ca$，$c>0$，作用为通常动能的 $1/c$ 倍；在允许通常最优路径的密度类上，距离为 $W_2/\sqrt c$。若另加密度限制，不能据此断言距离相等。
+\par 为何称为距离？在 $I$ 内有
+\[
+ J_\theta(a,m)=\sup_{p\in\mathbb R^d}\{2p\cdot m-\theta(a)|p|^2\}.
+\]
+右端每一项关于 $(a,m)$ 都是连续凸函数，故上确界凸且下半连续；区间外加无穷障碍仍保留这两条性质。此式还解释了零迁移率的边界约定。作用关于动量为偶函数、二次齐次，而且只有零动量才给出零作用。在原书所要求的松弛紧性和极小元存在条件下，零作用曲线由连续性方程可知必为常值；时间反转和曲线拼接分别给出对称性和三角不等式。因此所得为扩展距离：有限作用相连的分支内才是通常的有限距离。
+
+\paragraph{谱输运：从方向投影比较矩阵（原书第102--103页，定义14.17、命题14.18）。}
+速度在各方向上的共同变化由矩阵 $C_t=\int v_tv_t^{\mathsf T}\,d\alpha_t$ 记录。这是未经中心化的二阶矩阵，不应减去平均速度。设 $\gamma$ 是有限、凸、一次正齐次、对非零半正定矩阵严格为正的谱规范，并对半正定序单调。动态距离的平方是 $\int_0^1\gamma(C_t)\,dt$ 在可行演化中的下确界。如果动量为 $\omega\ll\alpha$，则以 $d\omega/d\alpha$ 取代速度；若两者的勒贝格密度分别为 $m,\rho$，矩阵被积项为 $mm^{\mathsf T}/\rho$。有限能量要求在真空处没有动量。取 $\gamma(C)=c\operatorname{tr}C$ 时才得到点态密度 $ca|w|^2$；原书在定义后的线性密度式不能套用于任意谱规范。例如最大特征值通常不能移进空间积分。
+\par 对 $\mathbb R^d$ 上具有有限二阶矩的两个概率测度，静态问题取端点耦合 $(X,Y)\sim\pi$，最小化 $\gamma(M_\pi)$，其中 $M_\pi=\mathbb E[(Y-X)(Y-X)^{\mathsf T}]$。下面分别证明两个下确界相等。
+\par 从静态到动态，令 $Z_t=(1-t)X+tY$，用条件平均 $v_t(Z_t)=\mathbb E[Y-X\mid Z_t]$ 定义速度。对测试函数沿线段求导并取期望，即得连续性方程，两个端点边缘分布不变。对每个方向 $u$，条件詹森不等式给出
+\[
+ u^{\mathsf T}C_tu
+ =\mathbb E\!\left[(\mathbb E[u\cdot(Y-X)\mid Z_t])^2\right]
+ \leq \mathbb E[(u\cdot(Y-X))^2]=u^{\mathsf T}M_\pi u .
+\]
+因此 $C_t\preceq M_\pi$，利用谱规范的单调性再对时间积分，得到动态下确界不超过静态下确界。
+\par 反过来，取 $C$ 的最大特征值 $\lambda_{\max}$ 及其单位特征向量 $e$，则
+$C\succeq\lambda_{\max}ee^{\mathsf T}$，且 $\lambda_{\max}\geq\operatorname{tr}C/d$。
+由于谱规范正齐次、按半正定序单调且只依赖特征值，令 $g_1=\gamma(ee^{\mathsf T})>0$（与 $e$ 无关），便有 $\gamma(C)\geq(g_1/d)\operatorname{tr}C$。因此有限谱作用蕴含有限通常动能。由叠加原理，可把动态曲线表示成绝对连续粒子路径的概率律，其时刻 $t$ 的边缘分布恰为 $\alpha_t$。取路径两端即得耦合 $\pi$。沿每条路径先将位移投影到任一方向，再用柯西不等式；对路径律积分，得到
+\[
+ M_\pi\preceq\int_0^1 C_t\,dt,\qquad
+ \gamma(M_\pi)\leq\gamma\!\left(\int_0^1 C_t\,dt\right)
+ \leq\int_0^1\gamma(C_t)\,dt .
+\]
+头一个标量不等式用单调性，后一个用凸性。整个证明不要求各矩阵彼此可交换。静态谱距离的三角不等式由其稳健表示给出；两种表示相等的是距离平方，满足三角不等式的是开平方后的距离。
+
+\paragraph{核化的速度约束（原书第103页，定义14.19、命题14.20）。}
+设 $k$ 是可测正定核，$H_k$ 为其再生核希尔伯特空间。只允许速度场 $v$ 强可测，且
+$E=\int_0^1\|v_t\|_{H_k^d}^2\,dt<\infty$，其中向量场的范数平方等于各坐标范数平方之和。将满足连续性方程的此类速度的能量取下确界，再开平方，就得到 $\mathcal W_k$。约束施加于整个速度场，而不是对每个粒子的速度分别计价。
+\par 若 $\kappa^2=\sup_x k(x,x)<\infty$，再生性质给出 $|v(x)|\leq\kappa\|v\|_{H_k^d}$。核截面的有限线性组合可测；在该估计下，范数收敛蕴含一致收敛，故空间中的函数也可测。对于概率测度和任一紧支撑光滑函数 $\varphi$，连续性方程给出
+\[
+ \left|\int\varphi\,d(\alpha_1-\alpha_0)\right|
+ \leq \kappa\|\nabla\varphi\|_\infty\sqrt E .
+\]
+即使极小元不存在，取下确界仍知零距离必有相同的端点测度。反转时间给出对称性；将两条近似最优曲线按时长 $s,1-s$ 拼接，所得能量为 $E_1/s+E_2/(1-s)$。它在 $0<s<1$ 上的下确界是 $(\sqrt{E_1}+\sqrt{E_2})^2$（某一能量为零时取极限）。因此成立三角不等式，但不同分支之间距离可以为无穷。
+\paragraph{编者习题：恒等于一的核能搬动哪些分布？}
+取 $k(x,y)=1$。其核截面全相同，故 $H_k$ 恰由常值函数组成，常数 $c$ 的范数为 $|c|$。于是任一可行速度都只能形如 $v_t(x)=b_t$。记 $h_t=\int_0^t b_s\,ds$，以随动测试函数 $\varphi(x-h_t)$ 代入连续性方程，两项导数相消，故 $\alpha_t$ 必为 $\alpha_0$ 平移 $h_t$ 的结果。反之，若终点是始点的平移 $h$，取 $b_t=h$ 就得到能量 $|h|^2$；任意其他到达同一平移的速度均有 $\int_0^1|b_t|^2\,dt\geq|h|^2$。这里平移量唯一：若某概率测度在非零平移下不变，沿该方向把全空间分成等宽半开带，各带质量相同，与总质量为一矛盾。因此可平移到达时距离恰为 $|h|$；若终点改变了分布形状，距离即为无穷。
+\clearpage
+\Sec{license}{MIT 许可原文}
+\noindent 以下保留底本仓库的版权声明和许可全文。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily,columns=fullflexible,breaklines=true,keepspaces=true,escapeinside={(*@}{@*)}]
+MIT License
+
+Copyright (c) 2025 Gabriel Peyr(*@\'e@*)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\end{lstlisting}
+\end{document}
