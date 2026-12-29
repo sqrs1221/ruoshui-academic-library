@@ -8,6 +8,8 @@
 
 验收状态（2026-12-19）：三卷均已通过 ElegantBook 4.7 / XeLaTeX 实编并发布到 main。首次三卷构建因逻辑卷字母页码超过26而失败；修正 frontmatter/mainmatter 后重新构建成功。构建通过不等于原稿全译或数学终审。
 
+[中文合订校订版（PDF）](logic-translation.pdf) · [LaTeX](logic-translation.tex) · [核校记录](ens-r134-logic-audit.md)：将已发表的 35 条编号译注收回对应章末，补原稿书目、章首定位和三处数学订正。分册仍保留，合订内容不重复计为新增译量。
+
 ## 当前进度
 
 ### 第一百零六轮 · 《赋值域模型论》证明补编

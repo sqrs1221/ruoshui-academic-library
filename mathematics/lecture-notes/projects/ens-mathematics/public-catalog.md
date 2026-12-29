@@ -27,7 +27,7 @@
 
 | 原稿 | 核实版本 | 本项目状态 |
 | --- | --- | --- |
-| [Logique](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf) | 2024-12-11，55 页；首页许可 | [中文译编](logic-translation.pdf) · [35 条编号条目补译（10 页）](logic-numbered-supplement.pdf) · [页码索引](logic-r104-source-map.tsv) · [布尔代数与命题紧致性校订](logic-boolean-revision.pdf)；不标作逐页全译 |
+| [Logique](https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf) | 2024-12-11，55 页；首页许可 | [中文合订校订版](logic-translation.pdf) · [LaTeX](logic-translation.tex) · [本轮核校](ens-r134-logic-audit.md) · [原编号条目单行本（10 页）](logic-numbered-supplement.pdf) · [页码索引](logic-r104-source-map.tsv) · [布尔代数与命题紧致性校订](logic-boolean-revision.pdf)；不标作逐页全译 |
 | [Model theory of valued fields](https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf) | 2024-09-17，61 页；首页许可 | [中文译编](valued.pdf) · [41 条编号条目补译（12 页）](valued-numbered-supplement.pdf) · [页码索引](valued-r105-source-map.tsv) · [证明补编（7 页）](valued-proof-repairs.pdf) · [连续校订](valued-continuous-revision.pdf)；分阶段译编，保留未闭合环节 |
 
 另核对同一作者教学页所列 [代数闭赋值域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/acvf/acvf.pdf)（2018-10-07，16 页）及 [伪有限域的模型论](https://www.math.ens.psl.eu/~rideau/teaching/psf/psf.pdf)（2021-03-16，66 页）。在教学入口、原稿首页及两份可提取的全文中未找到可核实的译发许可，暂列待授权。不能沿用同一作者其他讲义的许可。

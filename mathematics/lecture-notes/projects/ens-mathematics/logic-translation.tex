@@ -1,5 +1,5 @@
 \documentclass[lang=cn,11pt]{elegantbook}
-\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsmath,amssymb,mathtools,needspace}
 \newcommand{\Pow}{\mathcal P}
 \newcommand{\Stone}{\mathsf S}
 \newcommand{\Clop}{\mathsf B}
@@ -13,6 +13,15 @@
 \subtitle{巴黎高师数学讲义精编 · 命题逻辑与一阶逻辑入门}
 \author{Silvain Rideau-Kikuchi 原著}
 \date{中文译编 · 2026 年 12 月}
+\newcommand{\RawLogic}{https://www.math.ens.psl.eu/~rideau/teaching/logic/logique.pdf}
+\newcommand{\Litem}[3]{\Needspace{4\baselineskip}\par\medskip
+  \noindent\hypertarget{item-#1}{\textbf{#1\quad #3}}\hfill
+  \href{\RawLogic\#page=#2}{\small 原稿第 #2 页}\par\nobreak}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\OrigPage}[1]{\href{\RawLogic\#page=#1}{原稿第 #1 页}}
 \begin{document}
 \begin{titlepage}
 \thispagestyle{empty}
@@ -25,12 +34,12 @@
 \vspace{18mm}
 {\large Silvain Rideau-Kikuchi 原著\par}
 \vspace{3mm}
-{\large 中文分章节译编 · 当前覆盖原稿第 1–55 页\par}
+{\large 中文合订校订版 · 2024 年 12 月 11 日底本\par}
 \vfill
 {\large$\displaystyle (a\land b)\lor(a\land\neg b)=a$\par}
 \vspace{14mm}
 {\small 原著日期：2024 年 12 月 11 日\par
-中文译编 · CC BY-SA 4.0\par}
+三千弱水杂谈 · CC BY-SA 4.0\par}
 \end{titlepage}
 \chapter*{版本、署名与许可}
 \addcontentsline{toc}{chapter}{版本、署名与许可}
@@ -38,10 +47,24 @@
 
 授权：原著首页标注 \textit{Creative Commons Attribution-ShareAlike 4.0 International}，本中文译编同样采用该许可：\url{https://creativecommons.org/licenses/by-sa/4.0/}。译编改动包括中文翻译、符号规范、明确标注的勘误、补证与原创习题。原著作者不为这些改动作背书；本文也不是 ENS 官方出版物。
 
-本版分章节覆盖原稿第 1--55 页中的第 1.1、1.2、2.1、2.2、3.1--3.47、4.1--4.2、5.1--5.3、6.1--6.9 节，包含备注 2.12。译编对超积等价关系的传递性、存在量词见证及紧致性推导作了补证；这些属于明确标注的译编补注。以“原稿”标识对应条目，以“译编补注”“原创习题”区分新增材料。原稿参考文献中简写 HL19 的书目信息仍以原 PDF 为准。
+
+\paragraph{怎样使用本书。}全书前六章按原讲义结构编排；每章开头可跳至对应底本页。原先另册发布的 35 条编号译注已全部收入各相关章末，便于按原编号回查，不作为新译的 35 条重复计数。其后的五章是编者习题与拓展，不在原稿中。读者反馈请通过公众号「三千弱水杂谈」。
+
+\paragraph{先分清三种断言。}
+$\mathbb N\models\varphi$ 指句子在标准自然数结构中为真；$T\models\varphi$ 指它在 $T$ 的每个模型中为真；$T\vdash\varphi$ 指存在一份从 $T$ 出发的形式证明。
+经典一阶逻辑的可靠性与完备性联系后两者，却不能把标准自然数中的真理等同于某个理论的定理。
+同样，能够机械核验一份给定的证明，不意味着能够判定证明是否存在。
+
+\paragraph{阅读路线。}
+第一次读，可先顺读第 1–3 章，熟悉联结词、量词与结构；第 4 章再从语义转入形式证明。
+第 5 章需要区分标准数词、公式的编码和对象理论中的可证性。
+第 6 章开始转向集与类；原稿不把基础公理和选择公理列入这一章的公理清单。
+想对照原文时，先看章首页码，再使用对应章末条目的原卷链接。
+
 \tableofcontents
 
 \chapter{命题逻辑}
+\noindent\OrigPage{1}\hfill\hyperlink{collation-1}{本章编号条目对照}\par\medskip
 \section{布尔代数与 Stone 对偶}
 
 \origin{1.1}{布尔代数}
@@ -200,7 +223,22 @@ $F_x$ 显然是真滤子，并能在任一开闭集与其补之间作出判定�
 \textbf{题 4。} 若 $p_1,\ldots,p_n$ 是两两不同变元，任意指定这 $n$ 个变元的一张真值表，是否总能由一条公式实现？
 \emph{解。} 对每条真值为 1 的赋值，写出其 $n$ 个文字的合取，再把这些合取全部取析取。一个赋值恰满足与它相应的极小项；若表中没有 1，则用 $\bot$。这样既给出表达式，也证明变量外的赋值不影响结果。
 
+
+\section{原稿编号条目对照}
+\hypertarget{collation-1}{}
+以下条目在正文讲法之外按原稿编号单列，便于检索；相同结论不重复计作本版新增翻译。
+
+\Litem{1.4}{2}{补运算给出对偶同构}
+设 \(A\) 是布尔代数。补映射 \(a\mapsto\neg a\) 是从 \((A,\leq)\) 到 \((A,\geq)\) 的布尔代数同构。\textbf{补证：}德摩根律把原序中的有限并变成原序中的有限交，也就是对偶序中的有限并；有限交同理。补映射交换顶、底元素，且自身就是逆映射。
+
+\Litem{1.7}{2}{有限集与余有限集}
+任意集合 \(X\) 的所有有限子集和余有限子集组成 \((\mathcal P(X),\subseteq)\) 的子代数。这里 \(Y\) 余有限是指 \(X\setminus Y\) 有限。\textbf{补证：}两有限集的并与交仍有限；两个余有限集的并与交由德摩根律仍余有限；一有限一余有限时，交是有限集的子集，并的补集是有限集的子集。\(\varnothing\) 与 \(X\) 均在其中。若 \(X\) 有限，该子代数就是整个幂集。
+
+\Litem{1.20}{5}{二元离散空间的乘积}
+给 \(2=\{0,1\}\) 离散拓扑。任意集合 \(X\) 上的函数空间 \(2^X\) 带乘积拓扑；生成这一拓扑的是逐坐标条件 \(\{f:f(x)=\varepsilon\}\)，其中 \(x\in X,\varepsilon\in2\)。这些集合及其有限交都是开闭集，并给出开闭基；两个不同函数可用某一坐标上的互补开闭集分离。由季霍诺夫定理，乘积紧致，因而是斯通空间。斯通对偶也将它表为相应开闭集代数的超滤子空间。\textbf{术语说明：}在 \(X\) 可数无穷时得到通常的康托空间；有限 \(X\) 时为有限离散空间，\(X=\varnothing\) 时为单点。
+
 \chapter{一阶逻辑}
+\noindent\OrigPage{8}\hfill\hyperlink{collation-2}{本章编号条目对照}\par\medskip
 \section{语言、结构与公式}
 \origin{2.1--2.3}{语言、分类型语言与模型的底集}
 一阶语言 $L$ 为每个 $n\ge0$ 指定一族 $n$ 元函数符号与一族 $n$ 元关系符号。零元函数符号是常元符号；零元关系符号可理解为一个无需参数的真假断言。分类型语言还指定类型集合，并为每个输入类型列及输出类型指定相应的函数族，为每个输入类型列指定关系族。以下限单类型。
@@ -349,7 +387,23 @@ $\prod_{n\to\mathcal U}\mathcal M_n\models[a_n]_{\mathcal U}>[k]_{\mathcal U}$�
 \emph{解。}
 若 $\Phi\cup\{\neg\psi\}$ 有某个有限不相容子集，则它必包含 $\neg\psi$；删去该式便得到有限 $\Phi_0$ 蕴涵 $\psi$，矛盾。因此该集合的每个有限子集相容。由紧致性，它整体相容，所求结构和赋值即为其模型。
 
+
+\section{原稿编号条目对照}
+\hypertarget{collation-2}{}
+以下条目在正文讲法之外按原稿编号单列，便于检索；相同结论不重复计作本版新增翻译。
+
+\Litem{2.8}{10}{超积的底集、函数与关系}
+设 \(\mathcal U\) 为 \(\mathcal P(I)\) 上的超滤子，\((M_i)_{i\in I}\) 是同一语言 \(L\) 的结构。超积 \(N=\prod_{i\to\mathcal U} M_i\) 的底集为 \(\prod_i A(M_i)/{\sim}\)，其中
+\(a\sim b\) 当且仅当 \(\{i:a_i=b_i\}\in\mathcal U\)。若 \(F\) 为 \(n\) 元函数符号，则
+\[
+ F^N([a_1],\ldots,[a_n])=[(F^{M_i}(a_{1,i},\ldots,a_{n,i}))_{i\in I}].
+\]
+若 \(R\) 为 \(n\) 元关系符号，则它在该组等价类上成立，当且仅当
+\(\{i:M_i\models R(a_{1,i},\ldots,a_{n,i})\}\in\mathcal U\)。
+定义从原稿第 10 页跨到第 11 页。\textbf{校勘与补证：}原稿传递性论证的第二个等值集合应为 \(\{i:b_i=c_i\}\)。自反性由 \(I\in\mathcal U\) 得到，对称性显然，传递性用两等值集合的交及向上封闭性。更换有限多个代表元时，它们在各自等值集合的公共交上同时相同；函数值因此等价。关系的两个真值集合在该公共交上的限制相同，故其中一个属于 \(\mathcal U\) 当且仅当另一个也属于 \(\mathcal U\)。
+
 \chapter{模型论基础：初等等价与子结构}
+\noindent\OrigPage{14}\par\medskip
 \section{理论与初等等价}
 \origin{3.1}{理论与初等等价}
 结构 $\mathcal M$ 的理论记作
@@ -683,14 +737,22 @@ $\alpha\models\forall\bar x\,\neg\psi(\bar x)$。在 $\mathcal M_1$ 中解释 $\
 
 \section{量词消去}
 \origin{3.28}{Keisler--Shelah 定理备注}
-原稿提及一个更晚近的结果：对固定语言基数，可取一个超滤子 $\mathcal U$，使任意两个结构初等等价，当且仅当它们的相应超积同构。此结论比本节工具更深，原稿在此只作说明；本译编不把它当作本章已证结果。超积的对角映射初等性已在前文证明。
+Keisler--Shelah 同构定理指出：两个结构初等等价，当且仅当存在同一个指标集及其上的同一个超滤子，使两个结构关于它的超幂同构。这里说的是在给定一对结构后存在这样的超滤子；本节引用该定理，不把它当作已有超积性质的直接推论。
+
+\paragraph{原稿 3.28 校注：不能只固定语言。}
+若把超滤子预先固定在 $I$ 上，则取可数无限纯等号结构 $M$，再取基数大于 $|M|^{|I|}$ 的纯等号结构 $N$。
+两个无限纯等号结构初等等价：有限元组的等号模式相同，添加一个元时，或取某个已有的元，或在无限载体中取一个新元，即可继续匹配等号模式。对公式归纳便得初等等价。
+但 $M$ 的该超幂至多有 $|M|^{|I|}$ 个元素，$N$ 的超幂至少有 $|N|$ 个元素（由常值元组嵌入），所以不可能同构。
 
 \origin{3.29--3.30}{量词消去及其直接后果}
 理论 $T$ 量词消去，是指每个公式 $\varphi(\bar x)$ 都在 $T$ 上等价于某个无量词公式 $\psi(\bar x)$：
 \[
 T\models\forall\bar x\,(\varphi(\bar x)\leftrightarrow\psi(\bar x)).
 \]
-若 $T$ 量词消去，则任意两个 $T$-模型之间的嵌入都是初等的：公式先替换为无量词公式，而嵌入保留无量词公式的真值。若语言没有常元且 $T$ 一致，则 $T$ 完备：每个闭的无量词公式只是 $\bot$ 的布尔组合，故等价于 $\bot$ 或 $\top$，从而 $T$ 对每个句子决定其真假。
+若 $T$ 量词消去，则任意两个 $T$-模型之间的嵌入都是初等的：公式先替换为无量词公式，而嵌入保留无量词公式的真值。若语言既无常元也无零元关系符号，则没有闭项；闭的无量词公式只能由 $\bot$ 经布尔运算组成，因而一致且有量词消去的理论必完备。更一般地，若没有闭项但允许零元关系符号，只要 $T$ 决定每个零元关系的真值，结论也成立。
+
+\paragraph{原稿 3.30 校注：零元关系不能漏。}
+在仅含零元关系 $P$ 的语言中，令 $T$ 断言载体只有一个元素，不规定 $P$。任意项只是变元，等式恒真；量词在单元素载体上可以删去。因此 $T$ 有量词消去。但有一个模型满足 $P$，另一个满足 $\neg P$，所以 $T$ 并不完备。
 
 \origin{3.31}{单个公式量词消去的判据}
 给定 $T$ 与公式 $\varphi(\bar x)$，下列条件等价：
@@ -923,6 +985,7 @@ $\mathrm{ACF}_0\models\neg\varphi$。再次用紧致性，存在 $n$ 使所有�
 
 
 \chapter{形式证明}
+\noindent\OrigPage{29}\hfill\hyperlink{collation-4}{本章编号条目对照}\par\medskip
 \section{命题逻辑}
 
 \origin{4.1}{命题逻辑的相继式演算}
@@ -1319,8 +1382,22 @@ $A(M)=T^L(V)/{\sim}$，并定义
 \emph{解。} 任取项 $t$，项模型中的元素 $[t]$ 是 $\forall$ 量化所覆盖的一个载体元素。全称式为真，故把赋值 $\alpha(x)$ 改为 $[t]$ 后 $\phi$ 仍为真。代入引理把这一真值改写成 $M\models\phi(t/x)(\alpha)$；公式归纳假设遂给出 $\phi(t/x)\in U$。对所有项都成立后，再用 $U$ 的全称完备性得到 $\forall x\,\phi\in U$。
 
 
+
+\section{原稿编号条目对照}
+\hypertarget{collation-4}{}
+以下条目在正文讲法之外按原稿编号单列，便于检索；相同结论不重复计作本版新增翻译。
+
+\Litem{4.8}{33}{命题逻辑的完备性}
+对原稿设定的任意公式集 \(\Gamma,\Delta\subseteq F(V)\)，有
+\(\Gamma\vdash\Delta\) 当且仅当 \(\Gamma\models_{\vee}\Delta\)。
+右式意为：每个使 \(\Gamma\) 中所有公式为真的赋值，至少使 \(\Delta\) 中一个公式为真；若 \(\Delta\) 为空，则是说不存在满足 \(\Gamma\) 的赋值。\textbf{补证提示：}正向是命题 4.4 的可靠性，逆向是命题 4.7；对于可能无穷的上下文，先用紧致性取得有限有效子相继式，再按原稿的相继式约定回到原上下文。
+
+\Litem{4.9}{33}{命题逻辑的切割消去}
+若 \(\Gamma\vdash\Delta\)，就有一个只使用规则 \(I,G_{\bot},G_{\to},D_{\to}\) 的证明，无须切割规则。\textbf{证明：}由可靠性得 \(\Gamma\models_{\vee}\Delta\)。命题 4.7 从有效性构造证明时，初始情形只用同一规则 \(I\) 或左假规则 \(G_{\bot}\)，递归拆解蕴含时只用左右蕴含规则 \(G_{\to},D_{\to}\)。因此该构造直接给出不含切割的证明。这里是无切割证明的存在性结论，不宣称每一现成证明都按某一指定的局部算法归约。
+
 \chapter{皮亚诺算术}
-\section{$\Sigma_1$ 公式}
+\noindent\OrigPage{39}\hfill\hyperlink{collation-5}{本章编号条目对照}\par\medskip
+\section{\texorpdfstring{$\Sigma_1$}{Σ₁} 公式}
 
 \origin{5.1}{Robinson 算术与 $\Sigma_1$ 公式}
 令 $L_{\mathrm{ar}}$ 为含常元 $0$、一元函数符号 $S$、二元函数符号 $+$、$\cdot$ 的语言。标准模型记为
@@ -1817,7 +1894,222 @@ $T\vdash\mathrm{Con}(T)$ 蕴含 $T\vdash\Box_T\bot\to\bot$。由 Löb 形式得
 $T\vdash\bot$，即 $T$ 不一致。注意结论依赖标准可证性谓词及相应导出条件；
 它并非对任意形式系统无条件成立。
 
+
+\section{原稿编号条目对照}
+\hypertarget{collation-5}{}
+以下条目在正文讲法之外按原稿编号单列，便于检索；相同结论不重复计作本版新增翻译。
+
+\Litem{5.4}{40}{皮亚诺算术中的 \(\Sigma_1\) 公式}
+原稿在算术语言中取满足以下条件的最小公式类：包含原子式及原子式的否定；对合取与析取封闭；对有界全称量化封闭；对存在量化封闭。有界全称量化指，若 \(\varphi(x_0,\ldots,x_n,y)\) 属于该类，则
+\[
+ \forall y\,\bigl(y\le x_0\to \varphi(x_0,\ldots,x_n,y)\bigr)
+\]
+也属于该类，简记 \(\forall y\le x_0\,\varphi\)。\textbf{说明：}上界变量 \(x_0\) 不被该量词约束；存在量词在这一定义中不限界。不能由此推断该公式类在任意否定或无界全称量化下封闭。
+
+\Litem{5.6}{40}{全递归函数}
+\textbf{原文译述（跨至第41页）。}
+全递归函数类是各有限元自然数函数中满足下列要求的最小类：包含零函数、后继函数 $S(x)=x+1$ 和投影 $\pi_i^n(x_1,\ldots,x_n)=x_i$（$1\le i\le n$）；对复合封闭，即从 $f$ 及同为 $m$ 元的 $g_1,\ldots,g_n$ 得到 $f(g_1(\mathbf x),\ldots,g_n(\mathbf x))$；对原始递归封闭，即由 $g,h$ 定义
+\[
+ F(\mathbf x,0)=g(\mathbf x),\qquad F(\mathbf x,y+1)=h(\mathbf x,y,F(\mathbf x,y)).
+\]
+最后，对全最小化封闭：若每个 $\mathbf x\in\mathbb N^n$ 都有 $y$ 使 $f(\mathbf x,y)=0$，则 $\mathbf x\mapsto\min\{y:f(\mathbf x,y)=0\}$ 也在类中。
+\textbf{校注。}这里 $h:\mathbb N^{m+2}\to\mathbb N$，最小化所得函数为 $\mathbb N^n\to\mathbb N$；原稿的值域和元数有笔误。全性是前提，不能由逐次搜索的形式推出。
+
+\Litem{5.8}{41}{原始递归与阿克曼函数}
+\textbf{原文译述。}例5.7的函数均为原始递归函数，不必使用全最小化。阿克曼函数却是全递归而非原始递归的例子；本书采用以下参数次序：
+\[
+ \begin{cases}
+ A(x,0)=x+1,\\
+ A(0,y+1)=A(1,y),\\
+ A(x+1,y+1)=A(A(x,y+1),y).
+ \end{cases}
+\]
+这不是定义5.6的原始递归模式（非原始递归性的证明参见原稿所引 [HL19, 命题4.5.4]）。
+\textbf{编者说明。}计算的递归调用按 $(y,x)$ 的字典序严格下降：先求同层较小 $x$，外层再求较小 $y$。由此知算法停机；但「不符合某一原始递归模式」本身不证明不可用别的原始递归定义。
+
+\Litem{5.9}{41}{可判定集}
+\textbf{原文译述。}集合 $X\subseteq\mathbb N^n$ 若其特征函数 $1_X$ 全递归，就称为递归集（或可判定集）。这里 $1_X$ 在 $X$ 上取一，在其补集上取零。
+
+\Litem{5.10}{41}{可判定集的布尔封闭性}
+\textbf{原文译述（跨至第42页）。}递归集对有限布尔组合封闭，因为
+\[
+ 1_{\mathbb N^n\setminus X}(\mathbf x)=1\mathbin{\dot-}1_X(\mathbf x),
+ \qquad 1_{X\cap Y}(\mathbf x)=1_X(\mathbf x)1_Y(\mathbf x).
+\]
+再用德摩根律即可得到并集的封闭性；全空间和空集的特征函数分别为常数一和零。
+
+\Litem{5.22}{46}{项与公式的编码}
+\textbf{原文译述。}先为变元及各元数的函数符号、关系符号编号。项码用标签 0 表示变元，用标签 1 表示函数应用；公式码分别约定假命题、原子关系、等式、蕴涵和全称量化，量词变量按无捕获改名规则选最小的可用代表。各构造的子项码或子式码递归填入相应位置。
+\textbf{校注与可解码版本。}原稿关系式的 $\alpha_{n+1}$ 少计一个槽，等式载荷应是两\emph{项}的码，量词载荷应为子\emph{式}的码。不同元数元组不能仅靠递归配对后的裸整数区分；把标签、元数放进可辨认的外层字段，并使节点码大于其子码。具体地，令
+$C(j,p)=1+\alpha_2(j,p)$，令 $P(\ )=0$、
+$P(a_1,\ldots,a_k)=\alpha_2(a_1,P(a_2,\ldots,a_k))$。
+节点的标签 $j$ 和载荷 $p$ 可按下表确定：
+\[
+\begin{array}{c|c|l}
+\text{节点}&j&p\\\hline
+x_i&0&i\\
+f_i^n(t_1,\ldots,t_n)&1&\alpha_2(n,P(i,\#t_1,\ldots,\#t_n))\\
+\bot&2&0\\
+R_i^n(t_1,\ldots,t_n)&3&\alpha_2(n,P(i,\#t_1,\ldots,\#t_n))\\
+t_1=t_2&4&P(\#t_1,\#t_2)\\
+\psi_1\to\psi_2&5&P(\#\psi_1,\#\psi_2)\\
+\forall x_i\,\psi&6&P(i,\#\psi)
+\end{array}
+\]
+即函数应用和关系应用统一使用载荷 $\alpha_2(n,P(i,\#t_1,\ldots,\#t_n))$。原稿的配对函数满足 $\alpha_2(a,b)\ge\max(a,b)$，所以 $C$ 严格大于任一子码。固定长度解包后检查尾码为零。若公式按束缚变元改名取商，可用束缚位置索引（数回绑定它的量词）获得规范码，并将自由变量编号与束缚索引区分；原始语法树则可如表直接保留变量名。
+
+\Litem{5.23}{46}{语法检查和代入可计算}
+\textbf{原文译述。}项码、公式码、句子码，以及「第 $i$ 个变元自由出现于给定公式」的配对码都是可判定的。给定合法项、公式和代入项的码，算出把代入项代入 $x_i$ 后的码是全递归的；不合法输入约定输出零。原稿的公式集合应为 $F(V)$，不是 $T(V)$。
+\textbf{编者补证。}对有限签名，或具有可判定的符号类别、合法索引与元数的有效签名，逐层检验标签、元数及子码，递归一定终止。经过量词时记录当前绑定名，遍历可得到自由变元集；该集为空当且仅当公式是句子。代入只替换自由出现，在进入会捕获代入项自由变量的量词前，先把该量词一致改到双方均未用的新变量。选择新编号只需有限检查。仅有「至多可数」不足以保证任意既定编号下的语言合法性可判定；也可另选一个把函数、关系符号按元数分别编号且使合法索引统一可判定的编码。
+
+\Litem{5.24}{46}{有限证明的有效核验}
+\textbf{原文译述。}令 $D$ 为所有有限证明的编码所成之集；证明的每一行是一个相继式 $\Gamma_i;\Delta_i$。原稿把行的列表作为带长度 $n$ 的元组，并把公式元组视作坐标所成之集合。集合 $D$ 是递归的。
+\textbf{编者补证。}用固定外层配对 $\alpha_2(n,P(d_1,\ldots,d_n))$ 使长度可从统一的第一投影读出，避免随未知元数切换投影；每个 $d_i$ 则为两个公式集合码之配对。有限集合以升序无重复的公式码列表示。验证时先查句法，再逐行枚举有限的前置行支撑一条规则，检查各前提和量词新变量条件。若规则以代入项为侧参数，可从对应有限语法树的代入位置读出该项并重算；变量不自由出现时无需寻找某个隐藏的见证。如此只涉及有限数据与可判定的语法条件。
+
+\Litem{5.25}{47}{可证相继式递归可枚举}
+\textbf{原文译述。}使 $\Gamma\vdash\Delta$ 成立的 $(\#\Gamma,\#\Delta)$ 构成递归可枚举集。
+\textbf{编者补证。}依次检查每个自然数是否编码 $D$ 中的一份证明；若是，输出它的最后一行。每一步检查都停机，所有可证相继式最终都被列出；同一相继式可重复输出。反过来，未找到证明不是否定答案，故这并不证明可判定性。
+
+\Litem{5.26}{47}{递归可公理化与可判定}
+对理论 $T$，取 $\#T=\{\#\varphi:\varphi\in T\}$，以 $\operatorname{Thm}(T)$ 表示满足 $T\models\varphi$ 的所有句子 $\varphi$ 所成的集合。若存在理论 $T'$，其公理编码集 $\#T'$ 为递归集，且 $\operatorname{Thm}(T')=\operatorname{Thm}(T)$，则称 $T$ 为递归可公理化的。若 $\#\operatorname{Thm}(T)$ 为递归集，则称 $T$ 为可判定的。两处说的不是同一个编码集：前者关乎一套公理，后者关乎全部语义后承。
+
+\Litem{5.27}{47}{从公理到定理的递归枚举}
+若 $T$ 递归可公理化，则 $\#\operatorname{Thm}(T)$ 递归可枚举；若 $T$ 还完备，则可判定。
+第一点：换用具有递归公理编码的等价理论。由紧致性和完备性定理，$T\models\varphi$ 当且仅当某个有限的 $T_0\subseteq T$ 能形式证明 $\varphi$。枚举所有证明编码，在每条证明末行读取 $\Gamma\vdash\varphi$，并利用公理编码的判定过程检查有限的 $\Gamma\subseteq T$。通过检查时输出 $\#\varphi$。每个定理终会被输出，非定理不会被输出。
+第二点：对每个句子 $\varphi$，完备性给出 $T\not\models\varphi$ 当且仅当 $T\models\neg\varphi$；故可用同一枚举过程枚举句子编码集内的补集。将正反两个枚举交错运行，即可判定定理编码集。若把判定过程定义在全体自然数上，先拒绝不是句子编码的输入即可。
+\par\textbf{校注。}原稿第二点把定理编码集简误为 $\#T$；第一点的有限前提可直接检查 $\Gamma\subseteq T$，不需要预先指定 $T_0$。
+
+\Litem{5.28}{47}{代数闭域的可判定性}
+记 $\mathrm{CAC}$ 为代数闭域理论，$\mathrm{CAC}_p$ 为指定特征 $p$ 的理论，其中 $p=0$ 或为素数。固定特征时公理可递归给出，且理论完备，故可判定。未指定特征的 $\mathrm{CAC}$ 虽不完备，仍可判定：其公理可递归给出，故定理编码集递归可枚举；由推论 3.46，若 $\mathrm{CAC}\not\models\varphi$，则某个素数特征 $p$ 已有反例（若反例在特征零，充分大的素数特征亦反驳 $\varphi$）。反过来，任何这种反例都反驳 $\mathrm{CAC}\models\varphi$。因此可枚举素数 $p$，在 $\mathrm{CAC}$ 中并行寻找 $\overline p=0\to\neg\varphi$ 的证明，其中 $\overline p$ 是表达正整数 $p$ 的域语言记号。找到者正是非后承；定理和非定理两侧都可枚举。
+\par\textbf{过渡。}一方面，$\mathrm{PA}_0$ 的 $\Sigma_1$ 公式足以表示递归函数；另一方面，递归公理系统的后承可枚举。将两者结合，算术便能谈论归于自身的后承。手稿此处预告说谎者式构造；是否既不可证又不可否证，须依据后续定理的具体假设，不能单凭这里的预告断定。
+
+\Litem{5.29}{48}{算术不动点引理}
+给定一元公式 $\varphi(x)$，存在句子 $\psi$ 使 $\mathrm{PA}_0\models\varphi(\overline{\#\psi})\leftrightarrow\psi$；横线表示相应标准数词。证明：将一元公式的编码 $a$ 和数 $n$ 送到代入数词 $\overline n$ 后所得句子的编码，这一操作是递归的；若要求函数在所有编码输入上全定义，可给非合式输入固定返回值。取表示此函数的 $\Sigma_1$ 公式 $\sigma(x,y,z)$，并令
+\[
+ H(x)=\exists z\,(\sigma(x,x,z)\land\varphi(z)),\qquad
+ h=\#H,\qquad \Delta=H(\overline h).
+\]
+构造时先重命名束缚变量，以避免捕获。表示性质在这对固定的标准输入上给出
+\[\mathrm{PA}_0\models\forall z\,\bigl(\sigma(\overline h,\overline h,z)\leftrightarrow z=\overline{\#\Delta}\bigr).\]
+所以 $\Delta$ 等价于 $\varphi(\overline{\#\Delta})$，取 $\psi=\Delta$ 即可。
+
+\Litem{5.30}{48}{否定式不动点}
+把上条引理用于 $\neg\varphi(x)$，得到 $\mathrm{PA}_0\models\neg\varphi(\overline{\#\psi})\leftrightarrow\psi$。两边取否定，在经典逻辑下等价于 $\mathrm{PA}_0\models\varphi(\overline{\#\psi})\leftrightarrow\neg\psi$。
+
+\Litem{5.31}{48}{塔斯基：模型中不能内定义全体算术句子的真}
+设 $M\models\mathrm{PA}_0$。不存在同一算术语言中的一元公式 $\varphi(x)$，使每个（外部给定的）算术句子 $\psi$ 都满足
+\[
+ M\models\varphi(\overline{\#\psi})\quad\Longleftrightarrow\quad M\models\psi.
+\]
+若有，取 5.30 的否定式不动点 $\psi$。由于 $M$ 满足 $\mathrm{PA}_0$，又有 $M\models\varphi(\overline{\#\psi})$ 当且仅当 $M\models\neg\psi$，从而 $M\models\psi$ 当且仅当 $M\models\neg\psi$，矛盾。
+\par\textbf{校注。}原稿证明末尾的 $\neg\varphi$ 应为 $\neg\psi$；此结论已在标准编码的句子上发生矛盾，不需要对非标准编码作任何约定。
+
+\Litem{5.32}{48}{丘奇：可判定扩张必不相容}
+\textbf{命题（丘奇）．}若 $T\supseteq\mathrm{PA}_0$ 可判定，则 $T$ 不相容。
+
+\textbf{证明．}令 $\theta(x,y)$ 为表示定理编码集 $\#\mathrm{Thm}(T)$ 的示性函数的 $\Sigma_1$ 公式。由推论 5.30，取语句 $\Delta$ 使得 $\mathrm{PA}_0\models\theta(\overline{\#\Delta},\bar 1)\leftrightarrow\neg\Delta$。如果 $T\models\Delta$，示性函数在 $\#\Delta$ 处取值 $1$，故由表示性质，
+\[
+ \mathrm{PA}_0\models\theta(\overline{\#\Delta},\bar 1),\qquad
+ \mathrm{PA}_0\models\neg\Delta,\qquad T\models\neg\Delta .
+\]
+所以，在假定 $T$ 相容时，只能有 $T\not\models\Delta$。此时示性函数在 $\#\Delta$ 处取值 $0$，从而
+\[
+ \mathrm{PA}_0\models
+ \forall z\,(\theta(\overline{\#\Delta},z)\leftrightarrow z=\bar 0).
+\]
+于是 $\mathrm{PA}_0\models\neg\theta(\overline{\#\Delta},\bar 1)$，由等价式得 $\mathrm{PA}_0\models\Delta$，继而 $T\models\Delta$，矛盾。
+
+\textbf{编者注．}原证明把标准模型中的真值与 $\mathrm{PA}_0$ 的语义后承并列。这里仅对示性函数的既定输入使用表示定理，不把任意标准模型真语句都当成 $\mathrm{PA}_0$ 的后承。符号 $\overline{\#\Delta}$ 表示编码的数字项。
+
+\Litem{5.33}{49}{初等算术定理与一阶有效式不可判定}
+\textbf{推论．}$\#\mathrm{Thm}(\mathrm{PA}_0)$ 递归可枚举，但不是递归集。
+
+\textbf{编者补证．}$\mathrm{PA}_0$ 有限公理化，枚举形式证明即可枚举其定理；标准自然数结构是其模型，故它相容，由命题 5.32 知它不可判定。原文进一步指出：普遍有效的语句编码集也递归可枚举而非递归。事实上，令 $A$ 为 $\mathrm{PA}_0$ 公理的有限合取，则 $\mathrm{PA}_0\models\phi$ 当且仅当 $A\to\phi$ 普遍有效。若后者可判定，前者也可判定；而可枚举性直接来自一阶演算的可靠性、完备性与证明枚举。
+
+\Litem{5.34}{49}{哥德尔第一不完备性定理}
+\textbf{推论．}任何相容且递归可公理化的理论 $T\supseteq\mathrm{PA}_0$ 都不完备。若它完备，则由引理 5.27 它可判定，与命题 5.32 矛盾。
+
+\textbf{编者注．}原推论的陈述没有明写“相容”，这里明列此假设，以免把不相容而可判定的平凡理论也算进去；若教材术语自身约定完备理论相容，则这是把隐含前提显明。
+
+\textbf{原文接续：构造不可判定的语句．}设 $T\supseteq\mathrm{PA}_0$ 递归可公理化。依引理 5.27，记 $D_T$ 为可递归检验的证明关系：$(\#\phi,d)\in D_T$ 当且仅当 $d$ 是 $\phi$ 的一份 $T$-证明的编码。设 $P(x,y,z)$ 表示 $D_T$ 的示性函数，$N(x,u)$ 表示将语句编码变为其否定编码的函数。若公理仅以递归枚举给出，证明编码可附上各公理在枚举中出现的见证，以保持证明关系可检验。置
+\[
+ R(x,y)=P(x,y,\bar 1)\ \land\
+ \forall v<y\ \exists u\,\bigl(N(x,u)\land P(u,v,\bar 0)\bigr).
+\]
+由推论 5.30，取 $\Delta$ 使 $\mathrm{PA}_0\models(\exists y\,R(\overline{\#\Delta},y))\leftrightarrow\neg\Delta$。
+
+\Litem{5.35}{49}{罗瑟：只用相容性排除正反两种证明}
+\textbf{命题（罗瑟）．}若 $T$ 相容，则 $T\not\models\Delta$，且 $T\not\models\neg\Delta$。
+
+\textbf{证明．}若 $T\models\Delta$，由一阶完备性，取其证明编码 $d$。于是 $\mathrm{PA}_0$ 推出 $P(\overline{\#\Delta},\bar d,\bar 1)$。相容性保证每个自然数 $e<d$ 都不是 $\neg\Delta$ 的证明编码；表示性质给出相应的 $P(\overline{\#\neg\Delta},\bar e,\bar 0)$，以及 $N(\overline{\#\Delta},\overline{\#\neg\Delta})$。任一 $\mathrm{PA}_0$ 模型中严格小于 $\bar d$ 的元素恰为这有限多个数字项所指的元素，故 $R(\overline{\#\Delta},\bar d)$ 是 $\mathrm{PA}_0$ 的后承。因此 $T\models\neg\Delta$，矛盾。
+
+若 $T\models\neg\Delta$，取其证明编码 $d$。在任一 $M\models\mathrm{PA}_0$ 中，假若 $R(\overline{\#\Delta},a)$ 成立且 $a>\bar d$，定义中的全称条件取 $v=\bar d$。表示性质在输入 $\overline{\#\Delta}$ 唯一确定 $u=\overline{\#\neg\Delta}$，并在该输入对及 $\bar d$ 唯一确定证明的示性值为 $\bar 1$，与全称条件要求的 $\bar 0$ 冲突。故 $a\le\bar d$，于是 $a=\bar i$ 对某个标准 $0\le i\le d$。但因相容性，$i$ 不是 $\Delta$ 的证明编码，故 $M\models\neg P(\overline{\#\Delta},\bar i,\bar 1)$，又与 $R$ 的第一项冲突。综上 $\mathrm{PA}_0\models\forall y\,\neg R(\overline{\#\Delta},y)$，故 $\mathrm{PA}_0\models\Delta$，再得 $T\models\Delta$，矛盾。
+
+\textbf{编者校正．}原稿第一种情形的存在式误用 $\#\neg\Delta$；固定点式要求 $\#\Delta$。第二种情形必须排除在非标准模型中由错误否定编码充当见证，故上面明列两处唯一性。两种情形均只把固定数字项以下的有限段当作标准，并未假定整个模型标准。
+
+\textbf{原文过渡．}本章最后提纲式说明第二不完备性定理。基本想法是在皮亚诺算术内部形式化第一定理证明所需的可证性推理；以下先列一个不予证明的技术结果。设 $T\supseteq\mathrm{PA}$ 递归可公理化。
+
+\Litem{5.36}{50}{可证性谓词的三条性质}
+\textbf{命题．}存在一个 $\Sigma_1$ 公式 $P_T(x)$。对语句 $\phi$，以 $\Box_T\phi$ 缩写 $P_T(\overline{\#\phi})$。则有：
+\begin{enumerate}
+\item $\mathrm{PA}_0\models\Box_T\phi$ 当且仅当 $T\models\phi$；
+\item $T\models(\Box_T\phi\land\Box_T(\phi\to\psi))\to\Box_T\psi$；
+\item $T\models\Box_T\phi\to\Box_T\Box_T\phi$。
+\end{enumerate}
+
+\Litem{5.37}{50}{两种可证性谓词的写法}
+\textbf{备注．}可以选取谓词“存在一个在 $T$ 中对编码为 $x$ 的语句的证明”；对这种写法，最后一条性质的证明较繁（参见原参考文献 [CL93，引理 6.35]）。也可选取“存在一个在 $T\cup\mathrm{Th}_{\Sigma_1}(\mathbb N_{\rm st})$ 中的证明”；此时应先证所得谓词是 $\Sigma_1$ 的（参见 [HL19，第 5.6.1 节]），再据此证明最后一条性质。事实上，这两种写法在 $\mathrm{PA}$ 中等价。
+
+\textbf{编者校正．}原备注两处“性质 4”都指前面列表中的最后一条，即性质 3；本处没有第四条。这里等价的是采用相应算术化所得的可证性谓词，而非把任意外部语义真理谓词作为理论的新公理。
+
+\Litem{5.38}{50}{命题：内部勒布原则}
+对每个语句 $\varphi$，都有
+\[
+ T\models \Box_T(\Box_T\varphi\to\varphi)\to\Box_T\varphi .
+\]
+由不动点定理（定理5.29），存在语句 $\psi$ 使得
+$\mathrm{PA}_0\models\psi\leftrightarrow(\Box_T\psi\to\varphi)$。
+
+\textbf{断言5.38.1。}若 $T\models\theta\to\chi$，则 $T\models\Box_T\theta\to\Box_T\chi$。事实上，由命题5.36第1项先得到 $\mathrm{PA}_0\models\Box_T(\theta\to\chi)$，而 $T$ 扩张 $\mathrm{PA}_0$；再用第2项即可。
+
+由 $\psi$ 所满足的不动点等价式及上述断言，
+$T\models\Box_T\psi\to\Box_T(\Box_T\psi\to\varphi)$。第3项又给出
+$T\models\Box_T\psi\to\Box_T\Box_T\psi$。合用第2项，得到
+$T\models\Box_T\psi\to\Box_T\varphi$。
+因此在 $T$ 中，$\Box_T\varphi\to\varphi$ 蕴含
+$\Box_T\psi\to\varphi$，继而蕴含 $\psi$；由断言5.38.1 再得
+$T\models\Box_T(\Box_T\varphi\to\varphi)\to\Box_T\psi$，
+与刚得到的 $\Box_T\psi\to\Box_T\varphi$ 合成，即得结论。
+
+\Litem{5.39}{50}{推论：一致的理论不能断言某语句在自身中不可证}
+若 $T\models\neg\Box_T\varphi$，则 $T\models\Box_T\varphi$。
+特别地，若 $T$ 一致，则对每个语句 $\varphi$，都有 $T\not\models\neg\Box_T\varphi$。
+
+证明：在 $T$ 中，$\neg\Box_T\varphi$ 蕴含 $\Box_T\varphi\to\varphi$。
+由命题5.36第1项把这个已推出的语句置于可证性算子之内，
+得 $T\models\Box_T(\Box_T\varphi\to\varphi)$；再用命题5.38 即可。
+若 $T$ 一致，它不能同时推出 $\Box_T\varphi$ 与其否定。
+
+\textbf{校注。}原卷首句确为前件有否定、后件无否定；原证明引用命题5.36第3项，此处应改为第1项。第3项是从 $\Box_T\theta$ 推出 $\Box_T\Box_T\theta$，不是把外部的可推导性内化。
+
+\Litem{5.40}{51}{推论：哥德尔第二不完备性定理}
+定义 $\operatorname{Coh}(T)=\neg\Box_T\bot$，其中 $\bot$ 表示矛盾、$\Box_T\bot$ 表示存在一份 $T$ 中矛盾的编码证明。若 $T$ 扩张皮亚诺算术 $\mathrm{PA}$，且一致、可递归公理化，则
+\[
+ T\not\models\operatorname{Coh}(T).
+\]
+这里使用前文固定的标准算术可证性谓词，而非任意在标准模型里同义的公式。证明只需在推论5.39中取 $\varphi=\bot$：一致性排除同时推出 $\neg\Box_T\bot$ 和 $\Box_T\bot$。因此不能在同一理论中推出所指定的自身一致性语句；这并不排除在更强理论中证明它。
+
+\Litem{5.41}{51}{注：标准模型中的一致性与理论内部的判断}
+第一，若 $T$ 一致，则 $\mathbb N_{\mathrm{st}}\models\operatorname{Coh}(T)$：标准自然数中不存在编码了一份 $T$-矛盾证明的数。
+
+第二，一致的理论仍可能推出自身一致性语句的否定。设 $T$ 满足上条假设，取 $S=T\cup\{\neg\operatorname{Coh}(T)\}$。若 $S$ 不一致，由演绎定理和经典逻辑便有 $T\models\operatorname{Coh}(T)$，与5.40矛盾，故 $S$ 一致。又因为 $T$ 的证明可有效转换为 $S$ 的证明，且此转换在算术中可验证，故
+$S\models\Box_T\bot\to\Box_S\bot$；
+由附加公理 $\neg\operatorname{Coh}(T)$ 得
+$S\models\neg\operatorname{Coh}(S)$。
+原稿把这一例的基础理论和扩张理论都记作 $T$；上面用 $S$ 区分，并补明从否定基础理论的一致性到否定自身一致性的证明环节。
+
 \chapter{冯·诺伊曼—伯奈斯—哥德尔集合论}
+\noindent\OrigPage{51}\hfill\hyperlink{collation-6}{本章编号条目对照}\par\medskip
 \label{chap:nbg}
 
 \section{类、集合与基本存在公理}
@@ -1977,8 +2269,13 @@ $B_4=C^3_{13}(B_3)$，先后略去新添的 $x_3$、$x_4$。
 定义幂类 $\mathcal P(X)$ 为所有 $X$ 的集合子集所成之类：
 \[
  x\in\mathcal P(X)\quad\Longleftrightarrow\quad
+ \mathsf{Set}(x)\land
  \forall^{\mathsf{Set}}y\,(y\in x\to y\in X).
 \]
+
+\paragraph{译者校注。}
+幂类的元素必须是集合。若略去条件 $\mathsf{Set}(x)$，取 $x=X=\mathsf U$（下文证明全集合类 $\mathsf U$ 是真类），右端便成立，却不能推出 $\mathsf U\in\mathcal P(\mathsf U)$。
+另一方面，每个集合的元素也都是集合，故 $\mathcal P(\mathsf U)=\mathsf U$ 是类的等式，不是集合存在断言。
 并集公理与幂集公理分别断言：若 $x$ 是集合，则 $\bigcup x$ 与 $\mathcal P(x)$ 也是集合。
 
 若 $F$ 是类，定义集合 $x$ 在 $F$ 下的像为
@@ -2109,6 +2406,28 @@ $\{x\},\{x,y\}\subseteq X\cup Y$，从而二者属于 $\mathcal P(X\cup Y)$。
 因此 $(x,y)=\{\{x\},\{x,y\}\}$ 是 $\mathcal P(X\cup Y)$ 的子集，也就是
 $\mathcal P(\mathcal P(X\cup Y))$ 的元素。对所有 $x,y$ 取对即得所述包含；
 有界概括进一步说明 $X\times Y$ 本身为集合。
+
+
+\section{原稿编号条目对照}
+\hypertarget{collation-6}{}
+以下条目在正文讲法之外按原稿编号单列，便于检索；相同结论不重复计作本版新增翻译。
+
+\Litem{6.2}{52}{每个类都是全集合类的子类}
+记 $U$ 为由所有集合组成的类。当 $x\in C$ 时，按成员关系的约定，$x$ 一定是集合，因此 $x\in U$。故 $C\subseteq U$；这里说的是子类关系，不是 $C\in U$。真类也满足这一包含关系，但真类不是集合。
+
+\Litem{6.3}{52}{谓词式公式}
+谓词式公式是指按以下规则生成的最小一族 $L_{\mathrm{ens}}$ 公式：原子公式属于这一族；对布尔联结词封闭；对限于集合的全称量词 $\forall^U$ 和存在量词 $\exists^U$ 封闭。写作 $\forall^U x\,\psi$ 的公式意为 $\forall x(U(x)\to\psi)$，$\exists^U x\,\psi$ 同样缩写 $\exists x(U(x)\land\psi)$。类变量可自由出现，作为参数，但不能用不受集合限制的量词绑定。这正是下条类存在定理的适用范围。
+
+\Litem{6.5}{54}{理解原理：从集合中分离}
+设 $C$ 是类、$x$ 是集合，则 $C\cap x$ 是集合。证明：由类存在定理，等价式 $(s,t)\in D\iff(s=t\land s\in C)$ 定义一个类 $D$。它是函数关系：若 $(s,t_1),(s,t_2)\in D$，则 $t_1=s=t_2$。由替换公理，$D$ 在集合 $x$ 上的像是集合。该像恰为 $C\cap x$：若 $t$ 属于此像，则存在 $s\in x$ 使 $s=t\in C$；反过来，若 $t\in C\cap x$，取 $s=t$ 即可。这里用的是部分函数关系，无须假设它在整个 $x$ 上有定义。
+
+\Litem{6.7}{54}{在全集合类上解释集合论}
+把量词的论域限制在 $U$ 中，保留原来的成员关系。外延公理断言：若两集合有相同成员，则两者相等。并集公理断言：对每个集合 $x$，存在集合 $y$，使 $z\in y$ 当且仅当存在 $s\in x$ 满足 $z\in s$。幂集公理断言：对每个集合 $x$，存在集合 $y$，使 $z\in y$ 当且仅当 $z\subseteq x$。对任意集合语言公式 $\varphi(s,t,\bar u)$ 及集合参数 $\bar u$，若每个 $s$ 至多对应一个满足 $\varphi$ 的 $t$，便有
+\[
+ \forall x\,\exists y\,\forall z\,
+ \bigl(z\in y\ \leftrightarrow\ \exists s(s\in x\land\varphi(s,z,\bar u))\bigr).
+\]
+理由是将 $\varphi$ 的量词限于集合，先用类存在定理取得其关系图，再用替换公理取集合 $x$ 的像。这里还成立无穷公理：存在含 $\varnothing$ 且对后继 $y\mapsto y\cup\{y\}$ 封闭的集合。分离来自命题~6.5；配对可由两元素集合上的函数替换构造，二元并即对配对所得集合取并。\textbf{校注：} 本节明确暂不列入基础公理和选择公理，因此此处的“ZF”按本讲义的约定理解；不能把这里的论证当作基础公理的证明。脚注所说用 $\mathcal P(\varnothing)$ 构造两元素集合有笔误：$\mathcal P(\varnothing)=\{\varnothing\}$，若已得空集为集合，应取 $\mathcal P(\mathcal P(\varnothing))=\{\varnothing,\{\varnothing\}\}$。这里 $U$ 作为类论域解释这些公理，不是声称有一个以 $U$ 为底集的集合模型。
 
 \chapter{综合习题与解析（原创补充）}
 \label{chap:nbg-exercises}
@@ -3429,5 +3748,16 @@ $\mathrm{Con}(\mathrm{ZFC})$ 本身、CH 的真假等都只能以相对一致性
 集合论与模型论，J.-L. Krivine 作序，Masson，1993。
 [2] M. Hils 与 F. Loeser，\emph{A First Journey through Logic}，
 Student Mathematical Library，第 89 卷，美国数学会，2019。
+
+
+\chapter*{原稿参考文献与译校说明}
+\addcontentsline{toc}{chapter}{原稿参考文献与译校说明}
+\noindent 以下两项见\OrigPage{55}。法文与英文书名保留，括号中给出中文释名。
+\begin{enumerate}
+\item René Cori、Daniel Lascar，\emph{Logique mathématique. Cours et exercices. II : Fonctions récursives, théorème de Gödel, théorie des ensembles, théorie des modèles}（《数理逻辑：课程与习题》第二卷，含递归函数、哥德尔定理、集合论与模型论）。Jean-Louis Krivine 作序，巴黎 Masson，1993 年。
+\item Martin Hils、François Loeser，\emph{A First Journey Through Logic}（《逻辑初探》），Student Mathematical Library 第 89 卷，美国数学学会，2019 年。正文所引 \textup{[HL19]} 即此书；条目中的命题编号按原稿保留。
+\end{enumerate}
+
+\paragraph{关于页码。}本书的译文、编者补证和历轮习题合在一处，故中文页码与底本页码不一一对应。章首链接指向主题起页，编号条目链接指向原稿中条目开头，不表示同一页上的其他文字均逐段重译。
 
 \end{document}
