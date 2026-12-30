@@ -12,6 +12,12 @@
 
 ## 当前进度
 
+
+### 第一百三十五轮 · 《赋值域模型论》Witt 向量的有限截断
+
+- 对照[授权原稿第 14–15 页](https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf#page=14)，正式译列定义 1.3.13，重校例 1.3.14、引理 1.3.15 及命题 1.3.17 的比较映射。已覆盖条目不计作首次翻译。
+- 区分第一层、有限高层及无限层，补齐满射的完备性论证、有限层零化子判据和三道例题。[PDF](valued-witt-truncation-zh.pdf) · [LaTeX](valued-witt-truncation-zh.tex) · [核校记录](ens-r135-witt-audit.md) · [有限例验算](ens-r135-witt-check.py)。
+
 ### 第一百零六轮 · 《赋值域模型论》证明补编
 
 - 优先处理上轮注明的两处缺口：在等特征零条件下补伪柯西滤子的跨域延拓论证，并以统一剩余环判据补全高层 RV 加法的漏项。

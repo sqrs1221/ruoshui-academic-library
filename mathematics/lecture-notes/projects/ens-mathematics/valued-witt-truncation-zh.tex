@@ -1,0 +1,135 @@
+\documentclass[lang=cn,11pt,chinesefont=nofont]{elegantbook}
+\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{mathtools,needspace}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{.23\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setstretch{1.15}
+\raggedbottom
+\newcommand{\src}[1]{\href{https://www.math.ens.psl.eu/~rideau/teaching/val/vf.pdf\#page=#1}{原稿第 #1 页}}
+\newcommand{\head}[2]{\section*{#2}\label{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Ann}{\operatorname{Ann}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{23mm}
+{\large 巴黎高师数学讲义精编\par}
+\vspace{11mm}
+{\color{structurecolor}\rule{38mm}{.9pt}\par}
+\vspace{12mm}
+{\Huge\bfseries Witt 向量的有限截断\par}
+\vspace{5mm}
+{\Large 赋值域模型论 · 译注与补证\par}
+\vspace{13mm}
+{\large Silvain Rideau-Kikuchi\ 原著\par}
+\end{center}
+\vspace{11mm}
+\noindent\textbf{这一节解决什么问题？}\quad 从完美剩余环出发，Witt 向量给出一个提升环。比较提升环与给定环时，为什么第一层同构不能判断是否不分歧？进入第二层之后，什么时候能从环的截断类还原全部 Witt 坐标？本册通过一个统一判据回答这两个问题。
+
+\medskip
+\noindent\textbf{原稿与授权。}\quad \emph{Model theory of valued fields}，2024 年 9 月 17 日版，\src{14}至\src{15}。原稿首页明示 \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}；本译注按同一许可发布。原文译述、数学勘误与编者例题分列，不代表原作者或巴黎高师审定。
+
+\vfill
+\noindent 三千弱水杂谈\hfill 中文译注
+\clearpage
+\pdfbookmark[1]{原稿条目和前置知识}{prepare}
+\head{prepare}{一、原稿条目和前置知识}
+\noindent\textbf{定义 1.3.13（\src{14}，正式译列）。}\quad
+设 \(p\) 为素数。一个 \(p\)-环是带有指定理想 \(I\) 的交换含幺环 \(A\)，满足以下条件：剩余环 \(R=A/I\) 的特征为 \(p\)；Frobenius 映射 \(F(x)=x^p\) 在 \(R\) 上为双射；\(A\) 关于 \(I\)-进拓扑分离且完备，即自然映射
+\[
+ A\longrightarrow\varprojlim_{m\ge1} A/I^m
+\]
+为同构。若 \(I=pA\)，就称 \((A,I)\) 为不分歧 \(p\)-环。
+
+\noindent\textbf{例 1.3.14 与引理 1.3.15（\src{14}，译述）。}\quad
+取 \(A=\Z_p\)、\(I=p\Z_p\)，得到不分歧 \(p\)-环。更一般地，若 \(R\) 是特征 \(p\) 的完美环，记 \(W_m(R)\) 为长度 \(m\) 的 \(p\)-典型 Witt 向量环，\(W_\infty(R)=W(R)\)。令 \(\mathfrak m_m\) 为取首坐标到 \(R\) 的映射之核。则 \((W_m(R),\mathfrak m_m)\) 为剩余环是 \(R\) 的不分歧 \(p\)-环，有限与无限长度均成立。
+
+\noindent\textbf{编者补证。}\quad 在特征 \(p\) 中，乘 \(p\) 把向量变成
+\[
+ (x_0,x_1,\ldots)\longmapsto (0,x_0^p,x_1^p,\ldots).
+\]
+因为 \(F\) 双射，\(p^j W(R)\) 恰为前 \(j\) 个坐标为零的向量，有限版截断后亦然。因此 \(\mathfrak m_m=pW_m(R)\)，且 \(W_m(R)=W(R)/p^mW(R)\)（有限 \(m\)）。有限版的理想幂最终为零；无限版的完备性和分离性则来自逐坐标截断。这说明“不分歧”本身并不排除 \(p\)-挠元：例如在 \(W_2(\Fp)\) 中，\(p^2=0\) 但 \(p\ne0\)。
+
+\noindent\textbf{读前准备。}\quad 记 \([r]_A\) 为 \(r\in R\) 在 \(A\) 中的 Teichmüller 提升：它是取剩余类映射的唯一乘法截面。若 \(a_j\) 是 \(F^{-j}(r)\) 的任意提升，则
+\([r]_A=\lim_j a_j^{p^j}\)。
+其中用到：若 \(u-v\in I^k\) 且 \(k\ge1\)，因 \(p\in I\)，二项式展开给出 \(u^p-v^p\in I^{k+1}\)。迭代即得相邻项至少模 \(I^{j+1}\) 相等；同一估计保证改选提升元不改变极限。乘法截面若存在，必把 \(F^{-j}(r)\) 的提升取 \(p^j\) 次幂送到 \(r\) 的提升，故唯一。
+\clearpage
+\pdfbookmark[1]{从幽灵分量构造比较映射}{construction}
+\head{construction}{二、从幽灵分量构造比较映射}
+\noindent\textbf{命题 1.3.17 的构造部分（\src{14}至\src{15}，译述与下标校正）。}\quad
+对每个有限 \(m\ge1\)，存在唯一与剩余映射相容的环同态
+\[
+ f_m: W_m(R)\longrightarrow A/I^m.
+\]
+这里“相容”是指先套用 \(f_m\) 再取模 \(I\)，结果恰等于第零坐标 \(x_0\)。原稿按层构造可写为
+\[
+ f_m(x_0,\ldots,x_{m-1})
+ =\sum_{i=0}^{m-1}p^i[F^{-i}(x_i)]_A\pmod{I^m}.
+\]
+它们与截断相容，取逆极限得到唯一的 \(f_\infty:W(R)\to A\)，同样与剩余映射相容。
+
+\noindent\textbf{逐步补证。}\quad 取任意坐标提升 \(z_i\in A\)，使 \(z_i\bmod I=F^{-(m-1)}(x_i)\)。在 \(A\) 上，第 \(m-1\) 个幽灵分量为
+\[
+ w_{m-1}(\mathbf z)=\sum_{i=0}^{m-1}p^i z_i^{p^{m-1-i}}.
+\]
+若改换第 \(i\) 个提升，该项改变量属于 \(p^i I^{m-i}\subseteq I^m\)。故幽灵分量模 \(I^m\) 可以沿坐标约化 \(W_m(A)\to W_m(R)\) 下降。幽灵分量、约化以及逐坐标 \(F^{-(m-1)}\) 都是环同态；下降后的映射亦为环同态。代入 \(z_i=[F^{-(m-1)}(x_i)]_A\)，利用乘法截面与幂相容，便得到显示公式。
+
+每个 \(x\in W_m(R)\) 可写成
+\[
+ x=\sum_{i=0}^{m-1}p^i[F^{-i}(x_i)]_{W_m(R)}.
+\]
+如需逐位验证，先在通用整数多项式环上用幽灵分量证明向量 \((x_i)\) 等于各只在第 \(i\) 位有 \(x_i\) 的向量之和：对每一级，幽灵分量都是这些单坐标幽灵分量之和；在通用环上幽灵映射单射。再特化至 \(R\)，乘 \(p\) 的坐标公式把各单坐标项写为上式。任一与剩余映射相容的环同态都必须保持唯一的 Teichmüller 提升，再按此展开便知 \(f_m\) 唯一。有限各层相容，因为丢掉的 \(p^m\) 及更高项在模 \(I^m\) 后为零。无限版唯一性也可逐层验证：环同态将 \(p^mW(R)\) 映到 \(I^m\)，故在每一层都只能给出 \(f_m\)。
+\clearpage
+\pdfbookmark[1]{满射与同构的正确条件}{criteria}
+\head{criteria}{三、满射与同构的正确条件}
+\noindent\textbf{编者勘误（原命题 1.3.17，\src{15}）。}\quad 原稿把满射等价于不分歧写到了所有层，也把有限层的条件写成对任意正整数幂的限制。第一层无条件同构；若把有限层的幂指数放任取到 \(m\)，就连 \(c=1\) 也会被错误排除。准确表述如下。
+
+\begin{enumerate}
+\item \(m=1\)：\(f_1\) 恒为 \(R\) 上的恒等映射。
+\item \(2\le m<\infty\)：\(f_m\) 满射当且仅当 \(I=pA\)。在此条件下，
+\[
+ f_m\text{ 是同构}\quad\Longleftrightarrow\quad
+ \Ann_A(p^{m-1})\subseteq pA.
+\]
+\item \(m=\infty\)：\(f_\infty\) 满射当且仅当 \(I=pA\)，是同构当且仅当再有乘以 \(p\) 在 \(A\) 上单射。
+\end{enumerate}
+
+\noindent\textbf{满射的证明。}\quad 有限层 \(m\ge2\) 或无限层的满射都推出 \(f_2\) 满射。任取 \(a\in I\)，其模 \(I^2\) 的原像首坐标为零，故 \(a\in pA+I^2\)，即 \(I=pA+I^2\)。乘以 \(I^{k-1}\) 得
+\(I^k=pI^{k-1}+I^{k+1}\)。
+因此对固定 \(a\in I\) 可逐级选 \(b_k\in I^{k-1}\)，使
+\(a-p\sum_{j=1}^k b_j\in I^{k+1}\)。
+由于 \(A\) 完备，\(\sum_{j\ge1} b_j\) 收敛；又因分离，\(a=p\sum_{j\ge1}b_j\)，于是 \(I=pA\)。
+反过来，若 \(I=pA\)，任取 \(a\in A\)，减去其剩余类的乘法提升，差可除以 \(p\)；对所得商重复。于是 \(a\) 可展开为 \(\sum_{i\ge0}p^i[r_i]_A\)。取 \(x_i=F^i(r_i)\) 即得原像；有限层只取前 \(m\) 项。
+
+\noindent\textbf{有限层单射的证明。}\quad 设 \(I=pA\)。若有 \(c\notin pA\) 满足 \(p^{m-1}c\in p^mA\)，则 \(c\equiv[\bar c]_A\bmod pA\)。第 \(m-1\) 位取 \(F^{m-1}(\bar c)\)、其余为零的向量非零，却被 \(f_m\) 送到零。此条件中 \(c\) 可减去某个 \(pb\) 而化为 \(p^{m-1}(c-pb)=0\)，所以等价于零化子判据。反过来，若非零核元的首个非零坐标在第 \(i\) 位，其像可写成 \(p^i d\)，其中 \(d\bmod pA=F^{-i}(x_i)\ne0\)。于是 \(p^i d\in p^m A\) 蕴含 \(p^{m-1}d\in p^m A\)，与判据矛盾。
+
+\noindent\textbf{无限层单射的证明。}\quad \(W(R)\) 上乘 \(p\) 单射，故同构时 \(A\) 也具有此性质。若 \(A\) 上乘 \(p\) 单射，任何非零核元仍有首个非零位 \(i\)，其像 \(p^i d\) 中 \(d\bmod pA\ne0\)，所以像不为零。
+\clearpage
+\pdfbookmark[1]{例题和边界检查}{examples}
+\head{examples}{四、例题和边界检查}
+\noindent\textbf{例 1：第一层看不到新增的参数。}\quad
+取 \(A=\Fp[[T]]\)、\(I=(T)\)。它关于 \(I\) 分离完备，\(R=\Fp\) 完美，却不是不分歧 \(p\)-环，因为 \(pA=0\ne I\)。第一层 \(f_1\) 是恒等映射。在第二层，比较公式里的 \(p\) 项为零，\(f_2\) 的像只有常数类；\(T\bmod T^2\) 不在像中。可见第一层同构不能推出第二层满射，也不能推出不分歧。
+
+\bigskip
+\noindent\textbf{例 2：有限层同构不要求无限层同构。}\quad
+令 \(A=\Z/p^s\Z\)、\(I=pA\)，其中 \(s\ge2\)。因 \(I^s=0\)，完备与分离都成立，剩余环为 \(\Fp\)。若 \(2\le m\le s\)，在 \(A\) 中
+\[
+ \Ann_A(p^{m-1})=p^{s-m+1}A\subseteq pA,
+\]
+所以 \(f_m\) 是同构。若 \(m>s\)，则 \(p^{m-1}=0\)，零化子是全环，便不再单射。具体地，第 \(s\) 位为 \(1\)、其余位为零的向量映到 \(p^s=0\)。无限层也不是同构。这里有限层的确切分界是 \(m=s\)，而不是“\(A\) 有 \(p\)-挠，所以所有有限层都失败”。
+
+\bigskip
+\noindent\textbf{例 3：计算两位三进 Witt 向量。}\quad
+在 \(A=\Z/9\Z\) 中取 \(p=3\)。这里 \(\mathbb F_3\) 上的 Frobenius 为恒等。Teichmüller 提升 \([2]_A\) 的模 \(3\) 剩余类为 \(2\)，又满足 \([2]_A^2=1\)。三种候选代表元 \(2,5,8\) 的平方模 \(9\) 依次是 \(4,7,1\)，故 \([2]_A=8\)，不是普通整数类 \(2\)。于是比较映射把 \((2,2)\) 送到
+\[
+ [2]_A+3[2]_A=8+24\equiv5\pmod9.
+\]
+用相反的顺序检验：\(5\) 的首个剩余类为 \(2\)，减去 \(8\) 后得 \(-3\)，除以 \(3\) 可取 \(-1\)，其模 \(3\) 剩余类仍为 \(2\)。这就逐位复原了原向量。
+
+\medskip
+\noindent\textbf{延伸阅读。}\quad \src{14}中的乘法截面与\src{15}中的比较命题应连读：截面处理单个剩余类，理想幂与零化子决定这些剩余类能否组成唯一的展开。勘误反馈可通过公众号「三千弱水杂谈」。
+\end{document}
