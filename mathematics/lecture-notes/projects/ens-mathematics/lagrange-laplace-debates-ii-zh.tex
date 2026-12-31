@@ -1,0 +1,186 @@
+\documentclass[lang=cn,11pt,chinesefont=nofont,openany]{elegantbook}
+\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{mathtools,needspace,booktabs}
+\setlength{\parskip}{.19\baselineskip}
+\setlength{\emergencystretch}{3em}
+\setstretch{1.16}
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\newcommand{\src}[2]{\href{https://archive.org/details/bub_gb_PUKBXDdlgSgC/page/n#2/mode/1up}{原书第~#1~页}}
+\newcommand{\speaker}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent\textbf{#1}\quad\ignorespaces}
+\begin{document}
+\pagestyle{plain}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{19mm}
+{\large 巴黎高师数学讲义精编\par}
+\vspace{13mm}
+{\color{structurecolor}\rule{32mm}{.9pt}\par}
+\vspace{10mm}
+{\Huge\bfseries 从发散级数到子午线\par}
+\vspace{6mm}
+{\Large 拉普拉斯的第五次课堂讨论\par}
+\vspace{15mm}
+{\large 1795 年授课记录 · 1800 年公版底本\par}
+\end{center}
+\vspace{10mm}
+\noindent\textbf{这场课有三个问题。}\quad
+同一有理式在不同区间能否用同一个级数表示？对数表里的“负无穷”究竟算不算一个数？为什么靠近极地的子午线一度，反而比赤道附近的一度更长？本册按原次序译出三个问题，另用级数余项、极限定义和椭圆的法线纬度来复核。
+
+\medskip
+\noindent\textbf{底本。}\quad
+\href{https://archive.org/details/bub_gb_PUKBXDdlgSgC}{\emph{Séances des Écoles normales, Débats}，第 1 卷}，巴黎，Imprimerie du Cercle-Social，1800，印本第 130 至 134 页。此处刊的是 1795 年第五次集会的数学问答，与拉普拉斯另行刊印的十讲不同。授课学校为今日巴黎高师的历史前身。
+\vfill
+\noindent 公众号：三千弱水杂谈\hfill 历史文献 · 中文译注
+\clearpage
+
+\pdfbookmark[1]{二项式展开能用到哪里？零有对数吗？}{series}
+\section*{二项式展开能用到哪里？零有对数吗？}
+\noindent\textbf{第五场讨论（雨月二十六日）·数学　主讲：拉普拉斯}
+
+\speaker{西蒙（Simon）}\src{130}{135}
+上次您说，所谓牛顿二项式公式，是从观察二项式各次幂中各项所遵循的规律归纳出来的。这个公式相当一般：指数不仅可以取通常所说的正整数，还可以取负数和分数。现在用它来展开一个分式，得到
+\[
+ \frac1{1+x}=1-x+x^2-x^3+\cdots .
+\]
+若取 $x=1$，右边就成了 $1-1+1-1+\cdots$，这怎么能表示 $1/2$ 呢？看来二项式公式在这里失效了。
+
+\speaker{拉普拉斯}\src{130}{135}\src{131}{136}
+使用二项式公式，同使用其他表达式或级数一样，一定要当心收敛问题。就是说，在已经取出的那些项以后，接下来的项应当很小；取的项越多，后面的项就越小，以至于略去的部分越来越微不足道，小于任意给定的量。上面的级数，在 $x$ 小于一时就是如此；若 $x$ 大于一，级数便发散，不能再这样使用。然而在分析中，即使暂且不问收敛或发散，考察这些级数仍然有用。如果解一个问题时得到一个级数，又能求出它的和，那么不论 $x$ 取何值，这个和都能解原问题，尽管级数本身只能在一定范围内使用。\footnote{这里保留讲者的说法。得到的闭式须在其定义域内另行验算；不能因此把发散级数当作有普通和。}
+
+\speaker{维盖涅（Viguergne）}\src{131}{136}
+用 $1+x$ 去除一，所得依次是 $1-x+x^2-\cdots$。然而，如果譬如取 $x=11$，这一串式子就不对了。难道代数的法则竟在这里失灵了吗？
+
+\speaker{拉普拉斯}\src{131}{136}
+这同刚才提出的是一个困难，我的回答也一样。我再补充一点：一个按 $x$ 的升幂排列的级数如果发散，数学家会改换展开的方式，使所得级数收敛。例如，在您所举的例子里，他们改用 $x$ 的负幂，把同一个分式展开为
+\[
+ x^{-1}-x^{-2}+x^{-3}-\cdots .
+\]
+当 $x=11$ 时，这个级数收敛得很快。\emph{〔原印本首两项的分数线及减号排印不清；此处按下文所说的负幂展开校排，推导见下。〕}
+
+\speaker{普尚（Pouchain）}\src{131}{136}\src{132}{137}
+您谈到度量衡的新分法时，用十进制计算的简便说明了它的好处。其中一大好处，照您的说法，便是能让对数用于日常事务。以往只有数学家的书房里才找得到对数表；今后商铺里也会备有一份，取代巴雷姆的现成算表。
+
+有几个人拿对数表的第一行来问我：表上把零的对数记作负无穷；可是零既不是一个量，按它的定义，又只用来标明数字的位值，本身没有实在的量值，怎么会有对数？我的回答，只消看看构成对数基础的两列数就行了。把等比数列往小处写，再对照相应的等差数列：
+\[
+\begin{array}{c|rrrr}
+\text{数值}&1&1/10&1/100&1/1000\\
+\text{常用对数}&0&-1&-2&-3
+\end{array}
+\]
+这样无限继续下去，第一列给出一除以十的一个幂，其指数无限增大；第二列则给出带负号的无穷大，对应于第一列那个无限小的项。然而「无限小」和「无限大」这些说法，理解起来仍有困难。
+
+\speaker{拉普拉斯}\src{132}{137}\src{133}{138}
+我以为您的回答是对的。我再从极限的角度补充一点；以后还有机会专门讲这个理论。说等比数列「终止」于零，这里的零，不应理解为数列实际取到的量，而应理解为它的极限：数列各项不断趋向零，越往后越接近零。给定任意小的正量，我们总能继续写下去，使最后写下的那一项比它还小。说数列无限延续而「末项为零」，表达的正是这层意思。
+
+同样，在等差数列 $0,-1,-2,\ldots$ 中，项取得越多，末项的大小〔指绝对值〕也越大。不论给出多大的数，都能把数列继续写下去，使末项的绝对值超过它。这就是所谓数列无限延续而「末项为负无穷」的意思。因此，说零的对数为负无穷，是说正分数越小，其对数的绝对值就越大；并且可以把分数取得如此之小，使这一绝对值超过任何给定的数。分数的极限是零，它的对数的极限则是负无穷。
+
+
+\pdfbookmark[1]{子午线一度的弧长怎样揭示地球的形状？}{meridian}
+\section*{子午线一度的弧长怎样揭示地球的形状？}
+\src{133}{138}至\src{134}{139}
+
+\speaker{珀尚（Peuchain）}
+新度量衡的确定以四分之一子午线的长度为依据，而这个长度又取决于地球的形状。从赤道向两极走，子午线每一度的弧长越来越大，几何学家和天文学家据此断定地球是扁的；可是也有人从同一个事实得出了相反的判断。两说冲突，该采用哪一种？
+
+\speaker{拉普拉斯}
+我讲到天文学的新发现时，会再讨论这个问题，并将证明：在旋转椭球上，从赤道向两极走，子午线每一度的弧长越来越大，这说明椭球是扁的。眼下只说一点：这个结论没有疑问，几何学家在这一点上意见完全一致。
+
+
+\pdfbookmark[1]{卷一的数学讨论收录到哪里？}{index}
+\section*{卷一的数学讨论收录到哪里？}
+底本的\href{https://archive.org/details/bub_gb_PUKBXDdlgSgC/page/n546/mode/1up}{卷末分科目录}只列三段数学和三段几何。各段始末以正文换科标题为准；第三、第四次集会没有单列这两科。
+
+\medskip
+\noindent\begin{tabular}{@{}lll@{}}
+\toprule
+集会 & 科目 & 原书页码 \\
+\midrule
+第一次 & 数学 & \src{3}{8}至\src{23}{28} \\
+第一次 & 画法几何 & \src{28}{33}至\src{34}{39} \\
+第二次 & 数学 & \src{34}{39}至\src{55}{60} \\
+第二次 & 画法几何 & \src{63}{68}至\src{74}{79} \\
+第五次 & 数学 & \src{130}{135}至\src{134}{139} \\
+第五次 & 画法几何 & \src{144}{149}至\src{151}{156} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\noindent 以上六段齐备，仅指这部 1800 年《讨论卷》第 1 卷的独立分科课堂讨论，不包括地理、物理等课中的数学旁论，也不等于全部巴黎高师讲义。
+
+\clearpage
+\pdfbookmark[1]{编者补证与详解}{proofs}
+\section*{编者补证与详解}
+\subsection*{编者核验：同一个分式为何需要两种展开}
+对实数或复数 $x\ne-1$，先不涉及无穷求和。把有限和 $S_N=\sum_{k=0}^{N}(-x)^k$ 乘以 $1+x$，中间各项成对抵消，严格得到
+\[
+ \frac{1}{1+x}-S_N=\frac{(-x)^{N+1}}{1+x}.
+\]
+因此普通级数在且仅在 $|x|<1$ 时收敛。讲者说「小于一」不可用于一切负实数，例如 $x=-2$。在 $x=1$ 处，部分和在一与零之间交替，虽有 $\lim_{r\uparrow1}1/(1+r)=1/2$，这个径向极限却不是部分和的极限。$x=-1$ 时原分式本身无定义。在一般级数中，仅有通项趋零还不够；这里真正起作用的是整个余项趋零。
+
+反过来，若 $|x|>1$，则 $1/(1+x)=x^{-1}/(1+x^{-1})$。改对 $x^{-1}$ 展开，前 $N$ 项后的误差恰为 $(-1)^N/[x^N(1+x)]$。例如 $x=11$ 时，前两项之和为 $10/121$，与真值 $1/12$ 相差 $1/1452$。这不是把一个发散级数的原有各项重新排列，而是换了展开变量。得到的有理式可以在其定义域内另行代回原问题核验；不能因此断言任意发散级数均有普通和，或原问题的一切解都由该表达式给出。
+
+\subsection*{编者核验：对数表的第一行}
+实常用对数的定义域是 $(0,\infty)$，零是实数，却不是这个函数的自变量。精确地说，对任意 $M>0$，只要 $0<t<10^{-M}$，就有 $\log_{10}t<-M$。于是 $\lim_{t\downarrow0}\log_{10}t=-\infty$。取 $t=10^{-n}$ 就得到讨论中的两列数，但它们都没有「最后一项」。这里说的是十进制度量衡和以十为底的商用对数表，并没有引入角度的百分度制。
+
+\subsection*{用椭圆的法线纬度验算}
+\paragraph{先区分两种角。}
+考虑赤道半径为 \(a>0\)、极半径为 \(b>0\) 的旋转椭球。沿北半球的一条子午线取椭圆参数
+\[
+  Q(u)=(a\cos u,b\sin u),\qquad 0\le u\le \frac{\pi}{2}.
+\]
+这里 \(u\) 是参数角；测量所说的纬度 \(\phi\)，是点 \(Q\) 处外法线和赤道平面的夹角，不是 \(u\)，一般也不是地心连线的夹角。椭圆的定义式 \(x^2/a^2+z^2/b^2=1\) 给出外法线与 \((\cos u/a,\sin u/b)\) 平行。因此在端点以外有
+\[
+ \tan\phi=\frac{a}{b}\tan u,\qquad
+ \frac{\mathrm d\phi}{\mathrm du}
+    =\frac{ab}{b^2\cos^2 u+a^2\sin^2 u}.
+\]
+后一式在端点取连续延拓。它为正，说明纬度沿该象限始终严格增加。
+
+{\centering
+\begin{tikzpicture}[x=1.0cm,y=1.0cm,>=stealth]
+ \draw[->,gray] (0,0)--(3.6,0) node[right] {赤道方向};
+ \draw[->,gray] (0,0)--(0,2.2) node[above] {极轴};
+ \draw[structurecolor,very thick,domain=0:90,samples=45,smooth,variable=\t]
+  plot ({3*cos(\t)},{1.7*sin(\t)});
+ \coordinate (Q) at ({3*cos(33)},{1.7*sin(33)});
+ \draw[gray,dashed] (0,0)--(Q);
+ \draw[gray!65] (Q)--++(1.25,0);
+ \draw[->,thick,orange!75!black] (Q)--++({1.48*cos(48.89788)},{1.48*sin(48.89788)}) node[right]{外法线};
+ \draw[orange!75!black] (Q) ++(.55,0) arc[start angle=0,end angle=48.89788,radius=.55];
+ \node[orange!75!black] at ([shift={(.73,.33)}]Q) {$\phi$};
+ \fill[structurecolor] (Q) circle (1.5pt) node[above left] {$Q$};
+\end{tikzpicture}\par
+{\small 纬度 \(\phi\) 由椭圆外法线确定，不能读成原点到 \(Q\) 的方向角。\par}}
+\smallskip
+\paragraph{从单调的曲率半径到一度的弧长。}
+由参数式计算，弧长元为 \(\mathrm ds=\sqrt{a^2\sin^2 u+b^2\cos^2 u}\,\mathrm du\)。相除后，再用 \(b^2\cos^2 u+a^2\sin^2 u=a^2b^2/(a^2\cos^2\phi+b^2\sin^2\phi)\) 换回纬度，得到子午线曲率半径
+\[
+ M(\phi)=\frac{\mathrm ds}{\mathrm d\phi}
+   =\frac{a^2 b^2}{(a^2\cos^2\phi+b^2\sin^2\phi)^{3/2}}.
+\]
+当 \(a>b\) 时，分母括号随 \(\phi\) 从赤道到北极严格减小，故 \(M\) 严格增大。若每段纬差都是同一个 \(\Delta>0\)，且端点不越过北极，弧长为
+\[
+ L(\phi;\Delta)=\int_{\phi}^{\phi+\Delta} M(t)\,\mathrm dt .
+\]
+把这段积分的区间整体向北平移，被积函数逐点增大，故 \(L\) 也严格增大。扁椭球的结论由此成立，不需要把长度直接近似成 \(M(\phi)\Delta\)。长椭球 \(a<b\) 时方向相反；球面 \(a=b\) 时等纬差弧长恒定。这也是拉普拉斯的结论适用的模型边界，不是说真实地形处处落在同一旋转椭球上。
+
+\paragraph{详解：已知两端局部读数，怎样反求扁率？}
+在赤道，\(M(0)=b^2/a\)；在极点，\(M(\pi/2)=a^2/b\)。若两端的\emph{局部}纬度变化所对应的单位弧长之比为 \(\rho=M(\pi/2)/M(0)\)，则
+\[
+  \rho=(a/b)^3,\qquad
+  \frac{a-b}{a}=1-\rho^{-1/3}.
+\]
+例如在一个便于验算的扁椭球中，若比值恰为 \(8\)，极半径就是赤道半径的一半。若读数实际是两条各长一度的有限弧段，测到的是两个积分的比，不应代入上式当作两端曲率半径的精确比。把测量区间缩短并分别贴近赤道、极点时，归一化的弧长才趋于这两个端点的曲率半径。
+
+\paragraph{再练一题：为什么不能把 \(\ln x\to-\infty\) 直接代入 \(x^x\)？}
+设 \(0<x<1\)，令 \(y=1/x>1\)。由
+\[
+  0\le \ln y=\int_1^y \frac{\mathrm dt}{t}
+           \le \int_1^y \frac{\mathrm dt}{\sqrt t}
+           =2(\sqrt y-1)
+\]
+可知 \(\lvert x\ln x\rvert=\ln y/y\le 2/\sqrt y\to0\)。因此 \(x^x=\exp(x\ln x)\to1\)。这里从两因子各自的极限不能直接相乘，结果来自对乘积的估计，而不是给 \(0\times(-\infty)\) 指派一个值。
+\end{document}
