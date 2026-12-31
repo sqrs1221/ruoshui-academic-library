@@ -63,6 +63,8 @@
 
 [蒙日《画法几何》Rar 5465](https://www.e-rara.ch/zut/content/titleinfo/1436394)（[DOI](https://doi.org/10.3931/e-rara-4796)）是巴黎博杜安共和历七年印本，题名写明共和历三年师范学校课程。图书馆标示 Public Domain Mark。作为历史前身课程单列，不与后来的巴黎高师讲课手稿合算。已译至原书第 132 页正文末，127 页完整译注和 5 页节译，图版 I–XXV 已核。[PDF](monge-descriptive-geometry.pdf) · [TeX](monge-descriptive-geometry.tex) · [索引](monge-rar5465-pages.tsv)。
 
+[蒙日《画法几何课堂问答》](https://archive.org/details/bub_gb_PUKBXDdlgSgC) 与 Rar 5465 五讲是不同底本。1800 年公版印本《讨论卷》第 1 卷，源件目录标示 Public Domain Mark；1795 年原书会议一、二、五中署蒙日为教师的三段完整译出，见[逐页索引](monge-debates-r136-pages.tsv)及[中文 PDF](monge-classroom-debates-zh.pdf)。仍归历史前身课程，不列入 ENS-PSL DMA 现代讲义统计。
+
 [拉格朗日《初等数学讲义》](https://commons.wikimedia.org/wiki/File:Joseph_Louis_de_Lagrange_-_%C5%92uvres,_Tome_7.djvu)与蒙日讲义同属共和国三年师范学校。依据 1877 年《全集》第七卷公版影印，原书第 183–287 页五讲共 105 页已译校，原目录一面另计。[PDF](lagrange-elementary-mathematics.pdf) · [TeX](lagrange-elementary-mathematics.tex) · [逐页索引](lagrange-tome7-pages.tsv)。
 
 [拉普拉斯《数学讲义》](https://commons.wikimedia.org/wiki/File:Laplace_-_%C5%92uvres_compl%C3%A8tes,_Gauthier-Villars,_1878,_tome_14.djvu)同为共和国三年师范学校课程。依卷题名确证的 1912 年《全集》第十四卷公版影印，课程纲要及十讲原书第 10–177 页 167 面完整译注、1 面节译。[PDF](laplace-mathematics-1795.pdf) · [TeX](laplace-mathematics-1795.tex) · [逐页索引](laplace-tome14-pages.tsv)。
